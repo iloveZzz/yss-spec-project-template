@@ -224,6 +224,16 @@ async function revealInvalid(event: Event) {
 @media (width < 720px) {
   .form-section-trigger[data-slot='collapsible-trigger'] {
     min-height: 44px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .form-section-trigger > span {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .form-section-trigger > small {
+    flex-basis: 100%;
+    padding-inline-start: 16px;
   }
 }
 @media (forced-colors: active) {

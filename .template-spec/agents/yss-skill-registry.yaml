@@ -16,6 +16,7 @@ instance_distribution:
   - yss-map-decisions
   - to-spec
   - yss-design-ui
+  - yss-a2ui-prototype
   - yss-prototype-logic
   - prototype-review
   - to-tickets
@@ -1348,7 +1349,7 @@ skills:
 - id: yss-a2ui-prototype
   layer: specialist
   maturity: supported
-  instance_default_discoverable: false
+  instance_default_discoverable: true
   aliases: []
   impacts:
   - prototype

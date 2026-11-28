@@ -18,8 +18,9 @@ const create: AgentToRendererMessage = {
     dataModel: { registrationId, status: '已报名 · 1 个名额', venue: '二楼 · 分享厅', time: '周六 14:00 开始' },
     components: [
       { id: 'root', component: 'Card', child: 'content' },
-      { id: 'content', component: 'Column', children: ['status', 'navigation'] },
+      { id: 'content', component: 'Column', children: ['status', 'actions'] },
       { id: 'status', component: 'Text', text: { '@path': '/status' } },
+      { id: 'actions', component: 'Row', children: ['navigation'] },
       button('showEntry'),
       { id: 'label', component: 'Text', text: '查看入场指引' },
     ],
@@ -33,7 +34,7 @@ export const entry: readonly AgentToRendererMessage[] = [
     version: '1.0',
     updateComponents: {
       surfaceId, components: [
-        { id: 'content', component: 'Column', children: ['venue', 'time', 'navigation'] },
+        { id: 'content', component: 'Column', children: ['venue', 'time', 'actions'] },
         { id: 'venue', component: 'Text', text: { '@path': '/venue' } },
         { id: 'time', component: 'Text', variant: 'caption', text: { '@path': '/time' } },
         button('showSummary'),
@@ -43,3 +44,12 @@ export const entry: readonly AgentToRendererMessage[] = [
   },
   { version: '1.0', updateDataModel: { surfaceId, path: '/time', value: '周六 13:45 开始入场' } },
 ]
+
+export const invalidComponent: readonly unknown[] = [{
+  version: '1.0',
+  createSurface: {
+    surfaceId, catalogId,
+    dataModel: { registrationId },
+    components: [{ id: 'root', component: 'UnknownWidget' }],
+  },
+}]

@@ -25,14 +25,16 @@ export interface PrototypeExtension {
 }
 
 export type ViewNode =
-  | { id: string; kind: 'Card' | 'Column'; children: ViewNode[] }
+  | { id: string; kind: 'Card' | 'Column' | 'Row'; children: ViewNode[] }
   | { id: string; kind: 'Text'; text: string; caption: boolean }
   | { id: string; kind: 'Button'; label: string; variant: 'default' | 'outline' | 'ghost'; activate: NodeAction }
   | { id: string; kind: 'custom'; view: Component; props: Record<string, unknown>; children: ViewNode[]; slotText?: string }
 
 const fields: Record<string, readonly string[]> = {
-  Card: ['child'], Column: ['children'], Text: ['text', 'variant'], Button: ['child', 'action', 'variant'],
+  Card: ['child'], Column: ['children'], Row: ['children'], Text: ['text', 'variant'], Button: ['child', 'action', 'variant'],
 }
+
+const buttonVariants = new Set(['default', 'primary', 'borderless'])
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -61,11 +63,16 @@ function checkComponent(node: Record<string, unknown>, extensions: readonly Prot
   if (!Object.hasOwn(fields, kind)) throw new Error('原型尚未映射组件 ' + kind)
   const extra = Object.keys(node).find(key => !['id', 'component', ...fields[kind]].includes(key))
   if (extra) throw new Error(kind + ' 尚未映射属性 ' + extra)
-  if (kind === 'Column' && !Array.isArray(node.children)) throw new Error('Column 需要静态子节点列表')
+  if ((kind === 'Column' || kind === 'Row') && !Array.isArray(node.children)) {
+    throw new Error(kind + ' 需要静态子节点列表')
+  }
   if (kind === 'Text' && typeof node.text !== 'string' && !isPath(node.text)) {
     throw new Error('Text 需要纯文本或路径绑定')
   }
   if (kind === 'Button') {
+    if (node.variant !== undefined && (typeof node.variant !== 'string' || !buttonVariants.has(node.variant))) {
+      throw new Error('Button.variant 仅支持 default（线框次按钮）、primary（主按钮）或 borderless（无边框）')
+    }
     const action = node.action
     const event = record(action) && action.event
     if (!record(event) || !record(action) || Object.keys(action).length !== 1 ||
@@ -91,8 +98,9 @@ function project(node: unknown, extensions: readonly PrototypeExtension[], write
   }
   switch (kind) {
     case 'Card': return { id, kind, children: [childView(props.child)] }
-    case 'Column': {
-      if (!Array.isArray(props.children)) throw new Error('Column 缺少子节点')
+    case 'Column':
+    case 'Row': {
+      if (!Array.isArray(props.children)) throw new Error(kind + ' 缺少子节点')
       return { id, kind, children: props.children.map(childView) }
     }
     case 'Text': {
@@ -141,7 +149,9 @@ export function usePrototypeSurface(surfaceId: string, onAction: (action: Action
         }
         if ('components' in body) body.components?.forEach(node => checkComponent(node, extensions))
         const errors = candidate.processMessagesWithErrors(packet)
-        if (errors.length) throw new Error(errors.map(item => item.error.code).join('、'))
+        if (errors.length) {
+          throw new Error(errors.map(item => (item.error.message ? `${item.error.code}：${item.error.message}` : item.error.code)).join('；'))
+        }
       }
       const surface = candidate.model.getSurface(surfaceId)
       if (!surface) throw new Error('场景缺少 createSurface')

@@ -33,7 +33,7 @@
 
 采用 `scrm-frontend` 提交 `1a35d979fad3a16e40e4c57f186c1b4709c23062`。以下路径相对该仓库根目录，可用于后续对照升级。
 
-- 表单组件取自 `src/components/common/forms/` 的 FormSection、CollapsePanel、FormCallout、CountedTextarea、FieldClearButton 及 `clear-native-field.ts`。分区注册表保留 `src/lib/forms/section-registry.ts` 的注入键与类型；原型内使用相对导入。清空按钮的悬停色增加了模板语义变量回退。
+- 表单组件取自 `src/components/common/forms/` 的 FormSection、CollapsePanel、FormCallout、CountedTextarea、FieldClearButton 及 `clear-native-field.ts`。分区注册表保留 `src/lib/forms/section-registry.ts` 的注入键与类型；原型内使用相对导入。清空按钮的悬停色增加了模板语义变量回退；`FormSection` 在 `< 720px` 窄屏下补充了触发器换行与描述缩进对齐规则，避免标题被描述挤压折行。
 - 阶段预览取自 `src/components/business/shared/StageTransitionSummary.vue`。样式取自 `src/styles/form-drawer.css` 的流转和表单提示规则、`src/styles/motion.css` 的分区折叠规则，颜色沿用原型主题。工程中的实际调用可见 `OpportunityActionEditor.vue`、`ContactCreateField.vue` 和 `RemoteOpportunityFormBody.vue`。
 - 新增的适配层负责标签关联、组件注册、绑定读写与动作校验。示范使用本地销售机会和预设消息，覆盖编辑、清空、预览和返回。正式阶段变更、权限查询、保存与持久化由目标项目的业务流程负责。
 

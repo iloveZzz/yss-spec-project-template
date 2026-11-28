@@ -16,10 +16,10 @@ python3 .agents/skills/yss-a2ui-prototype/scripts/materialize_shadcn.py \
   --output prototype/src/shadcn --examples all
 ```
 
-装配器会打印所选组的包和验证过的版本，同时写入 `src/shadcn/dependencies.json`。在新原型根目录按该版本安装依赖，例如直接从清单传参给 pnpm。在已有项目中先对照现有依赖和锁文件，避免升级项目共用依赖。
+装配器会打印所选组的包和验证过的版本，同时写入 `src/shadcn/dependencies.json`。模板原型基线已自带 `reka-ui`、`@lucide/vue`、`@vueuse/core`、`@internationalized/date` 等常用包；在新原型根目录只安装 `package.json` 中尚未包含的增量依赖即可，已有包若版本与清单不一致会先告警而不自动覆盖。在已有项目中先对照现有依赖和锁文件，避免升级项目共用依赖。
 
 ```sh
-node -e 'const d=require("./src/shadcn/dependencies.json");require("node:child_process").execFileSync("pnpm",["add","--save-exact",...Object.entries(d).map(([n,v])=>n+"@"+v)],{stdio:"inherit"})'
+node -e 'const pkg=require("./package.json"),deps={...pkg.dependencies,...pkg.devDependencies},req=Object.entries(require("./src/shadcn/dependencies.json")),need=[],diff=[];for(const [n,v] of req){if(!(n in deps))need.push(n+"@"+v);else if(deps[n]!==v)diff.push(n+": 现有 "+deps[n]+"，清单 "+v)}if(diff.length)console.warn("跳过已有包但版本与清单不一致，请核对：",diff.join("；"));if(need.length)require("node:child_process").execFileSync("pnpm",["add","--save-exact",...need],{stdio:"inherit"});else if(!diff.length)console.log("所需依赖与版本均已在 package.json 中，无需额外安装")'
 ```
 
 使用 `--examples` 时，预览入口为 `src/shadcn/Preview.vue`。在普通的 Vue 应用入口导入该组件、保留已有主题样式并挂载，即可从下拉菜单切换场景。只预览一组时可使用 `--examples date-picker`。业务原型沿用自己的宿主，按下节登记扩展即可。

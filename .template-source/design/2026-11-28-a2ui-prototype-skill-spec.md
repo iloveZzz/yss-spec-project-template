@@ -13,6 +13,6 @@
 | 采用 SCRM 前端既有组件 | 可按需组合折叠分区、计数备注框、表单提示和阶段流转预览 | 输入备注后能预览并返回同一草稿。清空回焦，可折叠分区可用键盘操作，只读和禁用字段保持原值。[组件说明](../../.agents/skills/yss-a2ui-prototype/references/scrm-components.md) |
 | 选用 shadcn-vue 官方组件 | 72 个组件组都能按需装配，也能在同一个 Vue 3 原型里逐组预览。保留 SCRM 共用导出与业务组件 | 按[全量组件说明](../../.agents/skills/yss-a2ui-prototype/references/shadcn-components.md)生成单组和全集，遍历目录，并操作表格排序、日期选择、弹层回焦和跨目录动作 |
 
-技能作为 Spec、Frontend 的按需能力，依赖已有的产品设计技能。交付范围为模板源码、平台副本与分发登记。示范使用本地预设消息，真实模型、生产服务与对外发行需要各自的任务授权。
+技能首版作为 Spec、Frontend 的按需能力，依赖已有的产品设计技能。后续调整为 Spec 默认安装，Frontend 继续按需安装。交付范围为模板源码、平台副本与分发登记。示范使用本地预设消息，真实模型、生产服务与对外发行需要各自的任务授权。
 
 [技能入口](../../.agents/skills/yss-a2ui-prototype/SKILL.md) · [起步素材与验收路径](../../.agents/skills/yss-a2ui-prototype/references/authoring.md)
