@@ -1,0 +1,18 @@
+package ${base_package}.rest.dto.request;
+
+import ${query_dto_type};
+import lombok.Getter;
+import lombok.Setter;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/** ${domain_desc}非分页查询请求。仅暴露批准的 HTTP 查询条件。 */
+@Getter
+@Setter
+public class ${domain_class}Query extends ${query_dto_simple_name} {
+
+    private static final long serialVersionUID = 1L;
+
+${field_declarations}
+}

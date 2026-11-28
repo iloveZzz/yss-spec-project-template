@@ -65,6 +65,9 @@ wrappers:
   MultiResult:
     java_type: com.yss.cloud.dto.result.MultiResult<T>
     response_kind: non-page-list
+    java_factory:
+      method: of
+      arguments: [data]
     data:
       direction: response
       wire_types: [array]
@@ -174,10 +177,23 @@ request_bases:
   command:
     java_type: com.yss.cloud.dto.CommandDTO
     direction: request
+    recommended_web_suffix: Cmd
   query:
     java_type: com.yss.cloud.dto.QueryDTO
     direction: request
     extends: command
+    recommended_web_suffix: Query
+  page:
+    java_type: com.yss.cloud.dto.QueryDTO
+    recommended_base_name: BasePage
+    direction: request
+    extends: query
+    recommended_web_suffix: Page
+    exposed_fields: [pageIndex, pageSize, orderBy, orderDirection]
+    endpoint_opt_in_fields: [groupBy]
+    page_size_max_policy: endpoint-openapi-contract-default-example-100
+    forbidden_client_fields: [offset, needTotalCount, tempTotalCount]
+    policy: isolate-from-internal-PageQuery-single-base-per-project
 
 wire_evidence:
   required_before_freeze:

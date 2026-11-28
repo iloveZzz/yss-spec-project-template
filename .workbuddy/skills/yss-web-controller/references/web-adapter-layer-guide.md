@@ -20,7 +20,11 @@
 
 - Request/Response 字段必须来自当前 OpenAPI 和实际公开字段白名单。
 - 数据库 metadata 只补充 Java 类型候选，不能自行扩大公开字段。
-- Web Page Request 不继承含内部协作字段的 `PageQuery`；分页字段、默认值、枚举和禁用字段采用 YSS 协议时来自 `yss-dto` wire profile，并限制在当前 API 的分页字段白名单内。Web Adapter 不维护第二份分页协议。
+- 请求 DTO 按 `cmd / query / page` 三类组织：
+  - 写操作：`*Cmd extends CommandDTO`（如 `QualityRuleCreateCmd`、`QualityRuleUpdateCmd`）；
+  - 非分页查询：`*Query extends QueryDTO`（如 `QualityRuleQuery`；1～2 个简单 GET 标量参数可直接用 `@PathVariable` / `@RequestParam`，3 个及以上条件收口为 `@Valid` 查询对象）；
+  - 分页查询：`*Page extends BasePage`（如 `QualityRulePage`）。工程 Web 公共包维护**唯一的** `BasePage extends QueryDTO`，仅声明 `pageIndex`、`pageSize`、`orderBy`、`orderDirection` 及标准 Bean Validation 注解（含 `@NotNull` 防止显式 `null` 破坏 `nullable: false` 契约；`pageSize` 上限以当前 OpenAPI 契约为准，默认示例 100；特定接口需 `groupBy` 时按白名单在具体 `*Page` 子类声明），不继承含内部协作字段的 `PageQuery`。
+- 默认使用标准 Jackson + `@Valid` + Bean Validation 完成绑定和校验，不手写 `JsonNode` 解析器或重型自定义 Jackson 模块；部分更新确需区分“保持/清空”时，优先通过显式清空标记（如 `clearXxx`）或独立清空/解绑接口表达。
 - `orderBy` / `groupBy` 必须在 Application/Infrastructure 映射到数据库列白名单。
 - `offset`、`needTotalCount`、`tempTotalCount` 禁止进入 HTTP 绑定面。
 
@@ -35,9 +39,19 @@ public class QualityRuleController {
     private final QualityRuleService service;
     private final QualityRuleWebConvertor webConvertor;
 
+    @PostMapping("/page")
+    public PageResult<QualityRuleResponse> page(@Valid @RequestBody QualityRulePage page) {
+        return webConvertor.toResponsePage(service.page(webConvertor.toPageQuery(page)));
+    }
+
+    @GetMapping("/list")
+    public MultiResult<QualityRuleResponse> list(@Valid QualityRuleQuery query) {
+        return MultiResult.of(webConvertor.toResponses(service.list(webConvertor.toQuery(query))));
+    }
+
     @PostMapping
-    public SingleResult<Long> create(@Valid @RequestBody QualityRuleCreateRequest request) {
-        return SingleResult.of(service.create(webConvertor.toCreateCommand(request)));
+    public SingleResult<Long> create(@Valid @RequestBody QualityRuleCreateCmd cmd) {
+        return SingleResult.of(service.create(webConvertor.toCreateCommand(cmd)));
     }
 }
 ```
@@ -51,13 +65,15 @@ public class QualityRuleController {
 ```java
 @Mapper(componentModel = "spring")
 public interface QualityRuleWebConvertor {
-    QualityRuleCreateCommand toCreateCommand(QualityRuleCreateRequest source);
+    QualityRuleCreateCommand toCreateCommand(QualityRuleCreateCmd source);
+    com.example.application.query.QualityRuleQuery toQuery(QualityRuleQuery source);
+    QualityRulePageQuery toPageQuery(QualityRulePage source);
     QualityRuleResponse toResponse(QualityRuleResult source);
 }
 ```
 
 - 使用构造器注入，不定义静态 `INSTANCE`。
-- Request → Application Command/Query；Application Result → Response。
+- Request（`*Cmd`/`*Query`/`*Page`）→ Application Command/Query/PageQuery；Application Result → Response。Web `*Query` 与 Application `*Query` 同名时，在 Convertor 中用全限定名或用例层显式后缀区分。
 - 嵌套对象、集合元素与泛型参数逐层遵守相同方向；缺失、null 和空值按项目根 `.template-spec/agents/backend-architecture-profiles.md` 与具体接口约定处理。
 - 不导入 Domain Model 或 Repository PO。
 - 按当前父 POM 的处理器配置核验 MapStruct processor、Lombok 与适用的 `lombok-mapstruct-binding`，验证生成实现真实编译。

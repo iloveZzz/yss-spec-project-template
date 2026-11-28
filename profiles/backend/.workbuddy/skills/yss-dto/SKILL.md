@@ -44,10 +44,11 @@ Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来�
 
 ## 使用规则
 
-- 写操作参数优先继承 `CommandDTO`。
-- Application/Infrastructure 内部读参数可按项目 Profile 使用 `QueryDTO` 或 `PageQuery`。
+- 写操作 HTTP 请求优先继承 `CommandDTO`（Web 层默认命名 `*Cmd`，如 `XxxCreateCmd`、`XxxUpdateCmd`）。
+- 非分页查询 HTTP 请求优先继承 `QueryDTO`（Web 层默认命名 `*Query`）；1～2 个简单标量查询允许直接用 `@PathVariable` / `@RequestParam`，3 个及以上查询条件收口为 `@Valid` 查询对象。Application/Infrastructure 内部读参数可按项目 Profile 使用 `QueryDTO` 或 `PageQuery`。
 <a id="dto.page-input"></a>
-- 公开 HTTP Page Request 默认不继承 `PageQuery`，只复制当前 OpenAPI 允许的分页字段，再由 WebConvertor 转为 Application Query；避免继承的 `offset`、`needTotalCount`、`tempTotalCount` 进入绑定面。
+- 公开 HTTP 分页请求（Web 层默认命名 `*Page`）不直接继承含内部协作字段的 `PageQuery`；应在工程 Web 公共包定义**唯一的**公开分页基类（推荐 `BasePage extends QueryDTO`），只声明当前 OpenAPI 允许的 `pageIndex`、`pageSize`、`orderBy`、`orderDirection` 及标准 Bean Validation 注解（`pageIndex`/`pageSize`/`orderDirection` 保持非空校验，避免显式传 `null` 绕过契约；`pageSize` 上限以当前 OpenAPI 契约为准，默认示例 100；接口确需 `groupBy` 时按白名单在具体 `*Page` 子类声明），所有分页请求直接继承该基类，再由 WebConvertor 转为 Application `*PageQuery`，彻底隔离 `offset`、`needTotalCount`、`tempTotalCount`。
+- 默认使用框架标准 Jackson 与 `@Valid` / Bean Validation 完成绑定和校验，不默认引入重型自定义反序列化器、手写 `JsonNode` 解析或全局强制标量/未知字段拦截基建。
 - Controller 返回优先使用项目既有的 `Result` 或派生结果对象。
 - 单对象返回优先 `SingleResult`，列表返回优先 `MultiResult`，分页返回优先 `PageResult`，前提是当前项目已采用这套体系。
 - 三种泛型结果要求 `T extends Serializable`；生成的 VO/响应类型必须满足该编译约束。
@@ -61,7 +62,7 @@ Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来�
 - Java getter、Lombok、`@JsonIgnore` 或默认 Jackson 结果都不是目标 HTTP wire fact；精确 wire 结论应由目标 mapper、代表性序列化案例和接口测试或等价 HTTP 观察支持；没有这些观察就说明未验证，不要求先建立冻结记录。
 <a id="dto.boundary"></a>
 - DTO 只表达接口契约；嵌套对象、集合元素及泛型参数也不承载 Domain Model、Repository PO 或 Application 内部模型。Request 转用例输入、用例结果转 Response，不能只换顶层包装仍复用内部对象。
-- 按请求方向区分字段缺失、显式 null、空字符串、空集合及合法零值；按响应方向声明可空与空集合形状。部分更新需区分“保持/清空”时保留字段存在性，不能靠 `IGNORE null` 或默认 `[]` 替代接口语义。
+- 按请求方向区分字段缺失、显式 null、空字符串、空集合及合法零值；按响应方向声明可空与空集合形状。部分更新确需区分“保持/清空”时，优先通过显式清空标记（如 `clearXxx`）或独立清空/解绑接口表达，避免为此引入重型自定义 Jackson 模块或手写 `JsonNode` 解析器。
 
 ## 检查清单
 
@@ -70,7 +71,7 @@ Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来�
 ## 修改约束
 
 - 不要在一个项目里混用多套返回包装类。
-- 不要新建与 `PageQuery` 含义重叠的分页基类。
+- 不要定义多套重复或与 wire profile 协议冲突的公开分页基类；Web 层只维护一个公开分页基类（`BasePage extends QueryDTO`）隔离 `PageQuery` 内部字段。
 - 不要把 `com.yss.cloud.dto.response` 作为新 API 的 canonical 包，也不要从 Java getter 机械生成 wire schema。
 <a id="dto.no-leak"></a>
 - 采用 YSS 分页协议时，不要把内部 `offset`、`needTotalCount`、`tempTotalCount` 作为客户端输入；其他已确认协议按既有约定核验公开字段。不要无证据把 `totalPages` 写入所有分页响应。

@@ -20,7 +20,7 @@
 | 数据库映射对象 | 新 YSS 工程的持久化类型使用 `*PO`；DDD 位于 Infrastructure，MVC 位于 repository。手册/COLA 的数据库 `DO`（Data Object）按此职责适配，不表示 Domain Entity。 | `yss-repository` + `yss-mybatis` |
 | DDD 聚合根 / Entity | 默认 `*Entity`，位于 Domain；值对象、事件和具体类型由当前战术设计确定，不带 ORM、Web 或 YSS DTO/Exception 依赖。 | `yss-tactical-design` + `yss-domain` |
 | 内部命令 / 查询 / 结果 | `*Command` / `*Query` / `*Result` 属于用例层：DDD Application、通用 MVC service、数据分析 MVC core；不借用 HTTP DTO。 | `yss-application` |
-| HTTP 请求 / 响应 | 名称及字段来自当前 API 和工程约定；DDD 在 Web，MVC 按本文件的 server/client 分流，不从 COLA client 示例反推模块。 | `yss-dto` + `yss-web-controller` |
+| HTTP 请求 / 响应 | 公开 HTTP 请求默认按 `cmd / query / page` 三元形态组织：写操作 `*Cmd extends CommandDTO`，非分页查询 `*Query extends QueryDTO`，分页查询 `*Page extends BasePage`（工程 Web 层唯一公共分页基类，继承 `QueryDTO` 且隔离 `PageQuery` 内部字段）；响应为 `*Response`。Web `*Query` 与用例层 `*Query` 同名时，在 `WebConvertor` 用全限定名或用例层显式后缀区分；既有工程统一沿用 `*Request` 时按任务渐进演进。DDD 在 Web，MVC 按本文件的 server/client 分流，不从 COLA client 示例反推模块。 | `yss-dto` + `yss-web-controller` |
 
 - 既有工程已确认使用 `*DO` 或其他领域类型名时沿用该基线，不自动改名；新增同职责类型保持工程内一致。改名不能解除跨层依赖或持久化泄漏，也不为同一数据映射同时创建 PO 和 DO。命名例外记录具体职责、类型及依据。
 - 阿里手册的 Service/Manager/DAO 分层按所选 Profile 映射，不新增 Manager 层或把 DAO 对象直接传到 Web。DDD 的领域行为与不变量归 Domain；MVC 的规则和事务归 service/core，不为 MVC 补造 Domain/Gateway。
@@ -37,7 +37,7 @@
 ## HTTP 边界与转换方向
 
 - DDD Web / MVC server 的 Request、Response 与内部模型分离；逐层检查嵌套字段、集合元素、Map 值和泛型参数，不能把内部类型藏在 `Result<T>`、`List<T>` 或内嵌对象中。WebConvertor 执行 Request → 用例 Command/Query、用例 Result → Response，不直接映射 Request → Domain Entity/PO。
-- 缺失字段、显式 `null`、空字符串和空集合按当前接口语义分别处理；尤其部分更新不能只靠忽略 null 推断“未提供”，也不能用默认空集合抹去“保持/清空”的区别。确需区分缺失与 null 时保留字段存在性；响应空值和分页包装由 `yss-dto` 的 wire profile 与具体接口共同确定。
+- 缺失字段、显式 `null`、空字符串和空集合按当前接口语义分别处理；部分更新确需区分“保持/清空”时，优先通过显式清空标记（如 `clearXxx`）或独立清空/解绑接口表达，不默认引入重型自定义 Jackson 模块或手写 `JsonNode` 解析器。响应空值和分页包装由 `yss-dto` 的 wire profile 与具体接口共同确定。
 - 转换器只做字段、类型和协议表示转换，不查库、判权限、决定状态、生成身份/时间或补造业务默认值。必要数据与业务决定由所属层先提供，再转换；错误翻译器依赖领域错误类型不等于允许 Controller 调用领域端口。
 
 ## 事实、规则与编排

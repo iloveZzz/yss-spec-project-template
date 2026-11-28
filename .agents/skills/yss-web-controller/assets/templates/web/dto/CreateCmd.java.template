@@ -5,15 +5,16 @@ import lombok.Getter;
 import lombok.Setter;
 import ${validation_namespace}.validation.constraints.NotBlank;
 import ${validation_namespace}.validation.constraints.NotNull;
-import java.util.Date;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-/** ${domain_desc}更新请求。字段来自批准的 OpenAPI allowlist。 */
+/** ${domain_desc}新增命令。字段来自批准的 OpenAPI allowlist。 */
 @Getter
 @Setter
-public class ${domain_class}UpdateRequest extends ${command_dto_simple_name} {
+public class ${domain_class}CreateCmd extends ${command_dto_simple_name} {
+
+    private static final long serialVersionUID = 1L;
 
 ${field_declarations}
 }

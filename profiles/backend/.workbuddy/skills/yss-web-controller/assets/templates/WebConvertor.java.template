@@ -1,10 +1,12 @@
 package ${base_package}.rest.convertor;
 
 import ${page_result_type};
+// 注意：若用例层查询类与 Web 的 ${domain_class}Query 同名，此处不要导入 ${application_query_fqcn}，由方法签名使用全限定名区分。
 ${application_type_imports}
-import ${base_package}.rest.dto.request.${domain_class}CreateRequest;
-import ${base_package}.rest.dto.request.${domain_class}UpdateRequest;
-import ${base_package}.rest.dto.request.${domain_class}PageRequest;
+import ${base_package}.rest.dto.request.${domain_class}CreateCmd;
+import ${base_package}.rest.dto.request.${domain_class}UpdateCmd;
+import ${base_package}.rest.dto.request.${domain_class}Query;
+import ${base_package}.rest.dto.request.${domain_class}Page;
 import ${base_package}.rest.dto.response.${domain_class}Response;
 import org.mapstruct.Mapper;
 import java.util.List;
@@ -12,11 +14,13 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ${web_convertor_class} {
 
-    ${domain_class}CreateCommand toCreateCommand(${domain_class}CreateRequest source);
+    ${domain_class}CreateCommand toCreateCommand(${domain_class}CreateCmd source);
 
-    ${domain_class}UpdateCommand toUpdateCommand(${domain_class}UpdateRequest source);
+    ${domain_class}UpdateCommand toUpdateCommand(${domain_class}UpdateCmd source);
 
-    ${domain_class}PageQuery toPageQuery(${domain_class}PageRequest source);
+    ${application_query_fqcn} toQuery(${domain_class}Query source);
+
+    ${domain_class}PageQuery toPageQuery(${domain_class}Page source);
 
     ${domain_class}Response toResponse(${domain_class}Result source);
 
