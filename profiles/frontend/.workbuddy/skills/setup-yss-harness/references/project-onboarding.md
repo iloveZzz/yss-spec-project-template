@@ -41,15 +41,42 @@ Git remote 与 tracker 是两个配置对象，首次接入可以关联，但之
 
 平台身份及 Web 项目地址通过用户明确资料、已有配置或托管工具核实；SSH 别名和 remote 文本本身不足以推断实例、平台及 API host。使用连接器或已配置 CLI 只读检查项目和 Issues 可访问性，工具参数先查帮助。项目存在、Issues 已启用、能读和能写分别判断；不能用创建测试 Issue 证明权限，也不为初始化自动创建标签、看板或父票。
 
-持久配置写在目标工程 `.template-spec/agents/issue-tracker.md` 的 `tracker` frontmatter，由工程维护。读取当前内容后增量修改，保留无关字段，写后回读。只填写已核实的值。
+持久配置写在目标工程 `.template-spec/agents/issue-tracker.md` 的 `tracker` frontmatter。只要求配置 tracker 时，修改目标工程的这份本地配置，按需只读核验平台与项目。保持现有 Git 及 remote，外部项目、工单、标签等操作沿用用户授权。
 
-| 选择 | 必要字段 | 按需保留 |
-| --- | --- | --- |
-| GitHub | `platform: github`、`repository: owner/repo` | 企业实例的明确 `host`、本地草稿 `root` |
-| GitLab | `platform: gitlab`、HTTPS `host`、完整 `project`，如 `group/subgroup/project` | 本地草稿 `root` |
-| Local Markdown | `platform: local-markdown`、选定的 `root` | 既有稳定 ID、历史位置与说明 |
+从以下示例选择一套，替换为已核实的值后只写入 frontmatter。工作台也扫描 Markdown 正文中的已知字段，示例保留在本参考中，避免把样例值或旧配置识别为有效配置。
 
-`.work` 是新工程的 Local Markdown 根目录示例，已有路径优先。填写用户选定的目录。配置仅保存工程目标，凭据留在选定的凭据存储中。独立技能收到明确配置请求时可新建该工程文件，CLI 安装收据由 CLI 维护。
+GitHub。企业实例按需增加已核实的 `host`。
+
+```yaml
+---
+tracker:
+  platform: github
+  repository: example-org/example-repo
+---
+```
+
+GitLab。填写 HTTPS 实例地址和完整项目路径，包含所有子组。
+
+```yaml
+---
+tracker:
+  platform: gitlab
+  host: https://gitlab.example.com
+  project: engineering/apps/customer-service
+---
+```
+
+Local Markdown。填写用户选定的 `root`，已有有效路径优先。`.work` 是新工程的示例。
+
+```yaml
+---
+tracker:
+  platform: local-markdown
+  root: .work
+---
+```
+
+增量修改并回读配置。切换平台时，清理旧平台专用字段及正文中同义的有效配置行，按新用途重新核实共享的 `host` 或 `root`。GitHub 和 GitLab 可保留仍用于本地草稿的 `root`。保留无关字段、用户正文及既有任务 ID 和历史位置。配置只保存工程目标，凭据留在选定的凭据存储中。独立技能收到明确配置请求时可新建该工程文件，CLI 安装收据由 CLI 维护。
 
 受管安装应随 setup 分发项目配置与 `.template-spec/agents/issue-tracker-operations.md`。后续接票、拆票、依赖、续办和写回读取目标工程的这份共享运行方法，初始化不复制整套规则到配置正文。独立或用户级技能可以仅用本参考完成 Git/remote/初始配置，不要求目标工程已存在 `.template-spec`；若运行方法尚未分发，说明该缺口，完整 Issues 接续需要采用实际包含资源的 Bundle 或既有可用方法，不能声称旧版 CLI 已提供新能力。
 

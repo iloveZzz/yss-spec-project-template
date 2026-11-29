@@ -13,7 +13,7 @@ Profile 选择能力，project/skills 选择安装范围，scaffold 生成源码
 
 一个 YSS 安装根只使用一个 Profile，`skills` 也不能把多个 Profile 合并进同一收据。一个产品 Home 可以关联多个 Backend、Web、Mobile 和共享组件工程；优先采用并列目录，各工程加入其所属 Git 仓，Home 只保存自身资料与导航。
 
-同一 Git 仓有多个工程时，用“仓库身份 + 仓内子路径”定位，例如 `spec/`、`services/customer-api/`、`services/order-api/`、`apps/web/`。这些不重叠目录可以分别安装，Git 根作为容器。已有父子安装根不会自动共享锁或仲裁所有权：分别核对收据中的受管物理路径，不得让父子根管理同一文件；无法证明隔离时顺序同步。Git/submodule 边界保护不等于普通子目录隔离，不为接入自动迁移已有布局。
+同一 Git 仓有多个工程时，用“仓库身份 + 仓内子路径”定位，例如 `spec/`、`services/customer-api/`、`services/order-api/`、`apps/web/`。物理路径不重叠的工程可分别安装，Git 根作为容器。父子安装根有各自的 `.yss/project.json` 收据和 `.yss/lock`。同步前将各收据和本次拟写入的相对路径对应到实际物理路径，确认每个文件只有一个受管安装根。发现重叠或无法确认归属时，暂停相关写入，先确定唯一归属。保留既有 Git 和子模块边界，接入时沿用已有布局。
 
 ## 保存可继续维护的工程快照
 
