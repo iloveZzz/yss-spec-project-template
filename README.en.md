@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.21.0 pairs with CLI 3.21.0. Spec installs the A2UI prototype skill by default, while backend skills update DDD contract and wire protocol guidance.
+
 Template 5.20.2 pairs with CLI 3.20.2. The A2UI prototype skill adds a shadcn-vue component catalog, preview and on-demand assembly.
 
 Template 5.20.1 pairs with CLI 3.20.1. Spec and Frontend projects can optionally install the A2UI interactive prototype skill.
