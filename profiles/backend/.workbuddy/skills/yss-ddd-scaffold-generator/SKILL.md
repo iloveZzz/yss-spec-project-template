@@ -18,6 +18,6 @@ description: 在新目录生成 YSS DDD 多模块 Java 空工程。已有工程�
 
 目标工程目录必须不存在，包括空目录。核对写入授权、路径、符号链接和 Git 子模块边界，保留 CLI 的输入、版本兼容校验与文件保护。`--dry-run` 仅预览，实际生成使用去掉该参数的命令。
 
-当前 CLI 生成 DDD 空骨架、POM、机械启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据。分层职责见 [架构说明](references/ARCHITECTURE.md)。`assets/reference` 是教学资料，业务 API、领域实现、教学 reference 和架构测试均需按后续需求另行实现。
+当前目标 DDD 架构采用 6 模块布局（`*-client`、`*-domain`、`*-application`、`*-infrastructure`、`*-adapter/*-web`、`*-bootstrap`），分层职责与依赖方向见 [架构说明](references/ARCHITECTURE.md)。执行前先核对现装 CLI 的 `yss scaffold catalog --json` 与 `yss scaffold ddd --help`：若现装 CLI 尚未产出 `*-client`（仍生成 5 模块骨架），须如实说明 CLI 版本能力边界，不得宣称 CLI 已原生生成 6 模块；在用户授权下，可先用 CLI 生成基础骨架，再按 `assets/templates/pom/`（含 `client-pom.xml.template`）增量补齐 `*-client` 模块与 POM 依赖。当前 CLI 生成空骨架、POM、机械启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据；`assets/reference` 是教学资料，业务 API、领域实现、教学 reference 和架构守卫测试均需按后续需求另行实现。
 
 生成完成后按 [产物核对](references/generation-workflow.md) 检查实际文件。构建或运行按当前任务需要使用工程根 `./mvnw`，报告实际结果。仅要源码时交付生成结果。已要求项目技能时，沿用本轮核验的 CLI 继续 `attach --root <生成目录> --profile backend --installation skills`，保留接入冲突现场。

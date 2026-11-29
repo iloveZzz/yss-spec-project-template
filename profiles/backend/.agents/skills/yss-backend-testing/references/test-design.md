@@ -43,6 +43,15 @@ mock 放在真实外部边界，不 mock 被验证的核心规则、事务或映
 
 报告时分开列出结构核对、SQL 生成／解析、真实执行、类型往返、业务事务和并发竞争。验证若干表的 INSERT 可解析不等于全部表的业务写入通过；旧版数据库测试不替代目标版本验收。删除或重命名测试后，只统计本次实际发现和执行的报告，避免将遗留结果当作当前证据。
 
+## 架构边界守卫与实库线协议回归
+
+新 6 模块 DDD（含独立 `*-client`）与 Boot 4 / Jackson 3 严格线协议工程，推荐用轻量 JUnit 测试固化架构边界，并在代表性接口路径补齐真实协议与实库回归（不强制绑定独立外部脚本）：
+
+- **模块依赖守卫（如 `LayerDependencyBoundaryTest`）**：在源码或类依赖层锁定 `domain ↛ client/application/infrastructure/web`、`infrastructure ↛ client/web`、`client ↛ domain/application/infrastructure/web/spring-webmvc/tools.jackson.databind`、`application ↛ infrastructure/web`、`web ↛ infrastructure`。
+- **新 6 模块 DDD Web 与契约守卫（如 `RestDtoBoundaryTest`）**：按需锁定 `G-NO-WEB-CONV`（Web 生产源码零 `*WebConvertor`）、`G-NO-REST-DTO`（Web 零业务 `rest.dto.*`，仅保留协议错误壳）、`G-NO-WEB-MAPSTRUCT`（Web 生产源码零 `org.mapstruct.*`），以及 `G-DTO-01~03`（`client` 请求/响应分包及嵌套/继承/泛型方向隔离）与 `G-CONV-02`（无跨层捷径或反向映射）。MVC 与既有未迁 5 模块 DDD 不套用 `G-NO-WEB-*` 规则。
+- **Standalone MockMvc 协议保真**：采用 `MockMvcBuilders.standaloneSetup(...)` 测 Controller 时，须显式装配与生产一致的严格 Jackson 3 `JsonMapper`（含未知字段拒绝、标量强转拒绝及可选线协议 Module）、`FormattingConversionService`、自定义 `@InitBinder`（如 `WireDataBinderAdvice`）和全局异常处理器，避免默认宽松配置掩盖反序列化缺陷。
+- **实库 HTTP 线协议回归**：当测试覆盖真实 HTTP + 目标数据库往返时，重点核验未知字段返回 400、标量隐式强转被拒、`> 2^53` 整型/高精度 `BigDecimal` 经线协议字符串往返不丢精度、`BasePage` 内部衍生字段不误触发未知字段失败、400 Bean Validation 与 422 业务策略校验状态码分界，以及 PATCH 字段缺失与显式 `null`（`*Supplied`）行为。
+
 ## 覆盖说明
 
 需要解释上游验收、来源变化或业务差异时，按项目根读取 `.agents/skills/implement/references/spec-feedback.md`。沿原 FR/AC 或章节说明实现、实际验证与缺口，区分原型模拟和真实环境结果；不另建编号或验收台账。

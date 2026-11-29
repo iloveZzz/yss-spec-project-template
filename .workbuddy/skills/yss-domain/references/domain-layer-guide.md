@@ -13,7 +13,7 @@ Domain 只拥有：
 
 Domain 不拥有：
 
-- HTTP Cmd/Query/VO、YSS `PageQuery` / `PageResult`。
+- 独立 `*-client` 对外契约（`*Cmd`/`*Query`/`*Page`/`*Response`）、HTTP 协议壳、YSS `PageQuery` / `PageResult`。
 - Repository PO、Mapper、SQL、Controller。
 - HTTP status、YSS Result 包装或公开错误消息。
 
@@ -27,7 +27,7 @@ Domain 不拥有：
 └── event
 ```
 
-HTTP DTO/VO 位于 `{base_package}.rest.dto`，领域值对象仍归 Domain。独立 client Maven module 对当前 Target Profile 为 `unsupported`；不得放回 Domain module。
+新 6 模块 DDD 的对外业务契约（`*Cmd`/`*Query`/`*Page`/`*Response`）位于独立 `*-client` 模块（`{base_package}.client.dto.*`），既有未迁 5 模块 DDD 仍在 `{base_package}.rest.dto`，领域值对象始终归 Domain；**Domain 严禁依赖 `*-client`**，也不得把对外契约放回 Domain module。
 
 ## 3. Aggregate 与行为
 
@@ -58,7 +58,7 @@ public interface QualityTemplateGateway {
 
 禁止在 Domain Gateway 中出现：
 
-- `*AddCmd`、`*UpdateCmd`、HTTP request。
+- `*-client` 契约（`*CreateCmd`、`*UpdateCmd`、`*Query`、`*Page`、`*Response`）及任何 HTTP request。
 - HTTP `*VO`、`PageResult`、Repository PO；领域值对象不因名称相似被误判。
 - MyBatis、Spring MVC、Jackson、Swagger 类型。
 
@@ -89,9 +89,9 @@ Web Exception Translator 再按现有 API 约定映射状态码、错误码和�
 
 领域代码保持以下依赖方向：
 
-- Domain 不依赖 Application、Infrastructure、Repository 或 Web。
+- Domain 严禁依赖 `*-client`、Application、Infrastructure、Repository 或 Web。
 - Domain 不依赖 YSS DTO/Exception、Jackson、Swagger 或 Validation。
-- 负例 fixture 中的 Domain → Web DTO 引用会使验证失败。
+- 架构边界测试应直接阻断 Domain → `*-client` 或 Web DTO 引用。
 
 ## 7. 实现范围与验证
 

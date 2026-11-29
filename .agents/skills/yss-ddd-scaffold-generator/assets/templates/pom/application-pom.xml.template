@@ -15,6 +15,10 @@
     <dependencies>
         <dependency>
             <groupId>{{group_id}}</groupId>
+            <artifactId>{{project_name}}-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>{{group_id}}</groupId>
             <artifactId>{{project_name}}-domain</artifactId>
         </dependency>
         <dependency>

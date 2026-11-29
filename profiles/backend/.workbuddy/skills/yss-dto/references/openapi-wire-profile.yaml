@@ -193,7 +193,18 @@ request_bases:
     endpoint_opt_in_fields: [groupBy]
     page_size_max_policy: endpoint-openapi-contract-default-example-100
     forbidden_client_fields: [offset, needTotalCount, tempTotalCount]
+    strict_deserialization_ignore_properties: [offset, needTotalCount, tempTotalCount]
     policy: isolate-from-internal-PageQuery-single-base-per-project
+
+strict_jackson3_defaults:
+  fail_on_unknown_properties: true
+  use_big_decimal_for_floats: true
+  forbid_scalar_coercions:
+    Textual: [Integer, Float, Boolean]
+    Boolean: [String, EmptyString, Integer, Float]
+    Integer: [String, EmptyString, Float, Boolean]
+    Float: [String, EmptyString, Boolean]
+  note: Enable on unified JsonMapper.Builder for strict OpenAPI contracts; BasePage explicitly ignores forbidden_client_fields via @JsonIgnoreProperties while rejecting all other unknown properties.
 
 wire_evidence:
   required_before_freeze:

@@ -1,6 +1,8 @@
+// [仅用于 MVC Profile 与既有 5 模块 DDD 兼容；新 DDD 六模块请使用 client/dto/request/common/BasePage.java.template]
 package ${base_package}.rest.dto.request.common;
 
 import ${query_dto_type};
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import ${validation_namespace}.validation.constraints.Max;
 import ${validation_namespace}.validation.constraints.Min;
 import ${validation_namespace}.validation.constraints.NotNull;
@@ -16,6 +18,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})
 public abstract class BasePage extends ${query_dto_simple_name} {
 
     private static final long serialVersionUID = 1L;

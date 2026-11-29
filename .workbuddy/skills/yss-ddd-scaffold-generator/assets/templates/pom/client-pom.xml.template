@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>{{group_id}}</groupId>
+        <artifactId>{{project_name}}-parent</artifactId>
+        <version>{{project_version}}</version>
+    </parent>
+
+    <artifactId>{{project_name}}-client</artifactId>
+
+    <!--
+        对外业务契约模块（新 6 模块 DDD 默认布局）：
+        - 严禁依赖 domain / application / infrastructure / web、spring-webmvc、
+          tools.jackson.databind 或 com.fasterxml.jackson.databind。
+        - Boot 2 显式选型时，将 jakarta.validation:jakarta.validation-api 替换为 javax.validation:validation-api。
+        - 如需在契约 DTO 上声明 OpenAPI @Schema，可按需添加 io.swagger.core.v3:{{swagger_artifact}}。
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>com.yss.cloud</groupId>
+            <artifactId>yss-component-dto</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

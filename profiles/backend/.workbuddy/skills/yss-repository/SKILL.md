@@ -9,7 +9,7 @@ description: 按既定架构和数据模型实现或重构持久化对象、仓�
 
 生成 PO / Mapper 时先检查并复用工程已有生成器；缺少生成器或明确要求接入通用工具时，按 [模型生成说明](references/persistence-generation.md) 使用技能内的标准库 Python 工具。输入为已审阅的 `database-model.json` v1 与工程配置，先预览差异；不从表结构推导领域行为或接口。已有产物内容不同即报冲突，不自动覆盖或删除。
 
-- DDD 保持 Domain Gateway / Application Query Port 与实现分离；MVC 沿用 Service/Repository 职责。
+- DDD 保持 Domain Gateway / Application Query Port 与实现分离，Infrastructure 严禁依赖 `*-client`（只返回 Domain 模型或 Application 内部查询/事实投影，不构造或返回 `client` DTO/Response）；MVC 沿用 Service/Repository 职责。
 - PO/Domain 形态、中文 Javadoc、事实与规则分工、持久化组织及生成协同采用项目根 `.template-spec/agents/backend-architecture-profiles.md`；按业务责任组织 PO、Mapper/Repository、XML 与 Convertor，不默认汇入一个通用实现。
 - 持久化对象覆盖主键、空值、逻辑删除、审计字段、枚举/值对象及敏感字段映射。
 - 明确每个用例实际加载和允许更新的字段；部分加载的模型按操作字段白名单保存，不把未加载资料当作 NULL 或默认值回写。多租户且采用版本并发控制时，更新携带单位、ID 和原版本并核对影响行数，当前状态与历史保持同一用例事务。

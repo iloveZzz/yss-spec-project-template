@@ -1,8 +1,7 @@
-package ${base_package}.rest;
+package ${base_package}.rest.${segment};
 
 ${application_service_import}
 ${dto_imports}
-${web_convertor_import}
 import ${multi_result_type};
 import ${page_result_type};
 import ${single_result_type};
@@ -13,7 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import ${validation_namespace}.validation.Valid;
 
 /**
- * ${domain_desc} 管理
+ * ${domain_desc} 管理（新 DDD 六模块薄适配：直接复用 client 契约并转发 Application，零 WebConvertor）。
  *
  * @author ${author}
  */
@@ -24,7 +23,6 @@ import ${validation_namespace}.validation.Valid;
 public class ${domain_class}Controller {
 
     ${application_service_field}
-    private final ${web_convertor_class} webConvertor;
 
     /**
      * 分页查询 ${domain_desc}
@@ -32,7 +30,7 @@ public class ${domain_class}Controller {
     @PostMapping("/page")
     @Operation(summary = "分页查询")
     public ${page_result_simple_name}<${response_class}> page(@Valid @RequestBody ${page_class} page) {
-        return webConvertor.toResponsePage(${page_call});
+        return ${page_call};
     }
 
     /**
@@ -41,7 +39,7 @@ public class ${domain_class}Controller {
     @GetMapping("/list")
     @Operation(summary = "列表查询")
     public ${multi_result_simple_name}<${response_class}> list(@Valid ${query_class} query) {
-        return ${multi_result_simple_name}.${multi_result_factory_method}(webConvertor.toResponses(${list_call}));
+        return ${multi_result_simple_name}.${multi_result_factory_method}(${list_call});
     }
 
     /**
@@ -50,7 +48,7 @@ public class ${domain_class}Controller {
     @GetMapping("/{id}")
     @Operation(summary = "详情查询")
     public ${single_result_simple_name}<${response_class}> detail(@PathVariable Long id) {
-        return ${single_result_simple_name}.${single_result_factory_method}(webConvertor.toResponse(${detail_call}));
+        return ${single_result_simple_name}.${single_result_factory_method}(${detail_call});
     }
 
     /**

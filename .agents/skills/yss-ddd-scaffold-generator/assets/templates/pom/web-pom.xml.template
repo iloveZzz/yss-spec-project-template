@@ -15,6 +15,10 @@
     <dependencies>
         <dependency>
             <groupId>{{group_id}}</groupId>
+            <artifactId>{{project_name}}-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>{{group_id}}</groupId>
             <artifactId>{{project_name}}-application</artifactId>
         </dependency>
         <dependency>
@@ -38,11 +42,7 @@
             <groupId>com.yss.cloud</groupId>
             <artifactId>yss-component-exception</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.mapstruct</groupId>
-            <artifactId>mapstruct</artifactId>
-            <version>${mapstruct.version}</version>
-        </dependency>
+        <!-- 新 6 模块 DDD 的 Web 层保持零生产 MapStruct 与零 *WebConvertor，直接复用 client 契约；仅既有 5 模块 DDD 兼容演进时在 Web 引入 MapStruct。 -->
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>{{swagger_artifact}}</artifactId>

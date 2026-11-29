@@ -1,0 +1,18 @@
+package ${base_package}.client.dto.request.${segment};
+
+import ${base_package}.client.dto.request.common.BasePage;
+import lombok.Getter;
+import lombok.Setter;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/** ${domain_desc}分页查询请求。继承工程唯一公开分页基类 BasePage。 */
+@Getter
+@Setter
+public class ${domain_class}Page extends BasePage {
+
+    private static final long serialVersionUID = 1L;
+
+${field_declarations}
+}

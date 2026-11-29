@@ -1,0 +1,18 @@
+package ${base_package}.client.dto.response.${segment};
+
+import lombok.Getter;
+import lombok.Setter;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/** ${domain_desc}公开响应。字段来自批准的 OpenAPI allowlist，严禁继承或实现 Map。 */
+@Getter
+@Setter
+public class ${domain_class}Response implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+${field_declarations}
+}

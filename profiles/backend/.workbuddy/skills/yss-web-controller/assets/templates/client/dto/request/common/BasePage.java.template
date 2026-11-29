@@ -1,0 +1,45 @@
+package ${base_package}.client.dto.request.common;
+
+import ${query_dto_type};
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import ${validation_namespace}.validation.constraints.Max;
+import ${validation_namespace}.validation.constraints.Min;
+import ${validation_namespace}.validation.constraints.NotNull;
+import ${validation_namespace}.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * 公开 HTTP 分页请求唯一基类（新 DDD 归属 {@code *-client}；MVC / 既有 5 模块 DDD 放各自公开/Web 请求公共包）。
+ *
+ * <p>仅暴露 OpenAPI 允许的通用分页与排序字段，不继承内部 {@code PageQuery}，并通过
+ * {@link JsonIgnoreProperties} 在开启 Jackson 3 {@code FAIL_ON_UNKNOWN_PROPERTIES} 时精确忽略
+ * {@code offset}、{@code needTotalCount}、{@code tempTotalCount} 三个历史内部协作字段而不放开其他未知属性；
+ * 如特定接口需要 {@code groupBy}，须按白名单在具体 {@code *Page} 子类中显式声明。</p>
+ */
+@Getter
+@Setter
+@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})
+public abstract class BasePage extends ${query_dto_simple_name} {
+
+    private static final long serialVersionUID = 1L;
+
+    /** 页码，从 1 开始，默认 1，不允许显式传 null。 */
+    @NotNull
+    @Min(1)
+    private Integer pageIndex = 1;
+
+    /** 每页记录数，默认 10，上限按当前 OpenAPI 契约调整（默认示例 100），不允许显式传 null。 */
+    @NotNull
+    @Min(1)
+    @Max(100)
+    private Integer pageSize = 10;
+
+    /** 排序字段，须在 Application/Infrastructure 经白名单映射。 */
+    private String orderBy;
+
+    /** 排序方向，仅允许 ASC 或 DESC，默认 DESC，不允许显式传 null。 */
+    @NotNull
+    @Pattern(regexp = "ASC|DESC")
+    private String orderDirection = "DESC";
+}

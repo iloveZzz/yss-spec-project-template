@@ -5,19 +5,19 @@
 ## 前置与所有权
 
 - 写模型通过 Domain Gateway；展示读模型通过 Application Query Port。端口缺失或签名需要变化时，结合当前需求与调用方使用 yss-domain / yss-application 明确语义，并同步受影响实现；只有关键业务决定缺失时才澄清。
-- Infrastructure 实现既有端口，拥有 PO、Repository/Mapper、XML、持久化 Convertor、GatewayImpl 和 QueryAdapter；不拥有领域规则、HTTP DTO 或业务事务。
+- Infrastructure 实现既有端口，拥有 PO、Repository/Mapper、XML、持久化 Convertor、GatewayImpl 和 QueryAdapter；严禁依赖 `*-client`，不拥有领域规则、对外契约 DTO、HTTP 协议壳或业务事务。
 - Domain Gateway 只交换 Aggregate、Domain Model、领域值和标识；展示分页、列表和读模型走 Application Query Port，`PageQuery` 不进入 Domain。
 
 ## 结构决策
 
 - 包与 module 沿用实际工程结构；新脚手架的持久化责任位于 Infrastructure，既有工程不得因本 Skill 自动迁移目录。
-- 写模型转换覆盖 `PO <-> Domain Model`；读模型转换只到 Application Result。Infrastructure 不生成或返回 Web VO/CMD。
+- 写模型转换覆盖 `PO <-> Domain Model`；读模型转换只到 Application 内部查询事实/投影（如 `*Projection` 或内部 `*Result`），由 Application 再转换为 `*-client` `*Response` 并执行字段权限投影。Infrastructure 严禁依赖 `*-client`，不生成或返回 `client` DTO/Response 或 Web VO/CMD。
 - Repository 基类、Mapper/XML、分页与批量能力由 `yss-mybatis` 当前能力矩阵决定，不把组件版本方法名写成领域规则。
 - 事务归 Application 用例。GatewayImpl/QueryAdapter 只执行端口语义，不新增业务编排。
 
 ## 按本次影响核对
 
-- Domain 不反向依赖 Infrastructure、Mapper、PO 或组件类型。
+- Domain 不反向依赖 `*-client`、Infrastructure、Mapper、PO 或组件类型；Infrastructure 不依赖 `*-client` 或 Web。
 - 经 Domain Gateway 保存后可重新加载语义等价的 Aggregate。
 - Query Port 覆盖分页 total、空结果、排序/过滤白名单和字段转换。
 - Mapper/Repository 按实际数据库与方言核对；H2 不能证明生产方言。

@@ -42,6 +42,8 @@ B1 候选复用既有字段顺序，`userName` 依次取 `preferred_username`、
 - Cookie / Session 登录由工程的登录与会话过滤链建立 SecurityContext，并按浏览器请求方式处理会话与 CSRF。provider 只读取认证结果。
 - Bearer 请求由资源服务器过滤链校验 token 并建立 Authentication。JWT 的签名、issuer、audience、expiry 与允许算法按项目契约配置。provider 不解析原始 token，也不提供认证过滤链。
 - API 未认证请求按接口契约返回 401，已认证但权限不足返回 403。在工程的认证入口与拒绝处理器中接线，不用 facade 的 `system` fallback 掩盖缺失认证。
+- **Web 轻量上下文门面与组件取舍**：Controller 层获取当前操作者应统一从 `CurrentUserProvider` 或轻量静态上下文门面读取，避免在所有端点方法重复声明 `@AuthenticationPrincipal Jwt`，也不为此引入 AOP 或自建第二套 `ThreadLocal`。若工程不需要受信网关 Header 适配、不愿引入 `yss-component-userinfo-starter` 的额外传递依赖，或需读取 `sid` 等自定义 Claim 且要求空上下文严格 fail-closed 抛未认证异常（绝不回退 `"system"`），可在 Web 安全包直接基于 `SecurityContextHolder` 实现轻量只读门面，并完整沿用本技能的已认证/非匿名校验契约；同时保持用例层（Application）显式入参，不向用例层泄漏 `SecurityContextHolder`。
+- **Spring Security `JwtAuthenticationToken` 构造器契约**：单参 `new JwtAuthenticationToken(jwt)` 默认 `isAuthenticated() == false`，资源服务器认证链构造的多参令牌才为 `true`。生产代码必须坚持检查 `authentication.isAuthenticated()`，不得为迁就测试放宽；单元测试须通过带权限集合的多参构造器（如 `new JwtAuthenticationToken(jwt, List.of())`）或专用测试辅助类绑定上下文并在结束后清理 `SecurityContextHolder`。
 - 接口权限、对象归属与租户范围由项目授权逻辑核验。读取到 userCode 或其他业务字段不会自动授予对象及跨租户访问权。
 
 ## 平台行为核验

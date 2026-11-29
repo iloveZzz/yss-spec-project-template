@@ -25,6 +25,7 @@ description: "接入 YSS 统一异常处理组件，排查自动配置、错误�
 
 - 以下行为在当前 `boot4-java17` 源码中保留，Boot 3 按其索引核验；Boot 2 旧工程必须读取其独立索引，旧行为只用于迁移识别。
 - `GlobalExceptionAdvice` 将 `BizException` 映射到 HTTP 400；未知 `Exception`、`RuntimeException` 和 `NullPointerException` 映射到 HTTP 500，返回脱敏的 `SysException` 与 `ResultErrorCode.INTERNAL_ERROR`，不返回异常原文。
+- **安全异常透传（防止 401/403 被吞成 500）**：`@RestControllerAdvice`（含自定义业务异常处理器与 `GlobalExceptionAdvice` 兜底处理器）执行在 `DispatcherServlet` 内、早于 Spring Security `ExceptionTranslationFilter`。当 Controller 或请求上下文门面（如 `RequestActors`）抛出 `AuthenticationException` / `AccessDeniedException` 时，高优先级 `@RestControllerAdvice` 必须显式匹配并**原样重抛同一异常实例**（`throw failure`），不得落入通用 `RuntimeException`/`Exception` 兜底返回 500，确保交给 `ExceptionTranslationFilter` 按契约输出标准 `401` / `403`。
 - Boot 4 当前 `NoResourceFoundException` 进入通用500/A0101映射，原样DDD未声明的 `GET /` 已观察到此响应。路由缺失和业务端点成功分别核验。
 - `MaxUploadSizeExceededException` 映射到 HTTP 413（`PAYLOAD_TOO_LARGE`）与 `ResultErrorCode.MAX_UPLOAD_SIZE_EXCEEDED`。
 - 系统和未知失败使用 SLF4J logger；`yss.exception.level=debug` 增加 logger debug 堆栈，不调用 `Throwable#printStackTrace()`。
@@ -47,7 +48,7 @@ description: "接入 YSS 统一异常处理组件，排查自动配置、错误�
 - 未知/系统失败的堆栈保留在结构化日志中，不直接打印 stderr 或序列化给客户端。
 - 重试建议与异常类型及实际用例一致。
 - 已知系统失败使用 `ExceptionFactory.sysException(..., cause)`，Application 不改为无明确语义的 `RuntimeException`。
-- Endpoint 测试覆盖实际受影响的失败类型；仅上传端点或上传处理变更执行上传限制测试。公开消息符合所选平台合同，不泄露受保护异常细节。
+- Endpoint 测试覆盖实际受影响的失败类型；仅上传端点或上传处理变更执行上传限制测试。涉及认证/授权或全局异常处理器优先级改动时，在真实安全过滤链下验证 `AuthenticationException` → 401 与 `AccessDeniedException` → 403 未被 `@RestControllerAdvice` 吞成 500。公开消息符合所选平台合同，不泄露受保护异常细节。
 
 ## 修改边界
 

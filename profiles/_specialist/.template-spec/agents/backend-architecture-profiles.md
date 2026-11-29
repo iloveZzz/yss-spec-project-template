@@ -18,13 +18,13 @@
 | 对象职责 | YSS 新工程命名与所有权 | 权威技能 |
 |---|---|---|
 | 数据库映射对象 | 新 YSS 工程的持久化类型使用 `*PO`；DDD 位于 Infrastructure，MVC 位于 repository。手册/COLA 的数据库 `DO`（Data Object）按此职责适配，不表示 Domain Entity。 | `yss-repository` + `yss-mybatis` |
-| DDD 聚合根 / Entity | 默认 `*Entity`，位于 Domain；值对象、事件和具体类型由当前战术设计确定，不带 ORM、Web 或 YSS DTO/Exception 依赖。 | `yss-tactical-design` + `yss-domain` |
-| 内部命令 / 查询 / 结果 | `*Command` / `*Query` / `*Result` 属于用例层：DDD Application、通用 MVC service、数据分析 MVC core；不借用 HTTP DTO。 | `yss-application` |
-| HTTP 请求 / 响应 | 公开 HTTP 请求默认按 `cmd / query / page` 三元形态组织：写操作 `*Cmd extends CommandDTO`，非分页查询 `*Query extends QueryDTO`，分页查询 `*Page extends BasePage`（工程 Web 层唯一公共分页基类，继承 `QueryDTO` 且隔离 `PageQuery` 内部字段）；响应为 `*Response`。Web `*Query` 与用例层 `*Query` 同名时，在 `WebConvertor` 用全限定名或用例层显式后缀区分；既有工程统一沿用 `*Request` 时按任务渐进演进。DDD 在 Web，MVC 按本文件的 server/client 分流，不从 COLA client 示例反推模块。 | `yss-dto` + `yss-web-controller` |
+| DDD 聚合根 / Entity | 默认 `*Entity`，位于 Domain；值对象、事件和具体类型由当前战术设计确定，不带 ORM、Web、Client 或 YSS DTO/Exception 依赖。 | `yss-tactical-design` + `yss-domain` |
+| 内部命令 / 查询 / 结果 | MVC（`service`/`core`）维护独立 `*Command` / `*Query` / `*Result`，不借用 HTTP DTO。DDD 六模块下 Application 直接接收并返回 `client` 契约，不再强制为每个用例重复造同构内部模型；仅在跨用例复用、复杂多源投影或内部桥接时按需保留包私有 `*Projection` / `*ApplicationConvertor` / 内部模型（既有 5 模块 DDD 沿用原结构增量维护）。 | `yss-application` |
+| 公开 HTTP 契约（请求 / 响应） | 公开 HTTP 请求默认按 `cmd / query / page` 三元形态组织：写操作 `*Cmd extends CommandDTO`，非分页查询 `*Query extends QueryDTO`，分页查询 `*Page extends BasePage`（工程唯一公共分页基类，继承 `QueryDTO` 且精确忽略 `PageQuery` 内部字段）；响应为 `*Response`。新 DDD 工程统一归属独立 `*-client` 模块（`{base_package}.client.dto.{request,response}.{segment}`），Web 仅保留协议错误壳（如 `DesignedErrorResponse`）且保持 0 个 `*WebConvertor`；既有 5 模块 DDD 沿原位置增量维护，MVC 继续按本文件的 server/client 与 MapStruct 转换分流。 | `yss-dto` + `yss-web-controller` |
 
 - 既有工程已确认使用 `*DO` 或其他领域类型名时沿用该基线，不自动改名；新增同职责类型保持工程内一致。改名不能解除跨层依赖或持久化泄漏，也不为同一数据映射同时创建 PO 和 DO。命名例外记录具体职责、类型及依据。
 - 阿里手册的 Service/Manager/DAO 分层按所选 Profile 映射，不新增 Manager 层或把 DAO 对象直接传到 Web。DDD 的领域行为与不变量归 Domain；MVC 的规则和事务归 service/core，不为 MVC 补造 Domain/Gateway。
-- COLA 仅作架构参考，不自动引入依赖、`com.alibaba.cola` 注解、组件或返回包装；不得照搬示例的 Domain `BizException`、client DTO 穿层、字段注入或静态 MapStruct `INSTANCE`。异常、wire 协议、转换和注入分别按 `yss-exception`、`yss-dto`、`mapstruct` 及当前 Profile 执行。
+- COLA 仅作分层参考，不自动引入 `com.alibaba.cola` 依赖、注解、组件或返回包装；新 DDD 采用六模块独立 `*-client` 契约拓扑（`client` 零内部层、Spring Web 与 Jackson Databind 依赖），同时严格禁止 `Domain → client`、`Infrastructure → client`、Domain `BizException`、字段注入或静态 MapStruct `INSTANCE`。异常、wire 协议、转换和注入分别按 `yss-exception`、`yss-dto`、`mapstruct` 及当前 Profile 执行。
 - PO/DTO 的通用 POJO 建议不代替领域身份、值相等、创建/重建和不变量；不得据此为 Entity 添加任意 setter、机械 `@Data`，或禁止创建入口校验。DTO 默认值与公开字段以当前 wire 合同为准，不以手册一般条款删除组件协议。
 
 ## PO 与 Domain 实现形态
@@ -36,15 +36,18 @@
 
 ## HTTP 边界与转换方向
 
-- DDD Web / MVC server 的 Request、Response 与内部模型分离；逐层检查嵌套字段、集合元素、Map 值和泛型参数，不能把内部类型藏在 `Result<T>`、`List<T>` 或内嵌对象中。WebConvertor 执行 Request → 用例 Command/Query、用例 Result → Response，不直接映射 Request → Domain Entity/PO。
-- 缺失字段、显式 `null`、空字符串和空集合按当前接口语义分别处理；部分更新确需区分“保持/清空”时，优先通过显式清空标记（如 `clearXxx`）或独立清空/解绑接口表达，不默认引入重型自定义 Jackson 模块或手写 `JsonNode` 解析器。响应空值和分页包装由 `yss-dto` 的 wire profile 与具体接口共同确定。
-- 转换器只做字段、类型和协议表示转换，不查库、判权限、决定状态、生成身份/时间或补造业务默认值。必要数据与业务决定由所属层先提供，再转换；错误翻译器依赖领域错误类型不等于允许 Controller 调用领域端口。
+- **新 DDD（六模块）**：业务 Request/Response 统一归 `*-client`（`client.dto.request` 与 `client.dto.response` 分包且逐层隔离嵌套字段、集合元素、Map 值和泛型参数），严禁 `client` 依赖 `domain`/`application`/`infrastructure`/`spring-webmvc`/`tools.jackson.databind`，严禁 `Domain` 与 `Infrastructure` 依赖 `client`。Controller 直接转发 `client` 请求并返回 `client` 响应，Web 生产源码保持 **0 个 `*WebConvertor`**、**0 个业务 `rest.dto.*`**（仅保留协议错误壳如 `DesignedErrorResponse`）及 **0 个生产态 MapStruct 依赖**；Application 内部负责 `client` 契约与 Domain/Query Port 事实之间的转换与投影。
+- **既有 5 模块 DDD 与 MVC server**：Request、Response 与内部模型分离，逐层检查嵌套字段、集合元素、Map 值和泛型参数；WebConvertor 执行 Request → 用例 Command/Query、用例 Result → Response，不直接映射 Request → Domain Entity/PO。
+- **Boot 4 / Jackson 3 严格反序列化与缺失/null 语义**：Jackson 3 默认关闭 `FAIL_ON_UNKNOWN_PROPERTIES` 且允许部分标量隐式强转与大数浮点截断；严格 OpenAPI 契约工程应在统一 `JsonMapper.Builder` 开启 `FAIL_ON_UNKNOWN_PROPERTIES`、`USE_BIG_DECIMAL_FOR_FLOATS` 并对 `Textual`/`Boolean`/`Integer`/`Float` 配置 `CoercionAction.Fail`，同时在 `BasePage` 精确标注 `@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})` 隔离内部协作字段。缺失字段、显式 `null`、空字符串和空集合按接口语义分别处理：部分更新区分“保持/清空”优先用显式清空标记（如 `clearXxx`）或独立解绑接口；当接口需区分“省略字段”与“显式传 `null`”以触发清空或 422 非空校验时，在请求 DTO 通过 `@JsonIgnore boolean xxxSupplied` 标记位由 setter 记录出现状态，不手写业务级 `JsonNode` 解析器。
+- **校验层次分界与按需线协议 SPI**：DTO 上的 Bean Validation 仅拦截语法/结构合法性（`400`），业务规则、范围策略或状态冲突校验（如 `422`）由 Application/Domain 承担，避免在 DTO 注解抢先返回 `400` 掩盖业务状态码。当契约确需前后端字符串 ID/版本/金额或动态字段级权限裁剪时，按 `yss-dto` 参考手册在 `client` 声明纯元注解/接口、由 Web 层 Jackson 3 `SimpleModule` + `AnnotationIntrospector` SPI 与 Spring Formatter 统一编解码。
+- 转换器与投影逻辑只做字段、类型和协议表示转换，不查库、判权限、决定状态、生成身份/时间或补造业务默认值。必要数据与业务决定由所属层先提供，再转换；错误翻译器依赖领域错误类型不等于允许 Controller 调用领域端口。
+- Web 层当前已认证操作者从 `SecurityContextHolder`（轻量只读 Web 门面，如 `RequestActors`）或已接入的 `CurrentUserProvider` 统一 fail-closed 读取后，以显式参数传入用例层，不在每个 Controller 方法重复声明 `@AuthenticationPrincipal Jwt`，不为此引入 AOP、自建第二套 `ThreadLocal` 或在 Filter 预查数据库，也不向 Application/Domain 泄漏安全上下文；`@RestControllerAdvice` 须原样重抛 `AuthenticationException` 与 `AccessDeniedException`，防止 401/403 被兜底处理器吞成 500。
 
 ## 事实、规则与编排
 
 - Infrastructure 查询并组装数据事实，事实模型由消费端口所属层定义；数据是否存在、当前版本及已存状态不自动等同于业务资格或授权结论。SQL 仍保留租户、权限、版本和并发保护条件。
-- DDD Domain 根据事实维护业务规则、不变量与状态变化；Application 负责取得事实、调用领域行为、事务、幂等及副作用次序。MVC 的规则与编排归 service/core，不为遵守此约定另造 Domain。
-- Infrastructure 可依赖并实现 Application 拥有的 Query/事实 Port，返回 Application 内部结果；这不构成反向调用具体用例 Service 的许可。Domain 不依赖 Application，Application 不依赖 Infrastructure 实现类，Infrastructure 不承接用例编排。
+- DDD Domain 根据事实维护业务规则、不变量与状态变化；Application 负责取得事实、调用领域行为、事务、幂等、契约投影及副作用次序。MVC 的规则与编排归 service/core，不为遵守此约定另造 Domain。
+- Infrastructure 可依赖并实现 Application 拥有的 Query/事实 Port，返回 Application 内部结果；严禁 Infrastructure 依赖 `*-client` 契约或反向调用具体用例 Service。Domain 不依赖 Application 或 `*-client`，Application 不依赖 Infrastructure 实现类，Infrastructure 不承接用例编排。
 - 定时调度、消息消费等输入适配入口可调用 Application 用例。既有工程将技术触发器放在 Infrastructure 时，按入口职责单独识别，不能据此允许持久化 Adapter 调用用例，也不能把合法触发器误报为存储层越界。
 
 ## 持久化责任与生成协同

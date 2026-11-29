@@ -1,0 +1,23 @@
+package ${base_package}.client.dto.request.${segment};
+
+import ${command_dto_type};
+import lombok.Getter;
+import lombok.Setter;
+import ${validation_namespace}.validation.constraints.NotBlank;
+import ${validation_namespace}.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/**
+ * ${domain_desc}更新命令。字段来自批准的 OpenAPI allowlist；
+ * 可清空字段优先使用显式 {@code clearXxx} 标记或独立解绑接口，确需区分省略与显式 {@code null} 时使用 {@code @JsonIgnore boolean xxxSupplied}。
+ */
+@Getter
+@Setter
+public class ${domain_class}UpdateCmd extends ${command_dto_simple_name} {
+
+    private static final long serialVersionUID = 1L;
+
+${field_declarations}
+}

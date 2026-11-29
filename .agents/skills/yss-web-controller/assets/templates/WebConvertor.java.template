@@ -1,3 +1,4 @@
+// [仅用于 MVC Profile 与既有 5 模块 DDD 兼容；新 DDD 六模块工程严禁新增 *WebConvertor，契约归 *-client 并由 Application 直接承接]
 package ${base_package}.rest.convertor;
 
 import ${page_result_type};

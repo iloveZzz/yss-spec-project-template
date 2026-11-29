@@ -17,8 +17,9 @@ description: "接入或排查 YSS Bean Validation、校验消息与校验错误�
 2. 从当前路线已核验平台的索引核验实际 POM、Java 自动配置、消息插值器、校验消息资源、消费 Controller 注解及匹配的异常 Advice。
 3. 当前组件仓不存在历史 `yss-component-validation-engine-parent`；表达式、LiteFlow EL 或 `ExpressParserFactory` 请求返回 `blocked`，先确认真实组件来源和生命周期影响，不以旧索引或通用知识生成实现。
 4. 校验失败映射保持当前工程的 service/API 错误合同。
-5. 消费工程基线选择 javax/jakarta，不自行升级 Java/Boot。MVC 输入校验放在 server/client，业务不变量由 service/core 验证；不生成 DDD Domain。HTTP 失败形态由 server 的合同测试验证。
+5. 消费工程基线选择 javax/jakarta，不自行升级 Java/Boot。输入注解位于公开契约边界（新 DDD 在 `client` DTO，MVC 在 server/client）；业务策略与领域不变量由 Application/Domain（或 MVC service/core）验证，**切忌把应返回 422 的业务规则校验（如业务上下限、采集策略、状态前置或跨实体规则）误写成 DTO 上的 Bean Validation 注解而抢先返回 400**。HTTP 失败形态由 Web/server 的合同测试验证。
 6. 文本限制按业务定义核对空白范围、长度单位及是否允许归一化。Java 的 `trim`、`isBlank` 和 provider 注解不保证覆盖同一集合；例如全空白需包含非断行空格时，核验 U+00A0、U+2007、U+202F，不能只测 ASCII 空格。通过真实绑定与领域入口检查拒绝行为，合法文本仍按合同保留，不把全部不可见字符一律判非法。
+7. 部分更新（`PATCH`）需区分“字段省略”与“显式清空”时，优先采用显式清空标记（如 `clearXxx` + 互斥校验注解）或独立清空/解绑接口；当接口契约允许客户端显式传入 `null`（用于清空或触发业务 422 非空报错）时，在请求 DTO 使用 `@JsonIgnore boolean xxxSupplied` 标记位由 setter 记录出现状态，交由用例层按三态语义校验，不手写业务级 `JsonNode` 解析器。
 
 ## 能力边界
 

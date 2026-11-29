@@ -4,10 +4,24 @@
 
 ## Basic Mapper
 
-DDD Web / MVC server 的 Convertor 只连接 HTTP 模型与用例模型。Request 中的嵌套对象也要转换，不能直接塞入 Command；Response 的嵌套字段及泛型参数不保留内部类型。
+- **新 6 模块 DDD（含独立 `*-client`）**：Web 层零生产 MapStruct，Controller 直接收发 `client` 契约；仅当 Application 内确需在内部查询投影/领域值与 `client` `*Response` 间做机械映射时，在 Application 层定义包内 `*ApplicationConvertor`（禁止为无差异对象造空壳映射器）。
+- **MVC `server` 及既有未迁 5 模块 DDD**：Web/Server 的 Convertor 只连接 HTTP 模型与用例模型。Request 中的嵌套对象也要转换，不能直接塞入 Command；Response 的嵌套字段及泛型参数不保留内部类型。
 
 ```java
-/** HTTP 用户模型与用例输入输出之间的机械转换。 */
+/** 新 6 模块 DDD：Application 内将查询投影映射为 client 对外响应。 */
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR,
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+public interface UserApplicationConvertor {
+    /** 将内部查询投影映射为公开响应，只暴露允许的字段。 */
+    UserResponse toResponse(UserProjection source);
+
+    /** 转换嵌套地址，不向 client 泄漏内部投影类型。 */
+    AddressResponse toAddressResponse(AddressProjection source);
+}
+```
+
+```java
+/** MVC server / 既有 5 模块 DDD：HTTP 用户模型与用例输入输出之间的机械转换。 */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR,
         injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface UserWebConvertor {
@@ -25,19 +39,20 @@ public interface UserWebConvertor {
 }
 ```
 
-不提供 `CreateUserRequest → UserEntity/UserPO` 的捷径；Domain 创建由用例调用工厂，PO 转换在 Infrastructure/repository。Controller 负责调用 WebConvertor 与用例，不把转换逻辑移入 Service 来接收 HTTP DTO。
+不提供 `CreateUserCmd/CreateUserRequest → UserEntity/UserPO` 的捷径；Domain 创建由用例调用领域工厂，PO 转换在 Infrastructure/repository。新 6 模块 DDD 由 Application 承接 `client` 契约转换，MVC `server` / 既有 5 模块 DDD 由 Controller 调用 WebConvertor 与用例。
 
 ## Field Mapping
 
-字段改名、已确定的表示转换和已获授权公开的投影可以在 Convertor 中完成：
+字段改名、已确定的表示转换和已获授权公开的投影可以在对应归属层的 Convertor（新 6 模块 DDD 位于 Application，MVC `server` / 既有 5 模块 DDD 位于 Web/Server）中完成：
 
 ```java
-/** 将订单用例结果投影为 HTTP 响应，订单状态已由业务层决定。 */
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
-public interface OrderWebConvertor {
+/** 将订单内部结果/投影映射为公开响应，订单状态已由业务层决定。 */
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR,
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+public interface OrderResponseConvertor {
     /** 按接口字段名展开客户名称，不在转换时查询客户。 */
     @Mapping(source = "customer.name", target = "customerName")
-    OrderResponse toResponse(OrderResult result);
+    OrderResponse toResponse(OrderProjection result);
 }
 ```
 

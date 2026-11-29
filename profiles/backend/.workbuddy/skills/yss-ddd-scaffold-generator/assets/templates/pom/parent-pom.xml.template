@@ -33,6 +33,7 @@
     </properties>
 
     <modules>
+        <module>{{project_name}}-client</module>
         <module>{{project_name}}-domain</module>
         <module>{{project_name}}-application</module>
         <module>{{project_name}}-infrastructure</module>
@@ -51,6 +52,11 @@
                 <scope>import</scope>
             </dependency>
 
+            <dependency>
+                <groupId>{{group_id}}</groupId>
+                <artifactId>{{project_name}}-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>{{group_id}}</groupId>
                 <artifactId>{{project_name}}-domain</artifactId>

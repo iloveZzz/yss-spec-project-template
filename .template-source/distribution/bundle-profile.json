@@ -381,6 +381,9 @@
         "yss-openapi-governance": [
           "yss-dto"
         ],
+        "yss-web-controller": [
+          "yss-dto"
+        ],
         "yss-a2ui-prototype": [
           "yss-design-ui"
         ]
@@ -642,6 +645,9 @@
           "yss-mybatis"
         ],
         "yss-openapi-governance": [
+          "yss-dto"
+        ],
+        "yss-web-controller": [
           "yss-dto"
         ],
         "yss-a2ui-prototype": [
