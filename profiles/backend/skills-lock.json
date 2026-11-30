@@ -150,7 +150,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/implement/SKILL.md",
-        "effectiveHash": "4a18eb1a5015db48d56ac32ab892cbc27ea215a0b3b9422555f7a9fe5c710824",
+        "effectiveHash": "0615e7dc370859ec1172c3bb181fc29190e05ad46b6dc3dbcd7771d290d5f42c",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "b49a049477c7eec7f8dd90745dbc3f27bf75617b832d5b5f33c55aab7638a12e",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",

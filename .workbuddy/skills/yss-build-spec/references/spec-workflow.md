@@ -67,7 +67,7 @@ prototypes/<key>/
 
 仅获委托修订指定原型时，规格流程的写入范围限于该原型，已有工作台登记可作为查阅依据。工作台登记或进展回写有另行有效授权时，按该授权的范围接续。
 
-阶段进展及目标按项目根 `.template-spec/agents/workbench-progress.md` 接续。工作台、日常 Codex/终端和 PR/MR/CI 沿同一 dataDir、specId、实际 Spec 摘要及目标版本上报，复用真实任务与原验收。生成或更新产物后沿既有登记接口保存当前材料，随后核对摘要和进度；关键需求、业务验收及最终交付的确认关联用户实际决定、范围版本与证据摘要。
+阶段进展及目标按项目根 `.template-spec/agents/workbench-progress.md` 接续。工作台、日常 Codex/终端和 PR/MR/CI 沿同一 dataDir、specId、实际 Spec 摘要及目标版本上报，复用真实任务与原验收。生成或更新产物后沿既有登记接口保存当前材料，随后核对摘要和进度；关键需求、业务验收及最终交付的确认关联用户实际决定、范围版本与证据摘要。本轮改变其他 Spec 采用的共用材料时，按[关联 Spec 收尾](../../../../.template-spec/agents/workbench-progress.md#关联-spec-收尾)核实采用范围和原验收。
 
 在获授权的工作台操作中，当前 CLI 支持登记时，在主 Spec 或关联材料保存/更新后自动登记同一主 Spec，无需再次确认；用户明确不使用工作台时遵从该选择。先查看 `yss version`、`yss workbench --help` 和对应子命令帮助；以下接口只适用于帮助实际列出它们的 CLI，模板更新不会使旧版获得新命令：
 
