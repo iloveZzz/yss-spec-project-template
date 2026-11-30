@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.21.3 pairs with CLI 3.21.3 for project initialization, skill installation, and scaffold generation.
+
 Template 5.21.2 pairs with CLI 3.21.2 and adds guidance for checking related Specs after shared inputs change.
 
 Template 5.21.1 pairs with CLI 3.21.1 and improves installation, synchronization and project onboarding guidance.
