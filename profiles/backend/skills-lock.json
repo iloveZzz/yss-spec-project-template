@@ -91,7 +91,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/productivity/grilling/SKILL.md",
-        "effectiveHash": "8efa457494df18c132250ea7ca65573c2e2303a8f88aac5ea2555e5dc1524ef1",
+        "effectiveHash": "5ab7bfed1b7e5d7ec460333db74df5b473ba49a2e80ba06d8d005f5df1b06feb",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "0ca4cfe5105d79c6ef6755491492e056c43e88b82666376d8ecd7fac695d96e6",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",

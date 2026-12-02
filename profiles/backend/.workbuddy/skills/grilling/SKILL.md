@@ -3,43 +3,53 @@ name: grilling
 description: 澄清只有业务方才能决定的问题，检验需求假设和方案取舍，或整理第三方待答问题清单；复用已有确认，可调查事实自行核实。
 ---
 
-When the requested output is a question list for someone else to answer, use **Third-party questions** below. For a live decision interview with the user, use the rounds that follow.
+当目标是为会话之外的他人整理待答问题清单时，直接使用下方「第三方待答问题清单」。与当前用户进行实时决策澄清时，按以下流程开展。
 
-一个词的两种解释会改变权限、判定时点或动作结果时，先核对根词汇表、原 Spec 和当前有效答复。这些材料仍不足时，即使无人提供票号，也按项目根 `.template-spec/agents/issue-tracker-operations.md` 的「查找既有业务决定」定向查找项目已配置、可读取的工单，包括已关闭项。引用仍适用的裁决，再对照代码说明实现偏差。剩下的确是业务取舍时，用一个能产生不同结果的场景提问。
+## 提问前先核实事实与既有裁决
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+- **核对语义与既有决定**：一个词的两种解释会改变权限、判定时点或动作结果时，先核对根词汇表、原 Spec 和当前有效答复。这些材料仍不足时，即使无人提供票号，也按项目根 `.template-spec/agents/issue-tracker-operations.md` 的「查找既有业务决定」定向查找项目已配置、可读取的工单（包括已关闭项）。引用仍适用的裁决，再对照代码说明实现偏差；剩下的确是业务取舍时，用一个能产生不同结果的场景提问。
+- **事实自行查证，不阻塞独立前沿**：查清事实是 Agent 的职责，不要把可自行核实的环境事实转问用户。需要环境事实时直接查找；仅在独立、有边界的调查能与其他工作并行推进时才委派。不要因后台调查阻塞整轮：进行中的探索只是未就绪的前置条件，仅暂停依赖它的下游问题，其余独立前沿立即提出；真正需要拍板的决定交给用户并等待答复。
+- **受控委派边界**：仅在已有授权且宿主支持时委派，使用独立上下文（Codex 支持的 API 使用 `fork_turns: "none"`，不向其他宿主套用同名参数）。提供目标、完成条件、权限、负责路径、可读的来源/版本指针、预期输出和待报告限制；不要复制整段对话或把先前猜测当作事实。指针不可读时提供最小必要原文，无法提供独立上下文时顺序完成。委派不授予额外写入权限；获准写入的执行者必须知道他人共享代码库，并保留他人修改与路径归属。
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round. Phrase each recommendation so an affirmative answer accepts it; make a contrary preference explicit. Reuse settled answers and keep the round small enough to answer clearly.
+## 决策树访谈与提问方式
 
-Format a round like so:
+将未决事项组织为**决策树**（每个决定展开其下挂的子决策），围绕影响约定范围、关键规则或验收结果的未决分支逐层澄清，直至达成共享理解。
+
+按**轮次**推进决策树。**前沿**指前置条件均已确定的待决问题——无需猜测未听到的答案即可立即提问；依赖本轮未决答案的问题留到后续轮次，不在本轮提前抛出。每轮用户作答后重新计算前沿，由已定决策解锁下一层问题。
+
+- **按需校准问题前提**：仅当输入给出了带预设解法的粗方向、且要解决的原问题、核心范围或明确非目标尚未对齐时，在展开细节分支前先用一题校准目标与边界，避免在错误前提下细化。前提与范围已经明确的局部取舍直接进入决策前沿，不额外增加前导轮次。
+- **按影响控制提问节奏**：
+  - 当前沿存在高杠杆根决策（答案会剪除或重塑大片下游分支，或最直接改变核心验收）时，优先先单独问这一题。
+  - 其余同层彼此独立的前沿问题，按对范围与验收的影响从高到低合并在同一轮提出；前沿过宽以致一次作答负担过重时，只先提出最靠前的高影响子集，其余留到下一轮。
+- **文字难辨时改用最小试验**：当某一分支涉及复杂状态组合或抽象交互体验、仅靠文字选项难以判断差异时，先说明缺口并建议用最小逻辑/状态试验或低保真原型验证（按当前工程可用能力选用，如 `yss-prototype-logic` 或界面原型方法），拿到观察结果后再回填决策，不靠文字猜测拍板。
+- **先保完整信息，再按宿主能力选择载体**：
+  - 无论使用何种载体，每道题都必须包含稳定题号（或沿用原 FR/OQ/问题 ID）、能区分结果的场景、各选项对规则或验收的影响，以及你的推荐答案；推荐表述应使肯定答复即采纳推荐，相反偏好需明确指出。复用已定答复，不重复询问。
+  - 当宿主提供原生交互式提问工具，且本轮问题具备清晰互斥选项时，优先使用该工具发起提问：将推荐选项置顶标明，并在题干或前置说明中完整保留稳定 ID、场景与影响，不要为了适配短选项卡片而省去场景对比或影响说明。
+  - 当宿主无此类工具、问题需要开放式答复或长场景推演，或输出第三方清单时，使用以下文本格式并等待用户答复：
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<问题标题>**: <问题说明，可分多段，列出能区分结果的场景、可选方案及各自影响>
 
-➡️ <your recommended answer>
+➡️ <推荐答案及依据>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<问题标题>**: <问题说明，可分多段，列出能区分结果的场景、可选方案及各自影响>
 
-➡️ <your recommended answer>
+➡️ <推荐答案及依据>
 ```
 
-Each round the user answers reshapes the tree — settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+## 变更复查与停止条件
 
-已确认的前置决定被替换时，沿原 FR、AC 或前置 OQ 复查受影响的问题。已获规格修订授权时沿用原题 ID，写清变化后的前提。只读澄清说明哪些题受影响。已有适用裁决时直接引用出处，只对仍适用且缺决定的分支提问。独立问题继续保有原状态及有效答复。
+- **前置决定变化时定向复查**：已确认的前置决定被替换时，沿原 FR、AC 或前置 OQ 复查受影响的问题。已获规格修订授权时沿用原题 ID，写清变化后的前提；只读澄清说明哪些题受影响。已有适用裁决时直接引用出处，只对仍适用且缺决定的分支提问；独立问题继续保有原状态及有效答复。
+- **按范围收敛停止**：当影响约定范围的实质决策均已明确、剩余不确定性已显式说明且下一步动作已获授权时即停止。复用已有确认；不遍历无关分支，不重复询问已决问题；新的实质决定仍须用户真实答复。
+- **多轮收敛后输出决策摘要**：当本轮经历了多轮澄清、存在前置修正或翻案，且结论将交给下游（如 `to-spec`、`yss-build-spec` 或新会话）继续时，停止前在对话中给出一份紧凑的已定决定摘要，写清最终选定方案、已否决项、用于区分结论的关键场景反例、待统一的新术语或难逆转取舍（按需交由词汇表或决策记录方法沉淀），以及显式留白或延期范围。单题局部澄清直接一句话复述结论即可，不铺模板。
 
-Finding _facts_ is your job, never the user's. When a frontier question needs an environment fact, look it up directly; delegate only when an independent bounded investigation can run usefully alongside other work — don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report — ask the rest of the frontier now. The _decisions_ are the user's — put each to them and wait.
+## 第三方待答问题清单
 
-Delegate only within authorization and host capability, with a fresh context (Codex's supported API: `fork_turns: "none"`). Supply the goal, completion criteria, permissions, owned paths, readable source/version pointers, expected output and limitations to report; do not copy the whole conversation or present prior guesses as facts. Supply minimum source text when pointers are unreadable, or work sequentially when independent context is unavailable. Delegation grants no extra write permission; an authorized writer must know others share the codebase and must preserve their changes and path ownership.
+当缺失的信息掌握在当前用户之外的第三方手中时，使用本分支：
 
-Stop when decisions material to the agreed scope are settled, remaining uncertainty is explicit and the next action is authorized. Reuse existing confirmations; do not traverse irrelevant branches or re-ask settled questions. New material decisions still require a real user response.
-
-## Third-party questions
-
-Use this branch when the missing knowledge belongs to someone other than the user:
-
-- Establish the recipient's role, what they know and what facts or decisions the user needs back. Reuse known context; ask the user only for missing details about the recipient or intended use, rather than interviewing them about knowledge they do not hold.
-- Read available source material first. State what is already known and aim questions at the remaining gaps; distinguish a factual question from a decision the recipient is authorized to make.
-- Draft a short purpose and enough background for a recipient outside the conversation. Order questions by importance, ask one thing per question and leave an answer slot. Invite partial answers, uncertainty and links to supporting evidence; include a deadline only when one was supplied.
-- Finish when the requested gaps are covered and the draft is usable by the intended recipient. Return it in the conversation or an authorized destination. Drafting does not authorize sending, creating a new questionnaire skill or treating silence as agreement.
+- 先明确接收者角色、对方掌握的信息，以及用户需要拿回的事实或决定。复用已知上下文；只向当前用户询问关于接收者或用途的缺失信息，不要把对方才知道的事实转问用户。
+- 先阅读现有资料。写清已知事实，问题聚焦剩余缺口；区分事实问题与接收者有权拍板的决定。
+- 为会话之外的接收者写出简短目的和足够背景。问题按重要性排序，每题只问一件事并留出答复槽。邀请对方提供部分答复、注明不确定处并附上佐证链接；仅在用户提供时才写截止时间。
+- 覆盖所需缺口且草稿可直接交付目标接收者时即完成，在对话中或已授权位置返回。草拟清单不授予对外发送、新建问卷技能或将沉默视为同意的权限。

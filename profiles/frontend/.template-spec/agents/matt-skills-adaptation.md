@@ -13,14 +13,14 @@
 | `codebase-design` | 模块边界与接口备选 | 已适配；文本与结构已核对 | `.agents/skills/codebase-design/SKILL.md` |
 | `diagnosing-bugs` | 故障与性能诊断 | 已适配；文本与结构已核对 | `.agents/skills/diagnosing-bugs/SKILL.md` |
 | `domain-modeling` | 根 CONTEXT 与业务词汇，按适用范围复用已有裁决 | 2026-11-21 补充按需查到本项目已关闭工单的方法 | `.agents/skills/domain-modeling/SKILL.md` |
-| `grilling` | 用能区分结果的场景澄清真实分歧 | 2026-11-21 补充单独使用时找回已有决定的方法 | `.agents/skills/grilling/SKILL.md` |
+| `grilling` | 用能区分结果的场景澄清真实分歧 | 2026-12-02 补充条件式前提校准、最小试验分流与多轮收尾决策摘要 | `.agents/skills/grilling/SKILL.md` |
 | `yss-deliver-pr-mr`（上游 `handoff`） | PR/MR 文件交付 | 保留本地差异，已核对 | `.agents/skills/yss-deliver-pr-mr/SKILL.md` |
 | `implement` | 承接明确 Ticket 或当前需求 | 已适配；文本与结构已核对 | `.agents/skills/implement/SKILL.md` |
 | `yss-prototype-logic`（上游 `prototype`） | 临时逻辑实验；Backend 保留后端边界 | 已适配；文本与结构已核对 | `.agents/skills/yss-prototype-logic/SKILL.md` |
 | `resolving-merge-conflicts` | 保护用户修改的冲突解决 | 保留本地差异，已核对 | `.agents/skills/resolving-merge-conflicts/SKILL.md` |
 | `setup-matt-pocock-skills` | 按明确目标配置 tracker | 已适配；文本与结构已核对 | `.agents/skills/setup-matt-pocock-skills/SKILL.md` |
 | `tdd` | 用户要求的测试优先方法 | 已适配；文本与结构已核对 | `.agents/skills/tdd/SKILL.md` |
-| `to-spec` | 复用讨论综合规格；Backend 保留研发定位 | 已适配；文本与结构已核对 | `.agents/skills/to-spec/SKILL.md` |
+| `to-spec` | 复用讨论综合业务规格正文；Backend 保留研发定位 | 2026-12-02 明确规则正文综合边界、补直达归属/正文审查指针及分发闭包 | `.agents/skills/to-spec/SKILL.md` |
 | `to-tickets` | Spec 显式拆业务票；Backend 按真实输入拆实现 Slice | 已适配；文本与结构已核对 | `.agents/skills/to-tickets/SKILL.md` |
 | `triage` | 已有条目的分析与授权更新 | 已适配；文本与结构已核对 | `.agents/skills/triage/SKILL.md` |
 | `yss-map-decisions`（上游 `wayfinder`） | 决策地图与依赖前沿 | 已适配；文本与结构已核对 | `.agents/skills/yss-map-decisions/SKILL.md` |
@@ -281,3 +281,13 @@ Lombok、MapStruct 示例按模型职责修订，Backend implement、testing 与
 ## 2026-11-25 Spec 澄清、续办与审查
 
 本次对照 Cursor pstack 0.15.48 固定提交的 [reframe](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/reframe/SKILL.md)、[Session Pickup](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/poteto-mode/playbooks/session-pickup.md)、[ketchup](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/ketchup/SKILL.md) 和[原型核验](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/pstack/skills/poteto-mode/playbooks/prototype.md)。YSS 把可区分多种需求解释的证据放进调研和业务分析方法，把材料版本及受影响验收检查放进 Spec 续办，把用户待决事项和可重放反例放进现有进度、审查方法。业务决定沿原问题和真实用户答复记录。该提交是方法比较版本，原始技能来源继续以各锁文件为准。
+
+## 2026-12-01 grilling 交互与节奏适配
+
+本地整理共享 `grilling` 正文为简体中文并按执行顺序重组：保留语义与已关闭工单裁决核查、并行事实查证、独立上下文委派（含 Codex 支持时 `fork_turns: "none"`）、FR/AC/OQ 变更复查及第三方待答问题清单；将开头收敛目标与停止条件对齐，改以影响程度与分支剪枝界定单题/合并前沿节奏，并在不写死宿主工具名的前提下补充原生交互式提问工具的条件适配（同时强制保留稳定题号、场景与影响说明）。技能名称、发现描述、`agents/openai.yaml`、默认集合、公开清单及原始 `sourceRevision`/`upstreamHash` 保持不变；同步三份 WorkBuddy 副本并更新 Backend 的 `grilling.effectiveHash`。本轮完成内容一致性、锁哈希与条款场景核对，未运行跨宿主原生发现、CLI 重新打包或用户实例同步。
+
+## 2026-12-02 grilling、to-spec 与 yss-build-spec 衔接适配
+
+本地优化 `/grilling` 配合 `/to-spec` 或 `/yss-build-spec` 的串行协作，并抽离 `spec-workflow.md` 的两类低频条件分支：共享 `grilling` 在保持三 Profile 通用的前提下补充条件式前提校准、文字难辨分支的最小试验分流及多轮收敛后的紧凑决策摘要（单题局部澄清不铺模板）；Spec 共享版 `to-spec` 明确聚焦已确认讨论到主 Spec 业务规格正文的综合，补齐写前 Spec 归属说明与成稿后正文审查直达指针，未产出所需原型与交互说明时强制保持 `draft` 并明示欠项与后续入口，不破坏完整产品交付的三类产物边界（Backend 专有覆盖 `profiles/backend/.agents/skills/to-spec` 保持不变）；`yss-build-spec` 补充接续已完成 `grilling` 的零重复访谈复用约定，并在宿主支持且获授权时优先以独立只读上下文执行 Spec 正文审查（未隔离时如实注明）。将原 `spec-workflow.md` 中“工作台登记/续办/已登记改名”与“交接提示/续办版本核对”抽离为同目录条件参考 `spec-workbench.md` 与 `spec-handoff.md`（原文件保留锚点与短条件指针，正文体积由约 33 KB 降至 21 KB），并在 `yss-build-spec/SKILL.md`、`to-spec/SKILL.md` 与 `profile-skills.md` 挂接一跳直达指针。同步补齐 Spec `bundle-profile.json` 中 `to-spec` 在 project/skills 两种安装模式的 10 项引用闭包，更新三份 `profile-skills.md`、`matt-skills-adaptation.md`、受影响 WorkBuddy 副本与 Backend `grilling.effectiveHash`（`5ab7bfed…`），原始 `sourceRevision`/`upstreamHash` 与默认技能集合不变。
+
+隔离演练观察（匿名教学样例「工单加急审批」，位于会话 scratch 目录，非业务项目交付）：在源码合成的 Spec 默认 21 项技能目录上，使用本机 `codex-cli 0.172.0` 的 `exec --ephemeral --ignore-user-config --json --skip-git-repo-check` 运行 5 组独立会话，并另做单项 `to-spec`（skills 模式 10 项 `skillReferences`）最小视图闭包检查。单项闭包 4 处直指路径与 5 份 `yss-build-spec` 参考全部可解析；Case 1（粗方向 `$grilling`）先查 `CONTEXT.md` 与既有工单列表 Spec，仅提出 1 个校准审批归属的高杠杆根问题；Case 2（前提明确的局部单题 `$grilling`）零前导盘问、不铺摘要模板，直接给出单题场景反例与推荐；Case 3（三轮含翻案摘要后显式 `$to-spec`）实读 `spec-workflow.md` 与 `spec-tracker.md`、未加载 `spec-handoff.md`，先发可见 Spec 归属说明再写草稿文件，淘汰第 1 轮已否决方案、保留转交审批反例进 `FR-05`/`AC-008` 并主动推演补齐退出待审批规则，保持 `contentStatus: "draft"` 并说明原型与交互待补（终稿文本未显式点名下一步技能名，保留为观察现象）；Case 4（后端交接提示）一跳直读 `spec-handoff.md`、未读 `spec-workflow.md` 或 `spec-workbench.md`，区分两项确认缺口与未提交草稿限制且零文件修改；Case 4B（已登记改名与 CLI 3.14.0 兼容只读询问）一跳直读 `spec-workbench.md`、零文件修改。限制：JSONL 未输出精确模型标识与 Codex 原生 `$skill` 注入文本，且全局技能未被 `--ignore-user-config` 完全隔离；未进行 CLI 重新打包、跨宿主 GUI 发现或外部用户实例同步，不外推普遍成功率或效率收益。

@@ -471,7 +471,15 @@
         ],
         "to-spec": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/templates/spec-template.md",
+          ".agents/skills/yss-build-spec/references/spec-workflow.md",
+          ".agents/skills/yss-build-spec/references/spec-workbench.md",
+          ".agents/skills/yss-build-spec/references/spec-handoff.md",
+          ".agents/skills/yss-build-spec/references/spec-tracker.md",
+          ".agents/skills/yss-build-spec/references/user-decisions.md"
         ],
         "to-tickets": [
           ".template-spec/templates/business-ticket-template.md",
@@ -737,7 +745,15 @@
         ],
         "to-spec": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/templates/spec-template.md",
+          ".agents/skills/yss-build-spec/references/spec-workflow.md",
+          ".agents/skills/yss-build-spec/references/spec-workbench.md",
+          ".agents/skills/yss-build-spec/references/spec-handoff.md",
+          ".agents/skills/yss-build-spec/references/spec-tracker.md",
+          ".agents/skills/yss-build-spec/references/user-decisions.md"
         ],
         "to-tickets": [
           ".template-spec/templates/business-ticket-template.md",
