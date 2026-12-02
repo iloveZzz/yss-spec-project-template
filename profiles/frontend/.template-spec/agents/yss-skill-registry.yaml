@@ -8,6 +8,7 @@ instance_distribution:
   initial_skills:
   - yss-help
   - setup-yss-harness
+  - yss-home-repo
   - implement
   - to-tickets
   - yss-frontend-application
@@ -55,6 +56,15 @@ invocation_contract:
       - project-retrospective-only
       - routine-task-rework
       primary_output: evidence-based-agent-session-retrospective
+    yss-home-repo:
+      invocation_mode: both
+      trigger_conditions:
+      - explicit-home-repo-bootstrap-or-map-governance-request
+      - multi-repo-health-audit-or-local-binding-request
+      exclusion_conditions:
+      - single-repo-coding-or-spec-drafting
+      - cli-install-or-sync-recovery-only
+      primary_output: verified-home-repo-topology-or-audit-report
 skills:
 - id: to-tickets
   layer: compatibility
@@ -85,6 +95,14 @@ skills:
   aliases: []
   impacts:
   - lifecycle
+- id: yss-home-repo
+  layer: core
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - lifecycle
+  - discovery
 - id: yss-frontend-application
   layer: specialist
   maturity: supported

@@ -29,7 +29,7 @@ description: 收到明确的开发或修复请求时，在一个或多个仓库�
 | 场景 | 读取路径与要点 |
 | --- | --- |
 | 承接 Spec/业务票/原型，或发现来源变化与业务差异 | [规格接收与反馈](references/spec-feedback.md) |
-| 从 Home 进工程、跨仓、子模块或项目根不明确 | [仓库定位与读写保护](references/repository-scope.md)（切 shell cwd 不重载宿主指令，须显式读目标仓规则与有效技能） |
+| 从 Home 进工程、跨仓、子模块或项目根不明确 | 先按项目根读 `.template-spec/agents/home-repo-navigation.md`（定位、本机绑定与同名技能防错），再读 [仓库定位与读写保护](references/repository-scope.md)（写入保护与跨仓协作） |
 | 接手/续办 Ticket、复杂研发组织或跨仓环境交付 | 项目根 `.template-spec/agents/issue-tracker-operations.md`（用真实标题与链接指代，访问不完整时继续已有输入支持的独立工作） |
 | 接续已登记 Spec、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿用同一 dataDir、specId、Spec 摘要与 goalVersion；能力缺失且写入条件齐备时继续原授权研发并注明待同步；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
 | 复杂工程范围需要拆分 | 直接读取项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`（不安装或调用整个 `to-tickets`；仅在对应授权内持久化远程工作项） |

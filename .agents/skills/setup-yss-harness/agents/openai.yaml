@@ -1,3 +1,3 @@
 interface:
   display_name: "安装与接入 YSS 工程"
-  short_description: "安装和同步 YSS，诊断技能加载与冲突，接入工程协作"
+  short_description: "安装升级 YSS、生成脚手架、排查冲突与宿主发现，配置单仓 Git 与工单"

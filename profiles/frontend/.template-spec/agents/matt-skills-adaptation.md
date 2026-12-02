@@ -18,7 +18,7 @@
 | `implement` | 承接明确 Ticket 或当前需求 | 2026-12-02 统一简体中文与执行骨架、上收共享 `spec-feedback.md` 并补强单步可验证单元 | `.agents/skills/implement/SKILL.md` |
 | `yss-prototype-logic`（上游 `prototype`） | 临时逻辑实验；Backend 保留后端边界 | 已适配；文本与结构已核对 | `.agents/skills/yss-prototype-logic/SKILL.md` |
 | `resolving-merge-conflicts` | 保护用户修改的冲突解决 | 保留本地差异，已核对 | `.agents/skills/resolving-merge-conflicts/SKILL.md` |
-| `setup-matt-pocock-skills` | 按明确目标配置 tracker | 已适配；文本与结构已核对 | `.agents/skills/setup-matt-pocock-skills/SKILL.md` |
+| `setup-matt-pocock-skills` | 已于 2026-12-02 正式退役，独有 tracker/triage 标签与文档导航配置合入 `setup-yss-harness`，多仓 Home 关系交由 `yss-home-repo` | 已退役（三份 Bundle 注册 `retiredSkills` 指向 `setup-yss-harness`） | 替代：`.agents/skills/setup-yss-harness/SKILL.md` |
 | `tdd` | 用户要求的测试优先方法 | 已适配；文本与结构已核对 | `.agents/skills/tdd/SKILL.md` |
 | `to-spec` | 复用讨论综合业务规格正文；Backend 保留研发定位 | 2026-12-02 明确规则正文综合边界、补直达归属/正文审查指针及分发闭包 | `.agents/skills/to-spec/SKILL.md` |
 | `to-tickets` | Spec 显式拆业务票；Backend 按真实输入拆实现 Slice | 已适配；文本与结构已核对 | `.agents/skills/to-tickets/SKILL.md` |
@@ -305,3 +305,20 @@ Lombok、MapStruct 示例按模型职责修订，Backend implement、testing 与
 本地整理共享 `implement` 与 Backend 覆盖版 `profiles/backend/.agents/skills/implement/SKILL.md`：两份入口均保持自含完整并统一为简体中文，消除中英混排与扁平散文堆叠；置顶「写入前核对」，拆出「路径分流（小改动直通 vs Spec/多模块执行）」「5 步执行循环（含单步可验证单元即验与收尾轻量 `git diff`/调用方自检）」「按需参考路由表」与「授权及委派/策略 A 边界」，完整保留既有双确认、OQ、Git 保护、工作台上报与关联 Spec 收尾、父子票独立陈述及动作授权红线。将 `spec-feedback.md` 去后端专属措辞后上收至共享 `.agents/skills/implement/references/spec-feedback.md` 并移除 Backend 重复源，安装有效路径不变；`parallel-development.md` 保持 Backend 专属。`implementation-plan.md` 补充开工前「AC → 真实检查入口」映射与「单步可验证单元」执行要求。同步三份 WorkBuddy 副本并更新 Backend `implement.effectiveHash`（`7f82a00a…`），技能名称、发现描述、`agents/openai.yaml`、默认集合、公开清单及原始 `sourceRevision`/`upstreamHash` 保持不变。
 
 隔离演练观察（匿名样例，位于会话 scratch 目录，非业务项目交付）：使用本机 `codex-cli 0.172.0` 的 `exec --ephemeral --ignore-user-config --json` 运行 4 组独立会话，共享源与 Backend 有效树均核对与对应 WorkBuddy 副本逐字节一致、相对链接无断链。Case A（共享 `$implement` 执行含 FR-3「Spec 与原型矛盾」及未提交注释的工单 Spec，workspace-write）实读 `repository-scope.md`、共享 `spec-feedback.md` 与 `delivery-results.md`，未读无关 `pr-mr-followup.md`；核对 Git 状态后精准暂停 FR-3 并指出两处文件行号待确认，独立完成并实测已确认的 FR-1/FR-2（`node --test` 7/7 通过、`git diff --check` 通过），保留原未提交注释且未提交；Case B（共享 `$implement` 单点文案修复，workspace-write）仅读 `SKILL.md` 与 `repository-scope.md`，未加载重型参考，`node --test` 2/2 通过且未提交；Case C（Backend 覆盖版 `$implement` 执行 Java 8 分层 MVC 三单元 Spec 含视图兼容重构，workspace-write）实读 `repository-scope.md`、`spec-feedback.md`、`delivery-results.md`、`parallel-development.md` 与 `backend-architecture-profiles.md`（未读 `implementation-plan.md` 但遵循主入口执行循环），按「基线编译测试绿灯 → 单元 1 绿灯 → 单元 2 绿灯 → 单元 3 绿灯 → `git diff`/调用方收口自检」逐单元推进，保留 `web → service → repository` 分层且未提交（独立复跑 Java 8 编译与 `demo.OrderTest` 全通过）；Case D（邻近只读风险分析，无 `$implement`，read-only）未读取 `implement` 技能、零文件修改。限制：JSONL 未输出精确模型标识与原生 `$skill` 注入正文，全局技能未被 `--ignore-user-config` 完全隔离；未进行新 CLI Bundle 打包安装、跨宿主（Claude Code / WorkBuddy）原生发现验证或真实用户实例升级，不外推普遍成功率或效率收益。
+
+## 2026-12-02 Home Repo 独立治理技能与旧 setup 退役适配
+
+按设计方案 `.template-source/design/2026-12-02-yss-home-repo-skill-design.md`，解耦 Home Repo 治理层并收口双头配置：
+
+- **新建独立基础协作技能 `yss-home-repo`**（三 Profile 默认安装，`invocation_mode: both`，严格限定仅在明确 Home 组建、地图维护、本机绑定、冷启动或漂移体检时触发）：吸收 Matt Home Repo 4 轮安全盘点与决策表审批流程，收紧对齐 Workbench 导入检查的 `REPOSITORIES.md` 标准契约（托管与权限枚举、Tracker 拓扑、子仓反向 Home 指针），新增严格 gitignored 的个人本机绑定层 `.yss/home-local.json`（写前必检 `git check-ignore`，消费前必以 `git rev-parse` 复核）及 7 项只读多仓健康/漂移体检；明确 Home 内业务规格区与跨仓共享区分治（支持 Spec 兼任与纯多仓工程 Home）。
+- **抽离共享只读跨仓参考 `.template-spec/agents/home-repo-navigation.md`**（三 Profile 的 `project`/`skills` 均分发）：统一跨仓只读定位优先级、权限隔离与同名技能三步防错护栏；同步轻量接入 `implement`、`yss-research`、`llm-wiki`、`triage`、`code-review`、`diagnosing-bugs`、`yss-deliver-pr-mr`、`retro`、`yss-help` 及 `domain-modeling`（明确 Monorepo 复用 Git 根唯一 `CONTEXT.md` 与 Home 跨仓系统级 ADR 归属）。
+- **瘦身 `setup-yss-harness` 并正式退役 `setup-matt-pocock-skills`**：将 `setup-matt-pocock-skills` 独有的平台配置细节（GitHub/GitLab/Local）、`triage-labels.md` 默认表及最小业务文档导航规则并入 `setup-yss-harness/references/`；移除 `setup-matt-pocock-skills` 源目录与平台副本，在三份 `bundle-profile.json` 注册 `retiredSkills` 指向 `setup-yss-harness`。
+- **分发清单、锁文件与副本同步**：同步三份 `bundle-profile.json`（Spec 22 项 / Backend 45 项 / Frontend 24 项，补齐全部跨技能 `home-repo-navigation.md` 引用闭包）、三份 `yss-skill-registry.yaml`、三份 `profile-skills.md`、三份 `yss-public-skills.json`、三份 `skills-lock.json`（保留原始 `sourceRevision`/`upstreamHash`，按有效树算法重算 Backend 受影响技能 `effectiveHash`）、三份 `.gitignore`（新增 `/.yss/home-local.json`）、`.claude/skills/` 软链与三份 `.workbuddy/skills/` 完整副本。本轮完成静态结构、引用闭包、字节副本一致性与哈希核验，未执行 CLI 重新打包、跨宿主实测或外部用户实例同步。
+
+## 2026-12-02 原型按需产物与纯 Spec 直通实现适配
+
+解耦「是否需要原型」与「`/implement` 开工核对」，消除纯业务规格被缺原型强制阻断的门禁：
+
+- **原型与交互说明改为按需产物**：更新 `to-spec`、`yss-build-spec`（及 `spec-workflow.md`、`spec-handoff.md`）、`yss-design-ui`（及 `product-prototype.md`、`spec-design.md`）、`yss-help`（及 `handoff-and-recovery.md`）、`AGENTS.md`、`profiles/backend/AGENTS.md`、`agent-entry-policy.md`、`harness-profile.yaml`、`spec-template.md` 与三份 `profile-skills.md`。通过 `to-spec` 综合且不依赖待补原型的纯业务规格，经正文审查通过且无范围内未决项即可标为 `contentStatus: "ready"`，确认「业务规格与验收」后可直接交接并进入 `implement`；仅当本次范围明确包含或约定依赖原型对齐时，才要求补齐高保真原型（或无 UI 逻辑/状态原型）及交互说明并核对两项确认。
+- **`implement` 写入前核对改为必核规格 + 按需核对原型**：更新共享 `implement/references/repository-scope.md`，保留「业务规格与验收」确认与 OQ/Git 保护红线，去掉「即使只改一行文案也须两项确认」与「不以文字声明原型不适用省略」等一刀切限制。
+- **副本与锁同步**：同步三份 `.workbuddy/skills/` 受影响副本、三份 `profile-skills.md` 与 `matt-skills-adaptation.md`，按有效树算法更新 `profiles/backend/skills-lock.json` 中受影响技能（`implement`、`yss-help`）的 `effectiveHash`，保留技能名称、发现描述、默认集合及原始 `sourceRevision`/`upstreamHash`。

@@ -5,7 +5,7 @@ description: 审查分支、合并请求、指定版本或工作树的改动，�
 
 Review the requested diff against the user's acceptance criteria and the relevant engineering guidance. Keep the review read-only unless fixes are also requested.
 
-Locate the actual repository, Git base and current changes. Read enough surrounding code to substantiate findings. Report concrete defects with severity, file location and consequence; distinguish facts from uncertainty.
+Locate the actual repository, Git base and current changes. When reviewing cross-repo changes or paired PRs/MRs from a Home repo, read `.template-spec/agents/home-repo-navigation.md` from the project root to verify each target repository, its local checkout, and its applicable rules; report defects per repository along with cross-repo contract gaps. Read enough surrounding code to substantiate findings. Report concrete defects with severity, file location and consequence; distinguish facts from uncertainty.
 
 A review does not require a Spec file, lifecycle status, test report, frozen candidate or separate reviewer. Tests are optional supporting evidence; missing test execution alone is not a finding. Explain the actual scope and any unresolved limitations without inventing a pass or approval.
 

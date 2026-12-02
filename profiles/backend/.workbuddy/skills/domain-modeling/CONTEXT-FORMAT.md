@@ -4,7 +4,7 @@
 
 ## 位置与版本
 
-每个 YSS Git 仓库只允许一个大小写精确的根目录 `CONTEXT.md`。禁止嵌套 `CONTEXT.md`、`CONTEXT-MAP.md`、跨仓相对路径和绝对路径引用。独立仓库各自拥有自己的根词汇表，通过结构化 handoff 同步，不共同写一个文件。
+每个 YSS Git 仓库只允许一个大小写精确的根目录 `CONTEXT.md`。禁止嵌套 `CONTEXT.md`、`CONTEXT-MAP.md`、跨仓相对路径和绝对路径引用。Monorepo 中即使将 `spec/` 等子目录作为 Home 安装根，全仓仍统一复用 Git 根唯一 `CONTEXT.md`（由 Home 的 `REPOSITORIES.md` 指向根文件）。多独立仓库各自拥有自己的根词汇表，以 Home 根 `CONTEXT.md` 为产品级权威，通过结构化 handoff 与 `yss-home-repo` 多仓巡检核对分歧与同步，不共同写一个文件。
 
 文件顶部必须声明：
 

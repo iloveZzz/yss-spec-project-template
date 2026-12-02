@@ -175,12 +175,19 @@
         "yss-deliver-pr-mr"
       ],
       "reason": "PR/MR 材料交付入口已更名为 yss-deliver-pr-mr。"
+    },
+    "setup-matt-pocock-skills": {
+      "replacements": [
+        "setup-yss-harness"
+      ],
+      "reason": "单仓 tracker、triage 标签与业务文档导航配置已并入 setup-yss-harness，多仓 Home 关系交由 yss-home-repo 管理。"
     }
   },
   "installations": {
     "project": {
       "skills": [
         "setup-yss-harness",
+        "yss-home-repo",
         "yss-help",
         "implement",
         "to-tickets",
@@ -227,6 +234,7 @@
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
         ".cursorrules",
         ".gitignore",
         "AGENTS.md",
@@ -330,13 +338,15 @@
         ],
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "domain-modeling": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -353,11 +363,13 @@
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
         "retro": [
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-deliver-pr-mr": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-write-docs": [
           ".template-spec/process/document-writing.md",
@@ -371,10 +383,13 @@
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "java-backend-commit": [],
-        "llm-wiki": [],
+        "llm-wiki": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
         "lombok": [
           ".template-spec/agents/backend-architecture-profiles.md",
           ".agents/skills/mapstruct/references/annotation-examples.md"
@@ -392,15 +407,11 @@
         "resolving-merge-conflicts": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
-        "setup-matt-pocock-skills": [
-          ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/triage-labels.md",
-          ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/issue-tracker-operations.md"
-        ],
         "setup-yss-harness": [
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "tdd": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -419,7 +430,8 @@
         ],
         "triage": [
           ".template-spec/agents/triage-labels.md",
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "using-git-worktrees": [],
         "yss-map-decisions": [
@@ -462,11 +474,13 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-research": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
-          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-resilience4j": [],
         "yss-security-algorithm": [],
@@ -491,7 +505,11 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".template-spec/agents/workbench-progress.md"
         ],
-        "database-analysis-docs": []
+        "database-analysis-docs": [],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ]
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/project-AGENTS.md",
@@ -503,6 +521,7 @@
     "skills": {
       "skills": [
         "setup-yss-harness",
+        "yss-home-repo",
         "yss-help",
         "implement",
         "to-tickets",
@@ -549,6 +568,7 @@
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
         ".gitignore"
       ],
       "entries": {
@@ -628,13 +648,15 @@
         ],
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "domain-modeling": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -651,11 +673,13 @@
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
         "retro": [
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-deliver-pr-mr": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-write-docs": [
           ".template-spec/process/document-writing.md",
@@ -669,10 +693,13 @@
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "java-backend-commit": [],
-        "llm-wiki": [],
+        "llm-wiki": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
         "lombok": [
           ".template-spec/agents/backend-architecture-profiles.md",
           ".agents/skills/mapstruct/references/annotation-examples.md"
@@ -690,15 +717,11 @@
         "resolving-merge-conflicts": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
-        "setup-matt-pocock-skills": [
-          ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/triage-labels.md",
-          ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/issue-tracker-operations.md"
-        ],
         "setup-yss-harness": [
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "tdd": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -717,7 +740,8 @@
         ],
         "triage": [
           ".template-spec/agents/triage-labels.md",
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "using-git-worktrees": [],
         "yss-map-decisions": [
@@ -760,11 +784,13 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-research": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
-          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-resilience4j": [],
         "yss-security-algorithm": [],
@@ -789,7 +815,11 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".template-spec/agents/workbench-progress.md"
         ],
-        "database-analysis-docs": []
+        "database-analysis-docs": [],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ]
       }
     }
   }

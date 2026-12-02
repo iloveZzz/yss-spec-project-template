@@ -28,6 +28,7 @@
       ".template-spec/process/document-writing.md",
       ".template-spec/templates/examples/lifecycle-writing-examples.md",
       ".agents/skills/setup-yss-harness",
+      ".agents/skills/yss-home-repo",
       ".agents/skills/yss-frontend-application",
       ".agents/skills/yss-frontend-loading",
       ".agents/skills/shadcn-vue",
@@ -54,6 +55,7 @@
       ".agents/skills/yss-prototype-logic",
       ".agents/skills/domain-modeling",
       ".workbuddy/skills/setup-yss-harness",
+      ".workbuddy/skills/yss-home-repo",
       ".workbuddy/skills/yss-frontend-application",
       ".workbuddy/skills/yss-frontend-loading",
       ".workbuddy/skills/shadcn-vue",
@@ -114,6 +116,7 @@
       ".template-spec/user-guide/客户跟进项目全生命周期Demo.md",
       ".template-spec/agents/issue-tracker.md",
       ".template-spec/agents/issue-tracker-operations.md",
+      ".template-spec/agents/home-repo-navigation.md",
       ".agents/skills/implement",
       ".workbuddy/skills/implement",
       ".agents/skills/to-tickets",
@@ -329,12 +332,19 @@
         "yss-deliver-pr-mr"
       ],
       "reason": "PR/MR 材料交付入口已更名为 yss-deliver-pr-mr。"
+    },
+    "setup-matt-pocock-skills": {
+      "replacements": [
+        "setup-yss-harness"
+      ],
+      "reason": "单仓 tracker、triage 标签与业务文档导航配置已并入 setup-yss-harness，多仓 Home 关系交由 yss-home-repo 管理。"
     }
   },
   "installations": {
     "project": {
       "skills": [
         "setup-yss-harness",
+        "yss-home-repo",
         "yss-help",
         "implement",
         "to-tickets",
@@ -360,6 +370,7 @@
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
         ".gitignore",
         ".cursorrules",
         "AGENTS.md",
@@ -402,7 +413,8 @@
       "skillReferences": {
         "setup-yss-harness": [
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-frontend-application": [
           ".agents/skills/implement/references/repository-scope.md",
@@ -438,20 +450,24 @@
         ],
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-research": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
-          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "grilling": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -478,11 +494,13 @@
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
         "retro": [
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-deliver-pr-mr": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "using-git-worktrees": [],
         "resolving-merge-conflicts": [
@@ -515,7 +533,8 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "to-tickets": [
           ".template-spec/templates/business-ticket-template.md",
@@ -525,6 +544,10 @@
         ],
         "yss-a2ui-prototype": [
           ".template-spec/design/tokens/variables.css"
+        ],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
         ]
       },
       "entries": {
@@ -537,6 +560,7 @@
     "skills": {
       "skills": [
         "setup-yss-harness",
+        "yss-home-repo",
         "yss-help",
         "implement",
         "to-tickets",
@@ -562,6 +586,7 @@
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
         ".gitignore"
       ],
       "skillDependencies": {
@@ -577,7 +602,8 @@
       "skillReferences": {
         "setup-yss-harness": [
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-frontend-application": [
           ".agents/skills/implement/references/repository-scope.md",
@@ -613,20 +639,24 @@
         ],
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-research": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
-          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "grilling": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -653,11 +683,13 @@
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
         "retro": [
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-deliver-pr-mr": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "using-git-worktrees": [],
         "resolving-merge-conflicts": [
@@ -690,7 +722,8 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ],
         "to-tickets": [
           ".template-spec/templates/business-ticket-template.md",
@@ -700,6 +733,10 @@
         ],
         "yss-a2ui-prototype": [
           ".template-spec/design/tokens/variables.css"
+        ],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md"
         ]
       },
       "entries": {

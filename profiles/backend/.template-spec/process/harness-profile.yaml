@@ -89,10 +89,10 @@ skill_scope:
     default_distributed: false
     activation: explicit-need
     reason: 既有组件审查与迁移；禁止新生产接入。
-  - id: setup-matt-pocock-skills
+  - id: retro
     default_distributed: false
     activation: explicit-need
-    reason: tracker 配置专项。
+    reason: 用户明确要求复盘 Agent 会话时按需补装。
   - id: maintaining-skills
     default_distributed: false
     activation: explicit-need

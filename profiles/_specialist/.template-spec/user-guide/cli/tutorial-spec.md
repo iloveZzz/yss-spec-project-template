@@ -2,7 +2,7 @@
 
 Spec 仓承载产品定义、业务规格、原型和交互说明，也是该产品及关联工程的默认会话入口。可以在这里连续提出产品和研发目标。技术方案、源码、构建与验证保存在各实现仓，Agent 在当前会话整合结果。
 
-本教程以 Rust CLI `3.8.0` 与内嵌 Template `5.8.0` 为操作基线。先运行 `yss version` 和 `yss --help`，核对实际程序与 Bundle 来源。模板源码继续更新时，项目取得的内容仍由所用程序的内嵌 Bundle 决定。
+先运行 `yss version` 和 `yss --help`，核对实际程序与内嵌 Bundle 来源。模板源码继续更新时，项目取得的内容仍由所用程序的内嵌 Bundle 决定。
 
 ## 创建或接入 Home
 
@@ -21,7 +21,7 @@ yss sync --root ./existing-spec
 yss skills list --root ./existing-spec
 ```
 
-需要只在当前仓安装 Spec 方法时显式选择 `--installation skills`。CLI 提供安装入口、技能与地图模板，由 Agent 在任务授权内核实和填写真实 Home 关系。
+需要只在当前仓安装 Spec 方法时显式选择 `--installation skills`。CLI 提供安装入口与技能方法，由默认技能 `yss-home-repo` 在任务授权内核实并建立真实 Home 关系与 `REPOSITORIES.md`。
 
 新安装仍默认 project。spec/skills 只按当前仓库职责安装方法，不自动改成 Home。安装成功报告中的 nextSteps 是待核实的后续建议，不能作为 Home 关系已配置的证明。预览不表示安装完成。
 
@@ -29,7 +29,7 @@ yss skills list --root ./existing-spec
 
 向 Agent 提供目标、现有需求、业务词汇和允许修改的工程。Agent 先读相关材料，复用有效成果，缺少关键业务决定时询问。无需登记阶段、编制批准包或通过 CLI 资格门禁才开始。
 
-工程关系沿用已有 README 索引或仓库地图。明确要求配置 Home 时，Agent 使用 setup 中的模板按真实资料补齐，独立地图默认命名为 `REPOSITORIES.md`。地图由项目维护，记录稳定身份、职责与资料入口，个人路径、当前分支及进度不写入共享地图。CLI 安装只提供方法和模板，不会自动填充真实关系。`skills` 安装不要求创建地图或改变项目定位。已有明确工程位置时可以直接工作。
+工程关系优先使用独立根 `REPOSITORIES.md`（由默认技能 `yss-home-repo` 按 4 轮安全盘点、对齐工作台契约并维护双向导航与漂移体检）。地图由项目维护，记录稳定身份、托管与权限级别、Tracker 拓扑、职责与资料入口；个人本机检出路径写入严格 gitignored 的 `.yss/home-local.json` 或本机工作台绑定，不写入共享地图。CLI 安装只提供方法，不会自动填充真实关系。`skills` 安装不要求创建地图或改变项目定位；已有明确工程位置时可直接工作，跨仓只读定位与同名技能自检统一遵循 `.template-spec/agents/home-repo-navigation.md`。
 
 使用现役工作台时，从「项目 → 产品 Home」导入地图并核对本机绑定，再从 Spec 详情「运行 Pi Agent」或主导航「AI Agent」发起。在「运行设置」核对参与工程、检出、权限和命令模式。提示地图已变化时，点「重新导入地图」核对并保存绑定。独立核实 Git 身份和检出后，也可用「从已登记工程添加」选入本轮所需工程。[命令参考](command-reference.md#浏览器操作顺序)
 
@@ -124,6 +124,6 @@ Agent 会从已有启动信息或续办文本核实工作台数据目录。自�
 
 ## 默认技能
 
-`project` 和 `skills` 默认安装同一组 21 个入口，详见 [Profile 技能地图](../../agents/profile-skills.md#spec默认-21-项)。`pr` 起草或修改 PR/MR 正文，`retro` 在用户明确要求时复盘 Agent 会话。实际 PR/MR 交付用 `yss-deliver-pr-mr`。研究归 `yss-research`，产品设计与 UI 原型归 `yss-design-ui`，按需使用 `yss-a2ui-prototype` 构建动态交互原型。明确研发请求可用 `implement`，`code-review` 和具体工程技能按需取得。
+`project` 和 `skills` 默认安装同一组 22 个入口，详见 [Profile 技能地图](../../agents/profile-skills.md#spec默认-22-项)。`yss-home-repo` 负责组建与巡检 Home 多仓关系，`pr` 起草或修改 PR/MR 正文，`retro` 在用户明确要求时复盘 Agent 会话。实际 PR/MR 交付用 `yss-deliver-pr-mr`。研究归 `yss-research`，产品设计与 UI 原型归 `yss-design-ui`，按需使用 `yss-a2ui-prototype` 构建动态交互原型。明确研发请求可用 `implement`，`code-review` 和具体工程技能按需取得。
 
 预装不自动执行显式入口或对外写入。没有 tracker 仍可完成授权草稿。只有截图或未运行原型时，如实说明交互尚未验证，不能宣称完整交付已完成。

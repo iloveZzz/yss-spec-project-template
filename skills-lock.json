@@ -283,19 +283,6 @@
           ".workbuddy/skills"
         ]
       },
-      "setup-matt-pocock-skills": {
-        "source": "mattpocock/skills",
-        "sourceType": "github",
-        "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-        "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
-        "upstreamHash": "80cd6b5be4f67913f1b10f5acd97fccaeb6401682ae7ff3a971460cb73d86cbe",
-        "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
-        "targets": [
-          ".agents/skills",
-          ".claude/skills",
-          ".workbuddy/skills"
-        ]
-      },
       "setup-yss-harness": {
         "source": "project",
         "sourceType": "local",
@@ -789,6 +776,16 @@
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-frontend-scaffold-generator/SKILL.md",
         "adaptationRef": ".template-spec/agents/frontend-skills-adaptation.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-home-repo": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-home-repo/SKILL.md",
         "targets": [
           ".agents/skills",
           ".claude/skills",

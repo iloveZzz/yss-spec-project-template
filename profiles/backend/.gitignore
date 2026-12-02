@@ -43,3 +43,4 @@ docs/graphify-out
 # YSS local runtime
 /.yss/lock
 /.yss/transactions/
+/.yss/home-local.json

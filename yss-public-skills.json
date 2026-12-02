@@ -4,6 +4,7 @@
   "canonical_root": ".agents/skills",
   "skills": [
     "setup-yss-harness",
+    "yss-home-repo",
     "yss-audit-log",
     "yss-application",
     "yss-cache",
@@ -57,6 +58,7 @@
       "description": "安装或升级 YSS CLI 和技能，维护技能来源索引。",
       "skills": [
         "setup-yss-harness",
+        "yss-home-repo",
         "yss-skill-source-index-refresh"
       ]
     },

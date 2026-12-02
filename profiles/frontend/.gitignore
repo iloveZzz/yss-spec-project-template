@@ -52,6 +52,7 @@ htmlcov/
 # YSS local runtime
 /.yss/lock
 /.yss/transactions/
+/.yss/home-local.json
 
 # <<< create-yss-spec managed rules
 

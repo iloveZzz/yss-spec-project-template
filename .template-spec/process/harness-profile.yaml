@@ -2,7 +2,7 @@ schema_version: 3
 profile_id: harness.spec-template
 status: active
 name: 非技术 Spec
-purpose: 交付业务规格、高保真交互原型及交互说明，无 UI 用逻辑或状态原型，按风险选择覆盖范围；业务票仅按明确请求组织，技术设计与实现由研发承担。
+purpose: 交付业务规格，按需附高保真交互原型及交互说明（需要原型且无 UI 时用逻辑或状态原型），按风险选择覆盖范围；业务票仅按明确请求组织，技术设计与实现由研发承担。
 spec_workflow: matt-spec-v1
 execution:
   side: specification

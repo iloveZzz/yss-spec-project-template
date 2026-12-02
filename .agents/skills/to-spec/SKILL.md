@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 本次会写入规格、交互说明或工作台记录前，先读 `.agents/skills/yss-build-spec/references/spec-workflow.md#保存位置与命名`。首次写入前先在会话发出一条用户可见消息，说明本轮沿用或新建的 Spec 归属及业务依据；归属待决定时先只问决定范围的一问，再按答复继续。
 
-使用 `.agents/skills/yss-build-spec/references/spec-workflow.md` 的共享方法，没有第二套模板或批准体系。本技能专注将已谈妥的规则与设计综合为主 Spec 业务规格正文（已有交互设计时一并收口交互说明）。完整产品交付仍须包含业务规格、高保真交互原型（无 UI 用业务逻辑或状态原型）及交互说明三类内容；若当前材料尚未产出所需原型与交互说明，保持 `contentStatus: "draft"`，不凭讨论虚构原型或宣称完整交付，在结果中明确欠项并说明补齐原型请接 `yss-design-ui`、`yss-prototype-logic` 或 `yss-build-spec`。查询或局部修订不扩大为完整需求工作。
+使用 `.agents/skills/yss-build-spec/references/spec-workflow.md` 的共享方法，没有第二套模板或批准体系。本技能专注将已谈妥的规则与设计综合为主 Spec 业务规格正文（已有原型或交互设计时一并关联与收口交互说明）。原型与交互说明为按需产物：若当前范围不依赖待补原型（如纯业务规则、后端/CLI、或已有页面上的行为/动效/状态修订），正文审查通过且范围内未决项已解决即可标为 `contentStatus: "ready"`，用户确认「业务规格与验收」后可直接进入 `implement`；仅当本次范围明确约定或依赖视觉/交互/状态原型对齐且尚未产出时，保持 `contentStatus: "draft"`，不凭讨论虚构原型，在结果中明确欠项并说明补齐原型可接 `yss-design-ui`、`yss-prototype-logic` 或 `yss-build-spec`。查询或局部修订不扩大为完整需求工作。
 
 主 Spec 正文与验收成稿后、提交评审或标记就绪前，按 `.agents/skills/yss-build-spec/references/spec-workflow.md#spec-正文审查` 执行双向核对来源、规则组合反例与可验收性检查；实质修订核对受影响条款与验收。
 

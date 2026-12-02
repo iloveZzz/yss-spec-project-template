@@ -21,7 +21,7 @@ YSS repositories use exactly one root context file:
 └── src/
 ```
 
-不要创建嵌套 `CONTEXT.md` 或 `CONTEXT-MAP.md`。多个业务责任区统一记录在根词汇表的 `适用业务责任区` 列中；内部仍使用稳定 `ContextId`。第一次确有必要记录 ADR 时再创建 `docs/adr/`。工程缺少根 `CONTEXT.md` 时，可在当前讨论或授权草稿中整理事实、候选词、规则和未决项；不因此阻断普通需求，也不自动建 Context。实际写入遇到身份冲突或不支持的 Context 版本时，仅暂停受影响写入并说明缺口；其他讨论继续，不借普通草稿绕过身份校验。
+不要创建嵌套 `CONTEXT.md` 或 `CONTEXT-MAP.md`。多个业务责任区统一记录在根词汇表的 `适用业务责任区` 列中；内部仍使用稳定 `ContextId`。在 Monorepo 中将子目录（如 `spec/`）作为 Home 安装根时，统一复用 Git 根唯一 `CONTEXT.md`，不在子目录新建嵌套词汇表；多独立仓以 Home 根 `CONTEXT.md` 为产品权威词汇表，各独立子仓维护自身根词汇表，并在 `yss-home-repo` 巡检或交接时核对分歧。第一次确有必要记录 ADR 时再创建 `docs/adr/`；在 Home 仓中，`docs/adr/` 仅记录影响多个仓库的跨仓系统级架构决策（与业务 Spec 产物分治），单服务内部 ADR 仍留各自工程仓。工程缺少根 `CONTEXT.md` 时，可在当前讨论或授权草稿中整理事实、候选词、规则和未决项；不因此阻断普通需求，也不自动建 Context。实际写入遇到身份冲突或不支持的 Context 版本时，仅暂停受影响写入并说明缺口；其他讨论继续，不借普通草稿绕过身份校验。
 
 ### 提问前查找既有决定
 

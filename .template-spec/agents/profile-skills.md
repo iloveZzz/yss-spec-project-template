@@ -2,12 +2,13 @@
 
 YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产品规格与 Home 入口、后端研发、前端研发。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-当前默认集合为 Spec 21 项、Backend 44 项、Frontend 23 项。三个工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+当前默认集合为 Spec 22 项、Backend 45 项、Frontend 24 项。三个工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 技能改名
 
 | 旧称 | 现用 ID | 可复制的中文提示词 |
 | --- | --- | --- |
+| `setup-matt-pocock-skills` | `setup-yss-harness` | `$setup-yss-harness 按当前工程核实并配置 Issue tracker、triage 标签表和最小文档导航，保留已有配置。`（多仓 Home 关系与地图使用 `yss-home-repo`） |
 | `handoff` | `yss-deliver-pr-mr` | `$yss-deliver-pr-mr 把我选定的退款规格和交互说明交给目标 MR 的后端负责人，限这两份文件，列出变更、未决项和接收方下一步。` |
 | `wayfinder` | `yss-map-decisions` | `$yss-map-decisions 我们想优化退款，目前只确定原路退回。请列出已知决定、开放问题和依赖，暂时说不清的留白。` |
 | `yss-product-lifecycle` | `yss-build-spec` | `$yss-build-spec 根据已确认的退款规则，编制业务规格、高保真交互原型和交互说明，标出仍待确定的例外。` |
@@ -30,14 +31,15 @@ YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产�
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-CLI 的默认安装清单是数量与成员的事实来源；本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 69 项、Backend 57 项、Frontend 29 项。库中存在某项维护或发行技能不表示普通项目应默认安装或执行它。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+CLI 的默认安装清单是数量与成员的事实来源；本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 69 项、Backend 57 项、Frontend 30 项。库中存在某项维护或发行技能不表示普通项目应默认安装或执行它。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
-## 三个 Profile 共用的基础协作技能（7 项）
+## 三个 Profile 共用的基础协作技能（8 项）
 
 | 技能 | 何时使用 | 交给其他技能的信息 |
 | --- | --- | --- |
 | `yss-help` | 问“为什么未生效或这样划分边界、用哪个技能、卡住了怎么办、后面做什么、提示词怎么写/改、旧称现在叫什么” | 只给分析、路线或可复制中文提示词，不直接执行任务；按当前工程核实可用入口，写明切换条件、最短路径与人工决策点 |
-| `setup-yss-harness` | 安装/升级 CLI 或 Skills；完整初始化工程时一并核实和配置 Git、remote、Issue tracker 与产品 Home 关系 | 实际 CLI 能力、Git/远程与 tracker 配置、安装结果、冲突及仓库地图；仅程序或技能安装不扩展为业务仓初始化 |
+| `setup-yss-harness` | 安装/升级 CLI 或 Skills、生成工程脚手架、排查同步冲突与宿主发现；完整初始化单仓时核实和配置 Git、remote、Issue tracker 与 triage 标签 | 实际 CLI 能力、单仓 Git/远程/tracker/标签配置、安装结果与冲突诊断；仅程序或技能安装不扩展为业务仓初始化 |
+| `yss-home-repo` | 组建、配置与巡检产品或工程 Home Repo（4 轮安全盘点、对齐工作台的 `REPOSITORIES.md`、子仓反向指针、本机绑定 `.yss/home-local.json`、新人冷启动与多仓漂移体检） | 经核实的仓库拓扑、托管与权限级别、Tracker 拓扑、本机路径缓存与漂移报告；单仓开发不触发 |
 | `yss-research` | 缺少可调查的业务现状、历史动机、竞品、资料、技术事实或来源（大范围检索优先受控只读卸载） | 可定位的事实、历史约束、推断、版本与未知，供业务分析、设计或实现使用；不负责代码故障排查或业务拍板 |
 | `grilling` | 澄清业务取舍，或为指定第三方整理待答问题 | 已有决定、真正待答的问题及影响；能调查的事实先自行核实 |
 | `yss-write-docs` | 编写与修改规格、周报、审查报告等研发文档，或复盘项目 | 按中文共用规范整理产物，提供 PR/MR 和复盘的共用方法 |
@@ -46,9 +48,9 @@ CLI 的默认安装清单是数量与成员的事实来源；本地图解释用�
 
 `implement` 与 `to-tickets` 也在三个 Profile 中默认提供；其共享入口与 Backend 专有覆盖的职责分别见下文。
 
-## Spec：默认 21 项
+## Spec：默认 22 项
 
-Spec 在共用 7 项之外预装以下 14 项，覆盖事实与规则分析、产品设计、规格表达、明确研发与 Agent 会话复盘。
+Spec 在共用 8 项之外预装以下 14 项，覆盖事实与规则分析、产品设计、规格表达、明确研发与 Agent 会话复盘。
 
 准备 Spec 交接要点和提示词用 `yss-build-spec`。明确要求通过 PR/MR 交付选定规格、原型及交互说明时，用 `yss-deliver-pr-mr` 形成真实文件变更并按授权完成交付。
 
@@ -63,29 +65,27 @@ Spec 在共用 7 项之外预装以下 14 项，覆盖事实与规则分析、�
 | `yss-prototype-logic` | 用代表输入验证业务行为、状态和异常组合；试验结果不自动成为生产实现 |
 | `prototype-review` | 对照实际规格与原型复核承诺行为、适用视觉和可访问性；结论用于修订本次范围 |
 | `yss-map-decisions` | 显式为跨会话的大型工作从模糊目标起图，梳理已有决定、未知与依赖，暂时问不清的保留为空白 |
-| `to-spec` | 仅显式调用时，综合已确认讨论与设计为业务规格正文；复用决定不重访谈，缺原型时保持草稿并明示欠项 |
+| `to-spec` | 仅显式调用时，综合已确认讨论与设计为主 Spec 业务规格正文；复用决定不重访谈，不依赖原型时审查通过即可 `ready` 并确认后交 `implement`，确需补原型时保持草稿并明示欠项 |
 | `to-tickets` | 仅明确要求拆票时使用；业务拆分保留规则与验收，明确工程拆分按实际仓库组织可验收增量，不凭 Profile 改变任务范围 |
 | `triage` | 仅显式请求时，分析反馈、Issue 或作为请求入口的外部 PR；只读分析不更新远程状态 |
 | `llm-wiki` | 仅显式请求时创建、查询、摄取、巡检和维护有来源的知识库，按授权保存研究成果。查询保护知识文件，QMD 派生状态按选定工具工作区授权维护。 |
 | `implement` | 按明确开发、修复或规格实现请求核实工程上下文，完成单仓/跨仓研发与结果整合；只读分析、规格确认和准备交接不触发实现 |
 
-完整 Spec 交付业务规格、高保真交互原型及交互说明，三类内容可以共用文件；纯展示和无 UI 按实际任务选择适用形式。业务票不是第四类必交付物。“确认 Spec”或“准备交研发”不自动拆票、设计生产 API 或开始实现。普通查询、局部修订及模板维护只完成当前范围。
+Spec 以业务规格为核心交付，按任务需要附高保真交互原型及交互说明，可共用文件；需要原型时按 UI/纯展示/无 UI 选择适用形式，不依赖原型的纯规格确认后即可进入实现。业务票不是必交付物。“确认 Spec”或“准备交研发”不自动拆票、设计生产 API 或开始实现。普通查询、局部修订及模板维护只完成当前范围。
 
 Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程技能。明确研发请求按已有授权与实际可用能力承接；不得把原型模拟结构当作生产契约，也不因 Profile 标签强制换仓。需要的技能或工具不可用时，说明具体缺口并继续可独立完成的部分。
 
-### 从产品 Home 进入工程
+### 从产品或工程 Home 进入关联仓
 
-Home 是产品目标与关联工程的默认会话入口。按任务读取已有仓库地图（默认 `REPOSITORIES.md`）、README 索引或明确路径；地图只记录稳定身份、职责、资料入口和已知关系，本机工作树、分支及采用版本在当前任务核实。没有地图也可直接完成目标明确的工作，配置关系时再使用 setup 的地图模板。
+Home 是产品目标与关联工程的默认会话入口，默认由 Spec 仓兼任，也支持纯多仓工程 Home（Backend / Frontend 仓同样默认安装 `yss-home-repo`）。组建 Home、维护对齐工作台契约的 `REPOSITORIES.md`、管理 gitignored 本机绑定 `.yss/home-local.json`、配置子仓反向指针、新人冷启动及多仓漂移体检，统一使用 `yss-home-repo`。
 
-进入工程先核实真实 Git 身份和工作树，再读取该仓入口、局部规则及适用技能。优先采用目标仓有效版本及其资源，其次使用 Home 或宿主已有的适用共享内容；不要将同名技能的不同 Profile 职责混用。改变 shell cwd 不代表宿主重新加载规则；缺少内容沿原安装来源补齐，不切 Profile 或手改收据。三个 Profile 的通用协调方法均在 `setup-yss-harness/references/project-portability.md`；三个 Profile 均默认提供 `implement`。首次研发写入及委派写入前按 [写入前核对](../../.agents/skills/implement/references/repository-scope.md#写入前核对) 核对实际 Git 目标。依据 Spec 时同时核对业务规格与验收、原型与交互的确认及范围内未决项。
+所有跨仓任务（`implement`、`yss-research`、`llm-wiki`、`triage`、`code-review`、`diagnosing-bugs`、`yss-deliver-pr-mr`、`retro` 等）进入关联工程前，统一按项目根读取 `.template-spec/agents/home-repo-navigation.md`：按「显式路径 → 本机绑定缓存（须 `git rev-parse` 复核）→ `REPOSITORIES.md` 与有限父目录查找」定位目标，严守 `read-only-ref` 权限边界，并执行同名技能三步防错护栏（先读目标 `AGENTS.md`、核对目标 `.yss/project.json` 与有效 `SKILL.md` 路径、在交付摘要注明跨仓采用技能来源）。改变 shell cwd 不代表宿主重新加载规则；宿主原生发现与多客户端差异见 `setup-yss-harness/references/host-compatibility.md`。首次研发写入及委派写入前仍须按 [写入前核对](../../.agents/skills/implement/references/repository-scope.md#写入前核对) 核对实际 Git 目标与 Spec 确认。
 
-一个 Home 可协调多个后端、Web、Mobile 和共享组件；同仓多工程以仓库身份加子路径区分，一个安装根只持有一个 Profile。任务中核实采用的提交及未提交输入，恢复时检查当前工作树和运行资源；共享契约由一人整合，缺少子 Agent 时串行。来源变更只重做受影响部分，mock 或单仓检查不代表整体集成完成。
+Home 内明确区分**业务规格区**（Spec 型 Home 的 `docs/spec/`、`prototypes/`，保持业务纯净）与**跨仓共享区**（`REPOSITORIES.md`、权威 `CONTEXT.md`、仅限跨多仓系统级决策的 `docs/adr/` 与跨仓 `wiki/`）。Monorepo 无论 Home 安装根是否在子目录均复用 Git 根唯一 `CONTEXT.md`；工程技术方案、单服务 ADR、源码与验证仍留在各自工程仓。仅安装 skills 不创建地图、不把已有工程自动改为 Home，也不启动研发或发布。
 
-产品规则和原型留在上游，工程技术方案、源码与验证留在工程仓。简单单仓修改直接进入适用工程方法；跨仓任务按实际依赖分工并逐仓汇总证据，影响业务的发现沿原规则反馈。仅安装 skills 不创建产品地图、不把已有工程自动改为 Home，也不启动研发或发布。
+## Backend：默认 45 项
 
-## Backend：默认 44 项
-
-Backend 在共用 7 项之外预装以下 37 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
+Backend 在共用 8 项之外预装以下 37 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |
@@ -113,9 +113,9 @@ Backend 在共用 7 项之外预装以下 37 项。较完整的后端研发由 `
 
 按需能力包括 `retro`、`yss-backend-spec-review`、`yss-up-springboot3`、`yss-security-algorithm`、`writing-for-agents`、`maintaining-skills` 等。用户明确要求复盘 Agent 会话时可补装 `retro`。需求差异核验、版本迁移、既有安全组件排查或技能维护命中时再选用相应技能；`yss-security-algorithm` 保持禁止新生产接入的限制。普通工程不默认安装上游插件或执行发行类动作。
 
-## Frontend：默认 23 项
+## Frontend：默认 24 项
 
-Frontend 在共用 7 项之外预装以下 16 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
+Frontend 在共用 8 项之外预装以下 16 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |
@@ -174,7 +174,7 @@ flowchart LR
 
 ## 用 Issue 接续 Spec 与工程
 
-Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职责。规格规则、原型与验收沿原来源，工作项保留本次范围、责任、依赖和结果，PR/MR 表达真实文件变化。小任务可以直接实现，业务父票仅在有聚合价值时建立。共有方法见 [Issue 操作](issue-tracker-operations.md)，项目选择仍在 [tracker 配置](issue-tracker.md)；无需安装 setup-matt-pocock-skills 才能接票。
+Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职责。规格规则、原型与验收沿原来源，工作项保留本次范围、责任、依赖和结果，PR/MR 表达真实文件变化。小任务可以直接实现，业务父票仅在有聚合价值时建立。共有方法见 [Issue 操作](issue-tracker-operations.md)，项目选择仍在 [tracker 配置](issue-tracker.md)；原 `setup-matt-pocock-skills` 已退役并入 `setup-yss-harness`，日常接票无需调用 setup 技能。
 
 | 当前请求 | 承接入口与结果 |
 | --- | --- |
@@ -240,6 +240,8 @@ Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职�
 | 查看目标 MR 目前卡在哪 | 回读当前候选和已知阻塞，只报告本次状态 | 审查候选是否引入缺陷时选可用 `code-review`，附位置与原验收依据 |
 | 给新会话写一句继续跟 MR 到可合并 | 可发“请按已有任务记录接着跟目标 MR。先读当前 head、对应检查和超时操作的结果。完成已授权的修复与复验。推送或回复按各自已有授权处理，授权不明的写入列作待处理。当前版本可合并时在对话列证据并交回” | 由 `implement` 承接。把已知 MR、候选版本、旧证据和运行中检查写进提示词。实际合并沿用该动作的授权 |
 | 将选定成果通过 PR/MR 交付 | 明确交付请求下使用可用的 `yss-deliver-pr-mr`，回读实际文件变更和目标 PR/MR | 以本次选定文件和真实交付状态为终点 |
+| 把本地几个前后端仓组成 Home，或新增一个小程序仓到关系图 | 三个 Profile 均用默认 `yss-home-repo`：先 4 轮安全盘点出决策表，获批后落地对齐工作台的 `REPOSITORIES.md`、反向指针与 gitignored `.yss/home-local.json` | 审批前零写入；不自动 `git clone` 缺失仓，也不替代单仓 CLI 安装 |
+| 体检产品各关联仓的地图、本机路径、反向指针与 YSS 版本有没有漂移 | 用 `yss-home-repo` 执行 7 项只读体检，按严重级报告漂移与最小修复建议 | 体检默认只读；受管同步/冲突修复交由 `setup-yss-harness`，术语冲突交由 `domain-modeling` |
 
 ## 模板维护定位
 

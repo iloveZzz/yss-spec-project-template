@@ -1,6 +1,6 @@
 ---
 name: setup-yss-harness
-description: 安装或升级 YSS CLI 和技能，诊断同步冲突与宿主发现问题，配置工程的 Git、工单跟踪与产品 Home。
+description: 安装或升级 YSS CLI 和技能，生成工程脚手架，诊断同步冲突与宿主发现问题，并配置单仓的 Git、远程、Issue tracker 与 triage 标签。
 ---
 
 # 安装与接入 YSS
@@ -13,7 +13,8 @@ description: 安装或升级 YSS CLI 和技能，诊断同步冲突与宿主发�
 | 安装或升级 CLI | 安装 Rust 程序，回读工具收据及实际生效的入口 |
 | 单独安装或更新 Agent 技能 | 按指定宿主和范围使用独立技能来源 |
 | 给工程安装、补装或更新受管技能 | 按目录状态使用 `init`、`attach`、`skills ensure` 或 `sync` |
-| 完整初始化或接入工程 | 按[工程初始化与协作配置](references/project-onboarding.md)安排源码、技能、Git、远程和工单跟踪。已有配置优先复用，目标未定时继续能独立完成的工作 |
+| 完整初始化或接入单个工程 | 按[工程初始化与协作配置](references/project-onboarding.md)安排源码、技能、Git、远程、Issue tracker 与 triage 标签。已有配置优先复用，目标未定时继续能独立完成的工作 |
+| 组建或巡检产品/工程 Home Repo 与多仓关系 | 交由 `yss-home-repo` 处理（盘点关联仓、维护对齐工作台的 `REPOSITORIES.md`、本机绑定与多仓漂移体检） |
 
 使用 CLI 前核对实际程序路径、`yss version`、`yss help` 和目标命令帮助。示例中的 `yss` 使用本轮已核验的程序。模板和技能来自该程序的内嵌 Bundle。独立技能可直接安装。正式版本和支持平台以所选来源的实际 Release 为准。
 
@@ -58,13 +59,7 @@ yss skills ensure <可用技能名> --root <受管目录> --dry-run --json
 
 新项目接入或源码生成成功后，报告若有 `nextSteps`，按本次目标选择适用项。执行其中的 `command` 前核实目录、Profile 和安装范围，使用已核验二进制的绝对路径，把 `args` 作为独立参数传递。`program` 是调用名。只有文字指引时按当前帮助处理。
 
-团队共享、从新 clone 维护、同仓多安装根和跨工程续办，读取[Git 接入与技能共享](references/project-portability.md)。核实宿主是否发现或实际读到目标技能，使用[宿主发现与跨工程技能](references/host-compatibility.md)。
-
-## 配置产品 Home
-
-仅在本次包含 Home 配置或跨工程关系维护时，按[仓库地图模板](references/repositories-template.md)补齐已核实关系。复用已有 README 索引或等价地图并从 `AGENTS.md` 引用。需要独立地图时由 Agent 创建根 `REPOSITORIES.md`，由产品项目维护。`init/attach` 按 Profile 与安装范围分发资料，实际产品关系由本次接入补齐。地图支持定位工程，写入范围仍按用户授权判断。
-
-工程侧需要反向导航且在本次写入范围内时，在已有 README 增补核实过的规格来源，再由 `AGENTS.md` 引用。旧 Home 确需更新已受管内容时，选用包含目标内容的 Bundle 同步。确需补装 `implement` 时，先核对 `skills list` 和实际文件，再按受管补装的预览结果处理。已发生同步冲突时先处理实际差异。
+团队共享、从新 clone 维护与同仓多安装根，读取[Git 接入与技能共享](references/project-portability.md)。核实宿主是否发现或实际读到目标技能，使用[宿主发现与跨工程技能](references/host-compatibility.md)。涉及产品/工程 Home 组建、多仓仓库地图、本机工作区绑定或漂移体检，使用 `yss-home-repo`；仅从 Home 只读进入关联仓时，按项目根读取 `.template-spec/agents/home-repo-navigation.md`。
 
 ## 独立或用户级技能
 

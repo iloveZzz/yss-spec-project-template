@@ -1,0 +1,3 @@
+interface:
+  display_name: "管理 Home Repo 与多仓关系"
+  short_description: "组建产品/工程 Home、维护仓库地图、本机绑定与多仓漂移巡检"

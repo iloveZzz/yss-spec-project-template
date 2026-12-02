@@ -17,7 +17,7 @@ yss sync --root <受管目录>
 
 本版 Bundle 由 `implement` 统筹明确研发，`to-tickets` 按显式请求拆业务票或工程票，具体实现使用 `yss-frontend-application`。局部修改与只读 review 可直接使用应用技能，不要求先建票。提供或定位本次采用的规格、原型、交互说明、设计规范与版本。工作树未提交内容也属于选定输入时，保留实际文件与差异。先读应用 `package.json`、锁文件、入口和项目约定，再按受影响范围实施。
 
-当前模板源码的 Frontend `project` 和 `skills` 两种模式均默认提供 23 项技能，可用库共 29 项。起草或修订 PR/MR 正文使用默认技能 `pr`，通过 PR/MR 交付选定材料使用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时，可用 `yss skills ensure retro --root .` 补装 `retro`。
+当前模板源码的 Frontend `project` 和 `skills` 两种模式均默认提供 24 项技能（含 `yss-home-repo`），可用库共 30 项。起草或修订 PR/MR 正文使用默认技能 `pr`，通过 PR/MR 交付选定材料使用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时，可用 `yss skills ensure retro --root .` 补装 `retro`。
 
 组件工程使用 `shadcn-vue`，以工程的 `components.json` 和本地导出为准。`vueuse-functions` 提供官方函数索引及离线参考，按项目版本选用组合式函数。Vue 3 状态与组件逻辑使用 `vue-best-practices`，需要可复用的组合式接口时使用 `create-adaptable-composable`，梳理模块边界、接口深度与可测试性时使用默认提供的 `codebase-design`。纯文案与样式不因此引入 composable。设计、原型复核、逻辑原型和词汇维护可分别补装 `yss-design-ui`、`prototype-review`、`yss-prototype-logic`、`domain-modeling`。需要由 A2UI 1.0 消息组合交互原型时，可按需选用 `yss-a2ui-prototype`。不一次加载全部技能，不把可选设计方法变成开发前置。
 

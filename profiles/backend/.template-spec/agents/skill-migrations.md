@@ -7,6 +7,11 @@
 
 - `handoff` → `yss-deliver-pr-mr`（通过 PR/MR 交付材料）。
 - `wayfinder` → `yss-map-decisions`（梳理大型任务的决策与依赖）。
+- `setup-matt-pocock-skills` → `setup-yss-harness`（单仓 Issue tracker、triage 标签与文档导航配置已合入；多仓 Home 关系与地图管理独立为 `yss-home-repo`）。
+
+## `setup-matt-pocock-skills` 退役与 `yss-home-repo` 独立（2026-12-02）
+
+`setup-matt-pocock-skills` 兼容层已硬退役，不再保留物理目录、平台副本、注册表或 lock 条目；三份 `bundle-profile.json` 均在 `retiredSkills` 中登记其替代入口为 `setup-yss-harness`。原独有的 GitHub/GitLab/Local 平台细节参考、`triage-labels.md` 默认表及最小文档导航规则已合入 `setup-yss-harness`；产品与工程 Home Repo 的 4 轮安全盘点、`REPOSITORIES.md` 契约维护、本机绑定及多仓漂移体检独立为三 Profile 默认基础技能 `yss-home-repo`。
 
 ## 当前入口调整（2026-11-01）
 

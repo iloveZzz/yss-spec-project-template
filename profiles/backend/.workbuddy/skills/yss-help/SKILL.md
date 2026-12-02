@@ -28,12 +28,13 @@ description: 按目标工程推荐或比较 YSS 技能，排查技能未生效�
 高频口语消歧：
 
 - **方向模糊、问题说不全**：可用时推荐显式 `yss-map-decisions`（留白建图）；无入口时给普通建图提示词（如“列出已定事项、开放问题和依赖，暂时说不清的留白”）。
-- **分析业务规则与验收**：用 `yss-analyze-business`；已有选项待业务方拍板用 `grilling`。已确认讨论只综合主规格正文时显式用 `to-spec`（缺原型保持 `draft` 并明示欠项）；编制完整规格、原型与交互说明或准备研发交接用 `yss-build-spec`。
+- **分析业务规则与验收**：用 `yss-analyze-business`；已有选项待业务方拍板用 `grilling`。已确认讨论综合为主规格正文时显式用 `to-spec`（不依赖原型时审查通过即可 `ready`，确认后直接交 `implement`；确需补原型时保持 `draft` 并明示欠项）；需要同时编制规格、原型与交互说明或准备研发交接用 `yss-build-spec`。
 - **“想做个原型”且目的未明**：只问“想看页面怎么操作，还是验证业务规则在不同状态下会怎样？”前者用 `yss-design-ui`，后者用 `yss-prototype-logic`。
 - **“同步一下原型”且方向未明**：先由上下文判断，仍不明确时只问“按原型更新正式前端、把正式前端的视觉或交互回写原型，还是只读对照并报告差异？”：
   - 正向更新正式前端或只读对照差异：用 `yss-frontend-application`（写明采用版本与受影响增量或对照证据）。
   - 回写正式前端已采纳的视觉/交互到原型：用 `yss-design-ui`（带前端对照证据与获授权修改范围；涉及规则或验收变化由 Spec 侧 `yss-build-spec` 维护）。
   - 明确跨仓同时修改正式前端与 Spec 侧产物：用 `implement` 协调，写明两侧工程、采用版本及各自授权范围。
+- **组建/维护产品或工程 Home、更新 `REPOSITORIES.md`、多仓漂移体检或冷启动绑定**：用 `yss-home-repo`；若是安装/升级 CLI、同步受管技能、生成脚手架或修单仓冲突，用 `setup-yss-harness`（若用户点名旧称 `setup-matt-pocock-skills`，按退役记录指引至 `setup-yss-harness`）。
 - **交接研发与 PR/MR 交付**：只要一句给研发的接棒提示时，在当前对话交付含材料位置、未决项与下一动作的文本；明确要求把选定文件实际交进指定 PR/MR 时，启用了 `yss-deliver-pr-mr` 就给其写法，保留选定文件、目标 PR/MR 与接收方。
 
 ### 3. 怎么办（卡点定性与止损）
@@ -46,6 +47,7 @@ description: 按目标工程推荐或比较 YSS 技能，排查技能未生效�
 - 交互流程或状态组合拿不准 → `yss-design-ui` 或 `yss-prototype-logic`
 - 代码报错、异常行为或性能回归 → `diagnosing-bugs`
 - 技能缺失、状态冲突或宿主发现异常 → `yss doctor` / `setup-yss-harness`，先读 [安装状态、宿主与退役查证](references/availability-and-hosts.md)
+- 多仓地图漂移、子仓反向指针缺失、本机路径找不到或冷启动缺仓 → `yss-home-repo`（只读跨仓定位读项目根 `.template-spec/agents/home-repo-navigation.md`）
 - Agent 跑偏或仅凭构建就宣称完成 → 区分“当前对话直接纠偏”与“给另一会话的纠偏话术”（读 [跨会话交接、续办与纠偏写法](references/handoff-and-recovery.md)）；事后总结返工原因与改进用 `retro`
 
 ### 4. 后面做什么（上下文优先 + 最短路径与人工决策点）

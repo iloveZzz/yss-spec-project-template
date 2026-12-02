@@ -2,8 +2,8 @@
 
 使用简体中文。当前目录安装前端工程技能与必要参考，不自动建立产品流程或业务代码。
 
-- 首次研发写入和委派写入前先按 [写入前核对](.agents/skills/implement/references/repository-scope.md#写入前核对) 检查本次依据及目标 Git 信息，直接调用专业技能也适用。任务已指定 Spec 时，先核对两项确认，即使只改局部状态、文案或 mock。续办时核对影响写入的变化。
-- 若有上游 Home 或规格，按已有导航读取本次选定资料；工程约束、技术实现与验证在本仓执行。没有已知上游时无需补造关系。
+- 首次研发写入和委派写入前先按 [写入前核对](.agents/skills/implement/references/repository-scope.md#写入前核对) 检查本次依据及目标 Git 信息，直接调用专业技能也适用。任务已指定 Spec 时，必核「业务规格与验收」确认，并在该 Spec 附带或约定需要原型时核对「原型与交互说明」确认。续办时核对影响写入的变化。
+- 若有上游 Home 或规格，或本仓兼作纯多仓工程 Home，按项目根 `.template-spec/agents/home-repo-navigation.md` 读取本次选定资料与目标仓规则；组建或巡检 Home 多仓关系及子仓反向指针使用默认技能 `yss-home-repo`。工程约束、技术实现与验证在本仓执行，没有已知上游或单仓工作时无需补造关系。
 - 明确研发或 Spec/Ticket 实现使用 `implement` 协调来源、范围、恢复与结果，具体前端工作使用 `yss-frontend-application`；明确要求拆票时使用共享 `to-tickets`，按请求区分业务票与工程票，不强制先建票。
 - 承接高保真原型时，读取选定 Spec、交互说明、设计版本和已有 `prototype-review` 结论，沿用确认过的行为与关键视觉。用目标工程的组件、语义主题、路由和数据边界实现页面，禁止整份搬入原型页面、样式和演示逻辑。需要复核原型时按任务使用 `prototype-review`。
 - 页面工程与设计还原用 `yss-frontend-application`。UI 组件以 `shadcn-vue` 为底座，按项目别名与本地源码组合。Vue 3 状态和组件行为用 `vue-best-practices`，浏览器交互、防抖及计时用 `vueuse-functions`，抽取可接收 ref 或 getter 的公共 hook 时用 `create-adaptable-composable`，梳理模块边界、接口深度与可测试性时用 `codebase-design`。

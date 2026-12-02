@@ -15,7 +15,7 @@ description: 设计页面结构、视觉和交互，制作界面原型与说明�
 
 将已确认采纳的正式前端视觉或交互回写原型或交互说明时，直接读取项目根的 `.agents/skills/prototype-review/references/frontend-handoff.md` 中的「正式前端回写原型」，没有既有复核也可使用。复用前端侧对照证据，按本次授权核实采用版本、实际画面与行为，再按上述归属和写入范围更新。涉及业务规则或验收变化时，交由 Spec 侧 `yss-build-spec` 处理。
 
-完整 Spec 交付只包含业务规格、高保真交互原型及交互说明。完整有 UI 交付需高保真，核心操作或状态变化提供可操作闭环；纯展示可用高保真静态设计；无 UI 由 `.agents/skills/yss-prototype-logic/SKILL.md` 提供业务逻辑或状态原型。覆盖范围与必要状态按风险选择，低保真草稿支持探索但不能单独算完整交付。普通查询、局部改稿只完成当前范围，不自动扩成完整产品设计。
+原型与交互说明按任务需要产出，服务于需要视觉/交互对齐或用户要求完整产品设计的 Spec。需要有 UI 的完整原型交付时须达到高保真，核心操作或状态变化提供可操作闭环；纯展示可用高保真静态设计；无 UI 且需规则试验时由 `.agents/skills/yss-prototype-logic/SKILL.md` 提供业务逻辑或状态原型。覆盖范围与必要状态按风险选择，低保真草稿支持探索但不能单独算完整原型交付。普通查询、局部改稿或无需原型的纯规格任务，不自动扩成完整产品设计。
 
 按需读取 [产品原型与说明](references/product-prototype.md)。产品 UI 的低保真草稿和完善版统一使用 [Vue + shadcn-vue](references/shadcn-vue-prototype.md)，在同一页面与场景上逐步完善。无设计基线的企业后台默认采用 [YSS Tesla Light 亮色主题](references/high-fidelity-default-theme.md)，其完整值与使用规则见 [默认 DESIGN.md](assets/DESIGN.md)；建立项目规范时据此裁剪，主题 CSS 与文档保持一致；列表与销售机会提炼的页签、组合筛选、双月日期、团队选择、视图切换和阶段看板按 [标准页面模式](references/standard-theme-patterns.md) 选用。已有项目沿用实际规范，明确要求迁移时才替换；营销、品牌展示等非后台任务按实际目标设计。页面组合见 [页面模式](references/business-patterns.md)、[组件配方](references/component-recipes.md) 和 [页面组织](references/page-composition.md)。有实质方向取舍时用 [方案比较](references/concept-comparison.md)，不强制多方案。
 

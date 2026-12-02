@@ -344,6 +344,15 @@
           ".agents/skills",
           ".workbuddy/skills"
         ]
+      },
+      "yss-home-repo": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-home-repo/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
       }
     },
     "platform": {}

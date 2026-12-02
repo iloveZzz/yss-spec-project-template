@@ -76,7 +76,9 @@ tracker:
 ---
 ```
 
-增量修改并回读配置。切换平台时，清理旧平台专用字段及正文中同义的有效配置行，按新用途重新核实共享的 `host` 或 `root`。GitHub 和 GitLab 可保留仍用于本地草稿的 `root`。保留无关字段、用户正文及既有任务 ID 和历史位置。配置只保存工程目标，凭据留在选定的凭据存储中。独立技能收到明确配置请求时可新建该工程文件，CLI 安装收据由 CLI 维护。
+增量修改并回读配置。切换平台时，清理旧平台专用字段及正文中同义的有效配置行，按新用途重新核实共享的 `host` 或 `root`。GitHub 和 GitLab 可保留仍用于本地草稿的 `root`。保留无关字段、用户正文及既有任务 ID 和历史位置。配置只保存工程目标，凭据留在选定的凭据存储中。独立技能收到明确配置请求时可新建该工程文件，CLI 安装收据由 CLI 维护。平台配置与工具差异按需查阅：[GitHub](issue-tracker-github.md)、[GitLab](issue-tracker-gitlab.md)、[Local Markdown](issue-tracker-local.md)。
+
+若工程启用了 `triage` 且需要配置标签映射，目标工程已有 `.template-spec/agents/triage-labels.md` 时优先复用，尚未建立时采用[默认标签表](triage-labels.md)，不自动创建远程标签。按需在工程 `AGENTS.md` 保留最小业务文档导航（tracker → `.template-spec/agents/issue-tracker.md`；标签 → 目标工程标签映射表；业务词汇 → 根 `CONTEXT.md`；仅引用现有文档，不为凑布局建空业务文件，保留周围用户定制）。涉及产品或工程 Home 的多仓拓扑、仓库地图与反向指针维护时，衔接 `yss-home-repo` 完成。
 
 受管安装应随 setup 分发项目配置与 `.template-spec/agents/issue-tracker-operations.md`。后续接票、拆票、依赖、续办和写回读取目标工程的这份共享运行方法，初始化不复制整套规则到配置正文。独立或用户级技能可以仅用本参考完成 Git/remote/初始配置，不要求目标工程已存在 `.template-spec`；若运行方法尚未分发，说明该缺口，完整 Issues 接续需要采用实际包含资源的 Bundle 或既有可用方法，不能声称旧版 CLI 已提供新能力。
 
