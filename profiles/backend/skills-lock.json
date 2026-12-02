@@ -29,7 +29,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/code-review/SKILL.md",
-        "effectiveHash": "5019e1c99bc381468b382182635b8a5d501322d5c831ef3eb28c990e832aa6be",
+        "effectiveHash": "57bea0ff5ea3ab672dd912ad424e8c0fa60c88de85a899d0694fbb8042325a78",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "12daafb9c4f77deb3c3303dc2e6f8a3c2a0ff7928fc004af959ba18b8bd38068",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -42,7 +42,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/codebase-design/SKILL.md",
-        "effectiveHash": "c50223145c250ec41a901c47044b6b9a7eeea2b3b91cca8c34bfbeb004b8ab3e",
+        "effectiveHash": "de5d1c55b1cf5b91bf24f2b0d8ec69c42faa4c9e5e149c962bcc594991d23a68",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "9f457cc65ef2d70eb5b8a44a4dae2b139840078b6596a67ee8c4e95f5a0e6f5c",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -55,7 +55,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-        "effectiveHash": "e53daf2795db7df4e1db494e10a4d7f5a61af948617cd74e4123ffffe68eb45d",
+        "effectiveHash": "0caa9f8dcfcd49edc782c9dfad23f1a669d83d6fd4d6aeba82f76b9242f672ba",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "bcdaec9e1033901c396437fcb102161d8ad3cd87632007aaf270b19e03e70117",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -150,7 +150,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/implement/SKILL.md",
-        "effectiveHash": "0615e7dc370859ec1172c3bb181fc29190e05ad46b6dc3dbcd7771d290d5f42c",
+        "effectiveHash": "7f82a00aea1be4cede7caeb83cfdfcdcef47ed095bac1f7ac883317cce1c0ba5",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "b49a049477c7eec7f8dd90745dbc3f27bf75617b832d5b5f33c55aab7638a12e",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -502,7 +502,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/research/SKILL.md",
-        "effectiveHash": "51ad061c2546efb1c3cb18b2ca94573b940f47faf9a1e5e486b0c0c3783a7fff",
+        "effectiveHash": "66f4d5780a5611fc3168c2a7fdaf3f71bbef54acde5bc8849b94098e921353db",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -515,7 +515,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-help/SKILL.md",
-        "effectiveHash": "7a1989776129e2cf9844944cf125d241786bcd4c25dcc034422c6feb380b70f6",
+        "effectiveHash": "448ee1c237c4e78533d77d8ad41ee46d69daaa13f5e5d9051715e4ddfb6a3441",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -555,7 +555,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-analyze-business/SKILL.md",
-        "effectiveHash": "004f4b56d3ef8b34a08e4a7448a182ac53cb807bd5b107ccb1c033efa6559f82",
+        "effectiveHash": "9165614dc1fb92081ccd41518093931eb2d326a30ee67f33577524d1e5c7da8c",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

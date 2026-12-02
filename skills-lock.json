@@ -24,6 +24,9 @@
     },
     "vueuse/skills": {
       "revision": "004812b4aa0815f5745ac30a6a7dc4927aec7b3d"
+    },
+    "GoogleChrome/modern-web-guidance": {
+      "revision": "cee1948ec7b01c87573c095703278ee80074563e"
     }
   },
   "skills": {
@@ -737,6 +740,19 @@
         "skillPath": "skills/vueuse-functions/SKILL.md",
         "sourceRevision": "004812b4aa0815f5745ac30a6a7dc4927aec7b3d",
         "upstreamHash": "898b0286e6c5eefab0d5cf010925d3911b2e127ea776adbf17027e2eca059888",
+        "adaptationRef": ".template-spec/agents/frontend-skills-adaptation.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "modern-web-guidance": {
+        "source": "GoogleChrome/modern-web-guidance",
+        "sourceType": "github",
+        "skillPath": "skills/modern-web-guidance/SKILL.md",
+        "sourceRevision": "cee1948ec7b01c87573c095703278ee80074563e",
+        "upstreamHash": "5c22f24b1d786f49f335606f7fcaa8dbb1fad73b15cc8f919e050601709ad1f9",
         "adaptationRef": ".template-spec/agents/frontend-skills-adaptation.md",
         "targets": [
           ".agents/skills",

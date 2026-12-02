@@ -6,11 +6,13 @@ Frontend 承接 Spec 的业务规格、高保真原型与交互说明，完成 V
 
 已有 `prototype-review` 结论可随选定设计直接接续。应用技能沿用确认过的流程、交互和关键视觉，使用目标工程的组件、主题、路由和服务实现。`yss-frontend-loading` 按真实请求与回执补齐等待、失败和恢复。
 
-`project` 与 `skills` 两种安装默认提供 21 项技能，可用库共 27 项。`implement` 负责明确研发的协调，`to-tickets` 负责显式拆票，`yss-frontend-application` 负责前端专业实现与审查。局部修改可直接进入应用技能。加载与异步反馈使用 `yss-frontend-loading`，组件工程使用随包附官方资料的 `shadcn-vue`。`vueuse-functions` 默认携带官方函数索引及离线参考，按项目版本和需求查用。设计、A2UI 动态原型、原型复核、逻辑原型和业务词汇维护按需补装。安装不会生成业务页面或自动加载全部技能。
+`project` 与 `skills` 两种安装默认提供 23 项技能，可用库共 29 项。`implement` 负责明确研发的协调，`to-tickets` 负责显式拆票，`yss-frontend-application` 负责前端专业实现与审查，`codebase-design` 用于梳理模块边界、接口深度与可测试性。局部修改可直接进入应用技能。加载与异步反馈使用 `yss-frontend-loading`，组件工程使用随包附官方资料的 `shadcn-vue`。`vueuse-functions` 默认携带官方函数索引及离线参考，按项目版本和需求查用。设计、A2UI 动态原型、原型复核、逻辑原型和业务词汇维护按需补装。安装不会生成业务页面或自动加载全部技能。
 
 起草或修订 PR/MR 正文用默认技能 `pr`，通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时可补装 `retro`。
 
 Vue 或 Nuxt 工程使用 FormKit 实现表单、验证、Schema 或自定义输入时，按目标项目版本查阅 `formkit`。组件与样式沿用工程已有的 shadcn-vue 和主题，FormKit npm 依赖按任务采用。
+
+涉及现代 CSS、无障碍、CWV 性能、客户端安全、原生 Web API 或组件库未覆盖的自研交互时，使用 `modern-web-guidance`（薄技能托管 + 按需 CLI）按领域检索平台最佳实践；遵循 YSS 工程栈优先与 Baseline Widely Available 基线，不引入重型外部 Polyfill。
 
 技能共享源统一位于根 `.agents/skills`，本覆盖层按白名单选择并分发；`.workbuddy/skills` 是对应的普通文件副本。安装后的具体集合以所用 CLI 内嵌 Bundle 为准。
 

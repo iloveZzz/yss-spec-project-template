@@ -1577,6 +1577,15 @@ skills:
   impacts:
   - frontend
   stack: vue
+- id: modern-web-guidance
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - frontend
+  - prototype
+  stack: web
 - id: vue-best-practices
   layer: specialist
   maturity: supported

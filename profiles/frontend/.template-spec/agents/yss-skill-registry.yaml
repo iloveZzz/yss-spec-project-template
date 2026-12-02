@@ -16,9 +16,11 @@ instance_distribution:
   - shadcn-vue
   - formkit
   - vueuse-functions
+  - modern-web-guidance
   - vue-best-practices
   - create-adaptable-composable
   - code-review
+  - codebase-design
   - diagnosing-bugs
   - yss-research
   - grilling
@@ -123,6 +125,15 @@ skills:
   impacts:
   - frontend
   stack: vue
+- id: modern-web-guidance
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - frontend
+  - prototype
+  stack: web
 - id: vue-best-practices
   layer: specialist
   maturity: supported
@@ -140,6 +151,13 @@ skills:
   stack: vue
   instance_default_discoverable: true
 - id: code-review
+  layer: core
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - quality
+- id: codebase-design
   layer: core
   maturity: supported
   instance_default_discoverable: true

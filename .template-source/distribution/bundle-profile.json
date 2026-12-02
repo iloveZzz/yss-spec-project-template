@@ -558,7 +558,9 @@
         "yss-security-algorithm": [],
         "yss-skill-source-index-refresh": [],
         "yss-analyze-business": [
-          ".agents/skills/grilling/SKILL.md"
+          ".agents/skills/grilling/SKILL.md",
+          ".agents/skills/yss-build-spec/references/spec-workbench.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-tactical-design": [],
         "yss-technical-design": [],
@@ -591,6 +593,9 @@
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vueuse-functions": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
+        "modern-web-guidance": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vue-best-practices": [
@@ -832,7 +837,9 @@
         "yss-security-algorithm": [],
         "yss-skill-source-index-refresh": [],
         "yss-analyze-business": [
-          ".agents/skills/grilling/SKILL.md"
+          ".agents/skills/grilling/SKILL.md",
+          ".agents/skills/yss-build-spec/references/spec-workbench.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-tactical-design": [],
         "yss-technical-design": [],
@@ -865,6 +872,9 @@
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vueuse-functions": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
+        "modern-web-guidance": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vue-best-practices": [

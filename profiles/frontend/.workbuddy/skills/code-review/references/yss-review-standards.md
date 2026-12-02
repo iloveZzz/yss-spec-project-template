@@ -9,7 +9,7 @@
 - Java/后端按变更选择 alibaba-java-code-style、yss-domain、yss-application、yss-web-controller、yss-dto、mapstruct、lombok 等实际适用输入。
 - 持久化变更涉及 PO、Repository、Mapper/XML、SQL、分页、批量、扫描或数据源时，分别检查 yss-repository 与 yss-mybatis 的适用规则。纯业务改动不强制加载全部持久化文档。
 - 精确组件 API、依赖或配置结论以当前源码和版本为依据；索引过期或源码不可读时回源核实，否则说明该结论不能确认。
-- 前端按实际工程规范与适用 YSS 技能；UI 设计还原只在相关设计与变更存在时检查，不给 Backend 增加前端要求。
+- 前端按实际工程规范与适用 YSS 技能；UI 设计还原只在相关设计与变更存在时检查，不给 Backend 增加前端要求。若前端改动涉及现代 CSS 布局/滚动/动效、无障碍与语义细节、CWV 性能、客户端安全、原生 Web API 或自研交互原语，可按需用 `modern-web-guidance` 核对平台最佳实践与 Baseline 兼容策略（遵循工程栈优先，不以原生控件否定本地 `shadcn-vue`/`FormKit`/`VueUse`，且常规审查不自动运行 `legacy-scan`）。
 
 后端模型与分层审查按项目根读取 `.template-spec/agents/backend-architecture-profiles.md`，先确认目标工程实际架构（新 6 模块 DDD、既有 5 模块 DDD 或 MVC）再检查实际类型及调用链，不以新 6 模块规则误判 MVC `server` 或既有未迁 5 模块 DDD：
 

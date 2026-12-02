@@ -1,3 +1,6 @@
 interface:
   display_name: "YSS 事实研究"
-  short_description: "调查现状、竞品、规则与用户资料，给出来源和限制"
+  short_description: "调查现状、历史动机、竞品、规则与用户资料，给出来源和限制"
+  default_prompt: "使用 $yss-research，围绕当前决定查证客观现状、历史动机、官方资料或竞品事实，附可定位来源并说明未知与限制。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/GoogleChrome/modern-web-guidance",
+  "sourceRepository": "https://github.com/GoogleChrome/modern-web-guidance-src",
+  "sourcePackage": "modern-web-guidance@1.0.3",
+  "sourceRevision": "cee1948ec7b01c87573c095703278ee80074563e",
+  "sourceTag": "v1.0.3",
+  "skillPath": "skills/modern-web-guidance/SKILL.md",
+  "skillVersion": "2026_11_26-0b45137d",
+  "upstreamHash": "5c22f24b1d786f49f335606f7fcaa8dbb1fad73b15cc8f919e050601709ad1f9",
+  "license": "Apache-2.0",
+  "localChanges": {
+    "SKILL.md": "薄技能本地化托管：不随包打包上游 209 篇 guides/，运行期优先 pnpm exec 否则 pnpx modern-web-guidance@1.0.3（离线回退 --offline 或显式降级）。确立 YSS 工程栈优先边界、领域命中强触发、Baseline Widely Available + 禁止重型 Polyfill 默认基线、仅采纳时轻量化中文披露，并将 legacy-scan 限定于显式存量现代化体检。",
+    "LICENSE": "从 modern-web-guidance@1.0.3 同版本随包分发 Apache-2.0 许可证。",
+    "references/yss-boundary.md": "YSS 本地参考，记录与 shadcn-vue / FormKit / VueUse / yss-frontend-loading 的优先级分工、触发对照、Vue 3 + Tailwind 4 适配要点、Browser Support 覆盖写法及离线降级说明。"
+  }
+}

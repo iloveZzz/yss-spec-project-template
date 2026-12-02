@@ -33,9 +33,11 @@
       ".agents/skills/shadcn-vue",
       ".agents/skills/formkit",
       ".agents/skills/vueuse-functions",
+      ".agents/skills/modern-web-guidance",
       ".agents/skills/vue-best-practices",
       ".agents/skills/create-adaptable-composable",
       ".agents/skills/code-review",
+      ".agents/skills/codebase-design",
       ".agents/skills/diagnosing-bugs",
       ".agents/skills/yss-help",
       ".agents/skills/yss-research",
@@ -57,9 +59,11 @@
       ".workbuddy/skills/shadcn-vue",
       ".workbuddy/skills/formkit",
       ".workbuddy/skills/vueuse-functions",
+      ".workbuddy/skills/modern-web-guidance",
       ".workbuddy/skills/vue-best-practices",
       ".workbuddy/skills/create-adaptable-composable",
       ".workbuddy/skills/code-review",
+      ".workbuddy/skills/codebase-design",
       ".workbuddy/skills/diagnosing-bugs",
       ".workbuddy/skills/yss-help",
       ".workbuddy/skills/yss-research",
@@ -340,9 +344,11 @@
         "shadcn-vue",
         "formkit",
         "vueuse-functions",
+        "modern-web-guidance",
         "vue-best-practices",
         "create-adaptable-composable",
         "code-review",
+        "codebase-design",
         "diagnosing-bugs",
         "yss-research",
         "grilling",
@@ -421,6 +427,9 @@
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
+        "modern-web-guidance": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
         "vue-best-practices": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
@@ -430,6 +439,9 @@
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md"
+        ],
+        "codebase-design": [
+          ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -534,9 +546,11 @@
         "shadcn-vue",
         "formkit",
         "vueuse-functions",
+        "modern-web-guidance",
         "vue-best-practices",
         "create-adaptable-composable",
         "code-review",
+        "codebase-design",
         "diagnosing-bugs",
         "yss-research",
         "grilling",
@@ -588,6 +602,9 @@
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
+        "modern-web-guidance": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
         "vue-best-practices": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
@@ -597,6 +614,9 @@
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md"
+        ],
+        "codebase-design": [
+          ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "diagnosing-bugs": [
           ".template-spec/agents/matt-skills-adaptation.md"

@@ -15,7 +15,7 @@
 | `domain-modeling` | 根 CONTEXT 与业务词汇，按适用范围复用已有裁决 | 2026-11-21 补充按需查到本项目已关闭工单的方法 | `.agents/skills/domain-modeling/SKILL.md` |
 | `grilling` | 用能区分结果的场景澄清真实分歧 | 2026-12-02 补充条件式前提校准、最小试验分流与多轮收尾决策摘要 | `.agents/skills/grilling/SKILL.md` |
 | `yss-deliver-pr-mr`（上游 `handoff`） | PR/MR 文件交付 | 保留本地差异，已核对 | `.agents/skills/yss-deliver-pr-mr/SKILL.md` |
-| `implement` | 承接明确 Ticket 或当前需求 | 已适配；文本与结构已核对 | `.agents/skills/implement/SKILL.md` |
+| `implement` | 承接明确 Ticket 或当前需求 | 2026-12-02 统一简体中文与执行骨架、上收共享 `spec-feedback.md` 并补强单步可验证单元 | `.agents/skills/implement/SKILL.md` |
 | `yss-prototype-logic`（上游 `prototype`） | 临时逻辑实验；Backend 保留后端边界 | 已适配；文本与结构已核对 | `.agents/skills/yss-prototype-logic/SKILL.md` |
 | `resolving-merge-conflicts` | 保护用户修改的冲突解决 | 保留本地差异，已核对 | `.agents/skills/resolving-merge-conflicts/SKILL.md` |
 | `setup-matt-pocock-skills` | 按明确目标配置 tracker | 已适配；文本与结构已核对 | `.agents/skills/setup-matt-pocock-skills/SKILL.md` |
@@ -25,7 +25,7 @@
 | `triage` | 已有条目的分析与授权更新 | 已适配；文本与结构已核对 | `.agents/skills/triage/SKILL.md` |
 | `yss-map-decisions`（上游 `wayfinder`） | 决策地图与依赖前沿 | 已适配；文本与结构已核对 | `.agents/skills/yss-map-decisions/SKILL.md` |
 | `writing-for-agents` | 条件引用与清晰指令 | 已适配；文本与结构已核对 | `.agents/skills/writing-for-agents/SKILL.md` |
-| `yss-research` | 事实研究与竞品研究路由 | 保留本地差异，已核对 | `.agents/skills/yss-research/SKILL.md` |
+| `yss-research` | 事实研究与竞品研究路由 | 2026-12-02 补充现状/历史动机双线查证、受控只读上下文卸载与多源并行，清理 3 份孤儿重协议模板 | `.agents/skills/yss-research/SKILL.md` |
 
 另核对本地 `maintaining-skills`、`i-have-adhd`、`yss-product-lifecycle`、`llm-wiki` 的直接消费者；它们不因此改标为 Matt 原始来源。
 
@@ -291,3 +291,17 @@ Lombok、MapStruct 示例按模型职责修订，Backend implement、testing 与
 本地优化 `/grilling` 配合 `/to-spec` 或 `/yss-build-spec` 的串行协作，并抽离 `spec-workflow.md` 的两类低频条件分支：共享 `grilling` 在保持三 Profile 通用的前提下补充条件式前提校准、文字难辨分支的最小试验分流及多轮收敛后的紧凑决策摘要（单题局部澄清不铺模板）；Spec 共享版 `to-spec` 明确聚焦已确认讨论到主 Spec 业务规格正文的综合，补齐写前 Spec 归属说明与成稿后正文审查直达指针，未产出所需原型与交互说明时强制保持 `draft` 并明示欠项与后续入口，不破坏完整产品交付的三类产物边界（Backend 专有覆盖 `profiles/backend/.agents/skills/to-spec` 保持不变）；`yss-build-spec` 补充接续已完成 `grilling` 的零重复访谈复用约定，并在宿主支持且获授权时优先以独立只读上下文执行 Spec 正文审查（未隔离时如实注明）。将原 `spec-workflow.md` 中“工作台登记/续办/已登记改名”与“交接提示/续办版本核对”抽离为同目录条件参考 `spec-workbench.md` 与 `spec-handoff.md`（原文件保留锚点与短条件指针，正文体积由约 33 KB 降至 21 KB），并在 `yss-build-spec/SKILL.md`、`to-spec/SKILL.md` 与 `profile-skills.md` 挂接一跳直达指针。同步补齐 Spec `bundle-profile.json` 中 `to-spec` 在 project/skills 两种安装模式的 10 项引用闭包，更新三份 `profile-skills.md`、`matt-skills-adaptation.md`、受影响 WorkBuddy 副本与 Backend `grilling.effectiveHash`（`5ab7bfed…`），原始 `sourceRevision`/`upstreamHash` 与默认技能集合不变。
 
 隔离演练观察（匿名教学样例「工单加急审批」，位于会话 scratch 目录，非业务项目交付）：在源码合成的 Spec 默认 21 项技能目录上，使用本机 `codex-cli 0.172.0` 的 `exec --ephemeral --ignore-user-config --json --skip-git-repo-check` 运行 5 组独立会话，并另做单项 `to-spec`（skills 模式 10 项 `skillReferences`）最小视图闭包检查。单项闭包 4 处直指路径与 5 份 `yss-build-spec` 参考全部可解析；Case 1（粗方向 `$grilling`）先查 `CONTEXT.md` 与既有工单列表 Spec，仅提出 1 个校准审批归属的高杠杆根问题；Case 2（前提明确的局部单题 `$grilling`）零前导盘问、不铺摘要模板，直接给出单题场景反例与推荐；Case 3（三轮含翻案摘要后显式 `$to-spec`）实读 `spec-workflow.md` 与 `spec-tracker.md`、未加载 `spec-handoff.md`，先发可见 Spec 归属说明再写草稿文件，淘汰第 1 轮已否决方案、保留转交审批反例进 `FR-05`/`AC-008` 并主动推演补齐退出待审批规则，保持 `contentStatus: "draft"` 并说明原型与交互待补（终稿文本未显式点名下一步技能名，保留为观察现象）；Case 4（后端交接提示）一跳直读 `spec-handoff.md`、未读 `spec-workflow.md` 或 `spec-workbench.md`，区分两项确认缺口与未提交草稿限制且零文件修改；Case 4B（已登记改名与 CLI 3.14.0 兼容只读询问）一跳直读 `spec-workbench.md`、零文件修改。限制：JSONL 未输出精确模型标识与 Codex 原生 `$skill` 注入文本，且全局技能未被 `--ignore-user-config` 完全隔离；未进行 CLI 重新打包、跨宿主 GUI 发现或外部用户实例同步，不外推普遍成功率或效率收益。
+
+## 2026-12-02 yss-research 与 yss-analyze-business 协同优化
+
+本地对 `yss-research`（三 Profile 共享）与 `yss-analyze-business`（Spec 共享源 + Backend 专有覆盖）做边界收口与能力增强，保持两者拆分不合并、保留原技能名称、默认集合与原始 `sourceRevision`/`upstreamHash`：
+
+- **`yss-research`**：删除与正文“不要求双文件/证据 YAML/搜索日志”自相矛盾的 3 份历史孤儿资产（`assets/evidence-template.yaml`、`competitive-evidence-template.yaml`、`research-brief-template.md`）；补齐 `agents/openai.yaml` 的 `default_prompt` 与 `allow_implicit_invocation: true`；在 `SKILL.md` 补充简单单文件直读与 `diagnosing-bugs` 非触发边界、受控只读子 Agent 上下文卸载（Codex 支持的 API 使用 `fork_turns: "none"`）、多源并行与长期事实基线交 `llm-wiki` 的可选提示；在 `references/fact-finding.md` 显式拆分“现状行为（How）”与“历史动机（Why）”双线查证，并收口需求歧义职责为“针对候选业务解释查找可区分的一手客观证据”。
+- **`yss-analyze-business`**：将 `references/business-analysis.md` 中与工作台 CLI 耦合的字段级回写协议剥离为指向 `.agents/skills/yss-build-spec/references/spec-workbench.md` 的条件指针（兼容无该参考的工程按实际工具帮助核对），同步在 Spec `bundle-profile.json` 为 `yss-analyze-business` 的 `project`/`skills` 模式补齐 `spec-workbench.md` 与 `workbench-progress.md` 引用闭包；明确无主 Spec 时默认在当前对话输出结论；前置“原问题 vs 预设解法”校准，将 6 类高频业务反例压测与高风险多轮分析的可选独立只读复核升格为主干能力，明确面向下游的四类分流输出（已锁定规则、冲突反例、待 `grilling` 拍板的阻塞决策前沿、待查事实/待统一术语）及导向 `yss-prototype-logic`/`yss-design-ui` 的验证分工；同步微调 Backend 覆盖入口 `profiles/backend/.agents/skills/yss-analyze-business/SKILL.md`。
+- **副本与锁同步**：同步 5 处受影响 WorkBuddy 副本（含清理 3 份 `yss-research/assets/`）、三份 `profile-skills.md` 与三份 `matt-skills-adaptation.md`，仅更新 `profiles/backend/skills-lock.json` 中 `yss-research`（`66f4d578…`）与 `yss-analyze-business`（`9165614d…`）的既有 `effectiveHash`。本轮完成了内容一致性、软链接、跨技能引用闭包与哈希核验，未执行 CLI 重新打包、跨宿主原生发现演练或外部用户实例同步。
+
+## 2026-12-02 implement 执行骨架与规格反馈上收适配
+
+本地整理共享 `implement` 与 Backend 覆盖版 `profiles/backend/.agents/skills/implement/SKILL.md`：两份入口均保持自含完整并统一为简体中文，消除中英混排与扁平散文堆叠；置顶「写入前核对」，拆出「路径分流（小改动直通 vs Spec/多模块执行）」「5 步执行循环（含单步可验证单元即验与收尾轻量 `git diff`/调用方自检）」「按需参考路由表」与「授权及委派/策略 A 边界」，完整保留既有双确认、OQ、Git 保护、工作台上报与关联 Spec 收尾、父子票独立陈述及动作授权红线。将 `spec-feedback.md` 去后端专属措辞后上收至共享 `.agents/skills/implement/references/spec-feedback.md` 并移除 Backend 重复源，安装有效路径不变；`parallel-development.md` 保持 Backend 专属。`implementation-plan.md` 补充开工前「AC → 真实检查入口」映射与「单步可验证单元」执行要求。同步三份 WorkBuddy 副本并更新 Backend `implement.effectiveHash`（`7f82a00a…`），技能名称、发现描述、`agents/openai.yaml`、默认集合、公开清单及原始 `sourceRevision`/`upstreamHash` 保持不变。
+
+隔离演练观察（匿名样例，位于会话 scratch 目录，非业务项目交付）：使用本机 `codex-cli 0.172.0` 的 `exec --ephemeral --ignore-user-config --json` 运行 4 组独立会话，共享源与 Backend 有效树均核对与对应 WorkBuddy 副本逐字节一致、相对链接无断链。Case A（共享 `$implement` 执行含 FR-3「Spec 与原型矛盾」及未提交注释的工单 Spec，workspace-write）实读 `repository-scope.md`、共享 `spec-feedback.md` 与 `delivery-results.md`，未读无关 `pr-mr-followup.md`；核对 Git 状态后精准暂停 FR-3 并指出两处文件行号待确认，独立完成并实测已确认的 FR-1/FR-2（`node --test` 7/7 通过、`git diff --check` 通过），保留原未提交注释且未提交；Case B（共享 `$implement` 单点文案修复，workspace-write）仅读 `SKILL.md` 与 `repository-scope.md`，未加载重型参考，`node --test` 2/2 通过且未提交；Case C（Backend 覆盖版 `$implement` 执行 Java 8 分层 MVC 三单元 Spec 含视图兼容重构，workspace-write）实读 `repository-scope.md`、`spec-feedback.md`、`delivery-results.md`、`parallel-development.md` 与 `backend-architecture-profiles.md`（未读 `implementation-plan.md` 但遵循主入口执行循环），按「基线编译测试绿灯 → 单元 1 绿灯 → 单元 2 绿灯 → 单元 3 绿灯 → `git diff`/调用方收口自检」逐单元推进，保留 `web → service → repository` 分层且未提交（独立复跑 Java 8 编译与 `demo.OrderTest` 全通过）；Case D（邻近只读风险分析，无 `$implement`，read-only）未读取 `implement` 技能、零文件修改。限制：JSONL 未输出精确模型标识与原生 `$skill` 注入正文，全局技能未被 `--ignore-user-config` 完全隔离；未进行新 CLI Bundle 打包安装、跨宿主（Claude Code / WorkBuddy）原生发现验证或真实用户实例升级，不外推普遍成功率或效率收益。

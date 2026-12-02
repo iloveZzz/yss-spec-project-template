@@ -46,6 +46,7 @@
     "shadcn-vue",
     "formkit",
     "vueuse-functions",
+    "modern-web-guidance",
     "vue-best-practices",
     "create-adaptable-composable",
     "yss-frontend-scaffold-generator"
@@ -134,6 +135,7 @@
         "shadcn-vue",
         "formkit",
         "vueuse-functions",
+        "modern-web-guidance",
         "vue-best-practices",
         "create-adaptable-composable",
         "yss-frontend-scaffold-generator"

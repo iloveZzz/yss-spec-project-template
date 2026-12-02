@@ -3,34 +3,41 @@ name: implement
 description: 收到明确的开发或修复请求时，在一个或多个仓库完成需求、规格或工单对应的代码改动。
 ---
 
-首次研发写入及委派写入前，按 [写入前核对](references/repository-scope.md#写入前核对) 核对本次采用的确认和目标 Git 信息。续办时如输入或目标改变，重新核对受影响部分。
+# 研发实现
 
-Implement the user's goal in the authorized repository or repositories using the current request, spec or tickets. Read the relevant code, map the accepted behavior to concrete changes and finish the affected callers and configuration. A direct engineering request can proceed without a ticket; a small task does not need a tracking item first.
+首次研发写入及委派写入前，先按 [写入前核对](references/repository-scope.md#写入前核对) 核实本次采用的确认、未决项与目标 Git 信息；续办时如输入或目标变化，重新核对受影响部分。只读调查不授权写入，当前请求决定允许哪些仓库和动作。
 
-This shared entry handles the engineering request's source and scope, repository coordination, resumption and result reporting. Select specialist skills by the actual target repository's rules, technology and available capabilities. For frontend implementation, use available `yss-frontend-application` for design fidelity, interaction, Vue, API integration and verification. Backend targets retain their own `implement` override and specialist skills where available. The current host profile neither determines the writable target nor grants authorization; missing Backend skills in a Frontend installation do not prevent supported frontend work.
+本共享入口统筹明确研发请求的来源与范围、仓库协作、续办与结果报告；按实际目标仓的规则、技术栈与可用能力选用专项技能。前端高保真还原、交互、Vue、接口接入与验证使用可用的 `yss-frontend-application`；Backend 目标在可用时沿用其 `implement` 覆盖与专项技能。当前宿主 Profile 既不决定可写目标也不授予权限；Frontend 安装缺少后端技能不阻碍受支持的前端工作。
 
-When accepting or resuming work from a Ticket URL, number or existing tracker item, organizing an explicit request for complex engineering work, or coordinating cross-repository integration, environment delivery or runtime feedback, read `.template-spec/agents/issue-tracker-operations.md` from the project root. Use its shared method to locate the actual item, read current content and relationships, reconcile changes and act within the authorization for each operation. Ticket means a work item; an Issue is one way to carry it. Refer to the actual title with its link, and continue independent work supported by available inputs when access is incomplete.
+## 路径分流
 
-Keep the observable goal, actual repository and paths, interface dependencies, acceptance and applicable skills in the existing task. Business rules stay in their original source: a source file remains authoritative, and an Issue body is authoritative only when the Issue is itself the source. When using a tracker, keep current execution status there and link the actual engineering results without creating a parallel rule set, status ledger or implementation contract.
+- **小改动直通**：目标清晰、单仓局部修改或修复，无需先建票或写计划。核对目标 Git → 读相关代码 → 完成改动、受影响调用方与配置 → 跑对应检查 → 在原任务或回复简述实际改动、检查、结果与限制。
+- **Spec / 多模块 / 跨仓执行**：按下方主循环推进，复杂拆分或续办时按需加载对应参考。
 
-改动共用权限、状态或契约时，从实际消费者查到仍适用的原 FR/AC 和采用版本。沿现有用例入口核对本次行为和受影响的原验收，记录拒绝或失败后应保留的数据，说明模拟结果与实际执行结果。
+## 执行循环
 
-接续已登记 Spec 的研发、日常终端任务、工作台作业及 PR/MR/CI 进展时，按项目根读取 `.template-spec/agents/workbench-progress.md`。沿用同一 dataDir、specId、实际 Spec 摘要及目标版本，关联真实参与工程、采用版本和原验收，报告实际阶段证据。按本次本地实现、合并或环境验证目标完成，关键需求、业务验收及最终交付沿用户实际确认接续。仅工作台同步能力缺失且写入条件已齐备时，继续原授权研发并在原任务注明工作台待同步。本轮改变共用输入并达到目标后，按同一指引的「关联 Spec 收尾」核实实际消费者。
+1. **锁定来源与现状**：读取实际采用的需求、Spec、原型或工单，以及目标仓规则和现有代码。续办时先核实当前来源、工作树改动、进行中工作、PR/MR 与命令结果，不经核实结果不重复已完成或不确定的操作。在现有任务中保留可观察目标、实际仓库与路径、接口依赖、原 FR/AC 或验收引用、采用版本与适用技能；业务规则留在原始来源（文件以源文件为准，仅当 Issue 本身是来源时以 Issue 正文为准），不另建平行规则集、状态台账或实现合同。
+2. **映射行为与可验证单元**：将已接受的行为映射到真实代码落点；需要拆分时按调用方或用户可观察结果排定最小可验证单元，开工前明确每条关键 AC 对应的真实检查入口（缺失验证手段提前标明）。改动共用权限、状态或契约时，从实际消费者查齐仍适用的原 FR/AC 及采用版本，明确拒绝或失败后应保留的数据。
+3. **逐单元实现与即验**：完成一个最小可验证单元（含受影响调用方与配置）即执行该单元对应的真实检查，通过后再进入下一个单元。保留用户既有改动、输入校验、权限检查与错误处理；发现来源变化、Spec 与原型矛盾或实现影响既定行为时，立即按 [规格接收与反馈](references/spec-feedback.md) 只暂停依赖该决定的部分，独立部分继续。
+4. **收尾自检与集成**：全部单元完成后，沿真实用例入口核对本次变更与受影响原验收，并对照 `git diff` 核实无无关改动或调试残留、权限拒绝与失败路径的数据副作用符合预期、受影响调用方已收口；涉及多仓或共用输入时，核实实际消费者与组合证据。
+5. **按终点交付**：按用户本次要求的终点（本地实现、PR/MR 合并或环境验证）报告实际观察结果，分别说明模拟结果、单仓结果与真实执行结果。存在业务父票时，对照其 AC 汇总真实结果与未满足/未验证缺口；子票关闭或 PR/MR 合并不能证明业务完成，工程完成、业务验收与关闭父票权限分开陈述。
 
-For an explicit request for complex engineering work, or when the engineering scope needs decomposition, read `.agents/skills/to-tickets/references/engineering-tickets.md` from the project root. Follow its method to check ownership, dependencies and continuation needs, reuse or organize the minimum necessary work items, and continue within the current authorization. Read the leaf directly without installing or invoking the whole `to-tickets` skill. Persist remote work items only within the authorization for those operations.
+## 按需参考路由
 
-复杂拆分、跨仓集成、跨会话续办或执行已有计划时，读取 [实现计划与执行](references/implementation-plan.md)，按原验收安排工作，用实际证据推进和续办。清晰的小改动直接完成。
+按实际触发条件读取，小任务不预读无关参考：
 
-执行完整 Spec 的约定范围、跨仓联调、指定环境验收、兼容迁移、持久交接、指定报告文件或审计归档确需独立材料，以及上报工作台验证或复用旧证据时，读取本次采用技能随附的交付说明。YSS 工程路径为 `.agents/skills/implement/references/delivery-results.md`。从 Home 或独立技能包采用技能时，沿用其安装来源的参考，并遵循目标工程规则。参考缺失时，在原任务说明实际验收、结果和缺口。普通局部改动在原任务说明实际改动、检查、结果及限制。
+| 场景 | 读取路径与要点 |
+| --- | --- |
+| 承接 Spec/业务票/原型，或发现来源变化与业务差异 | [规格接收与反馈](references/spec-feedback.md) |
+| 从 Home 进工程、跨仓、子模块或项目根不明确 | [仓库定位与读写保护](references/repository-scope.md)（切 shell cwd 不重载宿主指令，须显式读目标仓规则与有效技能） |
+| 接手/续办 Ticket、复杂研发组织或跨仓环境交付 | 项目根 `.template-spec/agents/issue-tracker-operations.md`（用真实标题与链接指代，访问不完整时继续已有输入支持的独立工作） |
+| 接续已登记 Spec、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿用同一 dataDir、specId、Spec 摘要与 goalVersion；能力缺失且写入条件齐备时继续原授权研发并注明待同步；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
+| 复杂工程范围需要拆分 | 直接读取项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`（不安装或调用整个 `to-tickets`；仅在对应授权内持久化远程工作项） |
+| 复杂拆分、跨仓集成、跨会话续办或执行已有计划 | [实现计划与执行](references/implementation-plan.md) |
+| 完整 Spec 范围、跨仓联调、环境验收、兼容迁移、持久交接、指定报告、审计归档或上报工作台验证 | 随附交付说明（YSS 工程路径 `.agents/skills/implement/references/delivery-results.md`；独立技能包沿用安装来源参考，缺失则在原任务说明实际验收、结果与缺口） |
+| PR/MR 修复、持续跟进、处理反馈/CI 或合并 | [PR/MR 持续跟进](references/pr-mr-followup.md)（普通研发与只读审查不自动转为长期跟进） |
 
-When a parent business ticket exists, aggregate actual results against its AC and identify unmet or unverified acceptance. Child tickets being closed or PRs/MRs being merged do not establish business completion. Engineering completion, business acceptance and permission to update or close the parent are separate facts; report only the facts supported by results and the current authorization.
+## 授权与委派边界
 
-When entering an engineering repository from Home, working across repositories or submodules, or resolving an unclear project root, read [repository scope and protection](references/repository-scope.md). Follow the actual target repository's rules and effective skills; changing the shell directory does not reload host instructions. A read-only investigation does not authorize implementation writes; the current request determines which repositories and actions are allowed.
-
-用户要求 PR/MR 修复、持续跟进或合并，或明确要求交付后继续跟进时，读取 [PR/MR 持续跟进](references/pr-mr-followup.md)，在当前会话内处理反馈、CI 与版本变化，直到指定结果或明确受阻。复用已有动作授权，按实际版本与平台结果判断完成；普通研发和只读审查不自动转为长期跟进。
-
-Select the engineering skills needed for the work. Do not require lifecycle routing, a formal contract, TDD, a test report or a review package to start or finish. Run tests or request a review when the user asks or the particular task needs it; report only observed results.
-
-Preserve user changes, input validation, permission checks and error handling. Reuse existing authorization for local work; commit, push, publish and deploy only within the authorization for those actions. On resumption, inspect the current sources, existing changes, active work, PRs/MRs and command results before continuing; do not repeat completed or uncertain operations without checking their results.
-
-Delegation is optional, only when authorized, useful and supported by the host. Give each independent task a fresh context with its goal, acceptance, permissions, owned paths, source/version pointers and expected output; with Codex's supported API use `fork_turns: "none"`. Confirm pointers are readable, otherwise supply the minimum relevant source text or work sequentially. A writing worker must know others share the codebase, must not revert their changes, and must respect path ownership; appoint one integrator for shared indexes. Do not copy the whole conversation as a substitute for the brief, or invent cross-host parameters, branches or automatic commits.
+- **按需工程方法**：不要求生命周期路由、正式合同、TDD、测试报告或审查包才能开始或结束；按用户要求或任务风险执行测试与审查，只报告实际观察结果。本地开发复用已有授权；提交、推送、发布、部署与远程写票仅在各自授权内执行。
+- **可选委派**：仅在已授权、有实际收益且宿主支持时委派。为每个独立任务提供独立上下文（目标、验收、权限、负责路径、来源/版本指针与预期产出；Codex 支持时用 `fork_turns: "none"`），指针不可读时补最小必要原文或顺序执行。写入者须知代码库共享、不得回退他人修改并遵守路径归属，共享索引由一人整合；不用整段对话代替简报，不编造跨宿主参数、分支或自动提交。

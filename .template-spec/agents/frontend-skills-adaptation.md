@@ -90,6 +90,14 @@ Frontend 的 `project` 和 `skills` 默认分发官方单项技能 `formkit`，S
 
 本地适配参考 SCRM `scrm-frontend` 在 `96f972d` 基线上的试点工作树。获客来源展示局部 Provider、本地控件、Zod 4 和原请求恢复，患者模板以自动化对照验证 `FormKitSchema` 渲染与既有提交投影的接线。获客来源的独立 JSON 当时属于后续接线设计，随技能提供的独立 JSON 为 YSS 本地示例。
 
+## 2026-12-01 Google Modern Web Guidance 平台补充层
+
+Frontend 的 `project` 和 `skills` 默认分发 `modern-web-guidance`，Spec 可按需补装。来源为 `GoogleChrome/modern-web-guidance`（npm `modern-web-guidance@1.0.3`，提交 `cee1948ec7b01c87573c095703278ee80074563e`，Apache-2.0 许可证），来源与裁剪明细见技能目录 `upstream.json`。
+
+为避免随 Bundle 复制上游 209 篇静态指南造成体积膨胀，本仓采用薄技能托管（`<50 KB`），仅随包分发本地化中文 `SKILL.md`、`references/yss-boundary.md`、`upstream.json`、`LICENSE` 与元数据。运行期优先调用项目本地 `pnpm exec modern-web-guidance`，否则使用锁定版本 `pnpx modern-web-guidance@1.0.3`；无外网或 Node 版本低于 22 时按 `--offline` 或显式降级继续，不阻塞开发。
+
+集成边界确立「目标工程约定 / `DESIGN.md` > YSS 前端核心技能（`shadcn-vue` / `formkit` / `vueuse-functions` / `yss-frontend-loading` / `vue-best-practices`）> `modern-web-guidance`」优先级，禁止用原生 HTML 控件绕过本地 UI 底座。触发采用领域命中必查（现代 CSS、A11y/语义、CWV 性能、安全、原生 Web API、自研原语）；模板默认以 Baseline Widely Available 为基线且禁止为单个前沿特性引入重型外部 Polyfill（允许各工程在自身 `AGENTS.md` 覆盖）；仅在实际采纳时做轻量化中文披露，`legacy-scan` 仅限显式存量现代化体检，不纳入日常开发与 CI。此说明随 Spec 与 Frontend 的两种安装模式通过 `skillReferences` 提供。
+
 ## 高保真原型复核与工程实现接续
 
 `prototype-review` 记录已确认的体验、实际检查与演示边界。项目根 `.agents/skills/prototype-review/references/frontend-handoff.md` 随 `yss-frontend-application` 在 Spec 和 Frontend 的两种安装模式分发，独立复核能力按各 Profile 原有集合提供。应用技能用目标工程的组件、语义主题、路由和服务落实设计决定。`yss-frontend-loading` 从真实请求、权限与回执实现等待及恢复。交付沿本次工程、浏览器视觉及交互证据核对实际结果。

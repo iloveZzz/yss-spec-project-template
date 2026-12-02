@@ -47,6 +47,8 @@ Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` �
 
 启动、路由、首读、分区等待、表格刷新或异步动作影响用户交互时，按需使用 Frontend Profile 的 `yss-frontend-loading`。单项安装缺少该技能时，沿用 [工程实现约定](references/engineering.md) 中的状态和请求保护。
 
+涉及现代 CSS 布局/滚动/动效、无障碍与语义细节、CWV 性能、客户端安全、原生 Web API 或组件库未覆盖的自研交互时，使用 Frontend Profile 默认分发的 `modern-web-guidance` 按需检索平台最佳实践与 Baseline 兼容策略。沿用「目标工程约定与 `DESIGN.md` > YSS 前端核心技能 > `modern-web-guidance`」优先级，不以原生控件绕过本地 `shadcn-vue` / `FormKit` / `VueUse` 底座，默认不引入重型外部 Polyfill；仅在实际采纳时在交付说明中简短注明 guide ID 与关键依据，日常开发不运行 `legacy-scan`。
+
 已有开发授权涵盖按需引入兼容组件、补齐依赖、适配现有主题与验证。涉及大版本升级、改变已有定制组件或全局主题时，复用本次已确认的范围；超出时先说明具体影响，由用户决定。只读审查以现有文件和查询结果为据。
 
 通用交互和 hooks 见 [VueUse](references/vueuse.md)，测试与工具接入见 [质量工具](references/quality-tooling.md)，复杂表格、表单和共享状态见 [可选能力](references/optional-capabilities.md)。
