@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.23.0 pairs with CLI 3.23.0. The expanded team user guide walks through product Home setup, specifications, prototypes, implementation, verification, and delivery. Updated workbench guidance covers resuming from a linked GitHub or GitLab issue, checking inputs, and reporting evidence.
+
 Template 5.22.0 pairs with CLI 3.22.0. The Spec, Backend, and Frontend profiles include `yss-home-repo` by default for setting up, navigating, and auditing product Home repositories and linked projects. `setup-yss-harness` now covers repository and issue tracker setup. This release also updates requirements clarification, specifications, engineering handoff, and frontend skill distribution.
 
 Template 5.21.4 pairs with CLI 3.21.4 for project initialization, skill installation, and scaffold generation.
