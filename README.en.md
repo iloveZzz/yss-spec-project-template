@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.24.0 pairs with CLI 3.24.0. It adds guidance on combining Spec skills and updates per-item acceptance, review reporting, local follow-up, and delivery. On-demand skills now ship the relevant workbench guidance.
+
 Template 5.23.2 pairs with CLI 3.23.2. The workbench guidance explains how to report stage progress directly and when to include verification inputs, versions, and evidence.
 
 Template 5.23.0 pairs with CLI 3.23.0. The expanded team user guide walks through product Home setup, specifications, prototypes, implementation, verification, and delivery. Updated workbench guidance covers resuming from a linked GitHub or GitLab issue, checking inputs, and reporting evidence.
