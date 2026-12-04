@@ -6,7 +6,7 @@
 
 仅获委托修订指定原型时，规格流程的写入范围限于该原型，已有工作台登记可作为查阅依据。工作台登记或进展回写有另行有效授权时，按该授权的范围接续。
 
-阶段进展及目标按项目根 `.template-spec/agents/workbench-progress.md` 接续。工作台、日常 Codex/终端和 PR/MR/CI 沿同一 dataDir、specId、实际 Spec 摘要及目标版本上报，复用真实任务与原验收。生成或更新产物后沿既有登记接口保存当前材料，随后核对摘要和进度；关键需求、业务验收及最终交付的确认关联用户实际决定、范围版本与证据摘要。本轮改变其他 Spec 采用的共用材料时，按[关联 Spec 收尾](../../../../.template-spec/agents/workbench-progress.md#关联-spec-收尾)核实采用范围和原验收。
+阶段进度、验收和交付结果按项目根的[共用工作台指南](../../../../.template-spec/agents/workbench-progress.md)读回。生成或更新产物后登记同一主文件，核对摘要和进度。交接或换会话接手时，用[规格交接与续办核对](spec-handoff.md#交接提示)携带实际采用版本、原验收和仍待处理的事项。本轮改变其他 Spec 采用的共用材料时，按[关联 Spec 收尾](../../../../.template-spec/agents/workbench-progress.md#关联-spec-收尾)核实采用范围和原验收。
 
 在获授权的工作台操作中，当前 CLI 支持登记时，在主 Spec 或关联材料保存/更新后自动登记同一主 Spec，无需再次确认；用户明确不使用工作台时遵从该选择。先查看 `yss version`、`yss workbench --help` 和对应子命令帮助；以下接口只适用于帮助实际列出它们的 CLI，模板更新不会使旧版获得新命令：
 
@@ -33,6 +33,19 @@ yss workbench respond --spec-id <实际ID> --question-id <原问题ID> --questio
 有效延期只回写安排。保留 `reason`、`impact`、`excludedScope` 和原复查日期及时区或条件，在原问题写入 `status: "deferred"`、说明延期依据的非空 `resolution`，并以 `appliedDecisionId` 引用本次真实延期答复 ID。三项缺一仍待回写。再次登记后核对主 Spec、资源、问题及内容状态，再报告实际结果。
 
 登记失败不等于内容丢失：保留已保存产物，明确失败步骤、主文件位置和具体错误；修复路径、元数据或 CLI 能力后重试同一主文件，不另建重复 Spec。不支持新接口时仍交付可读文件和查看方式，明确工作台尚未登记或更新；不能称登记、回写关联或确认已完成。
+
+## 记录已取得的内容确认
+
+跨会话接续时，按原始答复核对用户实际采用的范围与材料版本，保留答复出处。业务取舍已答复时，核对其覆盖范围；整稿确认沿用用户针对当前采用材料给出的明确决定。
+
+使用 `spec-status` 回读 `result.content` 的 `scope`、`artifactDigest`、`canConfirm` 和已有的 `confirmedVersion`。若已确认的摘要和范围匹配，直接沿用。CLI 提供 `confirm-content` 时，可记录该真实决定，再回读确认版本。
+
+```sh
+yss workbench confirm-content --spec-id "<实际ID>" --scope "<用户已确认的完整内容范围>" \
+  --artifact-digest "<用户采用版本的产物摘要>" --request-id "<本次写入的稳定请求ID>" --json
+```
+
+旧版通过同一工作台的规格页面记录采用版本。生命周期验收和交付按各自目标与证据上报。用户确认的版本与当前材料不一致时，先核对实际变化和原决定的适用范围。
 
 ## 改名已登记的主规格文件
 

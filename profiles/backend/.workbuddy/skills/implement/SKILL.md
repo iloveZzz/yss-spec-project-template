@@ -40,7 +40,7 @@ description: 按用户明确的开发或修复请求，将需求、规格或工�
 | 场景 | 读取路径与要点 |
 | --- | --- |
 | 接手/续办真实 Issue/Ticket、复杂研发组织或跨仓环境交付 | 项目根 `.template-spec/agents/issue-tracker-operations.md`（真实标题与链接指代；assignee 不代表独占锁，先衔接已有 worktree/分支/PR/MR；仅裸编号无法唯一定位时询问；访问失败不等于不存在，已有输入支持的独立工作继续） |
-| 接续已登记 Spec、日常终端任务、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿用同一 dataDir、specId、Spec 摘要与 goalVersion；能力缺失且写入条件齐备时继续原授权研发并注明待同步；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
+| 接续已登记 Spec、日常终端任务、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿原轮上报并读回逐项验收与整轮结果；自动续修先核对实际委托，无可用委托时按原授权人工续办；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
 | 多仓、子模块或项目根不明确 | 先按项目根读 `.template-spec/agents/home-repo-navigation.md`（定位、本机绑定与同名技能防错），再读 [仓库定位与读写保护](references/repository-scope.md) |
 | 复杂研发拆分 | 项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`（后端实现切片继续按 `to-tickets` 专业方法细化，保存与远程操作沿对应授权） |
 | 复杂拆分、跨仓集成、跨会话续办或执行已有计划 | [实现计划与执行](references/implementation-plan.md) |

@@ -23,8 +23,11 @@
 | 保存真实答复或延期 | `workbench respond` | 答复记录和供回写使用的答复 ID |
 | 查看个人状态与来源健康 | `workbench snapshot` | 只读快照 |
 | 筛选 Spec 或已有任务 | `workbench query` | 只读查询结果 |
-| 查看八阶段与历史 | `workbench lifecycle` | 指定 Spec 的阶段、任务和真实历史 |
-| 保存目标、阶段证据与真实用户决定 | `workbench progress` | CLI 3.12.0 的目标版本、报告、确认及重新核对接口 |
+| 查看内容和采用版本 | `workbench spec-status` | 主 Spec 内容确认及当前材料 |
+| 查看阶段、验收与历史 | `workbench lifecycle` | 阶段进度和有效性、整轮目标。支持时可读逐项验收 |
+| 查看已绑定的共享轮次 | `workbench lifecycle-issue` | 主工单、远程版本和实际回读结果 |
+| 保存目标、阶段证据与真实用户决定 | `workbench progress` | 目标、上报、确认和重新核对 |
+| 查看本机自动续修委托 | `workbench progress quality` | 支持时可读来源作业、授权工程和预算 |
 | 核对程序与用法 | `version` / `help` | 实际版本、来源与帮助 |
 
 写入命令默认直接执行。需要预览时，在同一条命令加 `--dry-run`，查看后再决定是否执行。init、attach、sync、skills ensure、scaffold 生成、upgrade 和 recover 支持预览。预览只读取和校验本次输入，在线升级预览仍访问发行信息。
@@ -112,7 +115,19 @@ query 的 project、spec、stage、status 可重复，同一条件内为 OR，�
 
 register 从主文件的 `yss-spec` JSON 元数据读取范围、关联资源和问题。更新时复用同一登记。登记失败时保留源文件，修复具体错误后重试同一主文件。登记、答复保存、内容就绪和用户确认分别记录。
 
-CLI `3.12.0` 提供 `workbench progress set-goal`、`report`、`confirm` 与 `reconcile`。生命周期查询显式采用 `effective`，旧 `query` 默认继续使用个人标记。当已安装程序的帮助列出 `cancel-goal`、`reopen-goal` 时，可按本轮授权取消或开启独立轮次。工作台作业、日常研发和 PR/MR 跟进沿用同一 `dataDir`、`specId`、实际目标版本与工程版本上报。JSON 字段与保存顺序见[生命周期进度上报](../../agents/workbench-progress.md)。
+### 接手续办与核对结果
+
+在原工作台数据目录和登记 ID 下运行。以 `spec-status` 核对内容确认，以 `lifecycle` 分别查看阶段、证据有效性、逐项验收和整轮结果。已有共享绑定时读 `lifecycle-issue`。支持自动续修且需要接续时读 `progress quality`，核对真实委托。
+
+```sh
+yss workbench --data-dir "$data_dir" spec-status --spec-id "$spec_id" --json
+yss workbench --data-dir "$data_dir" lifecycle --spec "$spec_id" --json
+yss workbench --data-dir "$data_dir" recommend-status --spec-id "$spec_id" --json
+yss workbench --data-dir "$data_dir" lifecycle-issue --spec-id "$spec_id" --json
+yss workbench --data-dir "$data_dir" progress quality --spec-id "$spec_id" --json
+```
+
+将 `$data_dir` 和 `$spec_id` 设为实际数据目录和 Spec ID，按当前场景和支持能力选用命令。先核对终端 CLI 与负责写入的工作台服务的构建来源。同一版本号可能对应不同能力，写入后需读回实际结果。缺少逐项结果时，按原验收保留缺口，再依旧版顺序上报和回读。支持 `cancel-goal` 或 `reopen-goal` 时，按实际授权取消或开启独立轮次。[状态字段、旧版兼容和上报示例](../../agents/workbench-progress.md)
 
 ### 浏览器操作顺序
 

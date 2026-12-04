@@ -374,6 +374,7 @@
         "yss-public-skills.json",
         ".template-spec/user-guide/cli/tutorial-frontend.md",
         ".template-spec/user-guide/用户手册索引.md",
+        ".template-spec/user-guide/Spec技能组合最佳实践.md",
         ".template-spec/user-guide/培训材料.md",
         ".template-spec/user-guide/阶段接入与产物复用使用手册.md",
         ".template-spec/user-guide/技术设计用户指南.md",
@@ -403,7 +404,8 @@
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/home-repo-navigation.md"
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -465,7 +467,9 @@
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
-        "prototype-review": [],
+        "prototype-review": [
+          ".template-spec/agents/workbench-progress.md"
+        ],
         "publish-skills-sh": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
@@ -562,7 +566,8 @@
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/home-repo-navigation.md"
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
@@ -695,7 +700,8 @@
         "code-review": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/home-repo-navigation.md"
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -757,7 +763,9 @@
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
-        "prototype-review": [],
+        "prototype-review": [
+          ".template-spec/agents/workbench-progress.md"
+        ],
         "publish-skills-sh": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
@@ -854,7 +862,8 @@
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/home-repo-navigation.md"
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",

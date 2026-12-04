@@ -16,4 +16,4 @@ disable-model-invocation: true
 
 业务票仅在明确要求拆票时作为规格组织形式输出，不自动建票或增加第四类交付物。业务概念、唯一性与既有技术事实保留含义和来源，原型模拟不升级为生产契约；“确认 Spec”“准备交研发”不触发 DDL/索引、生产 API 或实现切片。明确技术设计或开发请求按研发任务承接，不改变本技能的业务规格职责。
 
-保存/发布使用 `.agents/skills/yss-build-spec/references/spec-tracker.md`；没有 tracker 仍可完成授权草稿，实际发布前补明确配置。涉及工作台登记、续办读取或答复/延期回写时读 `.agents/skills/yss-build-spec/references/spec-workbench.md`；需要交接提示或续办版本核对时读 `.agents/skills/yss-build-spec/references/spec-handoff.md`。返回实际引用、检查、未决项、产物欠项和技术设计留给研发的边界，不自动批准、建 PR 或启动下游。
+保存或发布使用 `.agents/skills/yss-build-spec/references/spec-tracker.md`。没有 tracker 时仍可完成授权草稿。工作台登记、已有内容确认和答复回写按 `.agents/skills/yss-build-spec/references/spec-workbench.md` 操作。交接及续办统一读 `.agents/skills/yss-build-spec/references/spec-handoff.md`，沿用已确认版本、原验收、本轮终点和缺口。返回实际引用、检查、未决项、产物欠项及留给研发的技术设计，后续写入按实际委托开展。

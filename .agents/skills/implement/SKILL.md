@@ -31,7 +31,7 @@ description: 收到明确的开发或修复请求时，在一个或多个仓库�
 | 承接 Spec/业务票/原型，或发现来源变化与业务差异 | [规格接收与反馈](references/spec-feedback.md) |
 | 从 Home 进工程、跨仓、子模块或项目根不明确 | 先按项目根读 `.template-spec/agents/home-repo-navigation.md`（定位、本机绑定与同名技能防错），再读 [仓库定位与读写保护](references/repository-scope.md)（写入保护与跨仓协作） |
 | 接手/续办 Ticket、复杂研发组织或跨仓环境交付 | 项目根 `.template-spec/agents/issue-tracker-operations.md`（用真实标题与链接指代，访问不完整时继续已有输入支持的独立工作） |
-| 接续已登记 Spec、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿用同一 dataDir、specId、Spec 摘要与 goalVersion；能力缺失且写入条件齐备时继续原授权研发并注明待同步；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
+| 接续已登记 Spec、工作台作业或 PR/MR/CI 进展 | 项目根 `.template-spec/agents/workbench-progress.md`（沿原轮上报并读回逐项验收与整轮结果；自动续修先核对实际委托，无可用委托时按原授权人工续办；改动共用输入达终点后按「关联 Spec 收尾」核实消费者） |
 | 复杂工程范围需要拆分 | 直接读取项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`（不安装或调用整个 `to-tickets`；仅在对应授权内持久化远程工作项） |
 | 复杂拆分、跨仓集成、跨会话续办或执行已有计划 | [实现计划与执行](references/implementation-plan.md) |
 | 完整 Spec 范围、跨仓联调、环境验收、兼容迁移、持久交接、指定报告、审计归档或上报工作台验证 | 随附交付说明（YSS 工程路径 `.agents/skills/implement/references/delivery-results.md`；独立技能包沿用安装来源参考，缺失则在原任务说明实际验收、结果与缺口） |
