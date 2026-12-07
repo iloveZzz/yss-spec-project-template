@@ -471,6 +471,7 @@
           ".template-spec/agents/workbench-progress.md"
         ],
         "publish-skills-sh": [],
+        "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -767,6 +768,7 @@
           ".template-spec/agents/workbench-progress.md"
         ],
         "publish-skills-sh": [],
+        "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
           ".template-spec/agents/matt-skills-adaptation.md"

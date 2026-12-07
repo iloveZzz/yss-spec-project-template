@@ -260,6 +260,16 @@
           ".workbuddy/skills"
         ]
       },
+      "package-yss-desktop": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/package-yss-desktop/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
       "release-yss-cli": {
         "source": "project",
         "sourceType": "local",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "打包 YSS 工作台桌面版"
+  short_description: "构建并校验 YSS Electron 桌面的 macOS ARM64 候选包"
+  default_prompt: "使用 $package-yss-desktop 为 yss-cli 的 dsh 分支构建并校验 macOS ARM64 Electron 桌面候选。"

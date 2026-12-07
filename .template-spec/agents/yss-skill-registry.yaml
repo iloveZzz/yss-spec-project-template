@@ -972,6 +972,17 @@ invocation_contract:
       invocation_mode: user
     to-spec:
       invocation_mode: user
+    package-yss-desktop:
+      invocation_mode: both
+      trigger_conditions:
+      - yss-workbench-desktop-package-request
+      - yss-workbench-desktop-candidate-verification-request
+      exclusion_conditions:
+      - dsh-host-desktop-package-only
+      - dsh-plugin-package-only
+      - yss-cli-release-request
+      - skill-authoring-only
+      primary_output: yss-workbench-desktop-candidate-or-verification-result
     release-yss-cli:
       invocation_mode: both
       trigger_conditions:
@@ -1261,6 +1272,13 @@ skills:
   aliases: []
   impacts:
   - quality
+- id: package-yss-desktop
+  layer: maintainer-only
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - template-maintenance
 - id: release-yss-cli
   layer: maintainer-only
   maturity: supported
