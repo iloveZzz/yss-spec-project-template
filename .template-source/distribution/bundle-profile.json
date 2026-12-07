@@ -335,7 +335,8 @@
         "pr",
         "retro",
         "yss-deliver-pr-mr",
-        "implement"
+        "implement",
+        "yss-spec-autopilot"
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
@@ -471,6 +472,8 @@
           ".template-spec/agents/workbench-progress.md"
         ],
         "publish-skills-sh": [],
+        "build-dsh": [],
+        "build-dsh-plugin": [],
         "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
@@ -634,6 +637,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       },
       "entries": {
@@ -666,7 +677,8 @@
         "pr",
         "retro",
         "yss-deliver-pr-mr",
-        "implement"
+        "implement",
+        "yss-spec-autopilot"
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
@@ -768,6 +780,8 @@
           ".template-spec/agents/workbench-progress.md"
         ],
         "publish-skills-sh": [],
+        "build-dsh": [],
+        "build-dsh-plugin": [],
         "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
@@ -931,6 +945,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       }
     }

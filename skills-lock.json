@@ -260,6 +260,26 @@
           ".workbuddy/skills"
         ]
       },
+      "build-dsh": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/build-dsh/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "build-dsh-plugin": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/build-dsh-plugin/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
       "package-yss-desktop": {
         "source": "project",
         "sourceType": "local",
@@ -796,6 +816,16 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-home-repo/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-spec-autopilot": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-spec-autopilot/SKILL.md",
         "targets": [
           ".agents/skills",
           ".claude/skills",

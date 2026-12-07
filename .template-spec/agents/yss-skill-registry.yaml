@@ -28,6 +28,7 @@ instance_distribution:
   - retro
   - yss-deliver-pr-mr
   - implement
+  - yss-spec-autopilot
   runtimes:
   - claude
   - workbuddy
@@ -972,6 +973,26 @@ invocation_contract:
       invocation_mode: user
     to-spec:
       invocation_mode: user
+    build-dsh:
+      invocation_mode: both
+      trigger_conditions:
+      - dsh-source-build-or-desktop-package-request
+      - local-dsh-version-plugin-or-artifact-query
+      exclusion_conditions:
+      - yss-cli-release-request
+      - dsh-plugin-source-build-or-package-request
+      - dsh-plugin-archive-verification-request
+      - skill-authoring-only
+      primary_output: dsh-build-artifact-or-inspection-result
+    build-dsh-plugin:
+      invocation_mode: both
+      trigger_conditions:
+      - dsh-plugin-source-build-or-package-request
+      - dsh-plugin-archive-verification-request
+      exclusion_conditions:
+      - dsh-host-desktop-package-only
+      - local-dsh-version-plugin-or-artifact-query
+      primary_output: dsh-plugin-package-or-verification-result
     package-yss-desktop:
       invocation_mode: both
       trigger_conditions:
@@ -1079,6 +1100,14 @@ invocation_contract:
       - single-repo-coding-or-spec-drafting
       - cli-install-or-sync-recovery-only
       primary_output: verified-home-repo-topology-or-audit-report
+    yss-spec-autopilot:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-confirmed-spec-autopilot-request
+      exclusion_conditions:
+      - spec-drafting-or-read-only-review
+      - routine-single-task-implementation
+      primary_output: verified-spec-delivery-or-pr-mr-creation
     yss-analyze-business:
       invocation_mode: both
       trigger_conditions:
@@ -1250,6 +1279,14 @@ skills:
   impacts:
   - lifecycle
   - discovery
+- id: yss-spec-autopilot
+  layer: core
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - lifecycle
+  - delivery
 - id: yss-help
   layer: core
   maturity: supported
@@ -1272,6 +1309,20 @@ skills:
   aliases: []
   impacts:
   - quality
+- id: build-dsh
+  layer: maintainer-only
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - template-maintenance
+- id: build-dsh-plugin
+  layer: maintainer-only
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - template-maintenance
 - id: package-yss-desktop
   layer: maintainer-only
   maturity: supported

@@ -831,6 +831,14 @@ invocation_contract:
       - single-repo-coding-or-spec-drafting
       - cli-install-or-sync-recovery-only
       primary_output: verified-home-repo-topology-or-audit-report
+    yss-spec-autopilot:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-confirmed-spec-autopilot-request
+      exclusion_conditions:
+      - spec-drafting-or-read-only-review
+      - routine-single-task-implementation
+      primary_output: verified-spec-delivery-or-pr-mr-creation
     yss-analyze-business:
       invocation_mode: user
     yss-technical-design:
@@ -1276,6 +1284,14 @@ skills:
   impacts:
   - lifecycle
   - discovery
+- id: yss-spec-autopilot
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - lifecycle
+  - delivery
 - id: yss-analyze-business
   layer: core
   maturity: draft

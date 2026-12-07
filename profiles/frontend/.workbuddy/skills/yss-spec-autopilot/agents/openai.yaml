@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec 生命周期自动推进"
+  short_description: "显式按已确认 Spec 自动推进实现、独立验收、有界检修直至 PR/MR 创建"
+policy:
+  allow_implicit_invocation: false

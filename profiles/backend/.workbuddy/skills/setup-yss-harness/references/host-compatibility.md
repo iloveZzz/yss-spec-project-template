@@ -22,7 +22,7 @@
 | Codex | 工程 `.agents/skills`；Home 跨仓显式读取目标完整路径 | `--add-dir` 是可写目录范围，不是任意技能根注册开关；切 shell cwd 不证明刷新 |
 | Claude Code | 工程 `.claude/skills`；`--add-dir` 可加入实际工程的技能目录 | 同名可能需要目录限定命令，以实际注册入口为准；附加目录不代表工程规则也已加载；避免读取主 checkout 的旧副本 |
 | Pi | 复用 `.agents/skills`；跨仓可使用已确认的 `--skill` 或 settings 路径 | 默认发现受项目根、信任和同名优先级影响；明确子集可用 `--no-skills --skill <路径>`，不需新增 `.pi` 副本 |
-| DeepSeek Harness | 复用 `.agents/skills`；按真实 preset 使用 `customSkillDirs` 或显式读取 | registry/provider/skill tool 必须启用；相对自定义路径不能猜基准，外部规则需另读；Claude 专有扩展字段不自动获得执行语义 |
+| DeepSeek Harness | 复用 `.agents/skills`（rank 200，次于 `.dsh/skills` rank 100）；跨仓按真实 preset 配置 `customSkillDirs`（rank 300）或显式读取 | `@deepseek-ai/dsh-skill` 与 `dsh-skill-filesystem` 必须启用；`AGENTS.md`/`CLAUDE.md` 由 `agent-instructions` 默认加载；跨仓技能不会自动加载外部工程 `AGENTS.md`；`disable-model-invocation`/`user-invocable` 非布尔值会丢弃整条技能 |
 | WorkBuddy | 保留已采用的 `.workbuddy` 载荷；在实际客户端核实目录发现，外部工程使用完整路径 | 官方代码开发配置说明兼容 `.codebuddy/skills`；未确认当前模式和版本前不删除旧目录或批量增加重复入口，也不套用 CodeBuddy CLI 参数 |
 
 同名技能按任务用途和真实来源选择，例如 Spec 的业务拆票与 Backend 的实现切片并非同一方法。Pi/DSH 复用 canonical 内容，不增加另一套手工内容源。宿主不能直接加载外部目录时，先验证显式读取；不可访问时报告缺少挂载/权限，不换成另一个 checkout。
@@ -38,6 +38,17 @@
 ```
 
 逐个核对 `result.data` 中的 `cwd` 和 `errors`，按技能名检查 `path`、`scope`（例如 `repo` 或 `user`）及 `enabled`。同名入口可以同时启用。用本次调用的可核查注入或读取记录确认实际采用的 `SKILL.md` 及必要资源，来源缺少证据时标记为未知。文件存在与 `yss skills list` 分别反映文件和 YSS 受管状态。
+
+## 核对 DeepSeek Harness 原生发现
+
+DSH 通过 `@deepseek-ai/dsh-skill-filesystem` 按固定 rank 扫描本地技能根，无需为 DSH 额外复制 `.dsh/skills` 副本：
+
+1. `<projectRoot>/.dsh/skills`（rank 100）→ `<projectRoot>/.agents/skills`（rank 200）→ `Config.customSkillDirs`（rank 300）→ `<dshHome>/skills`（rank 400）→ `<agentsHome>/skills`（rank 500）。`<projectRoot>` 取最近含 `.git` 的祖先目录（无 `.git` 时取当前 `cwd`）。
+2. 本地根默认开启 Chokidar 监听，新增、改名或修改 `SKILL.md` frontmatter 会在下一轮自动刷新目录；修改 `references/` 等子资源不触发目录刷新，但每次加载都会重读磁盘正文。
+3. **排障与核验要点**：
+   - 核对技能文件是否位于扫描根顶层（`<name>/SKILL.md` 或 `<name>.md`；深层嵌套的 `**/SKILL.md` 不会被发现）。
+   - 核对 frontmatter 中 `name`、`description` 必填且无语法错误；`disable-model-invocation` 与 `user-invocable` 只接受合法 YAML 布尔值（或 `true`/`false`/`yes`/`no`/`on`/`off`/`1`/`0`），非法值会跳过整条技能且仅记录告警，模型目录无法区分「不存在」与「解析失败」。
+   - 在真实 DSH 会话中检查技能目录/斜杠入口及实际读取的文件路径，结合 `yss skills list` 分别确认磁盘受管状态与宿主原生发现。Home 跨仓场景未在 preset 配置 `customSkillDirs` 时，改用显式读取目标工程的 `SKILL.md` 绝对路径并另读目标工程的 `AGENTS.md`。
 
 ## 受管入口与升级
 
@@ -56,5 +67,5 @@ Bundle 提供 Backend/Frontend 的 Claude 资源时，从当前 Profile 的有�
 - [Agent Skills 格式](https://agentskills.io/specification)：内容与资源约定，不规定所有宿主的扫描目录。
 - [Codex Skills](https://learn.chatgpt.com/docs/build-skills)、[Claude Code Skills](https://code.claude.com/docs/en/skills)：各自的发现与外部目录行为。
 - [Pi 1.5.2 CLI](https://github.com/earendil-works/pi/blob/b4afdddf44e059c67ccf5097e5317d913521b470/packages/coding-agent/docs/cli.md)、[加载实现](https://github.com/earendil-works/pi/blob/b4afdddf44e059c67ccf5097e5317d913521b470/packages/coding-agent/src/core/resource-loader.ts)：明确技能路径与会话资源加载。
-- [DSH filesystem provider](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.3/packages/skill/skill-filesystem/README.md)：该版本的目录和优先级。
+- [DSH filesystem provider](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/packages/skill/skill-filesystem/README.md)：目录优先级、热监听与 frontmatter 校验规则（对照本地 `dsh-v0.2.3-alpha.4` 源码核实）。
 - [WorkBuddy 项目配置](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project)：代码开发场景兼容配置。实际客户端行为需分别核实。

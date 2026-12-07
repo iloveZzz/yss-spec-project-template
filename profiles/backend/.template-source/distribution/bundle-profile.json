@@ -41,6 +41,12 @@
       "docs/reviews",
       "docs/adr",
       ".work",
+      ".agents/skills/build-dsh",
+      ".claude/skills/build-dsh",
+      ".workbuddy/skills/build-dsh",
+      ".agents/skills/build-dsh-plugin",
+      ".claude/skills/build-dsh-plugin",
+      ".workbuddy/skills/build-dsh-plugin",
       ".agents/skills/package-yss-desktop",
       ".claude/skills/package-yss-desktop",
       ".workbuddy/skills/package-yss-desktop",
@@ -514,6 +520,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       },
       "entries": {
@@ -826,6 +840,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       }
     }

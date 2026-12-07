@@ -502,7 +502,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-help/SKILL.md",
-        "effectiveHash": "498e60301dca66980f9397dfb9bb538110abf4da143ad96cc8b3b93fbb9d675a",
+        "effectiveHash": "a5490f722f585f1c22d6ed714371f04687903bc74b952593d5c642482e4fe6c2",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -633,6 +633,16 @@
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-home-repo/SKILL.md",
         "effectiveHash": "1ac1eb4867f134265f4a8c47b067ead7ed20b16073625ba4031ea3ee6b8c069f",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-spec-autopilot": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-spec-autopilot/SKILL.md",
+        "effectiveHash": "02cdcbe2ebe3950fb36c0902f6532f71832cf699a2865ce64466ba7410f4d3f2",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

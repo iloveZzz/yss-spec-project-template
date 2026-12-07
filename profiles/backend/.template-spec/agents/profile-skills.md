@@ -2,7 +2,7 @@
 
 YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产品规格与 Home 入口、后端研发、前端研发。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-当前默认集合为 Spec 22 项、Backend 45 项、Frontend 24 项。三个工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+当前默认集合为 Spec 23 项、Backend 45 项、Frontend 24 项。三个工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 技能改名
 
@@ -31,7 +31,7 @@ YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产�
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-CLI 的默认安装清单是数量与成员的事实来源；本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 70 项、Backend 57 项、Frontend 30 项。库中存在某项维护或发行技能不表示普通项目应默认安装或执行它。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 73 项、Backend 58 项、Frontend 31 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
 ## 三个 Profile 共用的基础协作技能（8 项）
 
@@ -48,9 +48,9 @@ CLI 的默认安装清单是数量与成员的事实来源；本地图解释用�
 
 `implement` 与 `to-tickets` 也在三个 Profile 中默认提供；其共享入口与 Backend 专有覆盖的职责分别见下文。
 
-## Spec：默认 22 项
+## Spec：默认 23 项
 
-Spec 在共用 8 项之外预装以下 14 项，覆盖事实与规则分析、产品设计、规格表达、明确研发与 Agent 会话复盘。
+Spec 在共用 8 项之外预装以下 15 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
 
 准备 Spec 交接要点和提示词用 `yss-build-spec`。明确要求通过 PR/MR 交付选定规格、原型及交互说明时，用 `yss-deliver-pr-mr` 形成真实文件变更并按授权完成交付。
 
@@ -70,10 +70,11 @@ Spec 在共用 8 项之外预装以下 14 项，覆盖事实与规则分析、�
 | `triage` | 仅显式请求时，分析反馈、Issue 或作为请求入口的外部 PR；只读分析不更新远程状态 |
 | `llm-wiki` | 仅显式请求时创建、查询、摄取、巡检和维护有来源的知识库，按授权保存研究成果。查询保护知识文件，QMD 派生状态按选定工具工作区授权维护。 |
 | `implement` | 按明确开发、修复或规格实现请求核实工程上下文，完成单仓/跨仓研发与结果整合；只读分析、规格确认和准备交接不触发实现 |
+| `yss-spec-autopilot` | 仅显式调用时，基于已确认 Spec 自治推进实现、独立自动验收、有界故障检修与工作台进度上报，默认推进至 PR/MR 创建（可按指定止于本地验收或继续跟进 CI/合并）；不替业务拍板，不越权外发 |
 
 Spec 以业务规格为核心交付，按任务需要附高保真交互原型及交互说明，可共用文件；需要原型时按 UI/纯展示/无 UI 选择适用形式，不依赖原型的纯规格确认后即可进入实现。业务票不是必交付物。“确认 Spec”或“准备交研发”不自动拆票、设计生产 API 或开始实现。普通查询、局部修订及模板维护只完成当前范围。
 
-Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程技能。打包或校验 YSS 工作台桌面候选时，可按需使用 `package-yss-desktop`。明确研发请求按已有授权与实际可用能力承接；不得把原型模拟结构当作生产契约，也不因 Profile 标签强制换仓。需要的技能或工具不可用时，说明具体缺口并继续可独立完成的部分。
+Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程技能。打包或校验 YSS 工作台桌面候选时，可按需使用 `package-yss-desktop`。构建 DeepSeek Harness 桌面候选或查询本机 DSH 版本、插件与产物时，用 `build-dsh`。构建 DSH 插件及校验供插件管理器安装的 `.tgz` 时，用 `build-dsh-plugin`。明确研发请求按已有授权与实际可用能力承接；不得把原型模拟结构当作生产契约，也不因 Profile 标签强制换仓。需要的技能或工具不可用时，说明具体缺口并继续可独立完成的部分。
 
 ### 从产品或工程 Home 进入关联仓
 
@@ -111,7 +112,7 @@ Backend 在共用 8 项之外预装以下 37 项。较完整的后端研发由 `
 | `java-backend-commit`、`git-commit-core` | 在已有提交授权下分别组织 Java 后端提交、执行共享 Git 提交方法；完成实现不自动获得提交授权 |
 | `yss-skill-source-index-refresh` | 仅显式要求维护来源索引时使用；作为组件技能的安装依赖，不代表每次组件任务都要刷新索引 |
 
-按需能力包括 `retro`、`yss-backend-spec-review`、`yss-up-springboot3`、`yss-security-algorithm`、`writing-for-agents`、`maintaining-skills` 等。用户明确要求复盘 Agent 会话时可补装 `retro`。需求差异核验、版本迁移、既有安全组件排查或技能维护命中时再选用相应技能；`yss-security-algorithm` 保持禁止新生产接入的限制。普通工程不默认安装上游插件或执行发行类动作。
+按需能力包括 `yss-spec-autopilot`、`retro`、`yss-backend-spec-review`、`yss-up-springboot3`、`yss-security-algorithm`、`writing-for-agents`、`maintaining-skills` 等。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。需求差异核验、版本迁移、既有安全组件排查或技能维护命中时再选用相应技能；`yss-security-algorithm` 保持禁止新生产接入的限制。普通工程不默认安装上游插件或执行发行类动作。
 
 ## Frontend：默认 24 项
 
@@ -133,7 +134,7 @@ Frontend 在共用 8 项之外预装以下 16 项。测试与质量工具方法�
 | `code-review`、`codebase-design`、`diagnosing-bugs` | 分别审查前端候选及关联行为、梳理模块接口深度与接缝可测试性、诊断故障或性能问题；按实际涉及的 Vue 和应用行为选用专业技能，只读审计不自动修改代码 |
 | `using-git-worktrees`、`resolving-merge-conflicts` | 分别处理确需隔离的并发工作、实际 Git 冲突；保留已有未提交修改 |
 
-Frontend 可按需补装的 6 项为 `yss-design-ui`、`yss-a2ui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
+Frontend 可按需补装的 7 项为 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
 
 应用技能随包取得原型与前端接续参考，可用已有结论定位设计决定、演示边界与待复验状态。由 `yss-frontend-application` 更新正式页面、只读对照或提供回写证据，`yss-design-ui` 接续已确认的原型修订。涉及异步反馈时用 `yss-frontend-loading`，单独复核原型时用 `prototype-review`。
 

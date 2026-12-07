@@ -353,6 +353,15 @@
           ".agents/skills",
           ".workbuddy/skills"
         ]
+      },
+      "yss-spec-autopilot": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-spec-autopilot/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
       }
     },
     "platform": {}

@@ -20,6 +20,7 @@
     "yss-mybatis",
     "yss-openapi-governance",
     "yss-build-spec",
+    "yss-spec-autopilot",
     "yss-repository",
     "yss-resilience4j",
     "yss-security-algorithm",
@@ -82,6 +83,7 @@
       "description": "用于研究、业务分析、澄清、完整规格、原型及说明；显式入口遵循原调用政策。",
       "skills": [
         "yss-build-spec",
+    "yss-spec-autopilot",
         "yss-research",
         "yss-analyze-business",
         "grilling",

@@ -54,6 +54,7 @@
       ".agents/skills/prototype-review",
       ".agents/skills/yss-prototype-logic",
       ".agents/skills/domain-modeling",
+      ".agents/skills/yss-spec-autopilot",
       ".workbuddy/skills/setup-yss-harness",
       ".workbuddy/skills/yss-home-repo",
       ".workbuddy/skills/yss-frontend-application",
@@ -81,6 +82,7 @@
       ".workbuddy/skills/prototype-review",
       ".workbuddy/skills/yss-prototype-logic",
       ".workbuddy/skills/domain-modeling",
+      ".workbuddy/skills/yss-spec-autopilot",
       ".template-spec/templates/examples/plan-spec/complex-defective.md",
       ".template-spec/templates/examples/plan-spec/complex-source.md",
       ".template-spec/templates/examples/plan-spec/complex-valid.md",
@@ -552,6 +554,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       },
       "entries": {
@@ -745,6 +755,14 @@
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
+        ],
+        "yss-spec-autopilot": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md",
+          ".agents/skills/implement/references/repository-scope.md",
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".agents/skills/implement/references/delivery-results.md",
+          ".agents/skills/implement/references/pr-mr-followup.md"
         ]
       },
       "entries": {

@@ -1,6 +1,6 @@
 # 生命周期进度上报
 
-已登记的 Spec 在工作台作业、日常 Codex/终端研发、PR/MR 与 CI 跟进中共用本方法。沿原任务或实际 Issue 保留目标、授权、验收引用和工程结果。业务规则继续由原 Spec、文件或本身作为来源的 Issue 正文维护，工作台汇总实际进展及证据。
+已登记的 Spec 在工作台作业、DSH 原生会话、Bot 工程交付、日常 Codex/终端研发、PR/MR 与 CI 跟进中共用本方法。沿原任务或实际 Issue 保留目标、授权、验收引用和工程结果。业务规则继续由原 Spec、文件或本身作为来源的 Issue 正文维护，工作台汇总实际进展及证据。
 
 ## 从哪里读本轮状态
 
@@ -12,8 +12,8 @@
 | 阶段做到了哪里，原检查是否仍有效 | `lifecycle-status` 或 `lifecycle` 的 `result.progress.stages`，同时看 `progress`、`validity` 及报告；用 `recommend-status` 定位待处理阶段、工程和原因 |
 | 哪些必验项有足够依据 | 支持逐项结果的 `lifecycle` 或 `lifecycle-status` 的 `result.progress.acceptance`，看 `passed`、`total`、`items` 及对应报告；覆盖待核对时回到采用的 Spec 查明分母 |
 | 本轮达到什么终点 | `lifecycle` 的 `result.progress.goal.target`、`status` 和阶段确认，结合 `result.progressHistory` 查当前决定的来源及历史 |
-| 工作台是否已受理自动续修 | `progress quality --spec-id` 的 `result`，核对 `roundId`、`sourceJobId`、获准工程、暂停或撤权及预算 |
-| 已绑定共享工单的实际状态 | `lifecycle-issue --spec-id` 或 Pi 的 `spec_lifecycle.read`，核对主工单、远程版本、执行步骤、阶段决定及已读回的结果 |
+| 历史自动续修委托或状态 | `progress quality --spec-id` 的 `result`，核对 `roundId`、`sourceJobId`、获准工程、暂停或撤权及预算（新版工作台已停止内置 Spec AI Agent 自动派发，仅保留历史查询与撤权） |
+| 已绑定共享工单的实际状态 | `lifecycle-issue --spec-id`（旧版 Pi 作业可用 `spec_lifecycle.read`），核对主工单、远程版本、执行步骤、阶段决定及已读回的结果 |
 
 阶段进展可依据已查明的事实上报。宣布本轮完成时，还要核对本轮采用的必验项、适用证据、已安排审查和实际终点。旧版缺少逐项投影时，用原验收和有效报告核对实际覆盖。
 
@@ -106,17 +106,17 @@ CLI 帮助列出 `progress cancel-goal`、`progress reopen-goal` 时，可以按
 
 PR/MR 的持续处理沿项目已有跟进方法执行。达到本地实现、合并或环境验证中的本次指定终点后，按原验收报告实际结果及剩余范围。任务完成可使用已有阶段证据，后续新目标由用户触发。
 
-## 本地验收的自动续修与人工续办
+## DSH 原生会话、Bot 交付与历史自动续修
 
-`progress begin` 的输入可在用户已委托到本地验收时填 `localAcceptance: true`，读回 `goal.target.kind=local` 核对已登记的终点。是否存在续修委托须另行读回 `progress quality --spec-id <实际Spec ID>`。返回 `result: null` 表示当前没有可读的委托。
+在 DeepSeek Harness（DSH）原生会话或 Bot 工程交付中推进 Spec 时，当前统一通过同一 `dataDir` 下的轻量 `yss workbench` CLI 命令读取目标、上报阶段进展、关联验证凭证并核对验收回执（例如 `lifecycle-status`、`progress report`、`lifecycle-confirm`）。Bot 工程交付在工作台冻结候选差异并完成人工验收后，阶段进展与验收依据仍应与原 Spec 的 `goalVersion` 与 `specDigest` 对齐。
 
-已验证的 3.23.2 构建 `12dd7d70` 从工作台本机 Spec 的 Pi 会话受理该委托。先核对本轮采用版的业务确认及适用原型确认，选择实际获准修复的工程和运行范围。用户明确委托后，发送的任务以 **按这份 Spec 实现到本地验收通过** 开头，后接句号或空格及本轮范围。该入口适用于本机 Pi 执行；启用共享生命周期、原生分叉或跨工具交接时，按相应入口的实际能力处理。入口随版本演进，以实际受理结果为准。
+`progress begin` 的输入可在用户已委托到本地验收时填 `localAcceptance: true`，读回 `goal.target.kind=local` 核对已登记的终点。是否存在历史续修委托须另行读回 `progress quality --spec-id <实际Spec ID>`。返回 `result: null` 表示当前没有可读的委托。
 
-提交后到 Spec 详情的「本地验收自动接续」或 `progress quality --spec-id <实际Spec ID>` 查询。读回同轮 `roundId`、实际受理的 `sourceJobId` 和工程范围，且委托当前可用时，才报告自动续修已启用。排队、运行、暂停、等待授权、派发待核对和预算用尽按实际状态分别说明。作业或受理结果未知时，先查源作业、已写改动及回执，再决定续办。
+此前在 `3.23.2` 构建中由工作台内置 Spec Pi 会话受理的「按这份 Spec 实现到本地验收通过」自动续修，已随新版工作台下线内置 Spec AI Agent 一并停止新派发；历史轮次仍可通过 Spec 详情的「本地验收自动接续」或 `progress quality --spec-id <实际Spec ID>` 只读核对 `roundId`、`sourceJobId`、改动与回执，或按授权执行暂停与撤权。
 
-管理使用工作台委托面板，或在 CLI 支持时给 `progress quality` 加当前 `--goal-version` 与 `--input`。按真实授权提交 `{"kind":"pause"}`、`{"kind":"resume"}` 或 `{"kind":"revoke","projectId":"<实际工程ID>"}`。用 `setRoundLimit` 设置本轮 `limit`，用 `setProjectLimit` 设置该 Spec 所属工程的默认 `limit`，填 `null` 沿用上级。默认上限三次，实际额度以回读为准。实际派发计入已用，结果不明的派发保留暂占，首次实施、只读观察和等待 CI 无需扣减。撤权后停止该工程新写入，保留已发生改动和在途结果。续办前查原作业，沿用本轮计数。采用规格新版后，新项仍待授权时，取得实际决定后才用 `authorizeAcceptance` 提交其 `references`，沿用原工程写权与额度。
+管理历史委托可使用工作台面板，或在 CLI 支持时给 `progress quality` 加当前 `--goal-version` 与 `--input`。按真实授权提交 `{"kind":"pause"}`、`{"kind":"resume"}` 或 `{"kind":"revoke","projectId":"<实际工程ID>"}`。撤权后停止该工程新写入，保留已发生改动和在途结果。
 
-委托未受理、工作台离线或入口不支持时，按已获授权人工续办。沿用原 Spec、轮次、采用版本与验收，核对原反例及现有改动，继续有依据的独立事项和可修复缺陷，再用实际候选重放原操作。范围外的业务决定、工程写权和合并、部署、对外动作各按真实授权处理。
+委托未受理、工作台离线或入口不支持自动续修时，按已获授权在 DSH 原生会话、Bot 工程任务或终端人工续办。沿用原 Spec、轮次、采用版本与验收，核对原反例及现有改动，继续有依据的独立事项和可修复缺陷，再用实际候选重放原操作。范围外的业务决定、工程写权和合并、部署、对外动作各按真实授权处理。
 
 ## 调研来源待关联
 
