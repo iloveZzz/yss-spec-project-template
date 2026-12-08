@@ -216,6 +216,39 @@
       "spring_cloud_version": "2025.1.4",
       "spring_cloud_alibaba_version": "2025.1.0.0",
       "component_platform_line": "boot4-java17"
+    },
+    {
+      "id": "spring-boot-4.2-jdk17",
+      "spring_boot_version": "4.2.0",
+      "java_version": 17,
+      "framework_line": "7.1",
+      "tomcat_line": "11.0",
+      "servlet_version": "6.1",
+      "validation_namespace": "jakarta",
+      "validation_group": "jakarta.validation",
+      "validation_artifact": "jakarta.validation-api",
+      "web_starter": "spring-boot-starter-webmvc",
+      "web_test_starter": "spring-boot-starter-webmvc-test",
+      "aop_starter": "spring-boot-starter-aspectj",
+      "mybatis_plus_starter": "mybatis-plus-spring-boot4-starter",
+      "springdoc_major": 3,
+      "jackson_major": 3,
+      "swagger_artifact": "swagger-annotations-jakarta",
+      "versions": {
+        "mapstruct": "1.6.3",
+        "lombok": "1.18.42",
+        "lombok_mapstruct_binding": "0.2.0",
+        "swagger": "2.2.22",
+        "archunit": "1.4.1",
+        "compiler": "3.14.1",
+        "enforcer": "3.5.0",
+        "surefire": "3.5.4"
+      },
+      "candidate_blockers": [],
+      "spring_cloud_line": "2026.0",
+      "openfeign_line": "5.1",
+      "spring_cloud_minimum": "2026.0.0",
+      "spring_cloud_version": "2026.0.0"
     }
   ],
   "compatibility": [
@@ -1518,6 +1551,164 @@
         "verification_summary_sha256": "sha256:0bc2ded656cf1516ac3418209ce095c8a76ac72419ead775dedb4461e5385b26",
         "source_report_sha256": "sha256:dfeb2cf988a2817870a51dd3d43408b0cd893fae8249e4ab37ca1d602f90a9bb"
       }
+    },
+    {
+      "id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17",
+      "profile_id": "spring-boot-4.2-jdk17",
+      "spring_boot_version": "4.2.0",
+      "parent": {
+        "group_id": "com.yss.cloud",
+        "artifact_id": "yss-cloud-microservice",
+        "version": "4.0.0-SNAPSHOT"
+      },
+      "bom": {
+        "group_id": "com.yss.cloud",
+        "artifact_id": "yss-components-bom",
+        "version": "4.0.0-SNAPSHOT"
+      },
+      "status": "candidate",
+      "capabilities": [],
+      "component_capabilities": {
+        "component.excel-import-export": {
+          "status": "candidate",
+          "verified_architectures": [
+            "domain-driven",
+            "layered-mvc"
+          ],
+          "artifacts": [
+            {
+              "group_id": "com.yss.cloud",
+              "artifact_id": "yss-component-excel-mvc",
+              "declared_version": "4.0.0-SNAPSHOT",
+              "resolved_version": "4.0.0-20261207.121814-3",
+              "pom_sha256": "sha256:87eabd8cd991217ff4a44b771b90364ffe8d23af3e92871c5107d2d388d67888",
+              "jar_sha256": "sha256:0fb2afdadf57a1087ea3c840fde8a93eb789de229c17562ad92dbf7c67c97a77",
+              "source_tree": "b2c15ae442e5d45e7b20098e2ac875ba527415c6"
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "local-scaffold-excel-http-tests",
+              "report_id": "backend42-excel-scaffold-http-2026-12-07",
+              "digest": "sha256:6599a04b48b4263610fd5ffecfcf7d5473239678692ae705506fe920b6fb94b5"
+            },
+            {
+              "kind": "native-ddd-client-scaffold",
+              "report_id": "backend42-native-ddd-client-2026-12-07",
+              "digest": "sha256:e69c779056b92398100141650df99f00bbeed9ac7ea5e82f5b57941d269ee8d6"
+            }
+          ],
+          "blockers": [],
+          "component_digest": "sha256:7feff001cfe63fb0389dfb6567a22cf98aaebfbc164ff440866dddbf89d97f32",
+          "platform_line": "boot4-java17",
+          "lifecycle": "active",
+          "adoption_policy": "allowed"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "local-scaffold-excel-http-tests",
+          "report_id": "backend42-excel-scaffold-http-2026-12-07",
+          "digest": "sha256:6599a04b48b4263610fd5ffecfcf7d5473239678692ae705506fe920b6fb94b5"
+        },
+        {
+          "kind": "native-ddd-client-scaffold",
+          "report_id": "backend42-native-ddd-client-2026-12-07",
+          "digest": "sha256:e69c779056b92398100141650df99f00bbeed9ac7ea5e82f5b57941d269ee8d6"
+        }
+      ],
+      "blockers": [],
+      "verification_scope": {
+        "architectures": [
+          "domain-driven",
+          "layered-mvc"
+        ],
+        "java_version": 17,
+        "spring_boot_version": "4.2.0",
+        "status": "candidate",
+        "source_state": "committed",
+        "source_commit": "825deda5c05f692248f482a1a10b9343f89dbfe9",
+        "source_content_sha256": "sha256:2ba765ed7c715d02a8556837434cc2f2a2a509098e31d016abc20b4aea627085",
+        "artifact_resolution": "remote-snapshot",
+        "excel_http_tests": {
+          "domain-driven": {
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "layered-mvc": {
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        },
+        "runtime_versions": {
+          "spring_boot": "4.2.0",
+          "spring_webmvc": "7.1.0",
+          "tomcat": "11.0.29",
+          "fesod_sheet": "2.1.0-incubating",
+          "poi_ooxml": "6.0.0"
+        },
+        "limits": [
+          "Verified on macOS ARM64 using Corretto 17, scaffold-local H2 and real HTTP"
+        ],
+        "native_ddd": {
+          "modules": [
+            "client",
+            "domain",
+            "application",
+            "infrastructure",
+            "adapter",
+            "bootstrap"
+          ],
+          "clean_package": "passed",
+          "excel_http_tests": {
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      },
+      "platform_artifact_bindings": {
+        "parent": {
+          "role": "parent",
+          "status": "resolved",
+          "group_id": "com.yss.cloud",
+          "artifact_id": "yss-cloud-microservice",
+          "declared_version": "4.0.0-SNAPSHOT",
+          "resolved_version": "4.0.0-20261207.121814-3",
+          "published_at": "2026-12-07T12:18:14+00:00",
+          "pom_sha256": "sha256:f36d693cef3a593c30144a23ffae73eb704648ceb5c8df31d6908d7d73268b4a",
+          "source_commit": "825deda5c05f692248f482a1a10b9343f89dbfe9",
+          "source_state": "committed",
+          "source_content_sha256": "sha256:2ba765ed7c715d02a8556837434cc2f2a2a509098e31d016abc20b4aea627085",
+          "resolution": "remote-snapshot"
+        },
+        "bom": {
+          "role": "bom",
+          "status": "resolved",
+          "group_id": "com.yss.cloud",
+          "artifact_id": "yss-components-bom",
+          "declared_version": "4.0.0-SNAPSHOT",
+          "resolved_version": "4.0.0-20261207.121814-3",
+          "published_at": "2026-12-07T12:18:14+00:00",
+          "pom_sha256": "sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83",
+          "source_commit": "825deda5c05f692248f482a1a10b9343f89dbfe9",
+          "source_state": "committed",
+          "source_content_sha256": "sha256:2ba765ed7c715d02a8556837434cc2f2a2a509098e31d016abc20b4aea627085",
+          "resolution": "remote-snapshot"
+        }
+      },
+      "artifact_resolution_evidence": {
+        "source_commit": "825deda5c05f692248f482a1a10b9343f89dbfe9",
+        "source_state": "committed",
+        "resolution": "remote-snapshot",
+        "verified_coordinates": 69,
+        "verified_artifacts": 175
+      }
     }
   ],
   "component_retirement_policy": {
@@ -1530,5 +1721,5 @@
       "30-90-day-zero-usage-window"
     ]
   },
-  "default_recipe_id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.1-jdk17"
+  "default_recipe_id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17"
 }

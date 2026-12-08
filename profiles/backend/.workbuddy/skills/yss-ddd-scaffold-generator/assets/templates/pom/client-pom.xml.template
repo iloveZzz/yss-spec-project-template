@@ -16,7 +16,7 @@
         对外业务契约模块（新 6 模块 DDD 默认布局）：
         - 严禁依赖 domain / application / infrastructure / web、spring-webmvc、
           tools.jackson.databind 或 com.fasterxml.jackson.databind。
-        - Boot 2 显式选型时，将 jakarta.validation:jakarta.validation-api 替换为 javax.validation:validation-api。
+        - 校验 API 坐标跟随所选平台。
         - 如需在契约 DTO 上声明 OpenAPI @Schema，可按需添加 io.swagger.core.v3:{{swagger_artifact}}。
     -->
     <dependencies>
@@ -25,8 +25,8 @@
             <artifactId>yss-component-dto</artifactId>
         </dependency>
         <dependency>
-            <groupId>jakarta.validation</groupId>
-            <artifactId>jakarta.validation-api</artifactId>
+            <groupId>{{validation_group}}</groupId>
+            <artifactId>{{validation_artifact}}</artifactId>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>

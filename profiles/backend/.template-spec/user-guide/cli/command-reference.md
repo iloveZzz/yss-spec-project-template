@@ -68,7 +68,7 @@ yss scaffold mvc --project-name sample-api --base-package com.example.sample --o
 yss scaffold frontend --project-name sample-web --output-dir . --dry-run
 ```
 
-Java 默认配方为 YSS `4.0.0-SNAPSHOT`、Spring Boot `4.1.2`、Java `17`。工程名、基础包、输出父目录、groupId 与工程版本五项必填，技术参数按 catalog 约束补齐。catalog 中的验证状态和范围限定配方证据，生成后按目标工程验证构建与运行。Vue 所需 Node/pnpm 从 catalog.frontend 和生成的 package.json 读取。目标工程必须不存在，包括已有空目录。实际生成时父目录须已存在，Frontend 预览也要求父目录存在。完整操作见 [Backend](tutorial-backend.md) 和 [Frontend](tutorial-frontend.md)。
+当前 Template 的 Java 默认配方为 YSS `4.0.0-SNAPSHOT`、Spring Boot `4.2.0`、Java `17`。工程名、基础包、输出父目录、groupId 与工程版本五项必填，技术参数按 catalog 约束补齐。catalog 中的验证状态和范围限定配方证据，生成后按目标工程验证构建与运行。Vue 所需 Node/pnpm 从 catalog.frontend 和生成的 package.json 读取。目标工程必须不存在，包括已有空目录。实际生成时父目录须已存在，Frontend 预览也要求父目录存在。完整操作见 [Backend](tutorial-backend.md) 和 [Frontend](tutorial-frontend.md)。
 
 ## 升级、诊断与恢复
 

@@ -1,62 +1,60 @@
-# yss-excel-mvc Source Index
+# yss-excel-mvc 源码索引
 
 Index schema: `backend-component-source-index-v2`
 Platform line: `boot4-java17`
-Generated: 2026-11-16
-Source commit: `ad2642dd05527c073eb1da1213843b1130b44703`
-Component worktree: `working-tree`
-Source status SHA-256: `3821d54a47c93935fff8e516d777ebc27a0e764e83d7bc09d236cbca89b3dc75`
-Source content SHA-256: `ab507485a5ff5451302b72e30a4a0e8887151a9491c85434d44a9ebff07f0b72`
+Generated: 2026-12-07
+Source commit: `825deda5c05f692248f482a1a10b9343f89dbfe9`
+Component worktree: `committed`
+Source status SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+Source content SHA-256: `2ba765ed7c715d02a8556837434cc2f2a2a509098e31d016abc20b4aea627085`
 Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable source checkout.
 
-路径以该环境变量对应的源码根为基准，可按模块GAV定位。HEAD描述提交基线，当前未提交B1/B2/B3改动由内容摘要另行标识。内容摘要算法与本轮C2一致，将相对路径到文件SHA-256的映射按Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化后计算SHA-256，文件集合为Git tracked及非ignored untracked文件。它描述采集时源码，消费工程仍需核验实际解析构件。
+源码路径相对于组件工程根目录。内容摘要按 Git 跟踪文件及非 ignored 的未跟踪文件收集，将相对路径与文件 SHA-256 映射按键排序、紧凑序列化后计算 SHA-256。消费时以实际解析的制品和可读取的匹配源码为准。
 
-## Component Path Hints
+## 组件位置
 
-- `yss-microservice-components/yss-component-excel-mvc` — HEAD tree `f8f453ef6dadfcc638f9c9a1c235244bb1d4c0f9`，当前内容 `sha256:87932c9eef5b3f852280a1f617c2fe4998bba3ffc7c387379cf7e50b7f93a3e9`
+- `yss-microservice-components/yss-component-excel-mvc` 对应 Git 子树 `b2c15ae442e5d45e7b20098e2ac875ba527415c6`，内容摘要为 `sha256:7feff001cfe63fb0389dfb6567a22cf98aaebfbc164ff440866dddbf89d97f32`。
 
-## Inherited POM Identity
+## 父 POM 与 BOM
 
-- `pom.xml` — `sha256:57cf2619ba118c89d8bf99c9c4fee0784e07842573d2d2dab3aeb1767308fb74`
-- `yss-components-bom/pom.xml` — `sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83`
-- `yss-microservice-components/pom.xml` — `sha256:10067db08f0f01332e870098610298070991a566b965659849572d7dd9db3bb1`
+- `pom.xml` 对应 `sha256:f36d693cef3a593c30144a23ffae73eb704648ceb5c8df31d6908d7d73268b4a`。
+- `yss-components-bom/pom.xml` 对应 `sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83`。
+- `yss-microservice-components/pom.xml` 对应 `sha256:10067db08f0f01332e870098610298070991a566b965659849572d7dd9db3bb1`。
 
-## Maven Modules
+## 已发布 Maven 快照
 
-- `yss-microservice-components/yss-component-excel-mvc/pom.xml` — GAV `com.yss.cloud:yss-component-excel-mvc:4.0.0-SNAPSHOT`，parent `com.yss.cloud:yss-microservice-components:4.0.0-SNAPSHOT`
+- 声明版本为 `com.yss.cloud:yss-component-excel-mvc:4.0.0-SNAPSHOT`，本次已回读快照为 `4.0.0-20261207.121814-3`。
+- 组件 POM 位于 `yss-microservice-components/yss-component-excel-mvc/pom.xml`，继承 `com.yss.cloud:yss-microservice-components:4.0.0-SNAPSHOT`。
+- 主 JAR对应 `sha256:0fb2afdadf57a1087ea3c840fde8a93eb789de229c17562ad92dbf7c67c97a77`。
+- 源码 JAR对应 `sha256:6a027ff4ebc9bc9f20a77b42b3c7ec2f5226a221b18cb0b7f2586d475e22e839`。
+- POM对应 `sha256:87eabd8cd991217ff4a44b771b90364ffe8d23af3e92871c5107d2d388d67888`。
 
-## Platform Signals
+## 平台与公开契约
 
-- Java `17`，Spring Boot `4.1.2`，Spring Cloud `2025.1.4`，Spring Cloud Alibaba `2025.1.0.0`。
-- 本索引记录当前候选源码入口，具体本地消费与未测范围见平台目录对应candidate配方的verification_scope。远程发布与宿主原生验证分别确认。
+- Java `17`，Spring Boot `4.2.0`，Spring Cloud `2026.0.0`，Spring Cloud Alibaba `2025.1.0.0`。组件使用 Fesod Sheet `2.1.0-incubating` 与统一 POI `6.0.0`。
+- Servlet WebMVC 可通过 `AutoConfiguration.imports` 自动注册 `FastExcelAutoConfiguration`，也可显式使用 `@EnableExcelMvc`。解析和导出行为见 [Boot 4 导入导出契约](boot4-contract.md)。
+- `RequestExcel` 包含 `strict` 和 `optionalColumns`。严格模式的累计约束及错误明细来自 `ExcelMvcProperties` 和 `ExcelDataValidationData`。输出 XLSX 由 `ResponseFastExcelReturnValueHandler` 处理。
 
-## Current API and Configuration
+## 自动配置入口
 
-- RequestExcel/ResponseExcel为MVC注解，EnableExcelMvc显式导入FastExcelAutoConfiguration，该配置也通过AutoConfiguration.imports注册并受Servlet条件约束。
-- yss.excel.mvc默认上传20MiB、最多5文件和10万行，ZIP默认minInflateRatio=0.01、entry=100MiB、text=10MiB。
-- 当前POM使用Fesod Sheet 2.0.2-incubating、provided spring-boot-starter-webmvc、Jakarta Servlet与Validation，根POI统一5.5.1。ExcelUtils提供read/readBatches/write/writeMap，精确重载参数读当前源码。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 注册 `com.yss.excel.mvc.config.FastExcelAutoConfiguration`。
 
-## Auto-configuration Metadata
+## Java 入口
 
-- `yss-microservice-components/yss-component-excel-mvc/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — `com.yss.excel.mvc.config.FastExcelAutoConfiguration`
-
-## Key Java Entry Points
-
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/EnableExcelMvc.java` — `sha256:e8c6d751fd66d4337d52d63aa519db3f1dc13abfb1581c1c852bbc94a6d44591`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/RequestExcel.java` — `sha256:8b3a9880352ae6efbd737748e4f9ec352e614b98b689810e9d2b1f43fdaef0a8`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/ResponseExcel.java` — `sha256:7afc2c69bf8691144da1d59fd8c42f9ba99329eecb5ce768a8902cee48248fbd`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/config/ExcelMvcProperties.java` — `sha256:1eb5715e3c1bba1cac8a6dc7ee48a5cd73cc0c2e5adcfa781907ea6d09dae51a`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/config/FastExcelAutoConfiguration.java` — `sha256:e09eccdf169854371eab5f5baf2b0645c252d788a7d5d8e976b386bd33ebda9e`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelDataValidationData.java` — `sha256:ff5551647d78055cbac8fb40181a21e80e6fbe91f5a817415af66f8844ff6441`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelDataValidationException.java` — `sha256:185433dd49e556a1a5b20077fcb83e71bf7338401f444636c20ea33221b92579`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelMvcExceptionHandler.java` — `sha256:a5f26a8ecc5fb598ea7e1e56c5c33278df9c5f558e6a2a0b3cfa9eb14d44d2d0`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/RequestFastExcelArgumentResolver.java` — `sha256:3f58472aca575af28cc9eb3df6cd6c17b66acd5098a23f3f90464e462b70ea62`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/ResponseFastExcelReturnValueHandler.java` — `sha256:c5bcb7f1e61104172df10e500d530e7a100925e32bf83be4615e03b650973fca`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/model/ExcelDynamicData.java` — `sha256:15c6aefc8a17ca06aa4b9fac5ff6e0a1688c93da8fc12be60a89c5f577c5f0f9`
-- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/util/ExcelUtils.java` — `sha256:8160e43a3e92dd5f88f3932bc06c9a50b35f338edd6fa88ea829d38901436927`
-
-## Freshness and Use
-
-- 新建工程使用默认Boot4配方时读取本索引。已有工程先读POM/effective POM与实际解析依赖，再选择对应平台线。
-- 当前源码与索引不同时读取相关差异，并说明影响。实际源码或构件不可读时保留未知事实。
-- 仅按当前任务读取入口。索引刷新及受管镜像同步由对应维护授权覆盖。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/EnableExcelMvc.java` 对应 `sha256:e8c6d751fd66d4337d52d63aa519db3f1dc13abfb1581c1c852bbc94a6d44591`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/RequestExcel.java` 对应 `sha256:5f1f9c85d03e1bd8a654a2706a8709650253fe094bcd86dcf0043a07a647ac08`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/annotation/ResponseExcel.java` 对应 `sha256:f65d1d36b180c22618128fd818eb258d847a23b8da90b8c457af5578ee35dbc1`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/config/ExcelMvcProperties.java` 对应 `sha256:677e16049c0f2740ce582807adaf556176ce48a4af2402ad9b43419de25083b7`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/config/FastExcelAutoConfiguration.java` 对应 `sha256:e09eccdf169854371eab5f5baf2b0645c252d788a7d5d8e976b386bd33ebda9e`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelDataValidationData.java` 对应 `sha256:da213e0a10d530dca6e9a5524f0c061bee5c172c2bcd6310fadae5587ee4d400`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelDataValidationException.java` 对应 `sha256:acc116033b10807ec737c6e54ad7e76dbd82c0ed587d5e468456e5c50f82cba9`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelImportException.java` 对应 `sha256:47f0305821e0ad7a23d9e485854d93ff7ee8d9b871d0c8a78704d6d9e0678557`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelMvcExceptionHandler.java` 对应 `sha256:9dd4f5f657253f0c8cd77f65d7171c9ee6c4406543575b401a3bbd7c10c86e31`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/exception/ExcelRowLocation.java` 对应 `sha256:08fc66bedc15451d345a2c86b5a3ea79026d024239bb3c56672f3e3eba233c0f`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/ExcelImportTemplate.java` 对应 `sha256:df02171853a62c55996463ec0b52212c0ec690cf79df03b0cbd08d2419a3a824`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/ExcelUpload.java` 对应 `sha256:07da5d7e664f8a9ddacd4e6256676c997a7f32f3434d73f2dd4c7e1ad3f27207`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/ExcelWorkbookReader.java` 对应 `sha256:d4f21b68c778052891fdf6809a5fae72eb393c1a27d5fd1670bc106c63bf5e16`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/RequestFastExcelArgumentResolver.java` 对应 `sha256:ec7fd8d94fb7c04ea0436585466ca5156a27bfa4e1e2d295513f0d93552029d3`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/handler/ResponseFastExcelReturnValueHandler.java` 对应 `sha256:a9099de3947f4b2b23d18f8944169b6d2c37048ab6098cb45d641b4901cd58c9`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/model/ExcelDynamicData.java` 对应 `sha256:15c6aefc8a17ca06aa4b9fac5ff6e0a1688c93da8fc12be60a89c5f577c5f0f9`。
+- `yss-microservice-components/yss-component-excel-mvc/src/main/java/com/yss/excel/mvc/util/ExcelUtils.java` 对应 `sha256:292039cebade643e01fccbd3c6e0b13ba341027f05680ab4762ad9f12144185a`。

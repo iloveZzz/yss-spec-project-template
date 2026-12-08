@@ -1,6 +1,6 @@
 # 分层 MVC 架构
 
-新建默认 YSS `4.0.0-SNAPSHOT` / Boot `4.1.2` / Java `17`。五项必填、3.2 选择与完整自定义见 [命令示例](../../yss-ddd-scaffold-generator/references/command-examples.md)，显式技术值优先，仅补齐唯一组合。
+当前 Template 的默认配方为 YSS `4.0.0-SNAPSHOT` / Boot `4.2.0` / Java `17`。五项必填、3.2 选择与完整自定义见 [命令示例](../../yss-ddd-scaffold-generator/references/command-examples.md)，显式技术值优先，仅补齐唯一组合。
 
 ## 当前生成边界
 

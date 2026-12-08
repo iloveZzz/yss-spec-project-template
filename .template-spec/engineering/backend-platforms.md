@@ -1,20 +1,24 @@
 # 后端平台与兼容性参考
 
-[backend-platforms.json](backend-platforms.json) 保存平台配方、YSS 父 POM/BOM、组件能力及原始验证记录。依据项目的精确版本与架构使用对应事实；`blocked` 或没有记录表示已知缺口或尚未证实，不代表框架普遍不支持。文中版本与状态描述已有记录，不宣称是当前最新版本或本轮重新验证结果。
+[backend-platforms.json](backend-platforms.json) 保存平台配方、YSS 父 POM/BOM、组件能力及原始验证记录。依据项目的精确版本与架构使用对应事实；`blocked` 或没有记录表示已知缺口或尚未证实，不代表框架普遍不支持。各项版本和结论以对应的来源和验证范围为准。
 
 新建和维护工程不要求生成平台合同、Manifest、批准包或资格记录。先读实际 POM、组件源码和用户需求；缺失关键版本先调查，实际冲突需解决，不能因取消流程门禁而忽略依赖错误。
 
 ## 当前4.0.0-SNAPSHOT默认配方
 
-`default_recipe_id` 指向 `yss-cloud-microservice-4.0.0-snapshot-boot-4.1-jdk17`，新建默认 Boot `4.1.2` / Java `17`，Parent 为 `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT`，BOM 为 `com.yss.cloud:yss-components-bom:4.0.0-SNAPSHOT`，Cloud `2025.1.4`、Alibaba `2025.1.0.0`。配方保持 `candidate`，组件能力登记仍按各自实际验证范围读取。已有工程先看实际 POM/effective POM 和解析依赖，显式 Boot 2/3 继续对应平台资料。
+`default_recipe_id` 指向 `yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17`。新建默认 Spring Boot `4.2.0` / Java `17`，Parent 为 `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT`，BOM 为 `com.yss.cloud:yss-components-bom:4.0.0-SNAPSHOT`，Cloud `2026.0.0`，Alibaba `2025.1.0.0`。配方为 `candidate`，本次组件来源为 `825deda5` 的已核验发布快照 `4.0.0-20261207.121814-3`。以实际 CLI catalog、有效 POM 和依赖树确认生成结果。已有工程按已解析平台选择相应资料。
 
-2026-11-16 的本地验证使用 macOS ARM64、Corretto `17.0.16` 与源码构建后安装到隔离 Maven 仓库的构件。来源 HEAD 为 `ad2642dd05527c073eb1da1213843b1130b44703`，状态为 working-tree，排序紧凑JSON文件摘要映射的内容SHA-256为 `ab507485a5ff5451302b72e30a4a0e8887151a9491c85434d44a9ebff07f0b72`。JSON记录Parent/BOM与41项本地构件SHA、45项源码/target/installed字节比较以及打包构件证据。`published_at` 保持空，当前证据身份为 `local-install`。
+macOS ARM64 使用已核验快照验证了 DDD 与分层 MVC 的真实 HTTP Excel 导入导出，两种架构各通过 3 项。DDD 由候选 CLI 直接生成六个模块，完整 Maven 构建产出 `*-client` JAR。平台目录记录测试范围和证据摘要。
+
+### Boot 4.1.2 历史验证
+
+2026-11-16 的本地验证使用 macOS ARM64、Corretto `17.0.16` 与源码构建后安装到隔离 Maven 仓库的构件。来源 HEAD 为 `ad2642dd05527c073eb1da1213843b1130b44703`，状态为 working-tree，排序紧凑JSON文件摘要映射的内容SHA-256为 `ab507485a5ff5451302b72e30a4a0e8887151a9491c85434d44a9ebff07f0b72`。JSON记录Parent/BOM与41项本地构件SHA、45项源码/target/installed字节比较以及打包构件证据。`published_at` 保持空，证据身份为 `local-install`。
 
 所选17模块reactor安装完成，420项中418项执行通过，2项既有私有工作簿场景跳过，失败和错误均为0。五参数生成的原样MVC/DDD均完成有效POM、依赖树、clean package、Started/Tomcat就绪与HTTP监听观察。未声明的 `GET /` 在MVC返回404，在DDD返回500/A0101，现有 `GlobalExceptionAdvice` 把 `NoResourceFoundException` 映射为通用500。此处记录启动及监听，未匹配路由的响应保留为已知行为。
 
 独立消费探针在H2与真实PostgreSQL 16容器各执行五项行为，共10项通过、0失败/错误/跳过。范围为单对象成功包装、空集合 `[]`、脱敏500及Trace头、真实Mapper写入/查询/分页和代理Service事务回滚。完整API、其他数据库方言、生产部署、真实外部注册中心、远程构件发布及Windows原生执行仍未验证。
 
-原始日志、构件与消费报告保留在本轮源码验证工作区。安装Profile的分发范围以实际清单为准，消费方可使用已分发的scope、来源与精确字节摘要定位事实。
+原始日志、构件与消费报告保留在当时的源码验证工作区。安装Profile的分发范围以实际清单为准，消费方可使用已分发的scope、来源与精确字节摘要定位事实。
 
 ## 读取既有配置
 
@@ -56,7 +60,7 @@
 
 历史清单的 `spring-boot-2.7-jdk8` 组合登记为 `blocked`。阿里云 Maven 私服已解析出 12 个 timestamped SNAPSHOT 及 POM/JAR SHA-256；其中 11 个构件的发布 POM 与 sources JAR 可逐字节绑定到固定 Git tree，Cache 3.x 没有发布 sources JAR，仍缺源码绑定。Exception、UserInfo、Security 和 Resilience4j 的已解析构件对应固定提交，不包含当次隔离工作树中的加固候选。所有能力仍缺 DDD 与 Layered MVC 消费应用认证，因此未写入 `verified_architectures` 或组件 evidence。
 
-Boot 2 私服中的 Cache `3.0.0-SNAPSHOT` 使用 JDK 8 构建且 BOM 2.x 管理的是 `2.0.0-SNAPSHOT`；Distributed ID 3.x 同样是 JDK 8 / `javax` 代际。这两个坐标不能作为 Boot 3 主线证据。UserInfo 源模块继承 `com.yss.cloud`，BOM 仍登记 `com.yss.datamiddle`，坐标冲突继续阻断。Boot 3.5 候选单独绑定 Cache 与 Distributed ID `3.1.0-SNAPSHOT`，Validation 使用平台管理的 `org.springframework.boot:spring-boot-starter-validation:3.5.16`；Excel 只保留 `yss-component-excel-mvc`，已移除的 `yss-component-excel-starter` 不再登记。Fesod `2.1.0-SNAPSHOT` 在当次私服不可解析，因此 `external_snapshot_bindings` 为空；Excel 外部依赖改用 Apache 正式发布的 `org.apache.fesod:fesod-sheet:2.0.2-incubating`，并以实际 POM、二进制 JAR 与 sources JAR SHA-256 保存为不可变 `resolved` release binding。Fesod 字节绑定不替代消费认证；YSS parent/BOM、timestamped SNAPSHOT、源码绑定、`AutoConfiguration.imports` 与 DDD/Layered MVC 消费证据仍未闭合，所以 Boot 3.5 compatibility 继续 `blocked`。当前新增 Boot 4.1.2 candidate 配方；该 Boot 3.5 历史条目的证据范围继续按原组合读取。3.2.0 的定向认证见下文。
+Boot 2 私服中的 Cache `3.0.0-SNAPSHOT` 使用 JDK 8 构建且 BOM 2.x 管理的是 `2.0.0-SNAPSHOT`；Distributed ID 3.x 同样是 JDK 8 / `javax` 代际。这两个坐标不能作为 Boot 3 主线证据。UserInfo 源模块继承 `com.yss.cloud`，BOM 仍登记 `com.yss.datamiddle`，坐标冲突继续阻断。Boot 3.5 候选单独绑定 Cache 与 Distributed ID `3.1.0-SNAPSHOT`，Validation 使用平台管理的 `org.springframework.boot:spring-boot-starter-validation:3.5.16`；Excel 只保留 `yss-component-excel-mvc`，已移除的 `yss-component-excel-starter` 不再登记。Fesod `2.1.0-SNAPSHOT` 在当次私服不可解析，因此 `external_snapshot_bindings` 为空；Excel 外部依赖改用 Apache 正式发布的 `org.apache.fesod:fesod-sheet:2.0.2-incubating`，并以实际 POM、二进制 JAR 与 sources JAR SHA-256 保存为不可变 `resolved` release binding。Fesod 字节绑定不替代消费认证；YSS parent/BOM、timestamped SNAPSHOT、源码绑定、`AutoConfiguration.imports` 与 DDD/Layered MVC 消费证据仍未闭合，所以 Boot 3.5 compatibility 继续 `blocked`。Boot 4.1.2 与 Boot 3.5 的历史证据按各自记录的平台组合读取。3.2.0 的定向认证见下文。
 
 ## 官方依据
 

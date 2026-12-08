@@ -15,12 +15,12 @@ import java.lang.annotation.*;
 public @interface RequestExcel {
 
     /**
-     * 前端上传的文件名称，默认为 file
+     * 严格导入选取的 multipart 文件字段。
      */
     String fileName() default "file";
 
     /**
-     * 是否忽略空行
+     * 严格导入是否忽略工作表中的空行。
      */
     boolean ignoreEmptyRow() default true;
     boolean throwErrorData() default false;
@@ -30,4 +30,14 @@ public @interface RequestExcel {
      * 如果不匹配则抛出异常
      */
     String matchFilePattern() default "";
+
+    /**
+     * 按指定文件字段、固定表头、请求总量和声明的校验组导入。
+     */
+    boolean strict() default false;
+
+    /**
+     * 严格导入允许缺省的末尾列，使用 DTO 字段名。
+     */
+    String[] optionalColumns() default {};
 }

@@ -1,6 +1,6 @@
 # CLI 能力缺口与资产使用边界
 
-新建默认 YSS `4.0.0-SNAPSHOT` / Boot `4.1.2` / Java `17`。五项必填参数、3.2 选择与完整自定义见 [命令示例](command-examples.md)，补全与歧义规则见 [平台选择](platform-selection.md)。
+当前 Template 的默认配方为 YSS `4.0.0-SNAPSHOT` / Boot `4.2.0` / Java `17`。五项必填参数、3.2 选择与完整自定义见 [命令示例](command-examples.md)，补全与歧义规则见 [平台选择](platform-selection.md)。
 
 新建空工程优先使用现装 CLI 支持的 `scaffold ddd/mvc`。CLI 缺失时先使用 `setup-yss-harness` 安装，再核对版本、catalog 和帮助。
 

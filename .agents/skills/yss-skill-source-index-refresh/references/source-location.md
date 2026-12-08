@@ -2,7 +2,7 @@
 
 索引中的组件路径是搜索线索，不保证对应本机固定目录。先从当前工作区、CodeGraph、Git worktree 或 Maven 坐标定位真实源码；已有 .codegraph 时优先查询索引，不自动重建索引。
 
-按目标工程的实际 POM 和依赖区分 Boot 2 / Java 8 与 Boot 3 / Java 17 平台线。环境已提供 YSS_SOURCE_ROOT_BOOT2_JAVA8 或 YSS_SOURCE_ROOT_BOOT3_JAVA17 时可用它们定位，仍以读到的源码为准。
+按目标工程的实际 POM 和依赖选择 Boot 2 / Java 8、Boot 3 / Java 17 或 Boot 4 / Java 17。若配置了 `YSS_SOURCE_ROOT_BOOT2_JAVA8`、`YSS_SOURCE_ROOT_BOOT3_JAVA17` 或 `YSS_SOURCE_ROOT_BOOT4_JAVA17`，使用对应变量定位源码。
 
 读取相关类、配置和行为；不要求干净 checkout、tree hash、一致性证明或来源门禁。工作区差异影响结论时说明具体差异；索引过时仍可按真实源码调查和说明事实。修改技能源、受管副本或其他仓库需要对应维护请求和写入授权，读取本参考不产生刷新权限。
 

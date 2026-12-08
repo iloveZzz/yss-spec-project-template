@@ -2,7 +2,7 @@
 
 新建前读取现装 CLI 的 `yss --version`、`yss scaffold catalog --json` 和 `yss scaffold ddd --help`，核对目标平台、精确 Spring Boot / Java、Maven Parent 与 YSS BOM 坐标。同一 Maven Reactor 保持一致的平台组合，项目版本来自用户或工程基线。
 
-最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。支持当前默认解析的 CLI 会从 CLI catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.1.2`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。
+最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。基于当前 Template 构建的 CLI 会从 catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.2.0`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。
 
 已有工程先读实际 POM/effective POM 与解析依赖，显式 Boot 2/3 继续走对应平台；新建默认仅在当前脚手架参数解析时适用。旧 CLI 先核对真实帮助，缺少默认解析时使用其支持的完整显式参数。
 

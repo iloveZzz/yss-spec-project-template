@@ -1,68 +1,25 @@
 ---
 name: yss-excel-mvc
-description: "实现或排查 YSS Spring MVC Excel 导入导出、RequestExcel、ResponseExcel 和动态列。"
+description: "实现或排查 YSS Spring MVC 的 Excel 导入、固定列和动态列导出。"
 ---
 
 # yss-excel-mvc
 
-用于处理基于注解的 Excel 导入导出能力。
+## 选择平台与接入方式
 
-Boot 4 当前入口为 `FastExcelAutoConfiguration` 的 Servlet 条件自动配置与 `@EnableExcelMvc` 显式导入，POM 使用 Fesod Sheet 2.0.2-incubating、WebMVC starter 和统一 POI 5.5.1。精确注解与 resolver API 读取 [Boot 4 索引](references/source-index.boot4-java17.md)。
+- 读取目标工程的父 POM、有效 POM 和实际解析的组件，再按 [平台源码索引](references/source-index.md) 选择资料。
+- 已发布的 Boot 4 快照以 Java 17、Spring Boot 4.2.0、Fesod Sheet 2.1.0-incubating 和 POI 6.0.0 验证。先复用项目的 YSS 父 POM 或 BOM 管理版本。Servlet 应用由 `FastExcelAutoConfiguration` 自动注册 MVC 处理器，也可用 `@EnableExcelMvc` 显式接入。 [Boot 4 来源](references/source-index.boot4-java17.md)
+- 保留项目的 Controller 返回结构、业务校验、权限和 Service 事务边界。优先复用现有导入和导出模型。
 
-## 何时使用
+## Boot 4 导入与导出
 
-- 用户要新增 Excel 导入接口。
-- 用户要新增 Excel 导出接口。
-- 用户提到 `@RequestExcel`、`@ResponseExcel`、`ExcelDynamicData`。
-- 用户反馈下载文件名异常、导入失败、动态列导出错位。
+- 新建 XLS 或 XLSX 模板接口时，使用 `@RequestExcel(strict = true) List<T>`。与前端约定 multipart 字段和表头。用 `@Validated` 指定校验组，沿用组件逐行校验。存量 CSV 或跨字段接口先按其现有选择方式和错误契约核对。
+- 固定列导出使用 `@ResponseExcel` 与 `List<VO>`。动态列导出使用 `ExcelDynamicData`，核对 `columns`、`columnCn` 和 `rows`。输出使用 XLSX，POST JSON 动态文件名可通过 `ExcelDynamicData.fileName` 提供。
+- 导入排障依次核对字段选择、文件内容、表头、行校验和各层配额。导出排障核对 MIME、扩展名、响应头、模型字段顺序及字符串单元格。大批量导出按应用的实际资源和调用协议选择流式处理或异步生成。
+- 校验分组、错误响应和可复用接口示例见 [Boot 4 导入导出契约](references/boot4-contract.md)。
 
-## 工作方式
+## 按需查阅源码
 
-1. 先识别是导入、固定模型导出还是动态列导出。
-2. 涉及真实注解、解析器、返回处理器、文件名或排障时，先读 `references/source-index.md`，再定位源码或文档。
-3. 先看现有 Controller 和返回结构，再决定是否只加注解还是要改模型。
-4. 优先复用项目现有的导入导出 VO，不要重新造重复模型。
-
-## 源码索引
-
-- 源码位置不要假设固定目录；先按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 定位。
-- 当前技能索引：`references/source-index.md`
-- 重点源码入口通常包括 `RequestExcel`、`ResponseExcel`、`ExcelDynamicData`、参数解析器、返回值处理器、starter 配置。
-
-组件源码变化时按真实源码说明差异；只有收到索引维护请求并具备对应写入授权时，才使用 `yss-skill-source-index-refresh` 修改技能源或受管副本。读取或刷新前都先确认真实位置。
-
-## 常见实现路径
-
-- 导入：`@RequestExcel List<T>`
-- 固定模型导出：`@ResponseExcel` + `List<VO>`
-- 动态列导出：返回 `ExcelDynamicData`
-
-## 检查清单
-
-- 启动类是否启用了 Excel MVC 能力。
-- 上传字段名是否与前端一致。
-- 导出接口是否正确设置文件名和 sheet 名。
-- POST 下载场景是否能从响应头取到文件名。
-- 动态列场景下 `columns`、`columnCn`、`rows` 是否一一对应。
-- 导出 VO 字段注解和列顺序是否与前端模板一致。
-- 大数据量导出是否需要流式、分页或异步任务，避免 Controller 一次性堆内存。
-
-## 排障顺序
-
-1. 确认 starter 和 MVC 配置是否生效。
-2. 导入先查 multipart 字段名、文件格式、模型字段注解。
-3. 固定列导出先查 `@ResponseExcel`、返回类型、VO 注解。
-4. 动态列导出先查 `ExcelDynamicData` 的列、列中文名、行数据对齐。
-5. 下载文件名问题先查响应头、编码和前端取 header 逻辑。
-
-## 修改约束
-
-- 不要把 Excel 导出和普通 JSON 返回写在同一方法里混用。
-- 不要在不知道文件命名规则时硬编码中文名模板。
-- 动态列导出优先用 `ExcelDynamicData`，不要在 Controller 里手写列映射。
-
-## 按需读取
-
-- 源码索引：`references/source-index.md`
-- 注解与返回结构：`assets/RequestExcel.java`、`assets/ResponseExcel.java`、`assets/ExcelDynamicData.java`
-- MVC 解析器：`assets/RequestFastExcelArgumentResolver.java`、`assets/ResponseFastExcelReturnValueHandler.java`
+- 按 [源码定位](../yss-skill-source-index-refresh/references/source-location.md) 找到与解析制品对应的组件源码。
+- [内置源码参考](references/README.md) 随 Boot 4 快照同步。具体实现和其他平台签名按对应索引核对。
+- 技能索引维护按用户授权调用 `yss-skill-source-index-refresh`，同步内容源和受影响的分发副本。

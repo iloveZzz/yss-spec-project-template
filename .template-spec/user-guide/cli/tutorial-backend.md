@@ -16,7 +16,7 @@ yss sync --root <受管后端工程> --dry-run
 
 ## 生成 Java 骨架
 
-新骨架先读 `scaffold catalog --json` 和对应子命令帮助，再使用 `scaffold ddd` 或 `scaffold mvc`。最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。CLI `3.8.0` 从 catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.1.2`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。三个完整场景见项目根 `.agents/skills/yss-ddd-scaffold-generator/references/command-examples.md`。旧 CLI 先核对实际帮助，已有工程从 POM/effective POM 与解析依赖选择平台。`--dry-run` 只在内存预览，不创建目标、控制目录或计划。目标必须不存在，输出路径不能经过符号链接，已有工程不能用脚手架覆盖。
+新骨架先读 `scaffold catalog --json` 和对应子命令帮助，再使用 `scaffold ddd` 或 `scaffold mvc`。最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。CLI `3.8.0` 从 catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.2.0`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。三个完整场景见项目根 `.agents/skills/yss-ddd-scaffold-generator/references/command-examples.md`。旧 CLI 先核对实际帮助，已有工程从 POM/effective POM 与解析依赖选择平台。`--dry-run` 只在内存预览，不创建目标、控制目录或计划。目标必须不存在，输出路径不能经过符号链接，已有工程不能用脚手架覆盖。
 
 以下示例在当前已存在父目录生成 MVC 工程，需要 DDD 分层时将 mvc 替换为 ddd。
 

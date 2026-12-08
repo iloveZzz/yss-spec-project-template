@@ -3,15 +3,14 @@ package com.yss.excel.mvc.handler;
 import com.yss.excel.mvc.annotation.ResponseExcel;
 import com.yss.excel.mvc.model.ExcelDynamicData;
 import com.yss.excel.mvc.util.ExcelUtils;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.MethodParameter;
 import org.springframework.util.StringUtils;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodReturnValueHandler;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.net.URLEncoder;
@@ -27,7 +26,6 @@ import java.util.regex.Pattern;
  * @author daomingzhu
  * @date 2024-01-13
  */
-@Slf4j
 public class ResponseFastExcelReturnValueHandler implements HandlerMethodReturnValueHandler {
 
     private static final Pattern PARAM_PATTERN = Pattern.compile("\\{([^}]+)\\}");
@@ -40,11 +38,17 @@ public class ResponseFastExcelReturnValueHandler implements HandlerMethodReturnV
     @Override
     public void handleReturnValue(Object returnValue, MethodParameter returnType,
             ModelAndViewContainer mavContainer, NativeWebRequest webRequest) throws Exception {
-        mavContainer.setRequestHandled(true);
         HttpServletResponse response = webRequest.getNativeResponse(HttpServletResponse.class);
         HttpServletRequest request = webRequest.getNativeRequest(HttpServletRequest.class);
         ResponseExcel responseExcel = returnType.getMethodAnnotation(ResponseExcel.class);
 
+        if (!"xlsx".equalsIgnoreCase(responseExcel.suffix())) {
+            throw new IllegalStateException("Excel downloads require the xlsx suffix");
+        }
+        if (!responseExcel.password().isEmpty()) {
+            throw new IllegalStateException("Excel download password configuration must be empty");
+        }
+        mavContainer.setRequestHandled(true);
         if (response == null) {
             return;
         }
@@ -65,8 +69,7 @@ public class ResponseFastExcelReturnValueHandler implements HandlerMethodReturnV
             }
         }
 
-        String suffix = responseExcel.suffix();
-        String fullFileName = fileName + "." + suffix;
+        String fullFileName = fileName + ".xlsx";
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");
@@ -82,7 +85,7 @@ public class ResponseFastExcelReturnValueHandler implements HandlerMethodReturnV
         if (returnValue instanceof ExcelDynamicData) {
             ExcelDynamicData dynamicData = (ExcelDynamicData) returnValue;
             ExcelUtils.writeMap(response.getOutputStream(), dynamicData.getColumns(), dynamicData.getColumnCn(),
-                    dynamicData.getRows(), responseExcel.sheet());
+                    dynamicData.getRows(), responseExcel.sheet(), responseExcel.include(), responseExcel.exclude());
             return;
         }
 
@@ -93,13 +96,14 @@ public class ResponseFastExcelReturnValueHandler implements HandlerMethodReturnV
                 Class<?> targetClass = getTargetClass(returnType);
                 if (targetClass != null) {
                     ExcelUtils.write(response.getOutputStream(), (Class) targetClass, (List) list,
-                            responseExcel.sheet());
+                            responseExcel.sheet(), responseExcel.include(), responseExcel.exclude());
                 }
                 return;
             }
 
             Class<?> clazz = list.get(0).getClass();
-            ExcelUtils.write(response.getOutputStream(), (Class) clazz, (List) list, responseExcel.sheet());
+            ExcelUtils.write(response.getOutputStream(), (Class) clazz, (List) list, responseExcel.sheet(),
+                    responseExcel.include(), responseExcel.exclude());
         }
     }
 

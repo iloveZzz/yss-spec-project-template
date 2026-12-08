@@ -1,6 +1,6 @@
 # YSS DDD 分层职责
 
-新建 DDD 空工程优先使用现装 CLI 支持的 `scaffold ddd`；目标架构为 6 模块布局（`*-client`、`*-domain`、`*-application`、`*-infrastructure`、`*-adapter/*-web`、`*-bootstrap`）。若现装 CLI 仅生成 5 模块，先说明 CLI 版本边界，再在授权下按 `assets/templates/pom/` 增量补齐 `*-client`。已有 5 模块 DDD 工程维护时先读取其实际架构并增量编辑，不强制整仓迁移。
+支持 `client` 契约模块的 `yss scaffold ddd` 直接生成 6 模块布局（`*-client`、`*-domain`、`*-application`、`*-infrastructure`、`*-adapter/*-web`、`*-bootstrap`）。已有工程按实际模块与依赖边界增量维护。
 
 ### Client
 
@@ -125,6 +125,6 @@ Domain Error -> Application propagation/translation -> Web Exception Translator
 
 ## 4. 生成与演进
 
-现装 CLI 支持时生成空模块、POM、机械启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据。若现装 CLI 尚未内置 `*-client`（仅生成 5 模块），须明确说明版本边界并按 [资产使用边界](standalone-generation.md) 与 `assets/templates/pom/` 模板增量补齐 `*-client`。`assets/reference` 保留为教学资料，业务实现按当前需求继续；已有 5 模块 DDD 工程沿现有结构增量维护并保留用户文件。
+生成工程包含空模块、POM、启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据。核对 `client` 的 POM 和模块条目。使用旧 CLI 时按 [资产使用边界](standalone-generation.md) 核对其能力。`assets/reference` 提供教学资料，业务实现按需求添加。
 
 文件生成、构建和实际运行分别报告，工程命令按任务需要使用根 `./mvnw`。

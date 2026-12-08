@@ -25,13 +25,14 @@ public @interface ResponseExcel {
     String sheet() default "Sheet1";
 
     /**
-     * 文件后缀，支持 xlsx, xls, csv
+     * 文件后缀，支持 xlsx。
      */
     String suffix() default "xlsx";
 
     /**
-     * 密码（可选）
+     * 历史配置项，须留空。
      */
+    @Deprecated
     String password() default "";
     
     /**
