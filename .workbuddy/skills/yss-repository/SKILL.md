@@ -12,6 +12,7 @@ description: 按既定架构和数据模型实现或重构持久化对象、仓�
 - DDD 保持 Domain Gateway / Application Query Port 与实现分离，Infrastructure 严禁依赖 `*-client`（只返回 Domain 模型或 Application 内部查询/事实投影，不构造或返回 `client` DTO/Response）；MVC 沿用 Service/Repository 职责。
 - PO/Domain 形态、中文 Javadoc、事实与规则分工、持久化组织及生成协同采用项目根 `.template-spec/agents/backend-architecture-profiles.md`；按业务责任组织 PO、Mapper/Repository、XML 与 Convertor，不默认汇入一个通用实现。
 - 持久化对象覆盖主键、空值、逻辑删除、审计字段、枚举/值对象及敏感字段映射。
+- 表采用复合主键时，从表定义确认标识的全部列，沿调用链保留完整标识及已有租户、版本和状态条件。生成器拒绝复合键时，选择工程现有的显式映射能力，由 `yss-mybatis` 核对基类、SQL 和绑定。
 - 明确每个用例实际加载和允许更新的字段；部分加载的模型按操作字段白名单保存，不把未加载资料当作 NULL 或默认值回写。多租户且采用版本并发控制时，更新携带单位、ID 和原版本并核对影响行数，当前状态与历史保持同一用例事务。
 - SQL 使用参数绑定；动态排序、分组、过滤使用明确白名单，不把原始输入拼进 SQL。
 - 新增或变更引用时，按已确认的来源、目标及适用范围核验，沿用所选事务与并发保护协议；同单位存在不等于引用有效或操作者有权，单侧先查后写不能证明并发完整性。

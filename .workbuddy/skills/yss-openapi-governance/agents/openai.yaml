@@ -1,4 +1,4 @@
 interface:
   display_name: "审查与维护 OpenAPI"
-  short_description: "审查或维护 OpenAPI 3.1 YAML，核对接口兼容性并按需导出 JSON"
-  default_prompt: "使用 $yss-openapi-governance 按当前请求审查或维护 OpenAPI 3.1；只读审查不修改文件，需要时安全导出 JSON，并说明实际兼容性问题和验证范围。"
+  short_description: "核对 OpenAPI 3.1 接口兼容性与消费者快照，按需导出 JSON"
+  default_prompt: "使用 $yss-openapi-governance 按当前请求审查或维护 OpenAPI 3.1。核对消费者快照时比较来源和实际内容。只读审查不修改文件，按需安全导出 JSON，并说明兼容性影响和验证范围。"

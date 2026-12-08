@@ -349,7 +349,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-application/SKILL.md",
-        "effectiveHash": "a6daad71cfad1d1425b055b0241411db75e5b16345180fc45a0481a1645913d4",
+        "effectiveHash": "eb1f427638feee9c391ffbbf15c49c1e6f8841cfaa0909ab444c985d8dff41a1",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -459,7 +459,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-mybatis/SKILL.md",
-        "effectiveHash": "86c5033d0804c33cd5cd85fd29dfa4fe460b4b2d20cda486de54c6333a832644",
+        "effectiveHash": "17526ec0ad7fc174b478f5ed0782fae5a71f00d25171adbd7967aa4ecc90e241",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -469,7 +469,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-openapi-governance/SKILL.md",
-        "effectiveHash": "d985821e2b29ed9410df5444ba649d979176e6d49b0354e5961ebd49833290e4",
+        "effectiveHash": "e21d08715e74616af9d696ef041b04a766ae1469fe581741df22362bf37a77eb",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -479,7 +479,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-repository/SKILL.md",
-        "effectiveHash": "3f65778f072778a5bd2c9f766cf3363352ba10285655eacd3681300923bddb17",
+        "effectiveHash": "afb85b6b84bc315a9f49cc7a8919bc59babdba33d5c64f2627dace26fa0a0a57",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -592,7 +592,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-validation/SKILL.md",
-        "effectiveHash": "beaf68ea26bb41a3c2bf119345238a0315819377c70a944ed2d2bd4e1a2dd45f",
+        "effectiveHash": "3a809196734eca859fe1d21eac3194212c14c04bdc532d7abf7a887bf7bb0e57",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -612,7 +612,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-backend-testing/SKILL.md",
-        "effectiveHash": "48b44d66ddc9339ec0c301388d03962000a47baeda2a996c1bf6e0c7e2fd55e4",
+        "effectiveHash": "f6942427e6441af42022334b566215bfd8dd38bdaaea5d308f387d4264dd860c",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

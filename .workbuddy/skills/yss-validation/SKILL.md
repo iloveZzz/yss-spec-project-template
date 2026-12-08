@@ -32,6 +32,7 @@ description: "接入或排查 YSS Bean Validation、校验消息与校验错误�
 
 - EL/parser 请求停止实施并确认真实仓库/模块，不假设已移除路径仍存在。
 - 注解未生效时先检查 Controller/service 校验注解和 Spring validation starter 装配，不先改 parser 代码。
+- 启动或构建校验工厂时出现 JPA 提供方探测告警，按[校验器与 JPA 探测](references/jpa-provider-diagnostics.md)确定告警来源并验证级联校验。
 - 当前证据使用 POM、自动配置、消息插值器与资源、Controller 注解和 `GlobalExceptionAdvice`。
 - 表达式校验与 DTO 校验行为不一致时先确认对应模块，再路由问题。
 

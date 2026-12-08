@@ -27,6 +27,7 @@ Boot 4 当前 MP 接入使用 `mybatis-plus-spring-boot4-starter`，JDBC 自动�
 - 多数据源实例创建不等于动态路由、线程上下文切换或事务传播。先做 capability check；组件未提供的路由能力需在当前任务范围内明确上层适配方案。
 <a id="mybatis.mapping"></a>
 - Mapper/XML、逻辑删除、审计字段、主键策略、动态排序/分组白名单和参数绑定必须与实际数据模型和接口约定一致；说明本次 SQL/DDL/索引影响。
+- 按标识读写复合主键数据时，按[复合主键映射](references/query-and-dialect.md#复合主键映射)核对完整键及已有并发条件。
 <a id="mybatis.transaction"></a>
 - 事务边界归当前 Application 用例或 MVC service/core；Repository 不临时声明新的业务事务。
 
