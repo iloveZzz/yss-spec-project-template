@@ -57,9 +57,9 @@ Do NOT propose interfaces yet. After presenting candidates, ask which unresolved
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, run the `/grilling` skill to walk the decision tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, load `/grilling` together with `/domain-modeling` (when installed/available in the current profile) before starting the decision tree — so constraints, dependencies, deepened module shape, seam placement, surviving tests, terminology, and ADR criteria are evaluated together from turn one.
 
-Side effects happen inline as decisions crystallize — run the `/domain-modeling` skill to keep the domain model current as you go:
+Side effects happen inline as decisions crystallize:
 
 - **Naming a deepened module after a concept not in `CONTEXT.md`?** Keep it as a candidate until meaning, scope and stable identity are confirmed. Use domain-modeling for an authorized glossary update; missing CONTEXT does not block interface discussion.
 - **Sharpening a fuzzy term during the conversation?** Update the existing root glossary only if the term and identity are confirmed and this write is authorized; otherwise preserve the candidate in the current discussion.

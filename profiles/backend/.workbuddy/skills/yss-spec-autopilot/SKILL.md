@@ -26,8 +26,10 @@ disable-model-invocation: true
 
 1. **拉取缺口（Observe）**
    - 读取工作台 `spec-status`、`lifecycle-status`、`recommend-status`（团队轮次同时读 `yss workbench team show`，无工作台时回读主 Spec 的 FR/AC 清单与已有验证记录）。推进中途若检测到 Spec 内容变化，先复核受影响 AC 与确认覆盖，不沿旧前提继续。
+   - 多 AC 或陌生仓库开工前，可选派 1 个只读探查子 Agent 一次性梳理代码落点、构建/测试入口与关键约束，将精简笔记保存到会话 scratch 或系统临时目录（不污染仓库工作树），供下游单元按路径指针复用。
    - 选出下一个未满足的最小可验证单元（优先无阻塞、可独立闭环的 FR/AC 组合）。
 2. **推进实现（Advance）**
+   - **优先薄主控委派**：本轮包含 ≥ 2 个单元且宿主支持可写子 Agent 并获委派授权时，主控将单单元实现委派给新鲜上下文子 Agent（通过极简指针传入 Spec 条款/版本、目标路径、受测入口与共享探查笔记路径），默认在单工作树逐单元串行推进；主控回收后亲自核对真实 `git diff` 与检查输出，再派下一单元。多单元并行须额外满足独立工作区与运行资源隔离；宿主不支持可写委派时在主会话串行推进并说明。
    - 按目标仓技术栈调用 `implement` 及对应工程专项技能完成代码改动、受影响调用方适配与基础构建。
    - 完成后按 `.template-spec/agents/workbench-progress.md` 的双模规则同步实现进展：存在活跃团队轮次时使用 `yss workbench team report`（附 `candidate` 与客观摘要）；单机模式使用 `yss workbench spec-advance --stage implementation --stage-progress doing|done` 更新个人客观进度，并在任务摘要中保留候选 `commit` 与变更说明（严禁调用已退役的单机 `progress report`）。
 3. **独立自动验收（Verify）**
@@ -36,7 +38,7 @@ disable-model-invocation: true
    - 按 `.agents/skills/implement/references/delivery-results.md` 同步验收结果：团队轮次通过 `yss workbench team report` 上报逐项 `evidence`（含条款引用、实测观察与出处）；单机模式使用 `yss workbench spec-advance --stage verification` 并在交付与 PR/MR 摘要中附完整逐项 AC 证据。
 4. **故障分流与有界检修（Triage & Remediate）**
    - 验收失败时，**先归因分流再行动**，禁止盲目改代码：
-     - **A 类（明确代码/配置缺陷）**：调用 `diagnosing-bugs` 定位根因 → 调用 `implement` 做最小修复 → **重放原失败反例**并回归受影响路径 → 团队轮次按 `team report` 补报修复验证证据，单机模式更新 `spec-advance` 并在证据中记录原失败反例的修复重放。
+     - **A 类（明确代码/配置缺陷）**：优先以新鲜上下文子 Agent（或不支持委派时在主会话）调用 `diagnosing-bugs` 定位根因 → 调用 `implement` 做最小修复 → **重放原失败反例**并回归受影响路径 → 团队轮次按 `team report` 补报修复验证证据，单机模式更新 `spec-advance` 并在证据中记录原失败反例的修复重放。**同一 AC 基于同一假设连续 2 轮在同一门禁失败时，第 3 轮禁止继续打补丁，须先显式写出前提并用最小探针验证前提真伪（Attack the Premise）**。
      - **B 类（规格歧义 / Spec 与原型矛盾 / 需业务拍板）**：按 `.agents/skills/implement/references/spec-feedback.md` **立即暂停受影响 AC**，记录可重放反例与选项影响，继续推进其他独立 AC。
      - **C 类（环境/外部依赖/权限不可用）**：标记 `blocked` 并写明具体缺口，不空轮询，不冒充通过。
    - 命中熔断条件（单 AC 达检修上限仍未收敛、修复引发范围外回归扩大、或需改动未授权仓库）时，立即停止该项检修并保留可续办现场。
@@ -45,9 +47,10 @@ disable-model-invocation: true
 
 全部可推进必验项通过（或剩余项均已明确分流为 B/C 类阻塞或熔断）后：
 
-1. **集成复核**：对照 `git diff` 检查无调试残留或无关改动，核对跨仓版本组合与工作台 `lifecycle` 汇总状态；如改动了共用材料，按 `.template-spec/agents/workbench-progress.md` 的「关联 Spec 收尾」核实受影响 Spec。
+1. **集成与反虚报复核**：对照原始命令输出与 `git status`/`git diff` 逐条复核每项 AC 证据真实有效、无调试残留或无关改动（不把子 Agent 自述写成已验证），核对跨仓版本组合与工作台 `lifecycle` 汇总状态；如改动了共用材料，按 `.template-spec/agents/workbench-progress.md` 的「关联 Spec 收尾」核实受影响 Spec。
 2. **到达默认终点（PR/MR 创建）**：
    - 已获提交、推送与 PR/MR 创建授权，且必验项满足提交条件时：按仓库提交规范提交并推送，使用 `pr`（或按目标仓 PR 模板）组织含 Spec 引用、逐项验收证据与剩余缺口的正文，创建 PR/MR 并回读链接与源 head SHA，上报工作台进展。
+   - **条件分支（既有或用户显式要求的 Draft PR）**：若本轮复用已有 Draft PR 或用户明确要求 Draft PR 渐进推进，转 Ready 前须按最终真实 diff 与逐项 AC 证据**重写 PR 正文**（保留关联 Spec/Issue 引用），并在正文或 PR 评论中附独立审查/验真报告（遵循既有 PR 写入授权）。
    - 缺少提交、推送或建单任一授权，或仍有阻塞失败时：止步于已获授权的最远本地阶段（未授提交权时不自动 `git commit`），交付已验证结果、PR/MR 正文草稿与待授权/待裁决清单。
 3. **可选延伸**：仅当用户显式指定终点含 CI 通过或合并时，转入 `.agents/skills/implement/references/pr-mr-followup.md` 继续跟进。
 

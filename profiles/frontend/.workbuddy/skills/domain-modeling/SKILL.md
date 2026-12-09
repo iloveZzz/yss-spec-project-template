@@ -7,9 +7,9 @@ description: 梳理项目的业务词汇、责任范围和关键决策；讨论�
 
 在设计过程中主动澄清业务词汇、责任范围和关键决策：质疑含糊说法，用边界与失败场景检验规则，并在结论稳定时写入词汇表或决策记录。仅仅读取 `CONTEXT.md` 不需要调用本技能；只有准备改变业务语言或关键决策时才使用。
 
-## File structure
+## 文件结构
 
-YSS repositories use exactly one root context file:
+每个 YSS 仓库只使用唯一的根目录 `CONTEXT.md`：
 
 ```
 /
@@ -35,22 +35,22 @@ YSS repositories use exactly one root context file:
 
 规则跨业务责任区时，按已有 `ContextId` 区分两端术语及其含义。用一个真实动作核对谁维护权威事实、谁在什么时点采用它、过期或无法读取时允许什么结果。按本次写入授权把稳定词义归入根词汇表，把行为和例外落在原规则或验收。工程侧字段、事件或调用方式由现有设计承接。只有两端的含义及适用条件确实一致，才使用已有的共享术语身份。
 
-### Cross-reference with code
+### 对照代码核实
 
 核对代码怎样实现该行为。若适用的业务决定清楚，指出偏差及受影响的场景。若两项仍有效的业务决定互相冲突，带上双方出处和一个结果会不同的例子请业务方裁决。
 
-### Update CONTEXT.md inline
+### 随讨论及时更新 CONTEXT.md
 
 当前任务允许维护词汇表、词义和适用责任区已确认时，及时更新现有根 `CONTEXT.md`，格式见 [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md)。普通草稿任务只更新指定草稿；只有用户要求归档稳定业务词汇且必要身份均有依据时才新建根 Context。不得猜 ContextId、将未决同义词写成确认，也不能默认填 Global；缺身份时保留在草稿并报告需要的决定。
 
 `CONTEXT.md` 不得包含实现细节。不要把它当作 Spec、草稿区或实现决策仓库；它只是一份稳定业务词汇表。
 
-### Offer ADRs sparingly
+### 谨慎提议 ADR
 
-Only offer to create an ADR when all three are true:
+仅当以下三条**同时满足**时才提议记录 ADR：
 
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
+1. **难逆转** — 日后改变决定的成本显著；
+2. **缺上下文会令人困惑** — 未来读者看到代码会疑惑“当初为什么要这样做”；
+3. **真实权衡的结果** — 存在实质备选方案，并基于明确理由选定了其一。
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+缺任一条均不写 ADR。格式与决策演进处理见 [ADR-FORMAT.md](./ADR-FORMAT.md)。

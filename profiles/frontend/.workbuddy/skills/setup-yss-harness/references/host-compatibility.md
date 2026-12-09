@@ -21,6 +21,7 @@
 | --- | --- | --- |
 | Codex | 工程 `.agents/skills`；Home 跨仓显式读取目标完整路径 | `--add-dir` 是可写目录范围，不是任意技能根注册开关；切 shell cwd 不证明刷新 |
 | Claude Code | 工程 `.claude/skills`；`--add-dir` 可加入实际工程的技能目录 | 同名可能需要目录限定命令，以实际注册入口为准；附加目录不代表工程规则也已加载；避免读取主 checkout 的旧副本 |
+| Antigravity | 工程 `.agents/skills`（含工作区至仓库根祖先目录）；全局 `~/.gemini/config/skills/`；插件在 `.agents/plugins/` 或 `~/.gemini/config/plugins/` | 常驻规则为 `AGENTS.md`/`GEMINI.md` 与 `.agents/rules/*.md`（忽略 `.mdc`）；`invoke_subagent` 仅接受 `inherit`/`flash_lite`/`flash`/`pro` 四档，禁传厂商模型 slug；`research` 为无网络只读沙箱，需联网或 MCP 只读调查用 `self` 并禁改文件；注意与内置命令（如 `/swarm`）同名冲突 |
 | Pi | 复用 `.agents/skills`；跨仓可使用已确认的 `--skill` 或 settings 路径 | 默认发现受项目根、信任和同名优先级影响；明确子集可用 `--no-skills --skill <路径>`，不需新增 `.pi` 副本 |
 | DeepSeek Harness | 复用 `.agents/skills`（rank 200，次于 `.dsh/skills` rank 100）；跨仓按真实 preset 配置 `customSkillDirs`（rank 300）或显式读取 | `@deepseek-ai/dsh-skill` 与 `dsh-skill-filesystem` 必须启用；`AGENTS.md`/`CLAUDE.md` 由 `agent-instructions` 默认加载；跨仓技能不会自动加载外部工程 `AGENTS.md`；`disable-model-invocation`/`user-invocable` 非布尔值会丢弃整条技能 |
 | WorkBuddy | 保留已采用的 `.workbuddy` 载荷；在实际客户端核实目录发现，外部工程使用完整路径 | 官方代码开发配置说明兼容 `.codebuddy/skills`；未确认当前模式和版本前不删除旧目录或批量增加重复入口，也不套用 CodeBuddy CLI 参数 |
@@ -49,6 +50,14 @@ DSH 通过 `@deepseek-ai/dsh-skill-filesystem` 按固定 rank 扫描本地技能
    - 核对技能文件是否位于扫描根顶层（`<name>/SKILL.md` 或 `<name>.md`；深层嵌套的 `**/SKILL.md` 不会被发现）。
    - 核对 frontmatter 中 `name`、`description` 必填且无语法错误；`disable-model-invocation` 与 `user-invocable` 只接受合法 YAML 布尔值（或 `true`/`false`/`yes`/`no`/`on`/`off`/`1`/`0`），非法值会跳过整条技能且仅记录告警，模型目录无法区分「不存在」与「解析失败」。
    - 在真实 DSH 会话中检查技能目录/斜杠入口及实际读取的文件路径，结合 `yss skills list` 分别确认磁盘受管状态与宿主原生发现。Home 跨仓场景未在 preset 配置 `customSkillDirs` 时，改用显式读取目标工程的 `SKILL.md` 绝对路径并另读目标工程的 `AGENTS.md`。
+
+## 核对 Antigravity 宿主边界
+
+Antigravity（App / IDE / `agy` CLI）直接复用 `.agents/skills`，无需另建专用技能副本：
+
+1. **路径与规则发现**：技能按工作区根至仓库根的 `.agents/skills/` 以及全局 `~/.gemini/config/skills/` 发现；常驻规则使用 `AGENTS.md`/`GEMINI.md` 或带 YAML frontmatter 的 `.agents/rules/*.md`，忽略 `.mdc` 文件。
+2. **子 Agent 与隔离能力**：`invoke_subagent` 的 `Model` 参数仅接受 `inherit`、`flash_lite`、`flash`、`pro` 四档，严禁传入具体厂商模型名；只读隔离使用 `TypeName: "research"`（无网络），需要联网或 MCP 的只读任务改用 `TypeName: "self"`、在提示中禁止改文件并在收尾核对 `git status`；隔离工作区使用 `Workspace: "share"` 或 `"branch"`。
+3. **会话轨迹与同名命令**：本地会话轨迹位于 `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`（与 `transcript_full.jsonl`）；遇内置命令（如 `/swarm`）与独立技能同名冲突时，按需显式读取目标 `SKILL.md` 绝对路径。
 
 ## 受管入口与升级
 

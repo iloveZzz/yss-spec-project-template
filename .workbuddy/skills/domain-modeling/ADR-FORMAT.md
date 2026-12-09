@@ -1,47 +1,52 @@
-# ADR Format
+# ADR 格式与维护规则
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADR 存放在 `docs/adr/`，按顺序编号：`0001-slug.md`、`0002-slug.md` 等。仅在确有必要记录第一条 ADR 时才延迟创建 `docs/adr/` 目录。
 
-Create the `docs/adr/` directory lazily — only when the first ADR is needed.
-
-## Template
+## 最小模板
 
 ```md
-# {Short title of the decision}
+# {简短决策标题}
 
-{1-3 sentences: what's the context, what did we decide, and why.}
+{1–3 句话：背景上下文是什么、决定了什么、为什么做这个选择。}
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why* — not in filling out sections.
+ADR 可以只有一段话。它的价值在于记录*做过什么决策*以及*为什么*，而不是填满空章节。
 
-## Optional sections
+## 可选章节
 
-Only include these when they add genuine value. Most ADRs won't need them.
+仅在确实提供信息增量时补充，大多数 ADR 不需要：
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`) — useful when decisions are revisited
-- **Considered Options** — only when the rejected alternatives are worth remembering
-- **Consequences** — only when non-obvious downstream effects need to be called out
+- **备选方案（Considered Options）**：当被否决的方案值得留存、避免后人反复重提时填写。
+- **后果与影响（Consequences）**：当存在不显而易见的下游约束或代价时填写。
 
-## Numbering
+## 决策变化时的维护方式
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+代码是应用*现状（What）*的权威真源，ADR 补充*动机（Why）*。不再使用易过期、易漂移的多态 `Status` frontmatter。当代码演进推翻某条既有 ADR 时：
 
-## When to offer an ADR
+1. 为新决策新建一条 ADR，并在「备选方案（Considered Options）」中写明曾采用旧方案以及放弃它的具体理由；
+2. 对被取代的旧 ADR，按仓库审计习惯二选一处理：默认直接删除（Git 保留完整历史），或需保留文件索引的仓仅在首行标注 `> 已被 ADR-NNNN 取代` 并清空旧约束；
+3. 若某条既有 ADR 已不再满足下方三条准入标准，直接清理。
 
-All three of these must be true:
+## 编号规则
 
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will look at the code and wonder "why on earth did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
+扫描 `docs/adr/` 中当前最大序号并加 1。
 
-If a decision is easy to reverse, skip it — you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+## 何时提议写 ADR
 
-### What qualifies
+以下三条必须**同时成立**：
 
-- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
-- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
-- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library — just the ones that would take a quarter to swap out.
-- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
-- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
-- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
-- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it — otherwise someone will suggest GraphQL again in six months.
+1. **难逆转** — 日后推翻重来的成本显著；
+2. **缺上下文会令人困惑** — 未来读者看代码会疑惑“当初为什么做成这样”；
+3. **真实权衡的结果** — 存在实质备选方案并基于明确原因选定了其一。
+
+容易回改、显而易见或本无其他合理选法的决定，一律不写 ADR。
+
+### 典型适用场景
+
+- **整体架构形态**：“采用 Monorepo”“写模型事件溯源、读模型投影至关系库”。
+- **上下文间集成模式**：“订单与计费通过领域事件解耦，不走同步 HTTP”。
+- **具高切换成本的技术选型**：数据库、消息队列、鉴权底座、部署目标等，而非普通工具库。
+- **边界与归属红线**：“客户资料由客户上下文独占，其他上下文仅以 ID 引用”（明确的“不做”与“做”同等重要）。
+- **刻意偏离常规路径的做法**：“因 X 原因手写 SQL 而非 ORM”，防止后来者误把刻意设计当缺陷“修掉”。
+- **代码看不见的外部硬约束**：合规限制、合作方 SLA 时延要求等。
+- **容易被反复重提的已否决方案**：如经权衡放弃 GraphQL 改用 REST 的深层原因。

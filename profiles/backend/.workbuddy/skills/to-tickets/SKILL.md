@@ -13,7 +13,7 @@ Backend 承接已有 Spec、业务 Ticket 或明确需求，只细化研发实�
 
 读取实际工程、技术栈和适用设计，再细化需要的实现约束。必要技术方案缺失时，在本次授权范围内使用 yss-technical-design 等研发能力处理；没有依据的 DDL、接口或选型不能写成已确认方案。缺失事实列为未决项并说明影响，继续整理已有依据的行为范围，不要求统一冻结、集合 YAML 或阶段合同才能起草。
 
-Slice 参考 `.template-spec/templates/vertical-slice-ticket-template.md`。模板仅提供内容结构，字段按实际来源填写，没有业务票或集合就省略相应引用，不为填字段新建票集或伪造 ID。已有集合继续维护同一引用与覆盖情况。
+Slice 参考 `.template-spec/templates/vertical-slice-ticket-template.md`。模板仅提供内容结构，字段按实际来源填写：存在父 Issue 时写明「父标题 + 引用链接」，没有业务父票或集合就省略相应字段，不为填字段新建票集、留空壳或伪造 ID。已有集合继续维护同一引用与覆盖情况。
 
 一票描述一个完整可观察行为，保留真实业务来源与 FR/AC，不按 Controller/Service/Repository 横向分票，也不机械一条 FR 一票。实现 Slice 只贯通当前行为命中的技术层；纯后端不引入 UI。产品规则、流程或异常未定时说明业务缺口及解除条件，不代替产品决定或补造原型。
 

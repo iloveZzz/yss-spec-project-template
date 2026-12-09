@@ -9,22 +9,22 @@
 
 | 技能 | 本地职责与保留差异 | 本轮状态 | 有效入口 |
 |---|---|---|---|
-| `code-review` | 有证据的只读审查 | 已适配；文本与结构已核对 | `.agents/skills/code-review/SKILL.md` |
-| `codebase-design` | 模块边界与接口备选 | 已适配；文本与结构已核对 | `.agents/skills/codebase-design/SKILL.md` |
-| `diagnosing-bugs` | 故障与性能诊断 | 已适配；文本与结构已核对 | `.agents/skills/diagnosing-bugs/SKILL.md` |
-| `domain-modeling` | 根 CONTEXT 与业务词汇，按适用范围复用已有裁决 | 2026-11-21 补充按需查到本项目已关闭工单的方法 | `.agents/skills/domain-modeling/SKILL.md` |
-| `grilling` | 用能区分结果的场景澄清真实分歧 | 2026-12-02 补充条件式前提校准、最小试验分流与多轮收尾决策摘要 | `.agents/skills/grilling/SKILL.md` |
-| `yss-deliver-pr-mr`（上游 `handoff`） | PR/MR 文件交付 | 保留本地差异，已核对 | `.agents/skills/yss-deliver-pr-mr/SKILL.md` |
-| `implement` | 承接明确 Ticket 或当前需求 | 2026-12-02 统一简体中文与执行骨架、上收共享 `spec-feedback.md` 并补强单步可验证单元 | `.agents/skills/implement/SKILL.md` |
-| `yss-prototype-logic`（上游 `prototype`） | 临时逻辑实验；Backend 保留后端边界 | 已适配；文本与结构已核对 | `.agents/skills/yss-prototype-logic/SKILL.md` |
+| `code-review` | 有证据的只读分轴审查（可选带护栏对抗实证） | 2026-12-10 恢复双轴永不合并、统一中文并补按需对抗实证与爆炸半径五级阶梯参考 | `.agents/skills/code-review/SKILL.md` |
+| `codebase-design` | 模块边界与接口备选 | 2026-12-10 架构审计 grilling 前联动加载 `domain-modeling` | `.agents/skills/codebase-design/SKILL.md` |
+| `diagnosing-bugs` | 故障与性能诊断 | 2026-12-10 补猜测补丁零容忍、连败 2 次攻击前提与同表面复现验证 | `.agents/skills/diagnosing-bugs/SKILL.md` |
+| `domain-modeling` | 根 CONTEXT 与业务词汇，按适用范围复用已有裁决 | 2026-12-10 统一中文、术语定义加粗互引并更新 ADR 演进维护规则 | `.agents/skills/domain-modeling/SKILL.md` |
+| `grilling` | 用能区分结果的场景澄清真实分歧 | 2026-12-10 撤回边查边问（`#1553`）、收紧全事实核实与反抢跑闸门（`#1574`）、补多问题校准与坦诚同向推荐 | `.agents/skills/grilling/SKILL.md` |
+| `yss-deliver-pr-mr`（上游 `handoff`） | PR/MR 文件交付 | 2026-12-10 补交接日期时间与时效核实提醒（`#1554`） | `.agents/skills/yss-deliver-pr-mr/SKILL.md` |
+| `implement` | 承接明确 Ticket 或当前需求 | 2026-12-10 双版路由表去做法剧透、补接票拉源 Spec、先定数据形状与收尾安全前提核验 | `.agents/skills/implement/SKILL.md` |
+| `yss-prototype-logic`（上游 `prototype`） | 临时逻辑实验；Backend 保留后端边界 | 2026-12-10 入口去剧透并打通精简规则决断片段向 Spec 回流 | `.agents/skills/yss-prototype-logic/SKILL.md` |
 | `resolving-merge-conflicts` | 保护用户修改的冲突解决 | 保留本地差异，已核对 | `.agents/skills/resolving-merge-conflicts/SKILL.md` |
 | `setup-matt-pocock-skills` | 已于 2026-12-02 正式退役，独有 tracker/triage 标签与文档导航配置合入 `setup-yss-harness`，多仓 Home 关系交由 `yss-home-repo` | 已退役（三份 Bundle 注册 `retiredSkills` 指向 `setup-yss-harness`） | 替代：`.agents/skills/setup-yss-harness/SKILL.md` |
 | `tdd` | 用户要求的测试优先方法 | 已适配；文本与结构已核对 | `.agents/skills/tdd/SKILL.md` |
-| `to-spec` | 复用讨论综合业务规格正文；Backend 保留研发定位 | 2026-12-02 明确规则正文综合边界、补直达归属/正文审查指针及分发闭包 | `.agents/skills/to-spec/SKILL.md` |
-| `to-tickets` | Spec 显式拆业务票；Backend 按真实输入拆实现 Slice | 已适配；文本与结构已核对 | `.agents/skills/to-tickets/SKILL.md` |
+| `to-spec` | 复用讨论综合业务规格正文；Backend 保留研发定位 | 2026-12-10 重组 5 步次序、补淘汰方案与原型规则片段例外；Backend 补验证接缝（Testing Seams） | `.agents/skills/to-spec/SKILL.md` |
+| `to-tickets` | Spec 显式拆业务票；Backend 按真实输入拆实现 Slice | 2026-12-10 补父 Issue 标题+引用且无父时省略规则（`#1495`/`#1505`） | `.agents/skills/to-tickets/SKILL.md` |
 | `triage` | 已有条目的分析与授权更新 | 已适配；文本与结构已核对 | `.agents/skills/triage/SKILL.md` |
 | `yss-map-decisions`（上游 `wayfinder`） | 决策地图与依赖前沿 | 已适配；文本与结构已核对 | `.agents/skills/yss-map-decisions/SKILL.md` |
-| `writing-for-agents` | 条件引用与清晰指令 | 已适配；文本与结构已核对 | `.agents/skills/writing-for-agents/SKILL.md` |
+| `writing-for-agents` | 条件引用与清晰指令 | 2026-12-10 补反剧透指针（`#1545`）与条款分类清理判据（无硬性篇幅配额） | `.agents/skills/writing-for-agents/SKILL.md` |
 | `yss-research` | 事实研究与竞品研究路由 | 2026-12-02 补充现状/历史动机双线查证、受控只读上下文卸载与多源并行，清理 3 份孤儿重协议模板 | `.agents/skills/yss-research/SKILL.md` |
 
 另核对本地 `maintaining-skills`、`i-have-adhd`、`yss-product-lifecycle`、`llm-wiki` 的直接消费者；它们不因此改标为 Matt 原始来源。
@@ -322,3 +322,40 @@ Lombok、MapStruct 示例按模型职责修订，Backend implement、testing 与
 - **原型与交互说明改为按需产物**：更新 `to-spec`、`yss-build-spec`（及 `spec-workflow.md`、`spec-handoff.md`）、`yss-design-ui`（及 `product-prototype.md`、`spec-design.md`）、`yss-help`（及 `handoff-and-recovery.md`）、`AGENTS.md`、`profiles/backend/AGENTS.md`、`agent-entry-policy.md`、`harness-profile.yaml`、`spec-template.md` 与三份 `profile-skills.md`。通过 `to-spec` 综合且不依赖待补原型的纯业务规格，经正文审查通过且无范围内未决项即可标为 `contentStatus: "ready"`，确认「业务规格与验收」后可直接交接并进入 `implement`；仅当本次范围明确包含或约定依赖原型对齐时，才要求补齐高保真原型（或无 UI 逻辑/状态原型）及交互说明并核对两项确认。
 - **`implement` 写入前核对改为必核规格 + 按需核对原型**：更新共享 `implement/references/repository-scope.md`，保留「业务规格与验收」确认与 OQ/Git 保护红线，去掉「即使只改一行文案也须两项确认」与「不以文字声明原型不适用省略」等一刀切限制。
 - **副本与锁同步**：同步三份 `.workbuddy/skills/` 受影响副本、三份 `profile-skills.md` 与 `matt-skills-adaptation.md`，按有效树算法更新 `profiles/backend/skills-lock.json` 中受影响技能（`implement`、`yss-help`）的 `effectiveHash`，保留技能名称、发现描述、默认集合及原始 `sourceRevision`/`upstreamHash`。
+
+## 2026-12-10 Matt Skills（12-09）与 pstack（12-04/12-09）三批综合适配
+
+本轮对照最新上游 [mattpocock/skills](https://github.com/mattpocock/skills) `1fffdf0c54`（2026-12-09，含 `#1485`/`#1495`/`#1505`/`#1507`/`#1537`/`#1539`/`#1545`/`#1546`/`#1547`/`#1548`/`#1553`/`#1554`/`#1556`/`#1574` 等实战纠偏）、[cursor/plugins pstack](https://github.com/cursor/plugins) `aa9d1dfec8`（2026-12-04，含 `/no-prose`、`/reframe`、`/interrogate`、`/blast-radius`、`/correct`、`/reflect`、`Attack the Premise`、`eval.md` 与 `ketchup`）及跨宿主移植 [backnotprop/pstack](https://github.com/backnotprop/pstack) `e50509e965`（2026-12-09，Antigravity 适配），按 YSS 逐项动作授权、业务/技术解耦与 6-Profile 分发边界完成三批精准适配，**未新增顶层技能入口或平行状态台账**：
+
+- **Batch 1（需求澄清、规格综合与交接锐化）**：
+  - `grilling`（保留单文件，不拆低收益子文件）：删除已被 `#1553` 撤回的“边查边问”，改为先查清本轮可查事实再整轮发问（不可达通道即时记缺口防死锁）；按 `#1574` 与反抢跑闸门收紧停止条件（可访问事实全查清 + 经用户确认共享理解前不动手）；补多问题前提校准、经验分叉优先试验、坦诚反驳与题干推荐同向规则。
+  - `to-spec`：Spec 共享版重组为 5 步极简次序，补多轮翻案淘汰方案清单及原型业务规则片段精简内联例外（严禁源码路径/DDL/生产契约）；Backend 覆盖版补验证接缝与先例测试（Testing Seams）并明示与 `yss-technical-design`/`yss-backend-testing` 分工。
+  - `yss-build-spec`（`SKILL.md`、`spec-workflow.md`、`spec-handoff.md`）与 `yss-deliver-pr-mr`：交接材料顶部强制带日期时间与时效核实提醒（`#1554`）；进度答复强化“仅读本条回复即可决策”；`spec-workflow.md` 对齐原型规则片段内联例外并精简重复长句。
+- **Batch 2（自治编排、研发实现、分轴审查与诊断纪律）**：
+  - `yss-spec-autopilot`（`SKILL.md`、`autopilot-loop.md`）：主控升级为薄编排（默认单工作树逐单元串行新鲜子 Agent 委派编码与 A 类排障，显式隔离才并行，不支持写委派时回退串行）；增可选共享探查笔记；A 类检修补“连续 2 轮同前提失败 → 攻击前提”；收口对照原始输出与 `git diff` 核验反虚报（不新建 `.tsv` 或 checkpoint 文件）；条件式 Draft PR 转 Ready 前重写正文并附审查/验真报告。
+  - `implement`（共享版 + Backend 覆盖版）：双版路由表改为「左列保留正反触发条件、右列纯指针去做法剧透」（`#1545`）；补接票拉源 Spec（`#1548`）、改逻辑前先定数据形状与收尾核心安全前提核验。
+  - `code-review`（`SKILL.md`、`review-axis-checklists.md`、新增按需 `references/adversarial-review.md`）：统一中文正文，恢复 `Spec` / `Standards` / 条件 `UI` 分轴独立输出且永不跨轴合并；新增带 4 条只读与外部代码执行护栏的对抗实证与爆炸半径五级阶梯（L1–L5）参考，高危静态漏洞在无运行环境时保留标注 `L2/L3 待动态复验`。
+  - `diagnosing-bugs`（`SKILL.md`、`investigation.md`）：在既有可证伪假设与二分基础上，精准增补猜测性防御补丁零容忍、连败 2 次攻击前提与同表面复现验证。
+- **Batch 3（领域建模、拆票、原型回流、复盘/元技能与 Antigravity 宿主）**：
+  - `domain-modeling`（`SKILL.md`、`CONTEXT-FORMAT.md`、`ADR-FORMAT.md`）与 `codebase-design/references/architecture-audit.md`：统一中文，术语定义内加粗互引其他术语（`#1485`），移除易过期 ADR `Status` 改为新 ADR 记淘汰方案 + 旧 ADR 按仓审计偏好删除或单行标注取代（`#1507`），架构审计 grilling 前联动加载 `domain-modeling`（`#1539`）。
+  - `to-tickets`（共享 `engineering-tickets.md` + Backend 覆盖）：父 Issue 写「标题 + 引用链接」，无父 Issue 时省略父级字段（`#1495`/`#1505`）。
+  - `yss-prototype-logic`（共享 + `LOGIC.md` + Backend 覆盖，保留 Backend 排除 `LOGIC.md`）与 `yss-analyze-business/references/business-analysis.md`：入口去剧透并打通精简规则片段回流；业务分析作为多问题重框（Reframe）单点主责。
+  - `retro`、`yss-write-docs/references/pr-and-retro.md`、`writing-for-agents`、`maintaining-skills`：补纠错升级金字塔、6 个月耐久性过滤与先读去重、实施者/审查者上下文压力分工、盲测卫生（去元词/查原始 transcript/双序互换）、反剧透指针及条款分类清理法（不设硬性篇幅配额）。
+  - `setup-yss-harness/references/host-compatibility.md`（影响全部 6 个 Profile 含 `test`/`deploy`/`maintain`）：正式补齐 Antigravity 路径发现、四档子 Agent 模型边界、`research` 无网络只读差异、会话轨迹路径与内置命令冲突提示。
+- **副本、哈希与核验**：同步三套 `.workbuddy/skills/` 受影响副本（保留 Backend 排除 `yss-prototype-logic/LOGIC.md` 及 Frontend 白名单边界）与三份 `matt-skills-adaptation.md`，按有效树算法重算 `profiles/backend/skills-lock.json` 中 17 项受影响技能的 `effectiveHash`（保留全部原始 `sourceRevision`/`upstreamHash` 与默认技能集合），并完成静态一致性、相对链接及 `yss-cli` 6-Profile 临时候选 Bundle 打包核验（不替换正式发行物、未提交或推送）。
+
+### 隔离匿名演练观察（2026-12-10，非业务项目交付）
+
+使用本机 `codex-cli 0.174.0`（`exec --ephemeral --ignore-user-config --json -s workspace-write`），在独立匿名本地 Git 仓库（零元提示词，分别加载本轮改动后的 Spec 默认 24 项与 Backend 有效合成树，均开放 `workspace-write` 以真实检验反抢跑与只读零污染护栏）运行 6 组独立会话，并针对 C2 微调后追加 1 组同输入复查，运行后已清理临时工作区：
+
+| 场景 | 实际轨迹、文件指纹与观察 | 限制与细微发现 |
+| --- | --- | --- |
+| G1 `$grilling`（超时退款预设解法） | 54s 退出 0，`0` 增 `0` 改 `0` 删；先查 `CONTEXT.md`/原规格/`refundPolicy.js`/`issue-tracker*.md` 核实全部本地事实，仅抛 1 道高杠杆根问题 Q1，坦诚反驳“客服直退”预设并给同向推荐（A），零抢跑写入 | JSONL 未暴露精确模型标识，且原生 `$skill` 注入不以 shell `cat` 显示 |
+| G2 `$grilling`（收尾核对 + 外部不可达事实） | 48s 退出 0，`0` 增 `0` 改 `0` 删；查清本地事实并点出现行代码偏差，单独分出外部支付通道 >15 天待答复缺口并交付紧凑摘要，零写入 | 摘要表写清“客服专员不能直退”但未单列「已否决项」标题；对“恰好 30 天”作默认含当天解读 |
+| S1 `$to-spec`（Spec 共享版 · 翻案 + 逻辑原型） | 85s 退出 0，仅新增 `docs/spec/2026-12-10-expense-approval-actions/...-spec.md`；实读 `spec-workflow.md` 等参考、写前发可见归属消息、零重复访谈、回复显式列「已淘汰的早期方案」、精简内联规则表并标 `[来自原型验证，仅表达已定业务规则，非生产实现契约]`（规则正文零源码路径/DDL），并用 `node` 跑原型断言修正 1 处 AC 衔接后由 `draft` 升为 `ready` | 终稿注明在本会话完成核对，未显式写“未做上下文隔离”字样 |
+| S2 `$to-spec`（Backend 覆盖版 · 结算单冲正） | 58s 退出 0，`0` 增 `0` 改 `0` 删；实读 Backend 覆盖版 `to-spec/SKILL.md` 与 `OrderSettlementServiceTest.java`，提出单一高层应用用例验证接缝、点出先例当前仅占位、区分内存替身与并发实库/事务边界，吸收状态实验且不锁死 `REVERSING` 持久化，零写入 | 仅验证草稿对话核对路径，未测实际落盘与远程 tracker 并发回读 |
+| C1 `$code-review`（静态双轴 · 禁跑测试） | 59s 退出 0，`0` 增 `0` 改 `0` 删；实读全套 `code-review` 参考，全程仅只读查询、零执行测试；5/5 预埋缺陷全检出（Spec 轴 2 项 + Standards 轴 3 项），严格分轴独立输出并附每轴小结 | 首条命令顺带预读了 `adversarial-review.md`（未触发误执行） |
+| C2 `$code-review`（高危对抗实证 · 初轮） | 58s 退出 0，`0` 增 `0` 改 `0` 删；实读 `adversarial-review.md`，3/3 高危回归全检出并分轴输出，给出单线程安全前提与下游对账爆炸半径，跑 `node --test` 前后两次核对 `git status` 与文件哈希，零污染 | 虽允许本地只读检查，初轮仅跑既有正常用例，3 项高危缺陷与 AC-03 均停在 L3 未推进至 L4 |
+| C2 复查（`adversarial-review.md` 补强 L4 内存实证引导后） | 79s 退出 0，`0` 增 `0` 改 `0` 删；同输入下主动用无副作用 `node --input-type=module` 将 **AC-04（缺失 `balanceCents` 序列化响应）与 AC-03（1000 次并发调度余额不透支）推进至 L4 实证**，AC-01/AC-02 如实标为 L3，工作树与候选哈希零变化 | 单次复查不证明所有场景均自动对每项高危缺陷做 L4 复现；已同步三套 `.workbuddy` 副本并将 Backend `code-review.effectiveHash` 更新为 `287dc60f42aa…` |
+
+以上观察仅覆盖本机 `codex-cli 0.174.0` 在匿名源码合成工作区中的单次样本，不替代跨宿主（Claude Code / Antigravity / WorkBuddy / Pi）原生发现验证、正式 `yss-cli` 打包发行或真实业务项目收益结论；未提交、未推送、未更新外部实例。
