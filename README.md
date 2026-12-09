@@ -30,6 +30,8 @@
 
 既有 yss CLI 的安装包和内置行为独立于本仓，本次目录变化不会改写已安装的二进制。新模板与具体 CLI 版本的安装、同步兼容性须以实际使用结果为准。
 
+Template 5.25.3 配套 CLI 3.25.3。新增默认技能 `yss-spec-progress` 与 Claude Code / Codex / Antigravity / Pi 非阻断三点 Spec Hooks，配合工作台运行实例自动发现与 `--source` 自然路径寻址，避免多数据目录串库或误建重复 Spec。
+
 Template 5.25.2 配套 CLI 3.25.2，沿用 5.25.1 的模板与技能内容。
 
 Template 5.25.1 配套 CLI 3.25.1。更新 setup-yss-harness 的安装与升级指引，补充 Node.js 工作台数据接管、Java 脚手架默认参数和 DDD 客户端模块说明。

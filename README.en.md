@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.25.3 pairs with CLI 3.25.3. It adds the default `yss-spec-progress` skill and non-blocking three-point Spec hooks for Claude Code, Codex, Antigravity, and Pi, integrating with live workbench instance discovery and `--source` path-based addressing.
+
 Template 5.25.2 pairs with CLI 3.25.2 and carries forward the template and skill contents from 5.25.1.
 
 Template 5.25.1 pairs with CLI 3.25.1. It updates the setup-yss-harness installation and upgrade guidance with Node.js workbench data adoption, Java scaffold defaults, and the DDD client module.
