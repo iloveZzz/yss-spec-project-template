@@ -1189,6 +1189,27 @@ skills:
   aliases: []
   impacts:
   - backend
+- id: yss-integration-testing
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - quality
+- id: yss-application-deploy
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - delivery
+- id: yss-service-maintenance
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - lifecycle
 - id: yss-help
   layer: core
   maturity: supported

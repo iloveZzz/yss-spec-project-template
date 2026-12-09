@@ -655,7 +655,10 @@
         "yss-spec-progress": [
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/home-repo-navigation.md"
-        ]
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/spec-project-AGENTS.md",
@@ -968,7 +971,10 @@
         "yss-spec-progress": [
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/home-repo-navigation.md"
-        ]
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
       }
     }
   }

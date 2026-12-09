@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "30d1f8c85c3d725861ee8227a6f7df091ffd412e5c8e037d3a7b9fde1222b6a5",
+        "effectiveHash": "2fb108fa94a4750f85f02261a099c1da82dd900ffa646ef255c4ffb6ac5b2433",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -502,7 +502,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-help/SKILL.md",
-        "effectiveHash": "a5490f722f585f1c22d6ed714371f04687903bc74b952593d5c642482e4fe6c2",
+        "effectiveHash": "9a7894219d6011c16beff93ca4860fa75807b285a4ff4e0f8068482c0b97cadb",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -657,6 +657,36 @@
           ".agents/skills",
           ".workbuddy/skills"
         ]
+      },
+      "yss-integration-testing": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-integration-testing/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ],
+        "effectiveHash": "425de6dd886f5bdfbd8fc901308c07741e6854d96d7df5f4fc3c26808ca9eb3b"
+      },
+      "yss-application-deploy": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-application-deploy/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ],
+        "effectiveHash": "4384581cef29c7f1c024489eed41a4147f179c7b654ac093f16e1340fcde5e6d"
+      },
+      "yss-service-maintenance": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-service-maintenance/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ],
+        "effectiveHash": "4a5515827425c498a9c8c98b75c7835dfeb390670603f5427acf4bf48a53e8c6"
       }
     },
     "platform": {}

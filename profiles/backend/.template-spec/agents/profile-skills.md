@@ -1,8 +1,8 @@
 # CLI Profile 技能地图
 
-YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产品规格与 Home 入口、后端研发、前端研发。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
+工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy` 或 `maintain` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-当前默认集合为 Spec 24 项、Backend 46 项、Frontend 25 项。三个工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 24、46、25 项。三类专项工程各默认 3 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 技能改名
 
@@ -31,9 +31,9 @@ YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产�
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 74 项、Backend 59 项、Frontend 32 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 77 项、Backend 62 项、Frontend 35 项，Test、Deploy、Maintain 各 5 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
-## 三个 Profile 共用的基础协作技能（9 项）
+## Spec、Backend、Frontend 共用的基础协作技能（9 项）
 
 | 技能 | 何时使用 | 交给其他技能的信息 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ YSS CLI 提供 `spec`、`backend`、`frontend` 三个 Profile，分别面向产�
 | `pr` | 根据已有改动、验证记录或正文起草或修订 PR/MR 描述 | 可直接使用的正文草稿，采用目标仓可读模板并标明证据缺口 |
 | `yss-deliver-pr-mr` | 用户明确要求通过 PR/MR 交付选定材料 | 真实文件变更、来源、验证、未完成项及接收方下一动作；普通成果引用不自动调用 |
 
-`implement` 与 `to-tickets` 也在三个 Profile 中默认提供；其共享入口与 Backend 专有覆盖的职责分别见下文。
+`implement` 与 `to-tickets` 也在 Spec、Backend 和 Frontend 中默认提供。其共享入口与 Backend 专有覆盖的职责分别见下文。
 
 ## Spec：默认 24 项
 
@@ -135,11 +135,23 @@ Frontend 在共用 9 项之外预装以下 16 项。测试与质量工具方法�
 | `code-review`、`codebase-design`、`diagnosing-bugs` | 分别审查前端候选及关联行为、梳理模块接口深度与接缝可测试性、诊断故障或性能问题；按实际涉及的 Vue 和应用行为选用专业技能，只读审计不自动修改代码 |
 | `using-git-worktrees`、`resolving-merge-conflicts` | 分别处理确需隔离的并发工作、实际 Git 冲突；保留已有未提交修改 |
 
-Frontend 可按需补装的 7 项为 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
+Frontend 有 10 项可按需补装。除下节的三项专项技能外，还有 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
 
 应用技能随包取得原型与前端接续参考，可用已有结论定位设计决定、演示边界与待复验状态。由 `yss-frontend-application` 更新正式页面、只读对照或提供回写证据，`yss-design-ui` 接续已确认的原型修订。涉及异步反馈时用 `yss-frontend-loading`，单独复核原型时用 `prototype-review`。
 
 应用技能负责选择适用工程检查、同条件视觉对比、关键交互和接口验证。模拟数据、生成客户端、构建通过分别说明其实际意义，不能合并声称完成真实联调。
+
+## 测试、部署与运行维护
+
+三类专项工程默认安装 `setup-yss-harness`、`yss-help` 和本职技能。六类工程均可从自己的目录补装下面任一项，保留单个主身份。
+
+| 工程类型 | 本职技能 | 交付结果 |
+| --- | --- | --- |
+| `test` | `yss-integration-testing` | 运行跨仓用例并核实业务终态 |
+| `deploy` | `yss-application-deploy` | 经已有通道发布并回读运行版本和业务结果 |
+| `maintain` | `yss-service-maintenance` | 核实用户影响并复验授权缓解结果 |
+
+工作台的测试助手和部署助手可从本次允许的来源使用相同的专业方法。选择角色或安装技能本身不派发任务。
 
 ## 跨 Profile 如何衔接
 
@@ -190,7 +202,7 @@ Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职�
 
 收到明确的复杂研发请求时，适用研发入口主动检查独立责任、跨仓依赖和跨会话接续需要，沿共享工程票方法复用或组织最少工作项；目标及对应操作授权齐备时直接维护。业务 `to-tickets` 继续按明确拆票请求使用。跨仓目标由实际人员或接手的 Agent 承担集成责任，允许兼任；环境交付和运行反馈沿共享 [Issue 操作](issue-tracker-operations.md) 接续，已有任务或部署记录可承载，无需为此强制建票。
 
-三个 Profile 的 project/skills 模式向实际使用者（含 setup-yss-harness）分发共享方法及配置。完整新工程无已确认 tracker 且已核实唯一代码托管项目时，由 setup 默认关联该项目的 Issues 并报告；已有 tracker 和集中管理选择优先。CLI 程序安装独立于工程 Git/remote 配置，CLI 的 init/attach/scaffold 本身不创建 Git 仓或托管项目。
+六类工程的两种安装范围都为 `setup-yss-harness` 提供对应的工单方法与配置。完整新工程无已确认 tracker 且已核实唯一代码托管项目时，由 setup 默认关联该项目的 Issues 并报告；已有 tracker 和集中管理选择优先。CLI 程序安装独立于工程 Git/remote 配置，CLI 的 init/attach/scaffold 本身不创建 Git 仓或托管项目。
 
 配置可定制、方法独立受管；升级保留平台、实例、仓库、root 和历史字段。旧项目的模板与本地配置同时变化时，当前 CLI 会报告冲突，不会自动合并 frontmatter；先按实际差异及有效授权保留现场，采用工具实际支持的处理方式，不声称只合并正文就能解除冲突。未受管同路径文件也不得覆盖。无需新增 CLI 工单命令，现有连接器或经帮助核对的 gh/glab 承担平台操作。
 
@@ -199,7 +211,7 @@ Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职�
 | 用户请求 | 应选能力 | 不因此扩展的工作 |
 | --- | --- | --- |
 | 周报写乱了，帮我写一句请 Agent 修订的提示词 | 推荐 `yss-write-docs`，提示词带上已有记录、待验证事项及本周要交付的结果 | 直接要求改稿时就在当前请求中交付修订文本 |
-| 根据已有改动和验证结果，给我一段 PR/MR 正文 | 三个 Profile 均用 `pr`，按目标仓可读模板和实际材料组织正文 | 草稿在对话交付。通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`，按实际动作授权执行 |
+| 根据已有改动和验证结果，给我一段 PR/MR 正文 | Spec、Backend、Frontend 均用 `pr`，按目标仓可读模板和实际材料组织正文 | 草稿在对话交付。通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`，按实际动作授权执行 |
 | 复盘本次 Agent 工作，指出返工原因和下一次怎么改 | 用 `retro` 从当前或指定会话的可读记录中核实建议。Spec 默认安装，Backend 和 Frontend 可用 `yss skills ensure retro --root .` 补装 | 复盘采用只读取证，改进的实际落地按用户授权执行 |
 | 只有一个方向，还说不清要决定什么，用哪个技能？ | 已装时推荐显式使用 `yss-map-decisions`，参考该技能的 `references/chart-map.md`。本版中 Spec 默认安装，Backend 可补装，Frontend 可直接用普通建图提示词 | 用户选定后梳理已知、未知及依赖，允许留白 |
 | 有两个业务选项，需要我来定 | `grilling` 澄清取舍，复用已经确定的答案 | 可调查的事实先核实 |
@@ -242,19 +254,20 @@ Ticket 是工作项，Issue 是承载方式；Local Markdown 可承担相同职�
 | 查看目标 MR 目前卡在哪 | 回读当前候选和已知阻塞，只报告本次状态 | 审查候选是否引入缺陷时选可用 `code-review`，附位置与原验收依据 |
 | 给新会话写一句继续跟 MR 到可合并 | 可发“请按已有任务记录接着跟目标 MR。先读当前 head、对应检查和超时操作的结果。完成已授权的修复与复验。推送或回复按各自已有授权处理，授权不明的写入列作待处理。当前版本可合并时在对话列证据并交回” | 由 `implement` 承接。把已知 MR、候选版本、旧证据和运行中检查写进提示词。实际合并沿用该动作的授权 |
 | 将选定成果通过 PR/MR 交付 | 明确交付请求下使用可用的 `yss-deliver-pr-mr`，回读实际文件变更和目标 PR/MR | 以本次选定文件和真实交付状态为终点 |
-| 把本地几个前后端仓组成 Home，或新增一个小程序仓到关系图 | 三个 Profile 均用默认 `yss-home-repo`：先 4 轮安全盘点出决策表，获批后落地对齐工作台的 `REPOSITORIES.md`、反向指针与 gitignored `.yss/home-local.json` | 审批前零写入；不自动 `git clone` 缺失仓，也不替代单仓 CLI 安装 |
+| 把本地几个前后端仓组成 Home，或新增一个小程序仓到关系图 | Spec、Backend、Frontend 均用默认 `yss-home-repo`：先 4 轮安全盘点出决策表，获批后落地对齐工作台的 `REPOSITORIES.md`、反向指针与 gitignored `.yss/home-local.json` | 审批前零写入；不自动 `git clone` 缺失仓，也不替代单仓 CLI 安装 |
 | 体检产品各关联仓的地图、本机路径、反向指针与 YSS 版本有没有漂移 | 用 `yss-home-repo` 执行 7 项只读体检，按严重级报告漂移与最小修复建议 | 体检默认只读；受管同步/冲突修复交由 `setup-yss-harness`，术语冲突交由 `domain-modeling` |
 
 ## 模板维护定位
 
-默认成员、安装依赖及参考文件以这三份源配置为准：
+各工程的默认技能、安装依赖及参考文件由对应的分发清单定义。
 
 - Spec：`.template-source/distribution/bundle-profile.json`
 - Backend：`profiles/backend/.template-source/distribution/bundle-profile.json`
 - Frontend：`profiles/frontend/.template-source/distribution/bundle-profile.json`
+- Test、Deploy、Maintain 分别使用 `profiles/test/`、`profiles/deploy/`、`profiles/maintain/` 下的 `.template-source/distribution/bundle-profile.json`。
 
 共享技能内容源为 `.agents/skills`；Backend 专有内容及覆盖源为 `profiles/backend/.agents/skills`，Frontend 按白名单分发共享技能。解释同名技能时读取所选 Profile 的有效版本，共享 `to-tickets` 按请求选择业务票或工程票，Backend 覆盖保留后端技术设计和切片职责，不能仅凭同名混用。
 
-修改默认集合、职责或依赖时，同步受影响配置、有效技能、注册表、平台副本和本地图；只修改文档导航时不重算未变化技能的内容哈希。不另建一份机器路由清单，也不把协作关系转换为阶段门禁。技能地图随三个 Profile 的两种安装模式分发，六份入口仅保留按需导航。
+修改默认集合、职责或依赖时，同步受影响配置、有效技能、注册表、平台副本和本地图；只修改文档导航时不重算未变化技能的内容哈希。不另建一份机器路由清单，也不把协作关系转换为阶段门禁。六类工程的两种安装范围均分发本地图。工程入口按需指向相应方法。
 
 集合核对日期：2026-12-09。已有项目使用其安装记录对应的 Bundle；模板源仓库更新不会自动改变已安装 CLI 或项目内容。

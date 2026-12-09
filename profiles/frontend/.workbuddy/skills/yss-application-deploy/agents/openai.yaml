@@ -1,0 +1,6 @@
+interface:
+  display_name: "应用部署"
+  short_description: "经已有通道发布并回读运行版本和业务结果"
+  default_prompt: "使用 $yss-application-deploy，核对候选、目标和本次授权，按项目已有发布通道执行并复验版本与关键路径。"
+policy:
+  allow_implicit_invocation: true

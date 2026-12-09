@@ -371,6 +371,33 @@
           ".agents/skills",
           ".workbuddy/skills"
         ]
+      },
+      "yss-integration-testing": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-integration-testing/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-application-deploy": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-application-deploy/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-service-maintenance": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-service-maintenance/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
       }
     },
     "platform": {}

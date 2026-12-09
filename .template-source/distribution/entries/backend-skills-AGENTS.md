@@ -1,6 +1,6 @@
 # YSS Backend 技能入口
 
-Backend 默认预装 46 项研发与协作技能（含 `yss-spec-progress` 与 `yss-home-repo`）及必要参考资源，可用库共 59 项。实际集合由运行 CLI 的 Bundle 决定。使用简体中文，按用户当前目标和已有授权选择技能，不要求启用治理流程或补建项目文档。
+本工程安装 Backend 研发与协作技能及必要参考。用 `yss skills list --root .` 查看当前版本的默认、已装和可补装技能。使用简体中文，按用户当前目标和已有授权选择技能，不要求启用治理流程或补建项目文档。
 
 - 首次研发写入和委派写入前先按 [写入前核对](.agents/skills/implement/references/repository-scope.md#写入前核对) 检查本次依据及目标 Git 信息，直接调用专业技能也适用。续办时核对影响写入的变化。
 - 若有上游 Home 或规格，或本仓兼作纯多仓工程 Home，按项目根 `.template-spec/agents/home-repo-navigation.md` 读取本次选定资料与目标仓规则；组建或巡检 Home 多仓关系及子仓反向指针使用默认技能 `yss-home-repo`。工程约束、技术实现与验证在本仓执行，没有已知上游或单仓工作时无需补造关系。

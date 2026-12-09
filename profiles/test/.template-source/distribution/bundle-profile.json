@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 6,
+  "profile": "test",
+  "manifest": {
+    "allowFiles": [
+      ".agents/skills/setup-yss-harness",
+      ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+      ".agents/skills/yss-application-deploy",
+      ".agents/skills/yss-help",
+      ".agents/skills/yss-integration-testing",
+      ".agents/skills/yss-service-maintenance",
+      ".claude/skills/setup-yss-harness",
+      ".claude/skills/yss-application-deploy",
+      ".claude/skills/yss-help",
+      ".claude/skills/yss-integration-testing",
+      ".claude/skills/yss-service-maintenance",
+      ".gitignore",
+      ".template-spec/agents/home-repo-navigation.md",
+      ".template-spec/agents/issue-tracker-operations.md",
+      ".template-spec/agents/issue-tracker.md",
+      ".template-spec/agents/profile-skills.md",
+      ".template-spec/agents/triage-labels.md",
+      ".workbuddy/skills/setup-yss-harness",
+      ".workbuddy/skills/yss-application-deploy",
+      ".workbuddy/skills/yss-help",
+      ".workbuddy/skills/yss-integration-testing",
+      ".workbuddy/skills/yss-service-maintenance"
+    ],
+    "ownershipPolicy": {
+      "version": 1,
+      "default": "managed",
+      "rules": [
+        {
+          "pattern": ".gitignore",
+          "ownership": "user-owned"
+        },
+        {
+          "pattern": ".template-spec/agents/issue-tracker.md",
+          "ownership": "user-owned"
+        }
+      ]
+    }
+  },
+  "retiredSkills": {},
+  "installations": {
+    "project": {
+      "skills": [
+        "yss-integration-testing",
+        "setup-yss-harness",
+        "yss-help"
+      ],
+      "files": [
+        ".gitignore",
+        ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md"
+      ],
+      "skillDependencies": {},
+      "skillReferences": {
+        "setup-yss-harness": [
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-help": [
+          ".template-spec/agents/profile-skills.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
+      },
+      "entries": {
+        "AGENTS.md": ".template-source/distribution/entries/test-AGENTS.md",
+        "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md",
+        "README.md": ".template-source/distribution/entries/delivery-project-README.md",
+        "CONTEXT.md": ".template-source/distribution/entries/project-CONTEXT.md",
+        "yss-project.yaml": ".template-source/distribution/entries/project-identity.yaml"
+      }
+    },
+    "skills": {
+      "skills": [
+        "yss-integration-testing",
+        "setup-yss-harness",
+        "yss-help"
+      ],
+      "files": [
+        ".gitignore",
+        ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md"
+      ],
+      "skillDependencies": {},
+      "skillReferences": {
+        "setup-yss-harness": [
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-help": [
+          ".template-spec/agents/profile-skills.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
+      },
+      "entries": {
+        "AGENTS.md": ".template-source/distribution/entries/test-AGENTS.md",
+        "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md"
+      }
+    }
+  }
+}

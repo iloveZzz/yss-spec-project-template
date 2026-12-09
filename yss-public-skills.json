@@ -52,7 +52,10 @@
     "modern-web-guidance",
     "vue-best-practices",
     "create-adaptable-composable",
-    "yss-frontend-scaffold-generator"
+    "yss-frontend-scaffold-generator",
+    "yss-integration-testing",
+    "yss-application-deploy",
+    "yss-service-maintenance"
   ],
   "groupings": [
     {
@@ -145,6 +148,15 @@
         "vue-best-practices",
         "create-adaptable-composable",
         "yss-frontend-scaffold-generator"
+      ]
+    },
+    {
+      "title": "测试、部署与运行维护",
+      "description": "跨仓验收、指定环境发布及服务运行反馈。",
+      "skills": [
+        "yss-integration-testing",
+        "yss-application-deploy",
+        "yss-service-maintenance"
       ]
     }
   ]

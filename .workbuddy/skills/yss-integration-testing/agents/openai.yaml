@@ -1,0 +1,6 @@
+interface:
+  display_name: "测试与联调"
+  short_description: "运行跨仓用例并核实业务终态"
+  default_prompt: "使用 $yss-integration-testing，核对指定版本和环境的跨端验收，报告预期、实测与未验证范围。"
+policy:
+  allow_implicit_invocation: true

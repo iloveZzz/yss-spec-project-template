@@ -27,6 +27,7 @@ description: 按目标工程推荐或比较 YSS 技能，排查技能未生效�
 
 高频口语消歧：
 
+- **跨仓验收、指定环境发布、线上退化**：分别定位目标工程可用的 `yss-integration-testing`、`yss-application-deploy`、`yss-service-maintenance`。单个后端补测仍用后端测试方法，制品上架沿制品所属工程的发行方法。安装或推荐技能不派发任务，也不改变授权。
 - **方向模糊、问题说不全**：可用时推荐显式 `yss-map-decisions`（留白建图）；无入口时给普通建图提示词（如“列出已定事项、开放问题和依赖，暂时说不清的留白”）。
 - **分析业务规则与验收**：用 `yss-analyze-business`；已有选项待业务方拍板用 `grilling`。已确认讨论综合为主规格正文时显式用 `to-spec`（不依赖原型时审查通过即可 `ready`，确认后直接交 `implement`；确需补原型时保持 `draft` 并明示欠项）；需要同时编制规格、原型与交互说明或准备研发交接用 `yss-build-spec`。
 - **“想做个原型”且目的未明**：只问“想看页面怎么操作，还是验证业务规则在不同状态下会怎样？”前者用 `yss-design-ui`，后者用 `yss-prototype-logic`。

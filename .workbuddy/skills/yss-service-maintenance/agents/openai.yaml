@@ -1,0 +1,6 @@
+interface:
+  display_name: "运行维护"
+  short_description: "核实用户影响并复验授权缓解结果"
+  default_prompt: "使用 $yss-service-maintenance，核实运行版本、影响范围与手册，按本次授权处置并复验受影响路径。"
+policy:
+  allow_implicit_invocation: true

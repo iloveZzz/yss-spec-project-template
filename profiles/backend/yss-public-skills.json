@@ -27,7 +27,10 @@
     "yss-up-springboot3",
     "yss-userinfo",
     "yss-validation",
-    "yss-web-controller"
+    "yss-web-controller",
+    "yss-integration-testing",
+    "yss-application-deploy",
+    "yss-service-maintenance"
   ],
   "groupings": [
     {
@@ -83,6 +86,15 @@
       "description": "用于应用审计日志的接入与排查。",
       "skills": [
         "yss-audit-log"
+      ]
+    },
+    {
+      "title": "测试、部署与运行维护",
+      "description": "跨仓验收、指定环境发布及服务运行反馈。",
+      "skills": [
+        "yss-integration-testing",
+        "yss-application-deploy",
+        "yss-service-maintenance"
       ]
     }
   ]

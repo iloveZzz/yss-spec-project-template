@@ -127,7 +127,13 @@
       ".template-spec/agents/workbench-progress.md",
       ".template-spec/agents/backend-architecture-profiles.md",
       ".agents/skills/yss-spec-progress",
-      ".workbuddy/skills/yss-spec-progress"
+      ".workbuddy/skills/yss-spec-progress",
+      ".agents/skills/yss-integration-testing",
+      ".workbuddy/skills/yss-integration-testing",
+      ".agents/skills/yss-application-deploy",
+      ".workbuddy/skills/yss-application-deploy",
+      ".agents/skills/yss-service-maintenance",
+      ".workbuddy/skills/yss-service-maintenance"
     ],
     "excludeRootEntries": [
       ".git",
@@ -575,7 +581,10 @@
         "yss-spec-progress": [
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/home-repo-navigation.md"
-        ]
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/frontend-project-AGENTS.md",
@@ -781,7 +790,10 @@
         "yss-spec-progress": [
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/home-repo-navigation.md"
-        ]
+        ],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/frontend-skills-AGENTS.md",
