@@ -5,6 +5,7 @@
   "skills": [
     "setup-yss-harness",
     "yss-home-repo",
+    "yss-spec-progress",
     "yss-spec-autopilot",
     "database-analysis-docs",
     "yss-audit-log",
@@ -35,8 +36,9 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
-    "yss-spec-autopilot",
-        "yss-skill-source-index-refresh"
+        "yss-spec-autopilot",
+        "yss-skill-source-index-refresh",
+        "yss-spec-progress"
       ]
     },
     {

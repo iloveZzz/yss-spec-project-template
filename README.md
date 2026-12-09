@@ -12,7 +12,7 @@
 
 从一个项目理解完整研发过程，阅读[客户跟进项目 Demo](.template-spec/user-guide/客户跟进项目全生命周期Demo.md)，包含三仓 DDD 主线、MVC 对照、技能选择与问题处理，以及测试环境发布和业务验收。
 
-技能目录可携带直接支撑生成或转换的确定性工具；本仓不新增安装包装脚本、通用测试套件和自动钩子。GitLab CI 在 Linux 上构建当前模板对应的 Rust CLI，并验证项目安装、同步和脚手架生成，不生成或发布 Linux 发行包；使用 `yss-linux` 标签的 Runner 需要采用相同架构，以便复用构建产物。生成工程、同步技能、整理导出和准备发布由 Agent 直接操作保留的资产；安装或发布也可使用现有 CLI 的实际能力。后端工程命令优先 ./mvnw，前端优先 pnpm；是否运行构建、测试或审查由当前任务决定。
+技能目录可携带直接支撑生成、转换或可选非阻断 Spec 同步钩子的确定性工具；本仓不新增安装包装脚本、通用测试套件、提交钩子和强制门禁（多宿主非阻断钩子配置归用户工程所有，不纳入 Bundle）。GitLab CI 在 Linux 上构建当前模板对应的 Rust CLI，并验证项目安装、同步和脚手架生成，不生成或发布 Linux 发行包；使用 `yss-linux` 标签的 Runner 需要采用相同架构，以便复用构建产物。生成工程、同步技能、整理导出和准备发布由 Agent 直接操作保留的资产；安装或发布也可使用现有 CLI 的实际能力。后端工程命令优先 ./mvnw，前端优先 pnpm；是否运行构建、测试或审查由当前任务决定。
 
 ## 内容与维护
 
@@ -90,7 +90,7 @@ Template 5.14.0 配套 CLI 3.14.0。Spec 分别记录「业务规格与验收」
 
 Template 5.13.0 加入 `yss-help` 中文技能导航，统一业务分析、产品规格、界面设计、逻辑试验、文档、决策建图与 PR/MR 交付入口。七个技能的新旧名称和升级写法见[技能地图](.template-spec/agents/profile-skills.md#技能改名)。编制或修改规格、交互说明和原型前先说明 Spec 归属。仅委托修订指定原型时，写入范围限于该原型。后端 `yss-repository` 新增标准库 Python PO/Mapper 生成工具，复用已审阅模型和显式工程配置，保护已有不同内容的文件。
 
-当前模板源码中，Spec 默认 23 项、可用 73 项，Backend 默认 45 项、可用 58 项，Frontend 默认 24 项、可用 31 项。三个 Profile 的 `project` 和 `skills` 模式均默认提供 `yss-home-repo`（组建与巡检产品/工程 Home、维护对齐工作台的 `REPOSITORIES.md`、本机绑定与多仓漂移体检）与 `pr`（起草或修订 PR/MR 正文）；Spec 默认提供显式调用的 `yss-spec-autopilot`（按已确认 Spec 自动推进实现、独立验收、有界检修直至 PR/MR 创建），Backend 和 Frontend 可按需补装；原 `setup-matt-pocock-skills` 已退役并入 `setup-yss-harness`。用户明确要求复盘 Agent 会话时用 `retro`，Spec 默认安装，Backend 和 Frontend 可按需补装。实际通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`。Spec 可按需补装 `formkit`、`modern-web-guidance`、`package-yss-desktop`。Spec 默认提供 `yss-a2ui-prototype`，Frontend 可按需补装，用于制作 A2UI 1.0 交互原型。Frontend 两种安装模式默认提供加载与过渡、官方 shadcn-vue 技能资料、VueUse 函数参考、官方 FormKit 技能、按需 CLI 驱动的 `modern-web-guidance` 平台补充层及 `codebase-design` 模块接口设计。安装内嵌新版模板的 CLI 后，按项目实际范围同步。[技能地图](.template-spec/agents/profile-skills.md)
+当前模板源码中，Spec 默认 24 项、可用 74 项，Backend 默认 46 项、可用 59 项，Frontend 默认 25 项、可用 32 项。三个 Profile 的 `project` 和 `skills` 模式均默认提供 `yss-home-repo`（组建与巡检产品/工程 Home、维护对齐工作台的 `REPOSITORIES.md`、本机绑定与多仓漂移体检）、`yss-spec-progress`（日常查询 Spec 有效与个人进度、同步客观阶段或团队上报、按需配置 Claude Code/Codex/Antigravity 非阻断 Hooks）与 `pr`（起草或修订 PR/MR 正文）；Spec 默认提供显式调用的 `yss-spec-autopilot`（按已确认 Spec 自动推进实现、独立验收、有界检修直至 PR/MR 创建），Backend 和 Frontend 可按需补装；原 `setup-matt-pocock-skills` 已退役并入 `setup-yss-harness`。用户明确要求复盘 Agent 会话时用 `retro`，Spec 默认安装，Backend 和 Frontend 可按需补装。实际通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`。Spec 可按需补装 `formkit`、`modern-web-guidance`、`package-yss-desktop`。Spec 默认提供 `yss-a2ui-prototype`，Frontend 可按需补装，用于制作 A2UI 1.0 交互原型。Frontend 两种安装模式默认提供加载与过渡、官方 shadcn-vue 技能资料、VueUse 函数参考、官方 FormKit 技能、按需 CLI 驱动的 `modern-web-guidance` 平台补充层及 `codebase-design` 模块接口设计。安装内嵌新版模板的 CLI 后，按项目实际范围同步。[技能地图](.template-spec/agents/profile-skills.md)
 
 `scaffold frontend` 从 CLI 3.3.0 起支持。Frontend Profile 从 CLI 3.2.0 开始支持，3.1.4 及以前不支持。参见 [Frontend 接入](.template-spec/user-guide/cli/tutorial-frontend.md)。GitLab CI 固定 CLI 配套构建源码 `f2e0a952123fbd9f12d3703b8df2b03d02b670cb`，版本为 3.7.0。该提交用于构建工具，正式 CLI 的最终源码与模板来源以 Release 产物记录为准。实际远程执行结果以对应流水线为准。
 

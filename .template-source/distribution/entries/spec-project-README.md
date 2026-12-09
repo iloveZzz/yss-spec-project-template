@@ -18,4 +18,4 @@ Spec 以业务规格为核心交付，按任务需要附高保真交互原型及
 
 业务票仅按明确拆票请求组织，不是额外必交付物；确认规格或准备交研发不会自动生成票据、DDL/索引、生产 API 契约或实现切片。明确技术设计或开发请求作为研发任务按授权承接，原型模拟不构成生产承诺；具体职责见 AGENTS.md。
 
-`project` 与 `skills` 默认安装同一组 22 个 Spec 能力入口，包括 `yss-home-repo`（Home 多仓关系治理）、`pr`（PR/MR 正文）、`retro`（Agent 会话复盘）及 `implement`（明确研发请求）。`code-review` 仍按需补装。跨仓任务核实实际工作树、目标规则、采用版本与各仓结果，不因安装或产品规格确认自动研发。
+`project` 与 `skills` 默认安装同一组 24 个 Spec 能力入口，包括 `yss-home-repo`（Home 多仓关系治理）、`yss-spec-progress`（日常 Spec 进度查询/同步与非阻断 Hooks）、`yss-spec-autopilot`（显式 Spec 自动推进）、`pr`（PR/MR 正文）、`retro`（Agent 会话复盘）及 `implement`（明确研发请求）。`code-review` 仍按需补装。跨仓任务核实实际工作树、目标规则、采用版本与各仓结果，不因安装或产品规格确认自动研发。

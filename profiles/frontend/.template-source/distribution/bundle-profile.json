@@ -125,7 +125,9 @@
       ".workbuddy/skills/to-tickets",
       ".template-spec/templates/business-ticket-template.md",
       ".template-spec/agents/workbench-progress.md",
-      ".template-spec/agents/backend-architecture-profiles.md"
+      ".template-spec/agents/backend-architecture-profiles.md",
+      ".agents/skills/yss-spec-progress",
+      ".workbuddy/skills/yss-spec-progress"
     ],
     "excludeRootEntries": [
       ".git",
@@ -150,7 +152,13 @@
     "excludePaths": [
       ".codex/skills",
       ".cursor/skills",
-      ".pi/skills"
+      ".pi/skills",
+      ".pi/settings.json",
+      ".pi/extensions",
+      ".claude/settings.json",
+      ".claude/settings.local.json",
+      ".codex/hooks.json",
+      ".agents/hooks.json"
     ],
     "excludePathSuffixes": [
       "-scenarios"
@@ -347,6 +355,7 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
+        "yss-spec-progress",
         "yss-help",
         "implement",
         "to-tickets",
@@ -562,6 +571,10 @@
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
+        ],
+        "yss-spec-progress": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       },
       "entries": {
@@ -575,6 +588,7 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
+        "yss-spec-progress",
         "yss-help",
         "implement",
         "to-tickets",
@@ -763,6 +777,10 @@
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
+        ],
+        "yss-spec-progress": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       },
       "entries": {

@@ -50,6 +50,7 @@
       ".codex/config.toml",
       ".codex/settings.local.json",
       ".pi/settings.json",
+      ".pi/extensions",
       "docs/.scratch",
       "docs/discovery",
       "docs/reviews",
@@ -59,7 +60,11 @@
       ".template-source/agents/yss-ui-skills-integration.md",
       ".work",
       ".agents/skills/yss-build-spec/references/orchestration-contract.yaml",
-      ".template-spec/agents/digital-human-roles.md"
+      ".template-spec/agents/digital-human-roles.md",
+      ".claude/settings.json",
+      ".claude/settings.local.json",
+      ".codex/hooks.json",
+      ".agents/hooks.json"
     ],
     "excludePathSuffixes": [
       "-scenarios"
@@ -316,6 +321,7 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
+        "yss-spec-progress",
         "yss-help",
         "yss-build-spec",
         "yss-research",
@@ -645,6 +651,10 @@
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
+        ],
+        "yss-spec-progress": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       },
       "entries": {
@@ -658,6 +668,7 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
+        "yss-spec-progress",
         "yss-help",
         "yss-build-spec",
         "yss-research",
@@ -953,6 +964,10 @@
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
+        ],
+        "yss-spec-progress": [
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       }
     }

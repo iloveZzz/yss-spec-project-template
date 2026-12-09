@@ -5,6 +5,7 @@
   "skills": [
     "setup-yss-harness",
     "yss-home-repo",
+    "yss-spec-progress",
     "yss-audit-log",
     "yss-application",
     "yss-cache",
@@ -60,7 +61,8 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
-        "yss-skill-source-index-refresh"
+        "yss-skill-source-index-refresh",
+        "yss-spec-progress"
       ]
     },
     {
@@ -83,7 +85,7 @@
       "description": "用于研究、业务分析、澄清、完整规格、原型及说明；显式入口遵循原调用政策。",
       "skills": [
         "yss-build-spec",
-    "yss-spec-autopilot",
+        "yss-spec-autopilot",
         "yss-research",
         "yss-analyze-business",
         "grilling",

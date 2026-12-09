@@ -2,17 +2,20 @@
 
 本参考配合 `yss-spec-autopilot` 的主循环使用，约束工作台状态映射、独立验收上下文、故障分流、检修熔断与中断续办。工作台命令细节沿用项目根 `.template-spec/agents/workbench-progress.md`，PR/MR 后续跟进沿用 `.agents/skills/implement/references/pr-mr-followup.md`。
 
-## 1. 工作台状态驱动与终点映射
+## 1. 工作台状态驱动与双模上报映射
 
-已登记工作台的 Spec 以 `lifecycle-status`、`recommend-status` 和 `result.progress.acceptance` 驱动每轮动作。注意工作台 `target.kind` 仅支持 `handoff` / `local` / `merged` / `environment` / `pending`（**无独立 `pr` 枚举**），不要填入非法值：
+Node.js `3.25.x+` 工作台按「团队模式 / 单机模式」双模运行（严禁调用已退役的单机 `progress set-goal`/`report`/`confirm`/`reconcile`）：
 
-| 本次终点 | 工作台 `target.kind` | 完成判据 |
-| --- | --- | --- |
-| 默认终点（PR/MR 创建） | `local`（在 `target.label` 与摘要写明本轮含 PR/MR 创建及回读链接；避免无合并授权时误用 `merged`） | 范围内可推进必验项自动验收通过、已创建并回读 PR/MR（或缺少推送/建单授权时已完备 `local` 证据与 PR 草稿） |
-| 显式缩窄为本地 | `local` | 范围内可推进必验项本地自动验收通过并上报证据 |
-| 显式扩展至 CI / 合并 | `merged` | 按 `pr-mr-followup.md` 完成必要检查通过或实际合并与回读 |
+- **团队协作模式（存在活跃团队轮次）**：以 `yss workbench team show` 读回的共享轮次、采用版本、步骤与必验项为驱动，使用 `yss workbench team report`（断网 `--save-only` + `team submit` + `team receipt`）上报步骤状态与逐项 `evidence`；开轮与人工业务签收仍在团队工作台网页端办理。
+- **单机模式（无团队轮次）**：以 `spec-status`、`lifecycle-status`、`recommend-status` 与主 Spec 原文 FR/AC 清单为驱动，使用 `yss workbench spec-advance` 推进个人 8 阶段记录与 `status`/`nextAction`/`blocker`，并在任务及 PR/MR 摘要中保留按原 FR/AC 编号索引的逐项验收证据与候选快照（`HEAD` commit + `git status --short` 摘要）。
 
-未登记工作台时，不因缺少工作台而阻塞：直接在当前任务维护一份按原 FR/AC 编号索引的进度清单（状态、受测版本、验收证据、阻塞/熔断原因），不另建平行规则集；受测快照使用 `HEAD` commit、`git status --short` 及改动摘要/校验和标识，不虚构工作台专属 `workingTreeDigest`。
+| 本次终点 | 推进与收口判据 |
+| --- | --- |
+| 默认终点（PR/MR 创建） | 范围内可推进必验项自动验收通过、已创建并回读 PR/MR（或缺少推送/建单授权时已完备本地证据与 PR 草稿），并同步团队 `team report` 或单机 `spec-advance` |
+| 显式缩窄为本地 | 范围内可推进必验项本地自动验收通过并同步客观进度与证据 |
+| 显式扩展至 CI / 合并 | 按 `pr-mr-followup.md` 完成必要检查通过或实际合并与回读后更新最终交付状态 |
+
+未登记工作台时，不因缺少工作台而阻塞：直接在当前任务维护一份按原 FR/AC 编号索引的进度清单（状态、受测版本、验收证据、阻塞/熔断原因），不另建平行规则集；受测快照使用 `HEAD` commit、`git status --short` 及改动摘要标识。
 
 ## 2. 独立上下文自动验收
 
@@ -24,7 +27,7 @@
   3. 明确要求覆盖成功路径、权限拒绝、边界条件与失败恢复，并返回可重放步骤与原始输出。
   - **不传递**实现阶段的推演过程或“我认为已经修好了”的主观说明。
 - **隔离上下文受限于只读沙箱、无法运行命令时**：允许采用「独立子 Agent 静态核验 + 主会话动态重放」组合，并在证据中**分别标注静态与动态的隔离状态**，不得把静态隔离误报为完整动态隔离验收。
-- **宿主不支持独立上下文或未获委派授权时**：在当前会话严格对照 Spec 原文逐条重放验证，并在 `progress report` 摘要与交付说明中注明“未做上下文隔离”。
+- **宿主不支持独立上下文或未获委派授权时**：在当前会话严格对照 Spec 原文逐条重放验证，并在 `team report` / `spec-advance` 摘要与交付说明中注明“未做上下文隔离”。
 - **证据真实性**：单测、接口测试、模拟验证与真实联调分别标明层级；不能以构建通过、静态检查通过或模拟结果冒充端到端实测通过。
 
 ## 3. A/B/C 故障分流与检修熔断
@@ -33,7 +36,7 @@
 
 1. **A 类：明确代码、配置或测试集成缺陷**
    - 原因在本次已授权实现范围内且不改变 Spec 语义。
-   - 动作：调用 `diagnosing-bugs` 定位根因 → 调用 `implement` 做最小修复 → **按原失败步骤重放**确认修复 → 回归受影响的关联 AC → 上报新验证结果并通过 `resolvesFailures` 关联原失败报告 ID（`repaired`）。
+   - 动作：调用 `diagnosing-bugs` 定位根因 → 调用 `implement` 做最小修复 → **按原失败步骤重放**确认修复 → 回归受影响的关联 AC → 团队轮次用 `team report` 补报修复验证证据，单机模式用 `spec-advance` 更新状态并在验收摘要记录原失败反例已修复。
 2. **B 类：规格歧义、Spec 与原型矛盾、或缺失业务决定**
    - 继续修复会改变业务规则、权限口径或验收预期。
    - 动作：立即停止该 AC 的实现与检修，按 `.agents/skills/implement/references/spec-feedback.md` 保留双边来源与可重放反例，在工作台标记阻塞并说明需要用户裁决的选项，转而推进其他独立 AC。
@@ -55,5 +58,5 @@
   - 核对提交、推送、PR/MR 创建三项授权是否齐全；缺任一项则止步于其前一步，并交付可直接使用的 PR/MR 正文草稿（含 Spec 引用、采用版本、逐项验收证据及 B/C 类未决项）。
   - 多仓变更分别在各授权仓创建对应 PR/MR，并在正文互相引用关联 PR/MR 与联调版本组合。
 - **长程运行与断点续办**：
-  - 本技能适合配合宿主的长程目标能力（如 `/goal`）运行；每次关键阶段变化及时写回工作台 `progress report` 或任务摘要。
+  - 本技能适合配合宿主的长程目标能力（如 `/goal`）运行；每次关键阶段变化及时通过团队 `team report` 或单机 `spec-advance`（无工作台时用任务摘要）留痕。
   - 会话中断后重新唤起时，先核对工作树改动、`git log`、已有工作台 `lifecycle` 与远端 PR/MR 现状，以及 Spec 是否发生版本变更；跳过已通过且输入未变的 AC，从首个未满足项继续推进，不重复已完成或结果未知的外部写入。

@@ -9,6 +9,7 @@ instance_distribution:
   - yss-help
   - setup-yss-harness
   - yss-home-repo
+  - yss-spec-progress
   - implement
   - to-tickets
   - yss-frontend-application
@@ -65,6 +66,15 @@ invocation_contract:
       - single-repo-coding-or-spec-drafting
       - cli-install-or-sync-recovery-only
       primary_output: verified-home-repo-topology-or-audit-report
+    yss-spec-progress:
+      invocation_mode: both
+      trigger_conditions:
+      - spec-progress-query-or-objective-status-sync-request
+      - spec-hooks-setup-verify-or-uninstall-request
+      exclusion_conditions:
+      - confirmed-spec-autonomous-implementation-loop
+      - business-decision-or-content-signoff-without-user
+      primary_output: spec-status-summary-or-synced-progress-receipt
     yss-spec-autopilot:
       invocation_mode: user
       trigger_conditions:
@@ -104,6 +114,14 @@ skills:
   impacts:
   - lifecycle
 - id: yss-home-repo
+  layer: core
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - lifecycle
+  - discovery
+- id: yss-spec-progress
   layer: core
   maturity: supported
   instance_default_discoverable: true

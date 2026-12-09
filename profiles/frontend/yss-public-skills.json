@@ -5,6 +5,7 @@
   "skills": [
     "setup-yss-harness",
     "yss-home-repo",
+    "yss-spec-progress",
     "yss-spec-autopilot",
     "implement",
     "to-tickets",
@@ -39,7 +40,7 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
-    "yss-spec-autopilot",
+        "yss-spec-autopilot",
         "implement",
         "to-tickets",
         "yss-frontend-application",
@@ -64,7 +65,8 @@
         "prototype-review",
         "yss-prototype-logic",
         "domain-modeling",
-        "yss-frontend-scaffold-generator"
+        "yss-frontend-scaffold-generator",
+        "yss-spec-progress"
       ]
     }
   ]

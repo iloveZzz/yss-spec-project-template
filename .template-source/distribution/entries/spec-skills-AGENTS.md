@@ -20,4 +20,4 @@ Spec 以业务规格为核心交付，按任务需要附高保真交互原型及
 
 免除流程审批不扩大任务范围；用户明确要求技术设计或开发时，按授权和可用研发能力作为研发任务承接并分别说明成果，不强制换仓、安装 profile 或新增审批。
 
-`project` 与 `skills` 默认安装同一组 22 个 Spec 能力入口，包含可按明确研发请求选用的 `implement` 及管理多仓关系的 `yss-home-repo`；`code-review` 仍按需补装。预装不触发研发或对外动作，只读分析、规格确认与准备交接保持原范围。
+`project` 与 `skills` 默认安装同一组 24 个 Spec 能力入口，包含日常进度查询与同步技能 `yss-spec-progress`、显式调用的 `yss-spec-autopilot`、可按明确研发请求选用的 `implement` 及管理多仓关系的 `yss-home-repo`；`code-review` 仍按需补装。预装不触发研发或对外动作，只读分析、规格确认与准备交接保持原范围。

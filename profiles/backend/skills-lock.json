@@ -642,7 +642,17 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-spec-autopilot/SKILL.md",
-        "effectiveHash": "02cdcbe2ebe3950fb36c0902f6532f71832cf699a2865ce64466ba7410f4d3f2",
+        "effectiveHash": "2b2801153540db5281bee99e3128a0d9fafdd306cc5bc0f4f57c749d6a50aed7",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "yss-spec-progress": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/yss-spec-progress/SKILL.md",
+        "effectiveHash": "f42e6fa72b287f2625f6684e7e4d6e7060a12325097abbbaf0fde6f0efab76fb",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

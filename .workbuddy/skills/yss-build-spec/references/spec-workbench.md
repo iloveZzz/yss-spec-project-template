@@ -14,9 +14,12 @@
 
 ```sh
 yss workbench register --root <项目绝对路径> --source <主Spec的项目相对路径> --json
+yss workbench --if-running register --root <项目绝对路径> --source <主Spec的项目相对路径> --refresh-only --json
 yss workbench request --spec-id <实际登记返回的ID> --json
-yss workbench respond --spec-id <实际ID> --question-id <原问题ID> --question-digest <当前问题摘要> --kind answer --answer '<用户实际答复>' --json
+yss workbench respond --spec-id <实际ID> --question-id <原问题ID> --question-digest <当前问题摘要> --kind answer --answer '<用户实际答复>' --request-id <稳定请求ID> --json
 ```
+
+刷新已登记主 Spec 的标题与来源索引时优先加 `--refresh-only`（未登记路径返回 `registered: false`，避免改名时误造重复 Spec）；日常查询与单机/团队客观进度推进详见默认技能 `yss-spec-progress` 与 [共用工作台指南](../../../../.template-spec/agents/workbench-progress.md)。
 
 `register` 读取主 Spec 的一个 `<!-- yss-spec {JSON} -->` 元数据块，复用该项目和主文件的登记；附属材料放在 `resources`，不再各登记为独立 Spec。JSON 使用 `schemaVersion: 1`、`scope`、`contentStatus: "draft" | "ready"`、`resources` 和 `questions`。无状态时按草稿处理，不能由登记成功推导确认。资源含 `kind`（`supplement`/`prototype`/`interaction`/`other`）、`label`、`targetType`（`local`/`web`）、`target`（项目内相对路径或 HTTP(S) URL）；只填实际存在且可核对的材料。当前工作台无法锁定 web 资源版本，确认前须将相应资源项替换为已核验的项目内本地快照，使用 `targetType: "local"`；原链接可保留在正文来源中，同时保留 web 资源项仍会阻塞确认。问题含 `id`、`title`、`kind`（`research`/`decision`）、`impact`、`recommendation`、`blocking`、`affectedScope`、`status`（`open`/`resolved`/`deferred`）、`resolution` 和可空的 `appliedDecisionId`。正文中的问题详情与该索引保持一致，未决与延期不得改成 resolved 来获得 ready。
 
@@ -42,8 +45,11 @@ yss workbench respond --spec-id <实际ID> --question-id <原问题ID> --questio
 
 ```sh
 yss workbench confirm-content --spec-id "<实际ID>" --scope "<用户已确认的完整内容范围>" \
-  --artifact-digest "<用户采用版本的产物摘要>" --request-id "<本次写入的稳定请求ID>" --json
+  --artifact-digest "<用户采用版本的产物摘要>" --request-id "<本次写入的稳定请求ID>" \
+  --expected-revision "<当前工作台修订号>" --json
 ```
+
+确认或答复后若需导出有效账本或重试挂起落盘，按用户授权执行 `yss workbench ledger-export --spec-id "<实际ID>" --request-id "<稳定ID>" --json` 或 `yss workbench ledger-retry --spec-id "<实际ID>" --json`（仅写 `.yss/spec-ledger/`，不执行 `git add/commit/push`）。
 
 旧版通过同一工作台的规格页面记录采用版本。生命周期验收和交付按各自目标与证据上报。用户确认的版本与当前材料不一致时，先核对实际变化和原决定的适用范围。
 
