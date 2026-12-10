@@ -1,6 +1,7 @@
 .template-source/profile-skill-patches/**/*.patch -whitespace
 # Generated resources preserve canonical bytes, including upstream whitespace.
 # sync-skills --check and WorkBuddy resource identity checks validate these copies.
+.agents/skills/yss-ddd-scaffold-generator/assets/wrapper/mvnw.cmd -text whitespace=cr-at-eol
 .workbuddy/skills/** -whitespace
 profiles/backend/.workbuddy/skills/** -whitespace
 # Maven and startup evidence retains the original bytes bound by qualification digests.
