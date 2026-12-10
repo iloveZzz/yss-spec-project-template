@@ -30,6 +30,8 @@
 
 既有 yss CLI 的安装包和内置行为独立于本仓，本次目录变化不会改写已安装的二进制。新模板与具体 CLI 版本的安装、同步兼容性须以实际使用结果为准。
 
+Template 5.26.0 配套 CLI 3.26.0。新增 Test、Deploy、Maintain 三类工程，分别提供业务验收、部署与回退、运行维护的专项技能和入口。更新 Spec、原型、代码审查和故障诊断指引。
+
 Template 5.25.3 配套 CLI 3.25.3。新增默认技能 `yss-spec-progress` 与 Claude Code / Codex / Antigravity / Pi 非阻断三点 Spec Hooks，配合工作台运行实例自动发现与 `--source` 自然路径寻址，避免多数据目录串库或误建重复 Spec。
 
 Template 5.25.2 配套 CLI 3.25.2，沿用 5.25.1 的模板与技能内容。
