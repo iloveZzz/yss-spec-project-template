@@ -208,6 +208,7 @@
         "to-tickets",
         "code-review",
         "diagnosing-bugs",
+        "mvnd",
         "yss-backend-testing",
         "tdd",
         "java-backend-commit",
@@ -416,6 +417,7 @@
         "mapstruct": [
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
+        "mvnd": [],
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
@@ -560,6 +562,7 @@
         "to-tickets",
         "code-review",
         "diagnosing-bugs",
+        "mvnd",
         "yss-backend-testing",
         "tdd",
         "java-backend-commit",
@@ -744,6 +747,7 @@
         "mapstruct": [
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
+        "mvnd": [],
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],

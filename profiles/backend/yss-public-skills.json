@@ -8,6 +8,7 @@
     "yss-spec-progress",
     "yss-spec-autopilot",
     "database-analysis-docs",
+    "mvnd",
     "yss-audit-log",
     "yss-application",
     "yss-cache",
@@ -49,6 +50,7 @@
       "description": "用于 YSS Java、DDD、数据访问和服务端契约实现的技能。",
       "skills": [
         "database-analysis-docs",
+        "mvnd",
         "yss-application",
         "yss-ddd-scaffold-generator",
         "yss-domain",

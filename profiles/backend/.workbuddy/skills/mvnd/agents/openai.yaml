@@ -1,0 +1,5 @@
+interface:
+  display_name: "用 mvnd 调试后端"
+  short_description: "用 mvnd 启动 Spring Boot、附加断点并用 Wrapper 对照"
+policy:
+  allow_implicit_invocation: true

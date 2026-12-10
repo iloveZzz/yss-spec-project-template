@@ -2,7 +2,7 @@
 
 工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy` 或 `maintain` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-Spec、Backend、Frontend 默认分别为 24、46、25 项。三类专项工程各默认 3 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 24、47、25 项。三类专项工程各默认 3 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 技能改名
 
@@ -31,7 +31,7 @@ Spec、Backend、Frontend 默认分别为 24、46、25 项。三类专项工程�
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 77 项、Backend 62 项、Frontend 35 项，Test、Deploy、Maintain 各 5 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 77 项、Backend 63 项、Frontend 35 项，Test、Deploy、Maintain 各 5 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
 ## Spec、Backend、Frontend 共用的基础协作技能（9 项）
 
@@ -85,9 +85,9 @@ Home 是产品目标与关联工程的默认会话入口，默认由 Spec 仓兼
 
 Home 内明确区分**业务规格区**（Spec 型 Home 的 `docs/spec/`、`prototypes/`，保持业务纯净）与**跨仓共享区**（`REPOSITORIES.md`、权威 `CONTEXT.md`、仅限跨多仓系统级决策的 `docs/adr/` 与跨仓 `wiki/`）。Monorepo 无论 Home 安装根是否在子目录均复用 Git 根唯一 `CONTEXT.md`；工程技术方案、单服务 ADR、源码与验证仍留在各自工程仓。仅安装 skills 不创建地图、不把已有工程自动改为 Home，也不启动研发或发布。
 
-## Backend：默认 46 项
+## Backend：默认 47 项
 
-Backend 在共用 9 项之外预装以下 37 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
+Backend 在共用 9 项之外预装以下 38 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |
@@ -99,6 +99,7 @@ Backend 在共用 9 项之外预装以下 37 项。较完整的后端研发由 `
 | `yss-prototype-logic` | 对技术假设做有限的逻辑或接口试验；不制作产品 UI，不自动把试验代码迁入生产 |
 | `to-tickets` | 明确要求后端拆分，或完整交付确需细化时，组织研发实现切片；沿业务行为贯通实际技术层，不先补业务票 |
 | `yss-ddd-scaffold-generator`、`yss-layered-mvc-scaffold-generator` | 仅在新工程需要时，依据实际选定架构生成脚手架；共享生成资源不意味着选择 DDD |
+| `mvnd` | 使用 Maven Daemon 本地启动或断点调试 Spring Boot，按需要用工程 Maven Wrapper 对照 |
 | `alibaba-java-code-style`、`lombok`、`mapstruct` | 分别支撑适用 Java 规范、对象代码生成与模型映射；按本次代码和实际版本选用 |
 | `yss-domain`、`yss-application` | DDD 分别实现领域行为与用例编排；MVC 由 `implement → yss-application` 在现有 Service 中处理规则、事务与幂等，按需协作持久化和 Web 技能 |
 | `yss-repository`、`yss-mybatis` | 分别处理持久化职责实现、MyBatis 组件用法与兼容性；读取已有模型、Mapper 和实际依赖 |

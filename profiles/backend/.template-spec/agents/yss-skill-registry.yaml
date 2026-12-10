@@ -888,6 +888,16 @@ invocation_contract:
       - small-change-without-decomposition-need
       - unauthorized-tracker-write
       primary_output: behavior-based-implementation-slices
+    mvnd:
+      invocation_mode: both
+      trigger_conditions:
+      - local-backend-start-with-mvnd
+      - local-spring-boot-debugging
+      - mvnd-wrapper-build-difference
+      exclusion_conditions:
+      - ordinary-build-with-project-wrapper
+      - shared-environment-deployment-or-operations
+      primary_output: local-backend-start-or-debug-result
     yss-backend-testing:
       invocation_mode: both
       trigger_conditions:
@@ -1346,6 +1356,14 @@ skills:
   impacts:
   - backend
   - quality
+- id: mvnd
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - backend
+  stack: java
 - id: database-analysis-docs
   layer: specialist
   maturity: supported

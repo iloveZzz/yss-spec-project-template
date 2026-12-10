@@ -389,7 +389,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-ddd-scaffold-generator/SKILL.md",
-        "effectiveHash": "a4c71be98bbeb105fc3a2e806554961d2fee509caf73baf5e71fb1fb6d2c2d9b",
+        "effectiveHash": "c7c36ba8bd1fed5f6f82ef8b6610072aa98eb9cafd826d054b3fe3dc00d83f23",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -603,6 +603,16 @@
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-web-controller/SKILL.md",
         "effectiveHash": "91a94b1c372a2dd97b11babe7789764ebe450d16713e4ec4e21c15be36f61cdd",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "mvnd": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/mvnd/SKILL.md",
+        "effectiveHash": "ba89a7386ee1db1179190b2ac04692e5ee2d3cfca853e970f519541d0bf79e8d",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

@@ -2,7 +2,7 @@
 
 全团队工作方式见[通用用户手册](../../.template-spec/user-guide/用户手册.md)，团队讲义与练习见[培训材料](../../.template-spec/user-guide/培训材料.md)，后端日常路径见[后端手册](.template-spec/user-guide/后端子项目用户手册.md)。
 
-Backend 的 `project` 与 `skills` 两种安装均预装 46 项技能（含 `yss-spec-progress` 与 `yss-home-repo`），可用库共 62 项，其余 16 项按需补装。共享源与本目录覆盖按文件合成，安装数量和内容由实际运行 CLI 的 Bundle 决定。
+Backend 的 `project` 与 `skills` 两种安装均预装 47 项技能（含 `yss-spec-progress` 与 `yss-home-repo`），可用库共 63 项，其余 16 项按需补装。共享源与本目录覆盖按文件合成，安装数量和内容由实际运行 CLI 的 Bundle 决定。
 
 起草或修订 PR/MR 正文用默认技能 `pr`，通过 PR/MR 交付选定材料用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时可补装 `retro`。
 
