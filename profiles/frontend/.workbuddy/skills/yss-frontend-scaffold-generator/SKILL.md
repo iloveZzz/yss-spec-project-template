@@ -13,7 +13,7 @@ description: 新建 YSS 前端应用时，在尚不存在的目录生成最小 V
 
 用户只要求源码时交付生成路径、来源与运行方式。用户要求可运行应用时，检查实际 Node/pnpm、父 workspace 范围和锁，再冻结安装、lint/typecheck/build、启动并验证入口。新增业务逻辑或设计还原交给 `yss-frontend-application`，沿用选定规范与原型；生成成功不能证明业务 UI 已还原。
 
-最小工程含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint；请求/useRequest/Axios/Orval 按任务接入，不预建平台。默认主题只作为新项目起点。源码树与技能安装分开：仅安装技能不创建 Vue 工程；生成后需要技能再单独 attach skills。
+最小工程含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint；请求层（Axios/Orval 与单一异步状态所有者 `@pinia/colada` 或 `useRequest`）按任务接入，不预建平台。默认主题只作为新项目起点。源码树与技能安装分开：仅安装技能不创建 Vue 工程；生成后需要技能再单独 attach skills。
 
 用户已要求源码与项目技能时，生成后继续 `attach --profile frontend --installation skills`。实际报告含 nextSteps.command 时，核实目标和范围后使用本轮已核验的二进制绝对路径执行其 args 数组；不重新依赖 PATH，不拼接 shell。旧版缺少指引字段时按实际帮助使用已有命令，非 UTF-8 路径缺少 command 时保留文字指引。attach 失败保留生成源码及原入口，明确技能尚未接入，不删除工程或改用 project 覆盖。若有已知上游 Home/规格且允许修改工程入口，复用 README 等已有导航，再在 AGENTS 引用其实际位置；无上游不造关系。
 

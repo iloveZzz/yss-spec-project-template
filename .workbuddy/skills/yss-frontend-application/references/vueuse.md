@@ -20,7 +20,7 @@
 ## 状态和作用域
 
 - 页面独立状态在每次 hook 调用时创建；不要用 createGlobalState/createSharedComposable 意外共享表单、请求或身份数据。
-- 同一请求的 `loading`、`data`、`error` 由现有请求层统一管理。项目采用 `useRequest` 轮询时由它调度，交互 hook 只提供参数和启停条件。需要自建轮询时，等本次请求完成再安排下一次，切换上下文或卸载时停止调度并处理在途结果。传输取消沿用 service 的 AbortSignal。
+- 同一请求的 `loading`、`data`、`error` 由工程选定的单一请求状态层（如 `@pinia/colada` 或 `useRequest`）统一管理。项目采用请求层轮询或后台刷新时由它调度，交互 hook 只提供参数和启停条件。需要自建轮询时，等本次请求完成再安排下一次，切换上下文或卸载时停止调度并处理在途结果。传输取消沿用 service 的 AbortSignal。
 - 保留 ref/getter 的响应性，避免先取 `.value` 再传递导致输入静态化。service/callback 本身是函数值，不作为 MaybeRefOrGetter 自动求值；只在接口确需可变输入时采用可适配 composable。
 - 在有效组件/作用域内建立副作用；作用域外显式持有并停止 effectScope。异步回调中新建监听不能假设自动属于原组件。
 - 按函数核对 stop/cancel/pause，不能笼统声称 VueUse 清理所有副作用。防抖仍有待执行工作时显式 cancel；卸载后检查业务回调、迟到响应和必要资源，不用清空测试全局 timer 掩盖泄漏。

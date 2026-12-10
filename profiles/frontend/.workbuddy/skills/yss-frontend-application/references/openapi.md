@@ -27,18 +27,18 @@ src/api/transport.ts               # 手写 HTTP 实现，不放入 generated/
 src/services/                     # 按需进行校验、映射与业务组合
 ```
 
-本配置显式选择 `axios-functions`、`httpClient: 'axios'`、`split` 与 `Schema` 类型后缀，`indexFiles: false` 让 schema 按文件导入，避免聚合目录导入在 Node ESM 下缺扩展名。只生成普通 Promise 接口函数，不生成 React/Vue Query hooks；`useRequest` 是需要异步状态时的单一所有者。配置选项见 [Orval output](https://orval.dev/docs/reference/configuration/output/)。
+本配置显式选择 `axios-functions`、`httpClient: 'axios'`、`split` 与 `Schema` 类型后缀，`indexFiles: false` 让 schema 按文件导入，避免聚合目录导入在 Node ESM 下缺扩展名。只生成普通 Promise 接口函数，不生成 React/Vue Query hooks；由工程选定的单一 Server State 所有者（中大型共享缓存推荐 `@pinia/colada`，轻量单页/存量兼容可用 `useRequest`）统一管理异步状态。配置选项见 [Orval output](https://orval.dev/docs/reference/configuration/output/)。
 
 ## transport、业务 service 与页面的边界
 
 - mutator 的第二形参 `options?: AxiosRequestConfig` 会让生成接口暴露请求选项。示例用 `axios.mergeConfig(config, { ...config, ...options })` 保留生成请求的 URL、method、data，同时合并 headers、查询和 `signal`。不能直接 `mergeConfig(config, options)`：Axios 仅从第二参数取 URL/method/data，会把原请求路径和请求体丢掉。只去除 Axios 响应外壳，保留真实业务响应体。见 [自定义 Axios](https://orval.dev/docs/guides/custom-axios/)。
 - 已有 transport 负责 baseURL、认证、租户、超时与错误转换时，直接把它接为 mutator，不再套一层功能相同的 request wrapper。示例不附带登录协议、token 存储、统一业务包体或自动重试。
 - 保留 AxiosError、HTTP 状态、响应体与取消 rejection；不能 catch 后返回空值、把 409 改为成功、重复解业务 `data`。下载若需要响应头/状态，单独明确返回类型，不能返回 `{ data, headers }` 却继续标成原 DTO。
-- 生成 DTO 是传输形状，不是 Vue 状态。业务 service 在消费边界完成所需的运行时校验与 DTO → 业务模型映射，页面再维护自己的筛选和草稿；不直接修改请求缓存内的 DTO 充当编辑草稿。
+- 生成 DTO 是传输形状，不是 Vue 状态。业务 service 或 Tier 2 领域边界（`domains/<name>/schemas.ts` 与 `mappers.ts`，见 [前端务实 DDD 架构演进](domain-architecture.md#务实函数式领域建模与反腐层acl)）在消费边界完成所需的运行时校验与 DTO → 只读领域模型映射，页面再维护自己的筛选和草稿；不直接修改请求缓存内的 DTO 充当编辑草稿。
 - TypeScript 生成类型不会校验实际 JSON。保留项目已有 schema 校验或对关键字段、枚举和可空值进行检查；若引入生成运行时校验，需要配置、调用与测试都真实接通，不能仅因为生成了类型就声称完成。
 - 生成函数签名以当次产物为准。具备 `listCustomers(params, options)` 的契约可由 service 调用 `listCustomers(params, { signal })`；这些示例名称不是目标后端的承诺。
 - `AbortController.signal` 从请求所有者，经 service、生成函数末参、mutator 传到 Axios。hook 的 `cancel()` 只影响结果处理，不证明网络中止，更不证明写入回滚；写入结果未知不得盲目重试。Axios 的实际取消方式见 [AbortController](https://axios-http.com/docs/cancellation)。
-- 接入 `useRequest` 时仍是 `useRequest(service, options)`；查询只保留一个触发入口，写操作 `manual: true`，`runAsync` 调用方处理 rejection。不要在生成客户端与 hook 中双重管理缓存、轮询或重试。其余状态规则见 [工程约定](engineering.md)。
+- 接入单一 Server State 所有者：中大型共享缓存场景在 `domains/<name>/queries.ts` 中通过 `@pinia/colada` 的 `defineQueryOptions` 包装经 ACL 映射后的查询函数；轻量单页/存量场景沿用 `useRequest(service, options)`（查询只保留一个触发入口，写操作 `manual: true`，`runAsync` 调用方处理 rejection）。不要在生成客户端与异步状态层中双重管理缓存、轮询或重试。其余状态规则见 [工程约定](engineering.md) 与 [前端务实 DDD 架构演进](domain-architecture.md)。
 
 ## 契约变化与验证
 

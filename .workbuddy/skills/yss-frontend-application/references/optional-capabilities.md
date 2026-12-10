@@ -5,7 +5,9 @@
 | 触发场景 | 优先能力 | 工程边界 |
 |---|---|---|
 | 多页面、深链、导航守卫 | Vue Router；可用的 vue-router-best-practices | 刷新/参数变化/前进后退验证；导航隐藏不是后端授权 |
-| 跨页面共享且需统一生命周期的状态 | Pinia；可用的 vue-pinia-best-practices | 明确所有者、退出/切租户清理；不复制请求数据成为第二来源 |
+| 跨页面共享且需统一生命周期的客户端/草稿状态 | Pinia；可用的 vue-pinia-best-practices | 明确所有者、按实体 ID 分键隔离、退出/切租户清理；不复制服务端快照成为第二来源，草稿严禁被后台刷新静默覆盖 |
+| 跨组件服务端读缓存、去重与实时失效同步 | `@pinia/colada`（推荐）；`@tanstack/vue-query`（按需备选） | 封装于 `domains/<name>/queries.ts`，与独立 Pinia Draft Store 物理隔离；严禁与 `vue-hooks-plus/useRequest` 或手写副本状态机叠加 |
+| 中大型多域边界与 Public API 静态检查（Level 2） | `eslint-plugin-boundaries` 或 `@softarc/sheriff-core` | 见 [前端务实 DDD 架构演进](domain-architecture.md#分级静态边界门禁) 与 [工程检查](quality-tooling.md#已确认模块边界的检查)；存量工程采用基线豁免 + 增量零违规 |
 | 排序、选择、列显隐等多种表格行为 | TanStack Vue Table + 包内官方 skills | UI 使用 shadcn-vue/设计 tokens；列配置就近放 schemas，状态放 hook；服务端分页/筛选不能再对单页数据伪装全量处理 |
 | 测得的大列表/行列渲染瓶颈 | TanStack Vue Virtual | 先明确数据量与瓶颈；验证稳定 key、动态测量、滚动、焦点和可访问性，不承诺自动具备表格键盘语义 |
 | 简单表单、局部字段和提交 | 现有约定或 Vue 局部状态 | 复用 shadcn-vue 控件，按需处理校验、提交和错误反馈 |
@@ -15,7 +17,7 @@
 
 TanStack Table 官方 skills 随已安装包分发时，按实际包的 skills 入口读取，不额外安装 Intent CLI 才能工作；不假设不同大版本 API 一致。官网当前 Table 9 示例使用 useTable/tableFeatures，应用必须绑定实际选定版本。Table 不要求同时引入 Query/Form/Store 的全部生态。
 
-TanStack Query 暂不默认引入：它会与现有 useRequest 职责重叠。将来确有跨组件服务端缓存等需求时，先设计替换与迁移边界，不能在同一请求上叠加管理器。
+`@pinia/colada` 是中大型工程处理跨组件服务端读缓存、去重与实时失效同步的官方推荐引擎（与 Vue/Pinia 原生一体，搭配独立 Pinia Draft Store 隔离草稿，见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)）。轻量单页或无需跨组件共享缓存的场景继续允许使用 `vue-hooks-plus/useRequest`；`@tanstack/vue-query` 保留为按需备选。任何工程在同一读取路径上只允许存在一个 Server State 所有者，切勿将 `@pinia/colada`、`@tanstack/vue-query` 与 `useRequest` 叠加使用。
 
 ## 表单选型与实现
 

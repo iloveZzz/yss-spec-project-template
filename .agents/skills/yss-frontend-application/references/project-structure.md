@@ -33,11 +33,21 @@ src/
 - 页面 `hooks` 管理有独立职责的状态、业务动作与副作用，保留真实请求取消及清理。新工程统一命名 `hooks`，不另建同义 `composables` 树。
 - 页面 `schemas` 存放实际组件消费的查询字段、列、选项和校验定义，普通页面可继续用 TypeScript。已选 FormKit 的 Vue 表单在新建或本次改造时推荐将渲染结构放在 `schemas/<name>.form.schema.json`，Vue 入口负责装配。简单存量表单沿用原约定。适用条件与装配见 [表单选型与实现](optional-capabilities.md#表单选型与实现)。
 - 页面 UI schema、运行时输入校验、OpenAPI 生成 DTO 和写入投影各自维护。`schemas` 内的文件由实际入口消费，请求、可变状态和草稿归现有组件、hook 或 service。依赖按选定技术方案采用，校验规则以真实业务与接口契约为准。
-- 类型就近定义；页面可以引用共享层，共享组件、hook、service 不反向引用页面私有目录。多页面复用时提取到真正的共享责任层，不从另一页的内部路径借用实现。
+- 类型就近定义；页面内部私有引用统一使用相对路径（`./components/...`、`../hooks/...`），禁止非路由/测试入口通过 `@/views/**` 导入页面文件。页面可以引用共享层，共享组件、hook、service、store、feature、domain 均不反向引用页面目录。多页面复用时提取到真正的共享责任层或按下方 Tier 2 升档规范下沉至 `features/` / `domains/`，不从另一页的内部路径借用实现。
+
+## Tier 1 到 Tier 2 的原位平滑升档
+
+上述结构为中小规模工程的默认起点（Tier 1），不预先创建空的 `domains/` 或 `features/` 目录。当出现以下任一信号时，按 [前端务实 DDD 架构演进](domain-architecture.md) 对受影响业务局部升档至 Tier 2，**保留 `src/{api,components/ui,hooks,lib,styles}` 原位及原 `components.json` 不变**，仅新增 `src/domains/` 与 `src/features/`：
+
+1. 同一业务组件、校验 Schema 或业务 Hook 被 ≥ 2 个不同 `views/` 页面消费；
+2. 同一核心业务实体在多页面共享读取、缓存失效同步或存在非平凡跨页业务规则；
+3. 单一扁平 `src/services/<name>.ts` 职责混杂或持续膨胀，需要按领域收敛（过渡期 `services/` 严禁反向引用 `views/`/`features/`，且不得与已迁出的 `domains/` 循环互引）。
+
+Tier 2 严格遵循单向依赖：**应用装配（`main.ts`、`App.vue`、`router/`） → `views/` → `features/` · `stores/` → `domains/` → 原位共享底座层**；`domains/<name>/` 与 `features/<name>/` 均只经根 `index.ts` 暴露 Public API，`domains/` 保持零 Vue 组件依赖。需要梳理跨上下文术语或边界决定时，按需补装并使用 `domain-modeling`。
 
 ## 校验和完成条件
 
-本版本不分发结构检查脚本。按当前改动核对实际目录、入口、调用与类型；目标工程已有相关检查时直接复用，不新增统一门禁或假定 `build` 已包含结构校验。
+Frontend Starter 默认内置零新增依赖的 Level 1 原生 ESLint `no-restricted-imports` 边界防线（禁非豁免入口导入 `@/views/**` 及含 `views/` 的相对路径，并阻断 1–2 级跨页私有路径逃逸），同时明示其静态字面量覆盖边界；Tier 2 中大型工程可按 [前端务实 DDD 架构演进](domain-architecture.md#分级静态边界门禁) 与 [工程检查](quality-tooling.md#已确认模块边界的检查) 按需接入 Level 2 依赖分析插件。本版本仍不分发自定义检查脚本或强制构建门禁，按当前改动核对实际目录、入口、调用与类型。
 
 目录核对涵盖基线目录、页面入口与命名、三个必需子目录及散落的页面文件。空占位目录合法，业务分组不要求三目录；页面私有组件的 `index.vue` 不作为新页面。
 

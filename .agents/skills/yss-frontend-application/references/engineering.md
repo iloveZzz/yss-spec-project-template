@@ -8,7 +8,8 @@
 - 新工程及新增页面执行 [目录规范](project-structure.md)，页面入口组合区块与上下文，页面私有组件负责呈现/交互，页面 hook 负责独立状态流程，页面 schemas 存放渲染结构或其他声明式定义；service 负责接口输入输出与业务映射，transport 负责网络通信。三个页面目录必须存在，内容按真实职责创建，简单组件局部行为仍可在组件内实现。
 - 新工程统一 `hooks/`；它与 `composables/` 都表示组合式逻辑，但不并行创建两套。存量页面局部修复沿用现状，明确迁移时才移动受影响代码，不擅自全量合并。
 - 用户提到的“Vue hooks”先理解为 Vue 组合式函数。未指定包名时，VueUse 是通用 hooks 的建议来源，不能宣称用户已确认某个同名 npm 包。
-- 组件内局部状态用 `ref`/`reactive`，派生值用 `computed`；纯计算用普通函数。仅需局部状态时不创建 store；跨页面共享且需要统一生命周期的状态再沿用或引入 Pinia。
+- 组件内局部状态用 `ref`/`reactive`，派生值用 `computed`（对外只读暴露 `readonly`，禁止用 `watch` 做状态镜像拷贝）；纯计算用普通函数。仅需局部状态时不创建 store；跨页面共享且需要统一生命周期的状态再沿用或引入 Pinia。
+- 中大型工程采用 **Server State 与 Client/Draft State 物理隔离**：服务端读缓存推荐 `@pinia/colada`（封装在 `domains/<name>/queries.ts`），编辑草稿归页面局部状态或按实体 ID 分键的独立 Pinia Draft Store，仅在干净已同步态允许服务端水合，编辑中/提交中/失败或冲突态严禁被后台刷新或 WS `resync` 覆盖，登出或切租户时一并清理；详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)。
 - 分享、刷新、前进后退后仍应恢复的筛选、排序、页码等由 URL 承载；读取时校验类型与范围。表单草稿、弹窗状态和敏感输入不因方便而写入 URL。
 - props 向下、事件向上；可复用状态逻辑返回调用方需要的状态和动作。DOM 监听、定时器与请求副作用随其所有者清理，勿把全页逻辑堆进万能 `usePage`。
 - VueUse 15 适合监听、尺寸、媒体查询、防抖等通用交互，按 [VueUse 规则](vueuse.md) 检查实际函数/类型、状态归属与生命周期；普通响应式仍用 Vue，纯布局优先 CSS。不能以库的通用清理约定替代具体 pending 工作的取消验证。
@@ -27,9 +28,16 @@
 - fetch 路径显式处理非成功 HTTP 状态、无内容响应和解析失败；沿用 Axios 路径时核对拦截器是否已经解包响应，不重复取 `data`。
 - 保留网络失败、取消、未认证、无权限、字段校验失败、业务冲突与服务端异常的区别。按真实协议提取安全提示和追踪标识，不假定所有后端都有统一 `code/message/data`。
 - 错误提示只由约定的一层负责，避免 transport 与页面重复 toast。不要把异常转换成空数组或成功结果掩盖失败；日志不包含凭证、敏感表单或完整响应。
-- 支持以真实 OpenAPI 3 契约和 Orval 8 建立生成链，按 [OpenAPI 接入](openapi.md) 使用普通异步函数与 DTO。生成代码与手写适配分开，修复生成来源或手写边界；service 通过生成函数的 options 传递 AbortSignal，`useRequest` 管理页面状态。不因缺少契约而自创生产接口，也不要求先建设接口平台。
+- 支持以真实 OpenAPI 3 契约和 Orval 8 建立生成链，按 [OpenAPI 接入](openapi.md) 使用普通异步函数与 DTO。生成代码与手写适配分开，修复生成来源或手写边界；service 或领域边界（`domains/<name>/`）通过生成函数的 options 传递 AbortSignal，并接入单一 Server State 所有者（中大型共享缓存推荐 `@pinia/colada`，轻量单页可用 `useRequest`）。不因缺少契约而自创生产接口，也不要求先建设接口平台。
 
-## vue-hooks-plus 的请求状态
+## 异步请求状态（Server State 双轨）
+
+按工程规模和缓存需求选择一个单一的 Server State 所有者，**严禁在同一读取路径上叠加两套异步状态引擎**（也不得在 `@pinia/colada` 之外再手写并行的 `AbortController` + `shallowRef` 副本状态机）：
+
+- **中大型工程 / 跨组件共享缓存 / 实时失效同步**：推荐 **`@pinia/colada`**（与独立 Pinia Draft Store 物理隔离，详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)）。`@tanstack/vue-query` 为按需备选，不与 `@pinia/colada` 或 `useRequest` 叠加。
+- **轻量单页 / 无需跨组件共享缓存 / 存量工程**：沿用 `vue-hooks-plus/useRequest`（遵守下方并发与取消规则；新工程不再默认要求引入 `vue-hooks-plus` 及存量 `2.4.3.patch`）。
+
+### vue-hooks-plus 的请求状态（轻量 / 存量场景）
 
 先核对项目锁定的 vue-hooks-plus 版本及其类型/源码。在线文档可能领先于安装版本，并发、回调与取消行为不能仅凭示例推断。
 
