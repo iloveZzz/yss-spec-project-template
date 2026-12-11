@@ -12,6 +12,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.26.3 pairs with CLI 3.26.3. It adds the standalone `review` engineering profile (generating a `user-owned` `.opencodereview/rule.json` in `project` mode), bundles thin `open-code-review-delegate` and `open-code-review` skills (also installable on demand across the six existing profiles), enhances `code-review` with L1 multi-host non-blocking Review Hooks and L4 CI/CD templates, adds the Backend `yss-config-crypto` skill, and synchronizes all manifests and platform copies.
+
 Template 5.26.2 pairs with CLI 3.26.2. It adds pragmatic frontend DDD architecture guidance and a zero-dependency boundary ESLint gate for the Frontend starter, with synchronized frontend skills and entry docs.
 
 Template 5.26.1 pairs with CLI 3.26.1. It upgrades the Java scaffold Maven Wrapper to 3.3.4 (`only-script`) pinned to Maven 3.9.16, and adds the Backend `mvnd` skill with synchronized profile manifests and docs.

@@ -30,6 +30,8 @@
 
 既有 yss CLI 的安装包和内置行为独立于本仓，本次目录变化不会改写已安装的二进制。新模板与具体 CLI 版本的安装、同步兼容性须以实际使用结果为准。
 
+Template 5.26.3 配套 CLI 3.26.3。新增独立代码审查（`review`）工程 Profile（`project` 模式生成 `user-owned` 的 `.opencodereview/rule.json`），随包集成 `open-code-review-delegate` / `open-code-review` 薄技能并开放现有六类工程按需补装；增强 `code-review` 新增 L1 多宿主非阻断 Review Hooks 与 L4 CI/CD 参考模板，新增 Backend `yss-config-crypto` 配置加解密技能，并同步全部平台副本与清单。
+
 Template 5.26.2 配套 CLI 3.26.2。新增务实前端 DDD 架构规范与 Frontend Starter 零依赖边界门禁（ESLint 边界规则），并同步前端技能与引导文档。
 
 Template 5.26.1 配套 CLI 3.26.1。升级 Java 脚手架 Maven Wrapper 至 3.3.4（`only-script`）并固定 Maven 3.9.16，新增 Backend `mvnd` 技能并同步后端 Profile 清单与文档。
