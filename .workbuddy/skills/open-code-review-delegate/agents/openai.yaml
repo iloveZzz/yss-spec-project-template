@@ -1,0 +1,6 @@
+interface:
+  display_name: "Open Code Review（委托模式）"
+  short_description: "零额外密钥调用本机 ocr 筛选文件与多语言规则，由当前宿主模型完成 YSS 三轴代码审查"
+  default_prompt: "使用 $open-code-review-delegate，结合本机 ocr 的文件筛选与规则清单审查当前改动，并按 YSS 三轴结构、覆盖率账本与行为影响摘要输出只读结论。"
+policy:
+  allow_implicit_invocation: true

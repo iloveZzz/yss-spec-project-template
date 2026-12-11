@@ -1,0 +1,6 @@
+interface:
+  display_name: "Open Code Review（原生独立二审）"
+  short_description: "显式调用本机 ocr 独立配置模型执行交叉二审、行为影响分析、全仓扫描或会话回放"
+  default_prompt: "使用 $open-code-review，对指定提交或分支运行 OCR 原生独立审查与行为影响分析，并由我逐条核验归类至 YSS 三轴报告。"
+policy:
+  allow_implicit_invocation: false

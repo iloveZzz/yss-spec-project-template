@@ -33,6 +33,7 @@ disable-model-invocation: true
    - 按目标仓技术栈调用 `implement` 及对应工程专项技能完成代码改动、受影响调用方适配与基础构建。
    - 完成后按 `.template-spec/agents/workbench-progress.md` 的双模规则同步实现进展：存在活跃团队轮次时使用 `yss workbench team report`（附 `candidate` 与客观摘要）；单机模式使用 `yss workbench spec-advance --stage implementation --stage-progress doing|done` 更新个人客观进度，并在任务摘要中保留候选 `commit` 与变更说明（严禁调用已退役的单机 `progress report`）。
 3. **独立自动验收（Verify）**
+   - **可选验收前只读预审**：进入重型自动验收前（或 Draft PR 转 Ready 前），若目标工程可用 `code-review`，可优先在独立只读上下文执行一轮静态预审（`ocr` 可用时走 `open-code-review-delegate` 委托模式，无 `ocr` 或低版 Git 时优雅降级为纯 YSS `code-review` 并注明缺口），提前拦截高危代码缺陷与分层越界。预审发现同样遵循下方 A/B/C 归因分流与单条 AC 有界检修熔断（B 类规格歧义暂停交回用户，达上限熔断，防止无限循环）；待复验发现仅按工作台既有规则上报客观状态，绝不自动调用 `confirm-content`。
    - **优先上下文隔离**：宿主支持独立子 Agent 委派且获授权时，派发独立验证上下文，仅传入 Spec 原 FR/AC、采用版本与受测入口，不传递实现过程以降低确认偏误；验收上下文**只核验、不修改生产代码**。不支持委派时在当前会话严格对照 Spec 原文逐条验证，并在证据中注明未做上下文隔离。
    - 核对受测候选版本（`HEAD` 与工作树状态）后，按真实层级（单测、接口、页面/状态重放）执行验收，保留成功、权限拒绝、边界与失败恢复路径的真实观察。
    - 按 `.agents/skills/implement/references/delivery-results.md` 同步验收结果：团队轮次通过 `yss workbench team report` 上报逐项 `evidence`（含条款引用、实测观察与出处）；单机模式使用 `yss workbench spec-advance --stage verification` 并在交付与 PR/MR 摘要中附完整逐项 AC 证据。

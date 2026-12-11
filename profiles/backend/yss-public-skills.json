@@ -12,6 +12,7 @@
     "yss-audit-log",
     "yss-application",
     "yss-cache",
+    "yss-config-crypto",
     "yss-ddd-scaffold-generator",
     "yss-distributed-id",
     "yss-domain",
@@ -31,7 +32,9 @@
     "yss-web-controller",
     "yss-integration-testing",
     "yss-application-deploy",
-    "yss-service-maintenance"
+    "yss-service-maintenance",
+    "open-code-review-delegate",
+    "open-code-review"
   ],
   "groupings": [
     {
@@ -73,6 +76,7 @@
       "description": "用于 YSS 缓存、基础设施、文件、日志和通用组件接入的技能。",
       "skills": [
         "yss-cache",
+        "yss-config-crypto",
         "yss-distributed-id",
         "yss-excel-mvc",
         "yss-exception",
@@ -97,6 +101,14 @@
         "yss-integration-testing",
         "yss-application-deploy",
         "yss-service-maintenance"
+      ]
+    },
+    {
+      "title": "代码审查（Open Code Review）",
+      "description": "本机 OCR 委托模式与原生全量/定向代码审查。",
+      "skills": [
+        "open-code-review-delegate",
+        "open-code-review"
       ]
     }
   ]

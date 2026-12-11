@@ -138,7 +138,8 @@
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
-        ]
+        ],
+        "effectiveHash": "0f1e40657882e68fcf06f7104aafb680eda52db0cafd63140320a2d4ce4bcec9"
       },
       "codebase-design": {
         "source": "mattpocock/skills",
@@ -398,6 +399,26 @@
           ".agents/skills",
           ".workbuddy/skills"
         ]
+      },
+      "open-code-review-delegate": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/open-code-review-delegate/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ],
+        "effectiveHash": "76e54a9b09989bc7226c2569d1a2898e583c7989265e66590e138d1902bfd021"
+      },
+      "open-code-review": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/open-code-review/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".workbuddy/skills"
+        ],
+        "effectiveHash": "25bffc8e6ab220dccd9ba7dc2419de67ef5ab1d7caa555f7766de8ac5e44e250"
       }
     },
     "platform": {}

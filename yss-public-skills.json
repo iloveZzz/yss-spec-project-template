@@ -55,7 +55,9 @@
     "yss-frontend-scaffold-generator",
     "yss-integration-testing",
     "yss-application-deploy",
-    "yss-service-maintenance"
+    "yss-service-maintenance",
+    "open-code-review-delegate",
+    "open-code-review"
   ],
   "groupings": [
     {
@@ -103,7 +105,9 @@
         "triage",
         "llm-wiki",
         "yss-write-docs",
-        "yss-deliver-pr-mr"
+        "yss-deliver-pr-mr",
+        "open-code-review-delegate",
+        "open-code-review"
       ]
     },
     {

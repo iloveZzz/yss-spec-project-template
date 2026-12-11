@@ -3,23 +3,34 @@
   "profile": "maintain",
   "manifest": {
     "allowFiles": [
+      ".agents/skills/code-review",
+      ".agents/skills/open-code-review",
+      ".agents/skills/open-code-review-delegate",
       ".agents/skills/setup-yss-harness",
       ".agents/skills/setup-yss-harness/references/host-compatibility.md",
       ".agents/skills/yss-application-deploy",
       ".agents/skills/yss-help",
       ".agents/skills/yss-integration-testing",
       ".agents/skills/yss-service-maintenance",
+      ".claude/skills/code-review",
+      ".claude/skills/open-code-review",
+      ".claude/skills/open-code-review-delegate",
       ".claude/skills/setup-yss-harness",
       ".claude/skills/yss-application-deploy",
       ".claude/skills/yss-help",
       ".claude/skills/yss-integration-testing",
       ".claude/skills/yss-service-maintenance",
       ".gitignore",
+      ".template-spec/agents/backend-architecture-profiles.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
       ".template-spec/agents/issue-tracker.md",
       ".template-spec/agents/profile-skills.md",
       ".template-spec/agents/triage-labels.md",
+      ".template-spec/agents/workbench-progress.md",
+      ".workbuddy/skills/code-review",
+      ".workbuddy/skills/open-code-review",
+      ".workbuddy/skills/open-code-review-delegate",
       ".workbuddy/skills/setup-yss-harness",
       ".workbuddy/skills/yss-application-deploy",
       ".workbuddy/skills/yss-help",
@@ -69,7 +80,14 @@
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
-        "yss-service-maintenance": []
+        "yss-service-maintenance": [],
+        "open-code-review-delegate": [],
+        "open-code-review": [],
+        "code-review": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md"
+        ]
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/maintain-AGENTS.md",
@@ -105,7 +123,14 @@
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
-        "yss-service-maintenance": []
+        "yss-service-maintenance": [],
+        "open-code-review-delegate": [],
+        "open-code-review": [],
+        "code-review": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md"
+        ]
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/maintain-AGENTS.md",

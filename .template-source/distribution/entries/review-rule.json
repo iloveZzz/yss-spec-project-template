@@ -1,0 +1,30 @@
+{
+  "include": [
+    "**/*.vue",
+    "**/*.sql",
+    "**/*Mapper.xml"
+  ],
+  "exclude": [
+    "**/dist/**",
+    "**/target/**",
+    "**/node_modules/**",
+    "**/generated/**"
+  ],
+  "rules": [
+    {
+      "path": "**/*.java",
+      "merge_system_rule": true,
+      "rule": "除系统内置 Java 缺陷规则外，叠加检查 YSS 后端架构边界（6 模块 DDD 下 domain/infrastructure 不依赖 client、client 零 web/jackson-databind 依赖）、事务与并发幂等、BigDecimal 资金精度、显式鉴权与 Boot 4/Jackson 3 严格线协议校验。"
+    },
+    {
+      "path": "**/*.vue",
+      "merge_system_rule": true,
+      "rule": "叠加检查 Vue 3 响应式完整性、异步请求竞态与组件卸载清理、提交幂等与失败恢复，以及本地 shadcn-vue / FormKit / VueUse 底座一致性。"
+    },
+    {
+      "path": "**/*",
+      "merge_system_rule": true,
+      "rule": "优先识别功能回归、权限越权、数据损坏与未处理异常；不报告纯个人格式偏好；每条发现注明文件位置、触发条件与可观察后果。"
+    }
+  ]
+}

@@ -898,6 +898,17 @@ invocation_contract:
       - ordinary-build-with-project-wrapper
       - shared-environment-deployment-or-operations
       primary_output: local-backend-start-or-debug-result
+    yss-config-crypto:
+      invocation_mode: both
+      trigger_conditions:
+      - yss-config-crypto-integration
+      - config-value-sm4-or-sm2-encryption
+      - security-algorithm-maven-plugin-usage
+      - spring-config-auto-decrypt-troubleshooting
+      exclusion_conditions:
+      - legacy-security-algorithm-risk-audit
+      - config-secrets-enc-v1-format
+      primary_output: config-crypto-integration-or-encrypted-value-guidance
     yss-backend-testing:
       invocation_mode: both
       trigger_conditions:
@@ -1220,6 +1231,20 @@ skills:
   aliases: []
   impacts:
   - lifecycle
+- id: open-code-review-delegate
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - quality
+- id: open-code-review
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - quality
 - id: yss-help
   layer: core
   maturity: supported
@@ -1357,6 +1382,14 @@ skills:
   - backend
   - quality
 - id: mvnd
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - backend
+  stack: java
+- id: yss-config-crypto
   layer: specialist
   maturity: supported
   instance_default_discoverable: true

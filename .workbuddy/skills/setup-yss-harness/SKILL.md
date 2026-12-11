@@ -55,7 +55,7 @@ yss workbench --data-dir <原数据目录> adopt --backup-dir <独立冷备绝�
 
 ## 项目中的受管技能
 
-新建或接管时按工程主责选择 Profile 和安装范围。`spec` 用于业务规格与产品设计，`backend`、`frontend` 用于后端、前端研发，`test` 用于跨仓联调验收，`deploy` 用于应用部署，`maintain` 用于运行维护。兼任时在当前身份下补装对应专业技能。先用所装 CLI 的 `init --help` 与工程的 `skills list` 核实可选类型与方法。
+新建或接管时按工程主责选择 Profile 和安装范围。`spec` 用于业务规格与产品设计，`backend`、`frontend` 用于后端、前端研发，`test` 用于跨仓联调验收，`deploy` 用于应用部署，`maintain` 用于运行维护，`review` 用于独立代码审查与 Open Code Review 协同。兼任时在当前身份下补装对应专业技能；工程内已安装 YSS 托管的 `open-code-review-delegate` / `open-code-review` 技能时无需重复安装上游宿主插件。先用所装 CLI 的 `init --help` 与工程的 `skills list` 核实可选类型与方法。
 
 - `project` 是新安装默认范围，包含技能和项目资料。新产品 Home 通常用 `spec/project`。
 - `skills` 包含技能、宿主入口和必要引用资源。已有工程只需要项目内技能时使用相应 Profile 的 `skills`，仍需留意自定义 `AGENTS.md` 等入口可能冲突。

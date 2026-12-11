@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 6,
+  "profile": "review",
+  "manifest": {
+    "allowFiles": [
+      ".agents/skills/alibaba-java-code-style",
+      ".agents/skills/code-review",
+      ".agents/skills/modern-web-guidance",
+      ".agents/skills/open-code-review",
+      ".agents/skills/open-code-review-delegate",
+      ".agents/skills/pr",
+      ".agents/skills/prototype-review",
+      ".agents/skills/setup-yss-harness",
+      ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+      ".agents/skills/vue-best-practices",
+      ".agents/skills/yss-application-deploy",
+      ".agents/skills/yss-help",
+      ".agents/skills/yss-home-repo",
+      ".agents/skills/yss-integration-testing",
+      ".agents/skills/yss-openapi-governance",
+      ".agents/skills/yss-research",
+      ".agents/skills/yss-service-maintenance",
+      ".agents/skills/yss-write-docs",
+      ".claude/skills/alibaba-java-code-style",
+      ".claude/skills/code-review",
+      ".claude/skills/modern-web-guidance",
+      ".claude/skills/open-code-review",
+      ".claude/skills/open-code-review-delegate",
+      ".claude/skills/pr",
+      ".claude/skills/prototype-review",
+      ".claude/skills/setup-yss-harness",
+      ".claude/skills/vue-best-practices",
+      ".claude/skills/yss-application-deploy",
+      ".claude/skills/yss-help",
+      ".claude/skills/yss-home-repo",
+      ".claude/skills/yss-integration-testing",
+      ".claude/skills/yss-openapi-governance",
+      ".claude/skills/yss-research",
+      ".claude/skills/yss-service-maintenance",
+      ".claude/skills/yss-write-docs",
+      ".gitignore",
+      ".template-spec/agents/backend-architecture-profiles.md",
+      ".template-spec/agents/home-repo-navigation.md",
+      ".template-spec/agents/issue-tracker-operations.md",
+      ".template-spec/agents/issue-tracker.md",
+      ".template-spec/agents/profile-skills.md",
+      ".template-spec/agents/triage-labels.md",
+      ".template-spec/agents/workbench-progress.md",
+      ".workbuddy/skills/alibaba-java-code-style",
+      ".workbuddy/skills/code-review",
+      ".workbuddy/skills/modern-web-guidance",
+      ".workbuddy/skills/open-code-review",
+      ".workbuddy/skills/open-code-review-delegate",
+      ".workbuddy/skills/pr",
+      ".workbuddy/skills/prototype-review",
+      ".workbuddy/skills/setup-yss-harness",
+      ".workbuddy/skills/vue-best-practices",
+      ".workbuddy/skills/yss-application-deploy",
+      ".workbuddy/skills/yss-help",
+      ".workbuddy/skills/yss-home-repo",
+      ".workbuddy/skills/yss-integration-testing",
+      ".workbuddy/skills/yss-openapi-governance",
+      ".workbuddy/skills/yss-research",
+      ".workbuddy/skills/yss-service-maintenance",
+      ".workbuddy/skills/yss-write-docs"
+    ],
+    "ownershipPolicy": {
+      "version": 1,
+      "default": "managed",
+      "rules": [
+        {
+          "pattern": ".gitignore",
+          "ownership": "user-owned"
+        },
+        {
+          "pattern": ".template-spec/agents/issue-tracker.md",
+          "ownership": "user-owned"
+        },
+        {
+          "pattern": ".opencodereview/rule.json",
+          "ownership": "user-owned"
+        }
+      ]
+    }
+  },
+  "retiredSkills": {},
+  "installations": {
+    "project": {
+      "skills": [
+        "code-review",
+        "open-code-review-delegate",
+        "open-code-review",
+        "yss-home-repo",
+        "yss-research",
+        "setup-yss-harness",
+        "yss-help"
+      ],
+      "files": [
+        ".gitignore",
+        ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
+        ".template-spec/agents/workbench-progress.md",
+        ".template-spec/agents/backend-architecture-profiles.md"
+      ],
+      "skillDependencies": {},
+      "skillReferences": {
+        "code-review": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md"
+        ],
+        "open-code-review-delegate": [],
+        "open-code-review": [],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-research": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "setup-yss-harness": [
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-help": [
+          ".template-spec/agents/profile-skills.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "alibaba-java-code-style": [],
+        "yss-openapi-governance": [],
+        "vue-best-practices": [],
+        "modern-web-guidance": [],
+        "prototype-review": [],
+        "yss-write-docs": [],
+        "pr": [],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
+      },
+      "entries": {
+        "AGENTS.md": ".template-source/distribution/entries/review-AGENTS.md",
+        "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md",
+        "README.md": ".template-source/distribution/entries/delivery-project-README.md",
+        "CONTEXT.md": ".template-source/distribution/entries/project-CONTEXT.md",
+        "yss-project.yaml": ".template-source/distribution/entries/project-identity.yaml",
+        ".opencodereview/rule.json": ".template-source/distribution/entries/review-rule.json"
+      }
+    },
+    "skills": {
+      "skills": [
+        "code-review",
+        "open-code-review-delegate",
+        "open-code-review",
+        "yss-home-repo",
+        "yss-research",
+        "setup-yss-harness",
+        "yss-help"
+      ],
+      "files": [
+        ".gitignore",
+        ".template-spec/agents/profile-skills.md",
+        ".template-spec/agents/home-repo-navigation.md",
+        ".template-spec/agents/workbench-progress.md",
+        ".template-spec/agents/backend-architecture-profiles.md"
+      ],
+      "skillDependencies": {},
+      "skillReferences": {
+        "code-review": [
+          ".template-spec/agents/home-repo-navigation.md",
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md"
+        ],
+        "open-code-review-delegate": [],
+        "open-code-review": [],
+        "yss-home-repo": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-research": [
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "setup-yss-harness": [
+          ".template-spec/agents/issue-tracker.md",
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/triage-labels.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "yss-help": [
+          ".template-spec/agents/profile-skills.md",
+          ".agents/skills/setup-yss-harness/references/host-compatibility.md",
+          ".template-spec/agents/home-repo-navigation.md"
+        ],
+        "alibaba-java-code-style": [],
+        "yss-openapi-governance": [],
+        "vue-best-practices": [],
+        "modern-web-guidance": [],
+        "prototype-review": [],
+        "yss-write-docs": [],
+        "pr": [],
+        "yss-integration-testing": [],
+        "yss-application-deploy": [],
+        "yss-service-maintenance": []
+      },
+      "entries": {
+        "AGENTS.md": ".template-source/distribution/entries/review-AGENTS.md",
+        "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md"
+      }
+    }
+  }
+}

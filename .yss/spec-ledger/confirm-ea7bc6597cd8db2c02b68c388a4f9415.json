@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "confirm",
+  "id": "ea7bc6597cd8db2c02b68c388a4f9415",
+  "specPath": "docs/spec/2026-12-11-code-review-profile/2026-12-11-code-review-profile-spec.md",
+  "scope": "新增 review 工程 Profile 与现有六类工程按需补装 OCR 审查技能；随包托管精简核心审查技能并与工作台受控只读 OCR 能力协同；统一 YSS 三轴报告与 OCR 覆盖率/行为影响口径及优雅降级；新增工作台默认只读 review 审查助手角色与跨通道只读压帽护栏；覆盖 L1 本地多宿主非阻断 Review Hooks、L2 跨 Bot 只读委派与交付冻结链式核对、L3 mr_watcher 待审草稿与 Autopilot 验收前预审及 L4 CI/CD 参考模板",
+  "artifactDigest": "f8ced9b21ad5d9312a47daddc49776ded988a94e6886e81a5209ef75c177f649",
+  "normalizedDigest": "f8ced9b21ad5d9312a47daddc49776ded988a94e6886e81a5209ef75c177f649",
+  "files": [
+    {
+      "path": ".template-source/design/2026-12-11-code-review-profile-research.md",
+      "kind": "supplement",
+      "size": 7420,
+      "sha256": "81843d3ce347d6f93c1f2d786317676ec778992475b2534413d39e0111434cab",
+      "normalizedSha256": "81843d3ce347d6f93c1f2d786317676ec778992475b2534413d39e0111434cab",
+      "isText": true
+    },
+    {
+      "path": "docs/spec/2026-12-11-code-review-profile/2026-12-11-code-review-profile-spec.md",
+      "kind": "spec",
+      "size": 50435,
+      "sha256": "19af5c79ccc18dbd3e0785d6dc50b7c017d7e1043ab1c5f56ef2c0880d288413",
+      "normalizedSha256": "19af5c79ccc18dbd3e0785d6dc50b7c017d7e1043ab1c5f56ef2c0880d288413",
+      "isText": true
+    }
+  ],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-11T03:11:04.579Z"
+}

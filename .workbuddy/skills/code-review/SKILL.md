@@ -11,7 +11,13 @@ description: 审查分支、合并请求、指定版本或工作树的改动，�
 
 涉及既有验收条款的缺陷保留原验收引用、所审候选版本、预期行为与观察结果，可观察时附复现步骤。获授权上报已登记 Spec 时，按项目根读 `.template-spec/agents/workbench-progress.md` 核对当前轮次并记录待复验发现。
 
-按维度分轴输出，不因缺少 Spec、生命周期状态或测试运行本身判为缺陷；说明实际审查范围与未覆盖限制，不编造通过或批准结论。
+按维度分轴输出，不因缺少 Spec、生命周期状态或测试运行本身判为缺陷；说明实际审查范围、文件覆盖率与未覆盖限制，不静默丢弃低严重度发现的核验，不编造通过或批准结论。
+
+## Open Code Review 协同与降级
+
+- 若本机 `ocr` CLI（或工作台受控只读 OCR 工具）可用，常规审查优先通过 `open-code-review-delegate` 取得确定性可审/排除文件清单、多语言规则与项目 `.opencodereview/rule.json` 叠加规则，再由当前宿主或 Bot 模型执行核验并统一汇总至 YSS 三轴独立报告与覆盖率账本；无 `ocr`、`git < 2.41` 或离线时自动降级回纯 YSS 审查并在覆盖率区块显式披露缺口。
+- 仅在用户显式要求异构模型独立交叉二审、全文件扫描（`ocr scan`）或会话回放（`ocr viewer`）时调用 `open-code-review`；缺少 OCR 独立凭证时停止并询问是否改用委托模式，不静默切换。
+- 工程内已安装本组审查技能时无需重复安装上游宿主插件；如本机另装上游插件，仍以工程内 YSS 三轴口径为准。
 
 ## 按需参考
 
@@ -20,3 +26,4 @@ description: 审查分支、合并请求、指定版本或工作树的改动，�
 - 划分并独立输出需求、规范与条件 UI 审查轴：读 [审查维度](references/review-axis-checklists.md)。
 - 评估结构可维护性坏味道时：读 [坏味道参考](references/smell-baseline.md)。
 - 用户要求深度漏洞压测、对抗式审查或爆炸半径核验，或改动涉及资金、权限、并发、核心共享契约时：读 [对抗实证与爆炸半径核验](references/adversarial-review.md)（普通轻量审查不加载）。
+- 按需启用、预览或卸载多宿主非阻断 Review Hooks（Claude Code / Codex / Antigravity / Pi）：读 [L1 Review Hooks 启用指南](references/hooks-setup.md)。

@@ -244,6 +244,20 @@ skills:
   aliases: []
   impacts:
   - lifecycle
+- id: open-code-review-delegate
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - quality
+- id: open-code-review
+  layer: core
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - quality
 - id: yss-help
   layer: core
   maturity: supported

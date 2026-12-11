@@ -13,3 +13,5 @@ profiles:
     status: active
   maintain:
     status: active
+  review:
+    status: active

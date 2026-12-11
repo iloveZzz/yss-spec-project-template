@@ -3,9 +3,15 @@
   "profile": "backend",
   "manifest": {
     "allowFiles": [
+      ".agents/skills/open-code-review",
+      ".agents/skills/open-code-review-delegate",
+      ".claude/skills",
+      ".claude/skills/open-code-review",
+      ".claude/skills/open-code-review-delegate",
       ".template-spec/adr/README.md",
       ".workbuddy/skills",
-      ".claude/skills"
+      ".workbuddy/skills/open-code-review",
+      ".workbuddy/skills/open-code-review-delegate"
     ],
     "allowRootEntries": [
       ".agents",
@@ -209,6 +215,7 @@
         "code-review",
         "diagnosing-bugs",
         "mvnd",
+        "yss-config-crypto",
         "yss-backend-testing",
         "tdd",
         "java-backend-commit",
@@ -418,6 +425,7 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "mvnd": [],
+        "yss-config-crypto": [],
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
@@ -543,7 +551,9 @@
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
-        "yss-service-maintenance": []
+        "yss-service-maintenance": [],
+        "open-code-review-delegate": [],
+        "open-code-review": []
       },
       "entries": {
         "AGENTS.md": ".template-source/distribution/entries/project-AGENTS.md",
@@ -563,6 +573,7 @@
         "code-review",
         "diagnosing-bugs",
         "mvnd",
+        "yss-config-crypto",
         "yss-backend-testing",
         "tdd",
         "java-backend-commit",
@@ -748,6 +759,7 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "mvnd": [],
+        "yss-config-crypto": [],
         "yss-prototype-logic": [
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
@@ -873,7 +885,9 @@
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
-        "yss-service-maintenance": []
+        "yss-service-maintenance": [],
+        "open-code-review-delegate": [],
+        "open-code-review": []
       }
     }
   }

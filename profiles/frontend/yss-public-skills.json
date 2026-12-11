@@ -34,7 +34,9 @@
     "yss-frontend-scaffold-generator",
     "yss-integration-testing",
     "yss-application-deploy",
-    "yss-service-maintenance"
+    "yss-service-maintenance",
+    "open-code-review-delegate",
+    "open-code-review"
   ],
   "groupings": [
     {
@@ -79,6 +81,14 @@
         "yss-integration-testing",
         "yss-application-deploy",
         "yss-service-maintenance"
+      ]
+    },
+    {
+      "title": "代码审查（Open Code Review）",
+      "description": "本机 OCR 委托模式与原生全量/定向代码审查。",
+      "skills": [
+        "open-code-review-delegate",
+        "open-code-review"
       ]
     }
   ]

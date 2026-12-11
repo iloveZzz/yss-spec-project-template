@@ -871,6 +871,26 @@
           ".claude/skills",
           ".workbuddy/skills"
         ]
+      },
+      "open-code-review-delegate": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/open-code-review-delegate/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
+      },
+      "open-code-review": {
+        "source": "project",
+        "sourceType": "local",
+        "skillPath": ".agents/skills/open-code-review/SKILL.md",
+        "targets": [
+          ".agents/skills",
+          ".claude/skills",
+          ".workbuddy/skills"
+        ]
       }
     },
     "platform": {}
