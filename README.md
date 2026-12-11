@@ -30,6 +30,8 @@
 
 既有 yss CLI 的安装包和内置行为独立于本仓，本次目录变化不会改写已安装的二进制。新模板与具体 CLI 版本的安装、同步兼容性须以实际使用结果为准。
 
+Template 5.26.2 配套 CLI 3.26.2。新增务实前端 DDD 架构规范与 Frontend Starter 零依赖边界门禁（ESLint 边界规则），并同步前端技能与引导文档。
+
 Template 5.26.1 配套 CLI 3.26.1。升级 Java 脚手架 Maven Wrapper 至 3.3.4（`only-script`）并固定 Maven 3.9.16，新增 Backend `mvnd` 技能并同步后端 Profile 清单与文档。
 
 Template 5.26.0 配套 CLI 3.26.0。新增 Test、Deploy、Maintain 三类工程，分别提供业务验收、部署与回退、运行维护的专项技能和入口。更新 Spec、原型、代码审查和故障诊断指引。
