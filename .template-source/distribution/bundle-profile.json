@@ -486,6 +486,7 @@
         "publish-skills-sh": [],
         "build-dsh": [],
         "build-dsh-plugin": [],
+        "dev-yss-workbench": [],
         "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [
@@ -804,6 +805,7 @@
         "publish-skills-sh": [],
         "build-dsh": [],
         "build-dsh-plugin": [],
+        "dev-yss-workbench": [],
         "package-yss-desktop": [],
         "release-yss-cli": [],
         "resolving-merge-conflicts": [

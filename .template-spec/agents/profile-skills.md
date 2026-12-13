@@ -75,7 +75,7 @@ Spec 在共用 9 项之外预装以下 15 项，覆盖事实与规则分析、�
 
 Spec 以业务规格为核心交付，按任务需要附高保真交互原型及交互说明，可共用文件；需要原型时按 UI/纯展示/无 UI 选择适用形式，不依赖原型的纯规格确认后即可进入实现。业务票不是必交付物。“确认 Spec”或“准备交研发”不自动拆票、设计生产 API 或开始实现。普通查询、局部修订及模板维护只完成当前范围。
 
-Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程技能。打包或校验 YSS 工作台桌面候选时，可按需使用 `package-yss-desktop`。构建 DeepSeek Harness 桌面候选或查询本机 DSH 版本、插件与产物时，用 `build-dsh`。构建 DSH 插件及校验供插件管理器安装的 `.tgz` 时，用 `build-dsh-plugin`。明确研发请求按已有授权与实际可用能力承接；不得把原型模拟结构当作生产契约，也不因 Profile 标签强制换仓。需要的技能或工具不可用时，说明具体缺口并继续可独立完成的部分。
+Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程技能。在开发模式下实时调试 YSS 可视化工作台页面、服务与 AI Bot 时，用 `dev-yss-workbench`。打包或校验 YSS 工作台桌面候选时，可按需使用 `package-yss-desktop`。构建 DeepSeek Harness 桌面候选或查询本机 DSH 版本、插件与产物时，用 `build-dsh`。构建 DSH 插件及校验供插件管理器安装的 `.tgz` 时，用 `build-dsh-plugin`。明确研发请求按已有授权与实际可用能力承接；不得把原型模拟结构当作生产契约，也不因 Profile 标签强制换仓。需要的技能或工具不可用时，说明具体缺口并继续可独立完成的部分。
 
 ### 从产品或工程 Home 进入关联仓
 

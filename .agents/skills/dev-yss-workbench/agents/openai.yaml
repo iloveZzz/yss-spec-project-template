@@ -1,0 +1,4 @@
+interface:
+  display_name: "调试 YSS 工作台开发模式"
+  short_description: "在隔离目录启动 YSS 工作台开发态，实时调试页面、服务与 AI Bot"
+  default_prompt: "使用 $dev-yss-workbench 为当前 yss-cli 检出启动隔离开发模式，实时调试页面、工作台服务和 AI Bot。"
