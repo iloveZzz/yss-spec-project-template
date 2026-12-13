@@ -24,7 +24,7 @@ pnpm --dir workbench-node install --frozen-lockfile
 
 ```bash
 MACOSX_DEPLOYMENT_TARGET=13.5 pnpm --dir workbench-node build
-CSC_IDENTITY_AUTO_DISCOVERY=false pnpm --dir workbench-node run package --mac --arm64 "--config.directories.output=$desktop_output"
+CSC_IDENTITY_AUTO_DISCOVERY=false pnpm --dir workbench-node run package --mac --arm64 --config.mac.identity=- "--config.directories.output=$desktop_output"
 ```
 
 **Windows x64（明确要求时）** 在可用的原生 x64 Windows 主机或获授权的对应 CI 上构建。使用 Visual C++ 构建工具与 Windows SDK。将 `$desktopOutput` 设为本次输出目录的绝对路径。
@@ -34,7 +34,7 @@ pnpm --dir workbench-node build
 pnpm --dir workbench-node run package --win nsis --x64 "--config.directories.output=$desktopOutput"
 ```
 
-仓库现有 `desktop-build.yml` 和 `desktop-signed-candidate.yml` 使用 Tauri。若要使用远端 Electron 构建，先核对实际工作流的构建入口、`headSha`、平台 job 和 artifact。按对应授权触发工作流。平台环境缺失时，交付已构建并校验的平台，注明其余平台的状态。
+使用远端 Electron 构建时，检查实际工作流入口和平台结果。当前 GitHub 联合构建默认仅 macOS ARM64，手动 Windows 选项仅构建 CLI。平台环境缺失时，交付已构建并校验的平台，注明其余平台的状态。
 
 ## 从安装包提取并核验
 

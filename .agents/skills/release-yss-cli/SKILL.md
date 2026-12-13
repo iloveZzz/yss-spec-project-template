@@ -1,19 +1,30 @@
 ---
 name: release-yss-cli
-description: 按用户指定范围用 Rust 构建 YSS CLI、打包发行产物，并在获得对应授权时发布。
+description: 构建、校验和发布 YSS CLI，默认仅 macOS ARM64，可与桌面端共用构建。
 ---
 
 # YSS CLI 构建与发布
+
+默认只构建并发布 macOS ARM64（`aarch64-apple-darwin`）。Windows x64 仅按明确要求追加，单平台发行不等 Windows，不沿用旧版归档。说明本次平台范围及 Windows 在线升级限制。
 
 依据用户指定的 CLI 仓库、模板源、版本、target 和发布范围执行。先读实际 `Cargo.toml`、`rust-toolchain.toml`、构建文档与内部 `yss-bundle --help`；未发布的接口称开发构建，不宣称旧程序支持。不要补建发布脚本、测试套件或资格流程。
 
 固定真实 CLI 与模板来源。工作树存在改动时保留实际 HEAD、工作树状态和内容摘要，不能把 HEAD 冒称全部产物来源。保留无关工作，不覆盖已有发行资产；`docs/template-release.json` 的既有标签不自动指向当前模板。
 
-在 Rust CLI 源码仓按实际支持的入口执行：
+## 优先复用同一提交的产物
+
+核对实际 `.github/workflows/rust-release.yml`。先查目标 SHA 的 GitHub Actions，已有匹配运行就等待或下载 `yss-macos-arm64`。核对 headSha、模板完整提交、版本、目标和 SHA256SUMS。仅需 CLI 时取 cli 目录。没有匹配运行且获授权时才手动触发，Windows CLI 用 windows 选项。构建不自动发行。
+
+与桌面端一起交付时只构建一次 UI、Node 服务和原生模块。使用同一份已校验 Node 和生产依赖。桌面独立标签、校验清单和非 latest 发行，CLI 保留 latest。只发布实际请求的产物。
+
+## 本机构建
+
+从目标检出的 docs/desktop-build.md 按「离线 CLI 候选」装配暂存目录。先生成 Bundle，使用锁定依赖和同一 Cargo 缓存。内部打包工具可加 `--config 'profile.dev.package.miniz_oxide.opt-level=3'` 加速压缩。
 
 ```text
 cargo run --locked --bin yss-bundle -- --source-root <模板绝对路径> --out assets/bundle.tar.gz
-cargo build --locked --release --bin yss --target <target>
+cargo run --locked --bin yss-bundle -- workbench-runtime --source-root <暂存目录> --out <运行时归档>
+YSS_WORKBENCH_NODE_ARCHIVE=<运行时归档> cargo build --locked --release --bin yss --target <target>
 cargo run --locked --bin yss-bundle -- package --binary <实际程序> --version <Cargo中的版本> --target <target> --out <发行归档>
 ```
 
