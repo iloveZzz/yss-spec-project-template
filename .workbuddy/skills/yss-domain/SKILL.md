@@ -7,6 +7,8 @@ description: 在已确认的 DDD 边界内实现或重构领域行为、不变�
 
 在当前 DDD 业务边界内实现领域行为、不变量、状态机与 Gateway。先阅读现有领域代码和规则；需要重新设计聚合边界时使用 yss-technical-design 或 yss-tactical-design。MVC 工程不套用本技能。
 
+先以必须共同生效的变化划界。查询投影、结果提供者与调度放在对应协作方，见 `.template-spec/agents/backend-architecture-profiles.md`。涉及操作者时按 `.template-spec/agents/operation-contract.md` 核对当前业务授权与领域不变量分别由谁保证。
+
 - 领域模型与数据库 PO、`*-client` 对外契约及 HTTP 协议壳分离，不从表结构或接口契约直接推导聚合。
 - POJO/Lombok、中文 Javadoc、嵌套 State/Fact/值对象、身份与防御性复制按项目根 `.template-spec/agents/backend-architecture-profiles.md`；按已确认既有约定兼容，不扩为无关存量改造。
 - Domain 严禁依赖 `*-client`、Application、Infrastructure、Repository、Mapper 或 Web/Controller；Gateway 只暴露领域能力。

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "questionDecision",
+  "id": "99c129304cc420dc0ac23f68da15e8d7",
+  "specPath": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+  "questionId": "Q1",
+  "questionDigest": "d0d24c32c8240c84a5a4457f1929896f7097428ac66cd79902bdf973756f398f",
+  "responseKind": "answer",
+  "answer": "A · 推荐。修订通用技能的存量适配规则，保留新工程原有选择，SCRM 作为验证案例",
+  "reason": "",
+  "impact": "",
+  "excludedScope": "",
+  "reviewAt": "",
+  "reviewWhen": "",
+  "reviewUtcOffsetMinutes": 0,
+  "parentIds": [],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-14T10:27:19.135Z"
+}

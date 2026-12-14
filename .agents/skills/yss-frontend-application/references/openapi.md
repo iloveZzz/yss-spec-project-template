@@ -2,6 +2,8 @@
 
 需要从后端契约接入接口、引入 Orval、更新生成客户端或审查契约变化时读取。OpenAPI 是本技能正式支持的输入，不必先建设接口平台；没有真实契约时只能明确开展模拟演练。
 
+按 `.template-spec/agents/operation-contract.md` 的“从字段定义到运行时调用”逐操作检查来源、传输样例、隔离生成与生产调用。先还原已有配置，例如 tags-split、自定义路径转换、文件下载适配和校验器白名单。下方 split 配置只用于相应选型。
+
 ## 输入与可复现快照
 
 - 接受后端提供的 OpenAPI 文件、仓库内已确认的快照或已授权的契约地址。记录来源、环境、获取时间及版本/提交标识；不能从原型字段或页面 mock 反推并宣称生产接口契约。
@@ -27,7 +29,7 @@ src/api/transport.ts               # 手写 HTTP 实现，不放入 generated/
 src/services/                     # 按需进行校验、映射与业务组合
 ```
 
-本配置显式选择 `axios-functions`、`httpClient: 'axios'`、`split` 与 `Schema` 类型后缀，`indexFiles: false` 让 schema 按文件导入，避免聚合目录导入在 Node ESM 下缺扩展名。只生成普通 Promise 接口函数，不生成 React/Vue Query hooks；由工程选定的单一 Server State 所有者（中大型共享缓存推荐 `@pinia/colada`，轻量单页/存量兼容可用 `useRequest`）统一管理异步状态。配置选项见 [Orval output](https://orval.dev/docs/reference/configuration/output/)。
+本配置显式选择 `axios-functions`、`httpClient: 'axios'`、`split` 与 `Schema` 类型后缀，`indexFiles: false` 让 schema 按文件导入，避免聚合目录导入在 Node ESM 下缺扩展名。只生成普通 Promise 接口函数，不生成 React/Vue Query hooks；由工程选定的单一 Server State 所有者（新选型中大型共享缓存推荐 `@pinia/colada`，轻量单页用 VueUse 的 `useAsyncState`）统一管理异步状态。配置选项见 [Orval output](https://orval.dev/docs/reference/configuration/output/)。
 
 ## transport、业务 service 与页面的边界
 
@@ -38,7 +40,7 @@ src/services/                     # 按需进行校验、映射与业务组合
 - TypeScript 生成类型不会校验实际 JSON。保留项目已有 schema 校验或对关键字段、枚举和可空值进行检查；若引入生成运行时校验，需要配置、调用与测试都真实接通，不能仅因为生成了类型就声称完成。
 - 生成函数签名以当次产物为准。具备 `listCustomers(params, options)` 的契约可由 service 调用 `listCustomers(params, { signal })`；这些示例名称不是目标后端的承诺。
 - `AbortController.signal` 从请求所有者，经 service、生成函数末参、mutator 传到 Axios。hook 的 `cancel()` 只影响结果处理，不证明网络中止，更不证明写入回滚；写入结果未知不得盲目重试。Axios 的实际取消方式见 [AbortController](https://axios-http.com/docs/cancellation)。
-- 接入单一 Server State 所有者：中大型共享缓存场景在 `domains/<name>/queries.ts` 中通过 `@pinia/colada` 的 `defineQueryOptions` 包装经 ACL 映射后的查询函数；轻量单页/存量场景沿用 `useRequest(service, options)`（查询只保留一个触发入口，写操作 `manual: true`，`runAsync` 调用方处理 rejection）。不要在生成客户端与异步状态层中双重管理缓存、轮询或重试。其余状态规则见 [工程约定](engineering.md) 与 [前端务实 DDD 架构演进](domain-architecture.md)。
+- 接入单一 Server State 所有者：存量沿用已验证的查询封装。新选型中大型共享缓存场景推荐在查询入口（已选 Tier 2 时为 `domains/<name>/queries.ts`）通过 `@pinia/colada` 的 `defineQueryOptions` 包装经 ACL 映射后的查询函数；轻量单页将返回 Promise 的 service 函数交给 [VueUse 的 useAsyncState](vueuse.md#轻量单页读取)，显式传递取消信号。写操作只从用户动作调用既有命令入口，按回执处理结果。不要在生成客户端与异步状态层中双重管理缓存、轮询或重试。其余状态规则见 [工程约定](engineering.md) 与 [前端务实 DDD 架构演进](domain-architecture.md)。
 
 ## 契约变化与验证
 

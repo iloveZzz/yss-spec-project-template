@@ -366,7 +366,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -472,7 +473,8 @@
           ".agents/skills/maintaining-skills/references/authoring.md"
         ],
         "yss-application": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-audit-log": [],
         "yss-backend-spec-review": [],
@@ -483,10 +485,12 @@
         ],
         "yss-distributed-id": [],
         "yss-domain": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-dto": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-excel-mvc": [],
         "yss-exception": [
@@ -496,11 +500,15 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-mybatis": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-repository": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -518,22 +526,35 @@
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md"
         ],
-        "yss-tactical-design": [],
+        "yss-tactical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-technical-design": [
-          ".agents/skills/implement/references/spec-feedback.md"
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-up-springboot3": [
           ".template-spec/engineering/backend-platforms.json"
         ],
-        "yss-userinfo": [],
-        "yss-validation": [],
+        "yss-userinfo": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-validation": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-web-controller": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-backend-testing": [
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "database-analysis-docs": [],
         "yss-home-repo": [
@@ -700,7 +721,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -806,7 +828,8 @@
           ".agents/skills/maintaining-skills/references/authoring.md"
         ],
         "yss-application": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-audit-log": [],
         "yss-backend-spec-review": [],
@@ -817,10 +840,12 @@
         ],
         "yss-distributed-id": [],
         "yss-domain": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-dto": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-excel-mvc": [],
         "yss-exception": [
@@ -830,11 +855,15 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-mybatis": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-repository": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -852,22 +881,35 @@
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md"
         ],
-        "yss-tactical-design": [],
+        "yss-tactical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-technical-design": [
-          ".agents/skills/implement/references/spec-feedback.md"
+          ".agents/skills/implement/references/spec-feedback.md",
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-up-springboot3": [
           ".template-spec/engineering/backend-platforms.json"
         ],
-        "yss-userinfo": [],
-        "yss-validation": [],
+        "yss-userinfo": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-validation": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-web-controller": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-backend-testing": [
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "database-analysis-docs": [],
         "yss-home-repo": [

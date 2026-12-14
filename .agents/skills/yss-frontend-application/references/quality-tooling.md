@@ -54,3 +54,14 @@
 | 设计 review / 人工辅助技术 | 设计一致性、任务可用性与自动工具未覆盖的访问体验 |
 
 参考：[Vue 测试](https://vuejs.org/guide/scaling-up/testing.html)、[Vue ESLint](https://github.com/vuejs/eslint-config-typescript)、[MSW 3 变更](https://mswjs.io/docs/migrations/2.x-to-3.x)、[MSW Vite](https://mswjs.io/guides/integrations/vite)、[Playwright](https://playwright.dev/docs/best-practices)、[axe 集成与限制](https://playwright.dev/docs/accessibility-testing)。维护时核对安装版本与类型；不维护旧配置兼容路线。
+
+## 从检查结果到可支持的结论
+
+| 证据 | 核实与限制 |
+| --- | --- |
+| 导入边界 | 查实际启用的规则、路径解析、豁免归属与截止时间。用跨页私有导入和已到期豁免分别试验，再用合法公开入口作对照。仅有路径匹配不保证检查失效日期，若无日期检查须单列缺口 |
+| 构建和分包 | 记下提交、构建模式、依赖锁、目标、单位和压缩算法。从生产 manifest 沿入口及静态依赖去重求和，分列首路由异步块、后续懒加载与共享块。历史预算须同口径才可比较，独立分包仍可能被提前加载 |
+| 真实加载 | 在同一路由、设备、网络、冷暖缓存条件下看请求瀑布与实际渲染或可操作时点。仅凭 chunk 变小不能判断首屏变快 |
+| 模拟与流水线 | 模拟说明交互分支，联调需核对真实服务、身份和响应。按提交、作业、筛选条件和报告里的实际用例数分别标记未执行、跳过、无匹配、执行通过或失败。空选择的绿色作业不能证明该行为通过 |
+
+例如 `scrm-frontend@56bb3dcd` 的 `scripts/check-structure.mjs` 检查部分白名单文件消失或不再命中原规则。此处 stale 指陈旧条目，不能据此声称会按日期拒绝豁免。该版本 `scripts/check-page-bundles.mjs` 分列启动、路由与懒加载预算，启动 JS 的 900,000 gzip 字节是检查上限，并非实测值。复核口径看 `scripts/page-assets.ts`，包体逻辑的测试见 `tests/bundle-output.test.ts`。这些路径和数值只用于该版样本。

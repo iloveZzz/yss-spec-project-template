@@ -2,6 +2,8 @@
 
 用于理解这套加载体验为何有效、哪些故障需要回归，以及如何迁移到已有工程。依据医疗 SCRM 的规格提交 `pd-spec@a355589`、桌面实现 `scrm-frontend@49ddc74`、移动实现 `scrm-frontend-mobile@aaf7d6a`。路径均相对各自仓库。案例保留规则和代码定位，可独立阅读。
 
+**2026-12-14 桌面补充对照**。以上为历史样本。另在 `scrm-frontend@56bb3dcd` 按 `wiki/architecture-and-adr.md` 的 ADR-02、03、05、09 复查四层组件、查询缓存和表单约定。沿 `src/views/Friends/hooks/useRemoteFriends.ts` 的打标操作可追到 `lookupCommand` 与 `src/hooks/useVersionedCommand.ts`。不能推断每个写入都可探测，保留请求引用也不能证明输入已冻结。对照 `scrm-backend@ec328d65` 的 `FriendTagBatchService` 核对受限回执，不能用旧行补姓名。只迁移归属、授权和恢复判断。项目库、包体预算和调度实现须按目标版本另查，未据此复验移动端或线上性能。
+
 ## 从组件推到真实交互
 
 | 层级 | SCRM 实现 | 设计判断 |

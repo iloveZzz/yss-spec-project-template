@@ -15,12 +15,12 @@
 | create-adaptable-composable | 确有需要的响应式/普通输入接口 | Vue 3.3+；不为简单局部状态新增抽象 |
 | yss-design-ui、prototype-review 等可用协作技能 | 提供产品设计、交互说明和原型复核结论 | 按任务选用；应用技能可直接消费已有结论，随包取得复核接续参考 |
 
-本版本保留 SKILL、references、agents 与必要示例：前端交接模板、OpenAPI 配置/transport、精确版本的 vue-hooks-plus 补丁。应用 starter 由 Frontend Bundle 提供，轻量 scaffold 技能调用原生 CLI；技能安装不复制资源。应用技能不携带 evals、测试用例或检查脚本，新工程与存量接入按 [工程准备](bootstrap.md) 分流。
+本版本保留 SKILL、references、agents 与必要示例：前端交接模板、OpenAPI 配置与 transport。应用 starter 由 Frontend Bundle 提供，轻量 scaffold 技能调用原生 CLI；技能安装不复制资源。应用技能不携带 evals、测试用例或检查脚本，新工程与存量接入按 [工程准备](bootstrap.md) 分流。
 
 ## 保留的工程与产品边界
 
 - Vue 3、TypeScript、ESM、pnpm、Tailwind 4、本地 shadcn-vue 与 Reka；存量工程只在授权范围迁移，不覆盖定制组件和未提交文件。
-- VueUse 提供通用交互能力；Server State 采用双轨推荐（中大型共享缓存/实时同步推荐 `@pinia/colada` 配合独立 Pinia Draft Store 隔离草稿，轻量单页/存量兼容可用 `useRequest`）；Orval/Axios 负责生成客户端与 transport。同一读取路径不叠加状态、缓存或重试所有者。中大型两档升档与静态边界门禁见 [前端务实 DDD 架构演进](domain-architecture.md)。
+- VueUse 提供通用交互能力；Server State 优先复用满足需求的查询管理器，新选型按场景推荐（中大型共享缓存/实时同步推荐 `@pinia/colada` 配合独立 Pinia Draft Store 隔离草稿，轻量单页使用 VueUse 的 `useAsyncState`）；Orval/Axios 负责生成客户端与 transport。同一读取路径不叠加状态、缓存或重试所有者。两档选择与静态边界门禁见 [前端务实 DDD 架构演进](domain-architecture.md)。
 - 保留选定设计的关键视觉、布局和业务交互，以项目语义主题、组件和真实数据边界实现。工程检查、同条件视觉对比、关键交互三类证据成立后才报告相应范围已还原。
 - 模拟运行不等于真实 API、鉴权或持久化联调；取消结果处理不等于中止网络或撤销服务端写入，未知结果不能盲目重试。
 - 页面 schemas、hooks 与组件分别承担真实职责。表单渲染结构可按已选方案使用独立 JSON，其余定义按 [目录规范](project-structure.md) 组织。复杂表单、表格和全局状态能力按需使用。

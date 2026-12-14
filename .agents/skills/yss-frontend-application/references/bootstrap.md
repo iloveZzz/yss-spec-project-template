@@ -6,7 +6,7 @@
 
 - 先查看 Git 状态、入口、`package.json`、锁文件、Node/pnpm 版本约定、路由、HTTP 客户端、样式入口及现成组件。保留未提交改动，不通过重建目录、覆盖配置或更新锁文件消除问题。
 - 实际 scripts 优先。参考工程 `yss-frontend-ui` 的 `lint` 带 `--fix`，另有 `lint:check`；不能把脚本名当成只读保证，也不能假定目标项目有相同脚本。
-- UI 工程以 shadcn-vue 为底座。存量工程先识别已有组件体系，在明确的迁移范围内替换受影响的实现、调用和测试。VueUse 与异步请求状态所有者（中大型共享缓存推荐 `@pinia/colada`，轻量单页/存量兼容可用 `vue-hooks-plus/useRequest`）按实际交互和请求需求接入。
+- UI 工程以 shadcn-vue 为底座。存量工程先识别已有组件体系，在明确的迁移范围内替换受影响的实现、调用和测试。VueUse 与异步请求状态所有者（新选型中大型共享缓存推荐 `@pinia/colada`，轻量单页用 `@vueuse/core` 的 `useAsyncState`）按实际交互和请求需求接入。
 - `components/ui` 或对应别名下已有组件时先读源码与用法。shadcn-vue 生成的本地源码可能经过业务定制，新增组件不等于允许覆盖旧组件。
 - 新依赖前核对 `engines`、`peerDependencies`、现有 Vue/TypeScript/Vite/Tailwind 版本及锁文件解析结果；不要用强制忽略 peer 冲突掩盖不兼容。
 
@@ -14,11 +14,11 @@
 
 - 新建应用使用 `yss-frontend-scaffold-generator`；先核对实际 `yss version`、`yss scaffold frontend --help` 与 catalog。实际 CLI 支持时使用该命令。旧 CLI 不支持时说明能力缺口，不回退旧 Node 生成器。
 - 输出父目录必须存在，工程目录必须不存在，包括拒绝已有空目录。已有业务资产按存量流程处理，不删除/清空目录来满足生成条件。
-- 生成最小 Vue 3 + TypeScript + ESM + Vite + pnpm 工程，含 shadcn-vue 的 `components.json`、本地 Button/Input、Tailwind 4、VueUse 与 ESLint。请求层（Axios/Orval 与单一异步状态所有者 `@pinia/colada` 或 `useRequest`）按实际任务接入；需要导航或共享状态再引入 Router/Pinia。
+- 生成最小 Vue 3 + TypeScript + ESM + Vite + pnpm 工程，含 shadcn-vue 的 `components.json`、本地 Button/Input、Tailwind 4、VueUse 与 ESLint。轻量读取用 VueUse 的 `useAsyncState`，按实际任务接入 Axios、Orval 或共享缓存。需要导航或共享状态再引入 Router/Pinia。
 - 生成只修改 package.name，资源由 Bundle 提供；生成收据不管理后续应用源码。需要技能时在生成后单独 `attach --profile frontend --installation skills`，仅安装技能不生成 starter。
 - 安装前检查父级 pnpm-workspace.yaml 的真实匹配范围，确认依赖命令不会进入其他 workspace。按 packageManager/engines 使用冻结锁安装，检查已有 lint/typecheck/build 并运行入口；不把源码生成当作运行通过。
 
-新工程与新增页面采用 [项目与页面目录规范](project-structure.md)。根组件为 `App.vue`，页面进入 `views/<可选业务分组>/<页面名>/index.vue`，每页必须保留 `components`、`hooks`、`schemas` 三目录。新工程统一使用 `hooks`，不创建并行的 `composables` 树；无内容目录以 `.gitkeep` 保留，不造无用逻辑。存量页面只有在明确迁移范围内才调整。
+已有工程先沿用约定。选择本基线的新工程与新增页面采用 [项目与页面目录规范](project-structure.md)。根组件为 `App.vue`，页面进入 `views/<可选业务分组>/<页面名>/index.vue`，每页必须保留 `components`、`hooks`、`schemas` 三目录。新工程统一使用 `hooks`，不创建并行的 `composables` 树；无内容目录以 `.gitkeep` 保留，不造无用逻辑。存量页面只有在明确迁移范围内才调整。
 
 按实际文件检查目录、职责与调用方向；已有结构检查时复用，不要求新增脚本或修改构建前置。普通页面定义与校验可使用 TypeScript。已选 FormKit 的新建或本次改造表单按 [目录规范](project-structure.md) 放置独立渲染 Schema。OpenAPI 生成 DTO 沿用独立目录。
 
@@ -33,14 +33,11 @@
 - 主题变量作用域覆盖应用根与弹层挂载位置。Dialog、Popover 等 Teleport 到 `body` 后也应继承正确主题、字体和层级；仅放在页面局部容器或 scoped CSS 的 token 不足以保证这一点。
 - 沿用产品设计的密度、尺寸与交互，组件默认样式只是起点。页面还原与业务状态见 [设计交接](design-handoff.md)，请求和表单见 [工程约定](engineering.md)。
 
-## 当前版本的已知依赖问题
+## 请求依赖与迁移
 
-随附 vue-hooks-plus 补丁的 [MIT 许可证](../assets/patches/VUE-HOOKS-PLUS-LICENSE.txt) 与补丁一同保留；复制或分发补丁时保留原版权与许可。
+- 轻量单页读取沿用 Starter 的 `@vueuse/core`，在异步 service 外使用 [useAsyncState](vueuse.md#轻量单页读取)。保留原 transport、认证、异常转换与取消信号。已有查询管理器能承载时复用它，不再包第二层状态。
+- 明确迁移旧请求库时先盘点直接导入、自动导入、全局插件、封装调用与测试替身。按调用点保留首次触发、参数变化、错误展示、传输取消和写入防重语义。确认无消费者再清理对应依赖、仅该库使用的补丁配置、补丁和专属构建选项。用工程包管理器刷新锁文件，保留无关补丁。核对冻结安装、类型检查、生产构建与请求行为。
 
-- 来源维护记录指出 `vue-hooks-plus@2.4.3` 的 ESM 入口未设置 `throttleWait` 时仍创建 0ms timer，且未注册清理。本版本保留 [精确版本 ESM 补丁](../assets/patches/vue-hooks-plus@2.4.3.patch)，不分发回归测试；导入补丁不表示本轮重新验证过依赖。先核对锁定版本、原源码及已有补丁；匹配且当前任务需要时复制补丁到工程 `patches/`，合并到 `pnpm-workspace.yaml` 的 `patchedDependencies`，以 `vue-hooks-plus@2.4.3` 为键，值为实际相对补丁路径，再通过 `pnpm install` 更新锁。不能覆盖其他补丁或手改锁 hash。
-- 使用目标工程现有测试能力核对实际 ESM 代码：无节流时不创建 timer、显式/响应式节流和卸载瞬间清理；不通过先推进 0ms 来掩盖残留。测试解析需与 Vite 的 ESM 入口一致，按项目 Vitest 版本核对内联和入口解析；没有执行时明确保留未验证项。
-- 不为选中 hooks 的 ESM 入口而关闭其他依赖的浏览器映射。来源工程曾使用 `mainFields: ['module', 'browser']` 并内联 hooks 测试；不能直接套用到目标工程。单独 `['module']` 可能破坏 Axios 的 browser 映射，删除配置也可能让测试退回未打补丁的 CJS。按实际版本验证 hooks 生命周期和真正引用 HTTP 客户端的浏览器构建，不只看空入口构建。
-- 此补丁只处理该精确版本的 timer 和动态切换，不维护 CJS/CDN 入口，也不改变上游取消 Promise 的全部语义。版本升级或源码不同后重新核对，不把补丁自动套到其他版本；官方已修复时移除本地补丁并重跑相关回归。
 - 来源记录核对过 `reka-ui@2.11.0` 使用 `@floating-ui/vue@2.0.1` 并移除其 `vue-demi` 链；这是历史依赖观察。目标工程仍需核对实际锁文件与调用路径，优先使用符合当前基线的正式版本，验证安装与实际弹层，不以旧桥安装脚本许可或别名掩盖问题。
 
 ## 脚本与持续集成

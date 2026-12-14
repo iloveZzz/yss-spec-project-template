@@ -7,6 +7,8 @@ description: Shared vocabulary for designing deep modules. Use when the user wan
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 
+For existing systems, trace a concrete caller through its UI, pure rules, request owner and transport mapping. A second page can reuse the existing pure rule. Keep private imports local and follow the selected public API. Show the exact edges of a cycle and extract only the shared responsibility. Check subscriber lifetime, draft isolation and invalidation before proposing a new cache. Distinguish import checks, measured bundle contents and observed runtime behavior. For advice alone, give evidence and trade-offs without changing files.
+
 ## Glossary
 
 Use these terms to distinguish concepts in deep-module analysis. Preserve the project's authoritative CONTEXT vocabulary and existing component/service/API/boundary names; this analytical vocabulary does not rename domain concepts.

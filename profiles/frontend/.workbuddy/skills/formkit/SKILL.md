@@ -14,6 +14,8 @@ Use this skill when you are building, debugging, or refactoring FormKit forms, i
 - Follow the project's existing form stack, component conventions, and theme. Add FormKit or migrate an existing form only within the requested scope. For an authorized installation, use the project's package manager and the official installation page for its runtime and version.
 - For a new or reworked YSS Vue or Nuxt form already using FormKit, prefer a separate `schemas/<name>.form.schema.json` as the source of its rendering structure. Let `FormKitSchema` render it and provide runtime values, components, and actions from application code. Use the [JSON schema guide](references/yss-formkit-schema.md) for local files and server-defined fields.
 
+For YSS field permissions, clearing, protected values and submission, check `.template-spec/agents/operation-contract.md` alongside the rendering schema.
+
 ## Runtime selection
 
 - FormKit has both React and Vue/Nuxt runtimes.

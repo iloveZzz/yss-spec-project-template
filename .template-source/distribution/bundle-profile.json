@@ -418,7 +418,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -534,7 +535,8 @@
           ".agents/skills/maintaining-skills/references/authoring.md"
         ],
         "yss-application": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-audit-log": [],
         "yss-backend-spec-review": [],
@@ -553,10 +555,12 @@
         ],
         "yss-distributed-id": [],
         "yss-domain": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-dto": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-excel-mvc": [],
         "yss-exception": [
@@ -566,9 +570,12 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-mybatis": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-build-spec": [
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/templates/spec-template.md",
@@ -579,7 +586,8 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-repository": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -599,15 +607,27 @@
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
           ".template-spec/agents/workbench-progress.md"
         ],
-        "yss-tactical-design": [],
-        "yss-technical-design": [],
+        "yss-tactical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-technical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-up-springboot3": [
           ".template-spec/engineering/backend-platforms.json"
         ],
-        "yss-userinfo": [],
-        "yss-validation": [],
+        "yss-userinfo": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-validation": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-web-controller": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-application": [
           ".agents/skills/implement/references/repository-scope.md",
@@ -618,16 +638,19 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "shadcn-vue": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "formkit": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"
@@ -737,7 +760,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -853,7 +877,8 @@
           ".agents/skills/maintaining-skills/references/authoring.md"
         ],
         "yss-application": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-audit-log": [],
         "yss-backend-spec-review": [],
@@ -872,10 +897,12 @@
         ],
         "yss-distributed-id": [],
         "yss-domain": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-dto": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-excel-mvc": [],
         "yss-exception": [
@@ -885,9 +912,12 @@
           ".template-spec/agents/backend-architecture-profiles.md"
         ],
         "yss-mybatis": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-build-spec": [
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/templates/spec-template.md",
@@ -898,7 +928,8 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-repository": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -918,15 +949,27 @@
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
           ".template-spec/agents/workbench-progress.md"
         ],
-        "yss-tactical-design": [],
-        "yss-technical-design": [],
+        "yss-tactical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-technical-design": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-up-springboot3": [
           ".template-spec/engineering/backend-platforms.json"
         ],
-        "yss-userinfo": [],
-        "yss-validation": [],
+        "yss-userinfo": [
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
+        ],
+        "yss-validation": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "yss-web-controller": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-application": [
           ".agents/skills/implement/references/repository-scope.md",
@@ -937,16 +980,19 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "shadcn-vue": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "formkit": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"

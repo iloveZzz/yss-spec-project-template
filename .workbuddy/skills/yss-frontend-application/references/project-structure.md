@@ -37,7 +37,7 @@ src/
 
 ## Tier 1 到 Tier 2 的原位平滑升档
 
-上述结构为中小规模工程的默认起点（Tier 1），不预先创建空的 `domains/` 或 `features/` 目录。当出现以下任一信号时，按 [前端务实 DDD 架构演进](domain-architecture.md) 对受影响业务局部升档至 Tier 2，**保留 `src/{api,components/ui,hooks,lib,styles}` 原位及原 `components.json` 不变**，仅新增 `src/domains/` 与 `src/features/`：
+上述结构为中小规模工程的默认起点（Tier 1），不预先创建空的 `domains/` 或 `features/` 目录。以下信号触发[职责检查](domain-architecture.md)。存量优先复用当前边界，只有无法承载且迁移取舍明确时才局部升档至 Tier 2，**保留 `src/{api,components/ui,hooks,lib,styles}` 原位及原 `components.json` 不变**，仅新增 `src/domains/` 与 `src/features/`：
 
 1. 同一业务组件、校验 Schema 或业务 Hook 被 ≥ 2 个不同 `views/` 页面消费；
 2. 同一核心业务实体在多页面共享读取、缓存失效同步或存在非平凡跨页业务规则；

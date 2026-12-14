@@ -37,7 +37,7 @@ OpenAPI 补充核对：参考锁文件为 Orval 7.10.0，配置的 `client: 'axi
 
 - [Vue composables](https://vuejs.org/guide/reusability/composables.html)：组合式状态逻辑与生命周期。
 - [VueUse best practice](https://vueuse.org/guide/best-practice)：refs 返回值与副作用清理约定。
-- [vue-hooks-plus useRequest](https://inhiblabcore.github.io/vue-hooks-plus/hooks/useRequest/basic)：手动触发、`run`/`runAsync`、取消和并发语义。
+- [VueUse 轻量读取](vueuse.md#轻量单页读取) 说明触发、错误、取消与作用域。页面存量封装按实际能力核对。
 - [shadcn-vue Vite 安装](https://www.shadcn-vue.com/docs/installation/vite)：Vue/TypeScript、别名、Tailwind 和本地组件装配；官方示例的 `@latest` 不能替代项目版本决策。
 - [Tailwind Vite 集成](https://tailwindcss.com/docs/installation/using-vite)：当前版本的插件与 CSS 入口；不能套到所有历史版本。
 

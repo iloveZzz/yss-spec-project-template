@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "questionDecision",
+  "id": "fd1907478878ea1c24c359fb40c011c0",
+  "specPath": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+  "questionId": "Q3",
+  "questionDigest": "2792c3238159bf8e78b093f5ee9f738b65cdbeedc112c4e3e31ee9d14f4b92c8",
+  "responseKind": "answer",
+  "answer": "A · 推荐。增强现有技能和共享参考，不新增默认入口或依赖",
+  "reason": "",
+  "impact": "",
+  "excludedScope": "",
+  "reviewAt": "",
+  "reviewWhen": "",
+  "reviewUtcOffsetMinutes": 0,
+  "parentIds": [],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-14T10:27:21.808Z"
+}

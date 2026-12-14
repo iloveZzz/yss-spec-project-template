@@ -7,6 +7,8 @@ description: 在用户要求后端测试、已有功能补测、接口或集成�
 
 从当前 Spec/验收和实际代码确定可观察行为与受影响调用方，选取能发现真实缺陷的验证。使用工程已有工具，不为普通工作建设统一测试门禁或报告体系。
 
+按 `.template-spec/agents/operation-contract.md` 选择撤权、终态复用、字段序列化和消费反例。按 `.template-spec/agents/backend-architecture-profiles.md` 定位真实提交、配置锁、调度或文件激活，区分模拟和实际运行。
+
 先读取工程的日常、集成与发布验证约定，沿已有入口选择能覆盖本次影响的规范检查和业务测试。用户约定的实库或全量执行边界继续有效，不能从 README 中一个构建示例推定每次都要运行全部测试。
 
 - 选择案例、测试层次与 mock 边界时读 [测试设计](references/test-design.md)。

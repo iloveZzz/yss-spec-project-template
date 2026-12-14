@@ -2,6 +2,8 @@
 
 YSS Vue 或 Nuxt 工程已选 FormKit 时，新建和本次改造的表单推荐将渲染结构集中在页面的 `schemas/<name>.form.schema.json`，通过 `FormKitSchema` 消费。按表单用途命名，例如 `profile.form.schema.json`。迁移已有表单时，按任务范围保留字段名、顺序、初值与错误路径，使 JSON 成为所迁移结构的唯一来源。
 
+先沿用工程已选的表单栈与共享校验。提交时按 `.template-spec/agents/operation-contract.md` 的“字段提交投影”逐项核对清空、保护项、焦点、配置版本与重验。设计器负责编辑定义，运行时仅接受受限渲染描述，不能把设计器配置或整个表单状态直接发给写接口。
+
 ## 文件边界
 
 | 位置 | 职责 |

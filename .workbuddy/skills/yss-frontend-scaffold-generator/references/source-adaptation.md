@@ -2,7 +2,7 @@
 
 参考 SCRM scrm-frontend 提交 `a5a331548bf7d2d4c46153506c4b823b4bcd14eb` 的前端脚手架和应用技能。来源只读；本版重写为 Rust CLI 调用说明，不复制 Node 生成器、业务页面、检查脚本或测试套件。
 
-静态资源由 Frontend Bundle 的 `.template-spec/templates/frontend-starter/` 提供；技能包不携带资源副本。只保留实际工程配置、Button/Input、cn 工具、最小入口、页面目录、锁与许可。请求、API 客户端、mock、测试依赖和 useRequest 补丁均不进入默认工程；后续按应用技能的现有参考接入。
+静态资源由 Frontend Bundle 的 `.template-spec/templates/frontend-starter/` 提供；技能包不携带资源副本。只保留实际工程配置、Button/Input、cn 工具、最小入口、页面目录、锁与许可。默认工程已有 `@vueuse/core`，轻量请求需要时用 `useAsyncState`。API 客户端、mock 和测试依赖按任务接入。
 
 保留 shadcn-vue 固定上游摘要和 MIT 许可，copied-files 只登记实际保留文件；根 DESIGN 与 tokens 消费模板共享主题，自有 CSS 只映射当前组件。生成收据记录实际 Bundle 来源，不依赖 SCRM 路径。
 

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "confirm",
+  "id": "4d06d1d29a907c1ce2867d5512e8e2f4",
+  "specPath": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+  "scope": "YSS 前后端研发设计技能的十项增强、存量架构适配、默认安装兼容、隔离场景与 SCRM 只读对照",
+  "artifactDigest": "16752a532ee5d82cab66b886f20393b9de781e7c20cc0d6447fd67df72e4ee36",
+  "normalizedDigest": "16752a532ee5d82cab66b886f20393b9de781e7c20cc0d6447fd67df72e4ee36",
+  "files": [
+    {
+      "path": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+      "kind": "spec",
+      "size": 27211,
+      "sha256": "a93c790bc5f6b648942f885227b1d1c404adcf4a2bc738a199218f4edc581e14",
+      "normalizedSha256": "a93c790bc5f6b648942f885227b1d1c404adcf4a2bc738a199218f4edc581e14",
+      "isText": true
+    }
+  ],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-14T11:14:08.747Z"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "questionDecision",
+  "id": "50650805ad183229777f57529c44d236",
+  "specPath": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+  "questionId": "Q2",
+  "questionDigest": "cf8915be63b9906166f0e43a331bac8ae955b47e611c8a8af2262eb2ea77f1f0",
+  "responseKind": "answer",
+  "answer": "A · 推荐。10 项都纳入，分清 4 项 P0、5 项 P1、1 项 P2 的先后顺序",
+  "reason": "",
+  "impact": "",
+  "excludedScope": "",
+  "reviewAt": "",
+  "reviewWhen": "",
+  "reviewUtcOffsetMinutes": 0,
+  "parentIds": [],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-14T10:27:20.615Z"
+}

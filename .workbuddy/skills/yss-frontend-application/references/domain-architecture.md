@@ -6,13 +6,24 @@
 
 YSS 前端采用 **Tier 1（轻量页面模式）→ Tier 2（原位务实领域模块模式）** 两档平滑演进模型。
 
-### 升档触发信号
+### 从复用信号判断现有边界
 
-满足以下任一客观信号时，对**受影响业务范围局部升档**，不要求一次性重写整站：
+下列信号用于定位需要检查的调用点。存量工程先证明现有边界是否够用，复用次数、缓存规模或文件长度不能单独决定迁移。
 
-1. **跨页复用**：同一业务组件、校验 Schema 或业务 Hook 被 **≥ 2 个不同 `views/` 页面**消费（严禁跨页直引另一页私有目录）；
+1. **跨页复用**：同一业务组件、校验 Schema 或业务 Hook 被多个页面消费。不得跨页直引另一页私有目录。
 2. **共享业务实体**：同一核心业务实体在多页面共享读取、缓存失效同步，或承载非平凡跨页业务规则；
 3. **扁平服务膨胀**：单一 `src/services/<name>.ts` 职责混杂（同时耦合传输协议、DTO、业务规则与 UI 展示标签）或持续膨胀影响维护。
+
+从实际页面沿组件、校验、请求状态、业务服务追到传输适配。对照项目约定和导入图，说明当前能承载什么、哪条边越界、最小调整是什么。只咨询时交付判断和证据，未知行为单列。既有缺陷不当作必须保留的约定。
+
+| 复用对象 | 存量优先位置与方向 |
+| --- | --- |
+| 页面布局、单页草稿和私有交互 | 留在所属页，另一页不直引其私有目录 |
+| 跨页业务组件 | 复用既有业务组件公共入口，输入数据、输出事件。若工程已有 ui、common、layout、business 分层，保持原职责，下层不导入页面 |
+| 金额精度等纯校验 | 两页调用现有共享规则层的同一实现，无 Vue、页面状态或网络依赖。若各页精度政策不同，传入参数或保留各自策略 |
+| 协议转换 | service 或已有防腐层（ACL）负责 DTO 与业务模型映射，展示标签留给视图。后端访问控制另行核对 |
+
+例如实际导入为 `Contacts → Patients/private/amount → Contacts/private/precision` 且 precision 回引 amount，指出闭环的两条具体边。只抽取共同的纯精度判定，双方改依赖它，复查导入图和边界值。没有环的第二个消费者直接复用。已选 Tier 2 的工程通过相应域的公开 `index.ts` 引用，保留依赖方向。空白工程仍从 Tier 1 起步。现有边界确实无法承载且迁移取舍已明确时，才对受影响范围采用下述方案。
 
 ### Tier 2 原位目录结构
 
@@ -107,7 +118,8 @@ Orval 8 生成 DTO (src/api/generated/)
      export type DraftState =
        | { readonly kind: 'clean'; readonly text: string; readonly baseVersion: number }
        | { readonly kind: 'editing'; readonly text: string; readonly baseVersion: number }
-       | { readonly kind: 'saving'; readonly text: string; readonly baseVersion: number; readonly receiptId: string }
+       | { readonly kind: 'saving'; readonly text: string; readonly baseVersion: number; readonly operationRef: string }
+       | { readonly kind: 'unconfirmed'; readonly text: string; readonly baseVersion: number; readonly operationRef: string; readonly receiptId?: string }
        | { readonly kind: 'failed'; readonly text: string; readonly baseVersion: number; readonly errorMessage: string }
        | {
            readonly kind: 'conflicted'
@@ -117,6 +129,7 @@ Orval 8 生成 DTO (src/api/generated/)
            readonly serverText: string
          }
      ```
+   `operationRef` 仅关联当前会话中的原提交快照，不能当作服务端回执号、幂等键或授权依据。提交后可继续编辑时，草稿与原提交分别保存。无响应时也能进入 `unconfirmed`，只有取得真实回执号后才携带它。
    - **零 DOM 纯单测**：`domains/<name>/rules.ts`、`mappers.ts` 与 `schemas.ts` 不依赖 Vue 组件、DOM 或 Pinia 全局实例，应支持在纯 Node/Vitest 环境中毫秒级验证边界输入与状态转移。
 
 ### 与 `CONTEXT.md` 及 `domain-modeling` 协同
@@ -129,21 +142,27 @@ Orval 8 生成 DTO (src/api/generated/)
 
 ## Server State 与 Client/Draft State 分层双轨
 
+先从调用点核实谁管理读缓存、谁持有草稿、谁启动轮询。已有查询管理器或等价封装满足要求时沿用，缺什么先局部补足。下表的库用于新选型，不能因跨页改库。
+
+- 按账号、单位、授权范围、对象和实际查询参数隔离键。确认哪些查询允许复用及新鲜期，敏感或强实时数据按约不缓存。并发同键共享在途请求，一页离开只解除自己的订阅，最后一位离开按约取消并传递信号。写成功使对应列表与详情失效，刷新失败只重读。
+- 核对工作区页签、KeepAlive 激活、文档可见性和卸载。失活停定时器、解除本页订阅，恢复只启动一个调度，按新鲜度补读。后台轮询按项目协议标记为非用户活动，核对服务端是否真的不续期。用户主动操作按会话约定处理。
+- 迟到的成功、失败和清理回调都要匹配会话代次、对象和最新请求。切换身份清理旧代次所有读写状态，撤权时清除越权字段、选中项和持久缓存。仅干净同步态可水合草稿，编辑、保存、待核对、失败和冲突均保持独立。
+
 | 状态象限 | 权威所有者 | 适用场景与关键规则 |
 | --- | --- | --- |
-| **Server State（服务端读缓存）** | 中大型/共享缓存/实时同步：**`@pinia/colada`**（推荐）；轻量单页/存量兼容：**`vue-hooks-plus/useRequest`**；`@tanstack/vue-query` 为按需备选 | 封装于 `domains/<name>/queries.ts`（如 `defineQueryOptions`）。WebSocket/实时事件只触发对应 query key 失效，不直接改写用户草稿。**同一读取路径严禁叠加两套请求状态引擎**（也不得同时维护手写 `AbortController` + `shallowRef` 副本状态机）。 |
+| **Server State（服务端读缓存）** | 新选型中大型/共享缓存/实时同步：**`@pinia/colada`**（推荐）；轻量单页：[VueUse 的 useAsyncState](vueuse.md#轻量单页读取)；`@tanstack/vue-query` 为按需备选 | 复用原查询入口。Tier 2 下封装于 `domains/<name>/queries.ts`（如 `defineQueryOptions`）。WebSocket/实时事件只触发对应 query key 失效，不直接改写用户草稿。**同一读取路径严禁叠加两套请求状态引擎**（也不得同时维护手写 `AbortController` + `shallowRef` 副本状态机）。 |
 | **Client / Draft State（本地编辑草稿）** | 页面局部状态，或按实体 ID 分键的**独立 Pinia Draft Store**（如 `src/stores/<name>-draft.ts`） | 与服务端查询缓存失效严格物理隔离；遵循下文语义状态水合守卫；登出或切换租户时与服务端缓存一并清理。 |
 | **URL State（可分享导航态）** | Vue Router Query | 承载筛选、排序、页码、标签页等刷新或分享需恢复的状态；读取时必须做类型与范围校验；敏感输入与草稿不入 URL。 |
 | **局部瞬时 UI 态** | 组件内部 `ref` / `computed` | 对外暴露只读（`readonly`），派生值一律用 `computed`，禁止用 `watch` 做状态镜像拷贝。 |
 
 ### 草稿水合与写入保护规则
 
-推荐按上述 `DraftState` 可辨识联合建模（存量工程可等价以 `!dirty && !saving` 守卫实现）：
+权限或身份变化时先清除不可持有的内容，下列保留和重试规则仅适用于当前获准的数据。可按 `DraftState` 可辨识联合建模（存量守卫须同时排除待核对、失败、冲突和身份或对象不匹配）：
 
 1. **仅干净态允许自动水合**：只有处于 `clean`（干净已同步态）时，服务端查询刷新或实时重连响应才可自动更新草稿文本与 `baseVersion`。
-2. **编辑/提交/失败/冲突态严格防覆盖**：处于 `editing`、`saving`、`failed` 或 `conflicted` 任一状态时，后台刷新、缓存失效或 WS `resync` **绝不得覆盖**用户本地编辑内容；若服务端版本已推进，可记录最新服务端快照用于提示冲突，同时保留用户输入。
-3. **提交中防重与终态保护**：进入 `saving` 后立即阻止重复提交，未确认服务端终态前不得静默清空草稿；超时或结果未知时按 [工程实现约定](engineering.md) 与契约核对结果。
-4. **失败保留与显式冲突恢复**：保存失败退回 `failed`（或保留未保存态并附错误信息），保留用户输入与明确重试入口，且继续受水合隔离保护；进入 `conflicted` 后，仅当用户显式放弃本地草稿（接受服务端最新版）或显式解决冲突并重新保存成功后，才允许回到 `clean` 态。
+2. **保护尚未同步的草稿**：处于 `editing`、`saving`、`unconfirmed`、`failed` 或 `conflicted` 任一状态时，后台刷新、缓存失效或 WS `resync` **绝不得覆盖**用户本地编辑内容；若服务端版本已推进，可记录最新服务端快照用于提示冲突，同时保留用户输入。
+3. **提交中防重与终态保护**：进入 `saving` 后立即阻止重复提交，未确认服务端终态前不得静默清空草稿；超时或结果未知时进入待核对态，继续防重。按 `.template-spec/agents/operation-contract.md` 核对结果，查到原提交成功也不能清空后续编辑。
+4. **失败保留与显式冲突恢复**：已确认保存失败才退回 `failed`（或保留未保存态并附错误信息），按契约保留获准输入并给出修正或核对入口，且继续受水合隔离保护；进入 `conflicted` 后，仅当用户显式放弃本地草稿（接受服务端最新版）或显式解决冲突并重新保存成功后，才允许回到 `clean` 态。
 5. **跨记录与跨会话隔离**：独立 Draft Store 必须按实体 ID 分键存储，切换编辑实体 B 不得影响实体 A 未保存草稿；用户登出或切换租户时统一清理草稿与查询缓存。
 
 ### 上帝页面与复杂写流治理

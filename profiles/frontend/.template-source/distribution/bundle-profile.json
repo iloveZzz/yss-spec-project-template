@@ -50,6 +50,7 @@
       ".cursorrules",
       ".gitignore",
       ".template-spec/agents/backend-architecture-profiles.md",
+      ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/frontend-skills-adaptation.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
@@ -448,16 +449,19 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "shadcn-vue": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "formkit": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"
@@ -475,7 +479,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"
@@ -659,16 +664,19 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "shadcn-vue": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "formkit": [
-          ".template-spec/agents/frontend-skills-adaptation.md"
+          ".template-spec/agents/frontend-skills-adaptation.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "vueuse-functions": [
           ".template-spec/agents/frontend-skills-adaptation.md"
@@ -686,7 +694,8 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
           ".template-spec/agents/matt-skills-adaptation.md"

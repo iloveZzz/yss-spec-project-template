@@ -7,6 +7,8 @@ description: "实现或核验 YSS 命令、查询、分页与结果 DTO 及其�
 
 用于处理 `yss-component-dto` 的使用规范和代码接入。
 
+涉及跨端字段或写入时按 `.template-spec/agents/operation-contract.md` 核对 DTO 真实序列化和消费调用，分别验证缺失、空值、空集合、清空标志、受限结果与冲突错误。
+
 本 skill 同时负责把中台 DTO 映射到公开 HTTP/JSON 边界。`references/openapi-wire-profile.yaml` 是可复用的机器可读映射源；OpenAPI 治理和 Draft Review 必须消费它，不得各自复制一份 wrapper 或分页字段表。
 
 Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来自 `com.fasterxml.jackson.annotation`。公开 wire shape 继续消费既有 wire profile，并通过目标 HTTP mapper 核验。

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "questionDecision",
+  "id": "76acc85603dafc00118359a24f097258",
+  "specPath": "docs/spec/2026-12-14-development-skills-architecture-adaptation/2026-12-14-development-skills-architecture-adaptation-spec.md",
+  "questionId": "Q4",
+  "questionDigest": "bdbc72ccac1312c692b09a80ffe3deaa610a77139e79f78b9d6cb168c8aafee5",
+  "responseKind": "answer",
+  "answer": "A · 推荐。隔离验证新装、升级和代表场景，加 SCRM 只读对照，真实项目试点另行安排",
+  "reason": "",
+  "impact": "",
+  "excludedScope": "",
+  "reviewAt": "",
+  "reviewWhen": "",
+  "reviewUtcOffsetMinutes": 0,
+  "parentIds": [],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-14T10:27:22.909Z"
+}

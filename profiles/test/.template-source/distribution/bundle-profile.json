@@ -22,6 +22,7 @@
       ".claude/skills/yss-service-maintenance",
       ".gitignore",
       ".template-spec/agents/backend-architecture-profiles.md",
+      ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
       ".template-spec/agents/issue-tracker.md",
@@ -86,7 +87,8 @@
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
           ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ]
       },
       "entries": {
@@ -129,7 +131,8 @@
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
           ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ]
       },
       "entries": {

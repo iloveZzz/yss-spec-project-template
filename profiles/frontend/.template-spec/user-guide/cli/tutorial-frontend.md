@@ -45,7 +45,7 @@ yss attach --root /absolute/output/my-frontend --profile frontend --installation
 
 输出父目录必须存在，目标目录必须不存在（包括空目录）。预览零写入，生成只复制内嵌静态资源并修改 package.name，不安装依赖或启动应用。生成收据 `.yss/scaffold.json` 不授予 sync 源码管理权。
 
-最小工程包含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint。Node/pnpm 要求以 catalog/package.json 为准。安装前检查父 workspace 范围，随后按 README 冻结安装、lint、typecheck、build、dev 并验证入口。请求/useRequest/Axios/Orval 按任务接入，业务页面交应用技能实现。
+最小工程包含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint。Node/pnpm 要求以 catalog/package.json 为准。安装前检查父 workspace 范围，随后按 README 冻结安装、lint、typecheck、build、dev 并验证入口。轻量单页读取使用 VueUse 的 `useAsyncState`，Axios 和 Orval 按任务接入。已有查询管理器时复用其入口。
 
 attach skills 保留既有源码、package/lock、README/DESIGN 和 .gitignore。新建缺失 .gitignore 记为 user-owned。旧 managed 收据不自动迁移，本地修改/删除后 sync 保留现状，doctor 返回实际差异。不要覆盖来强行通过接入。
 

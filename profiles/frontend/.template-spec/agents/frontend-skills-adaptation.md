@@ -8,9 +8,9 @@
 |---|---|---|
 | vue-best-practices | SCRM `pd-spec/.agents/skills/vue-best-practices`；HEAD `6cb922195bab1cfab68832e70545bf5e9a3ee354` | 25 个：SKILL、LICENSE、upstream.json、22 份参考 |
 | create-adaptable-composable | SCRM `pd-spec/.agents/skills/create-adaptable-composable`；同一 HEAD | 3 个：SKILL、LICENSE、upstream.json |
-| yss-frontend-application | SCRM `scrm-frontend/.agents/skills/yss-frontend-application`；HEAD `9cb5093f5eca12eeec73b04e7be663fad845ae87` | 19 个：SKILL、agents 元数据、12 份参考、4 个示例资产与补丁许可证 |
+| yss-frontend-application | SCRM `scrm-frontend/.agents/skills/yss-frontend-application`；HEAD `9cb5093f5eca12eeec73b04e7be663fad845ae87` | 初次导入 19 个，包含技能、菜单元数据、参考和示例资产。当前分发范围见下文 |
 
-读取时上述来源技能范围均没有 Git 未提交变更；未修改来源 SCRM 工程。文件统计排除 `.DS_Store` 和 `__pycache__`。应用技能来源共 31 个文件，未导入 `evals/` 下的 12 个文件和 `assets/patches/useRequest-throttle.test.ts`，不分发脚本或测试套件。
+读取时上述来源技能范围均没有 Git 未提交变更；未修改来源 SCRM 工程。文件统计排除 `.DS_Store` 和 `__pycache__`。应用技能来源共 31 个文件，未导入 `evals/` 下的 12 个文件和 来源工程的节流测试，不分发脚本或测试套件。
 
 两个 Vue 技能原始来源均为 [vuejs-ai/skills](https://github.com/vuejs-ai/skills/tree/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78)，`sourceRevision` 为 `198f0cd8f7f9c0a3d9b566ccc16de6677519ee78`，许可证为 MIT；metadata 版本分别为 `19.1.0` 和 `17.0.0`。原有 `upstream.json` 与 LICENSE 原样保留，不用本次适配内容替换上游 revision。
 
@@ -25,11 +25,9 @@
 - `verification`：保留工程、同条件视觉、关键交互三类还原证据，模拟/真实服务分开；独立评审只按用户明确要求或实际需要安排，不作为统一交付前置。
 - `integration-design`：改为本次职责与分发边界，替换来源三技能/脚手架实施方案。其余工程、设计交接、组件与可选能力参考保持原内容。
 
-本次保留的 4 个应用资产是 `assets/frontend-handoff.md`、`assets/openapi/orval.config.ts`、`assets/openapi/transport.ts`、`assets/patches/vue-hooks-plus@2.4.3.patch`，均与直接来源一致。补丁仅供其精确版本 ESM 源码匹配时使用，接入时仍需验证目标工程生命周期与构建。
+2026-12-14 更新。应用技能保留三个示例资产，分别为 `assets/frontend-handoff.md`、`assets/openapi/orval.config.ts`、`assets/openapi/transport.ts`。轻量单页读取改用 Starter 已有的 `@vueuse/core`，不再随技能分发旧请求库的补丁与专属许可文件。首次导入的历史数量不代表当前包体。
 
-补充 `assets/patches/VUE-HOOKS-PLUS-LICENSE.txt`，来源为同一 scrm-frontend HEAD 的 `.agents/skills/yss-frontend-scaffold-generator/assets/template/provenance/VUE-HOOKS-PLUS-LICENSE.txt`，保留 MIT 与 `Copyright (c) 2022 YongGit` 原文。仅取许可文件，不导入脚手架。复制或分发补丁时一并保留该许可证。
-
-初次导入未纳入 `yss-frontend-scaffold-generator`，后续重新引入见下文。当时的组件规则由应用技能内置，2026-11-21 起按下文分发独立的 `shadcn-vue`。组件复用与生成遵循实际锁定版本、本地组件、Tailwind 4 与 Reka；不采用上游 AUTO、`@latest`、强制表单库或嵌入 CLI 对项目授权的扩张。保留 pnpm、Vue 3、TypeScript、按需 VueUse/useRequest、现有工程保护与取消不等于撤销的边界。
+初次导入未纳入 `yss-frontend-scaffold-generator`，后续重新引入见下文。当时的组件规则由应用技能内置，2026-11-21 起按下文分发独立的 `shadcn-vue`。组件复用与生成遵循实际锁定版本、本地组件、Tailwind 4 与 Reka；不采用上游 AUTO、`@latest`、强制表单库或嵌入 CLI 对项目授权的扩张。保留 pnpm、Vue 3、TypeScript、按需使用 VueUse、现有工程保护与取消不等于撤销的边界。
 
 ## 副本与证据边界
 

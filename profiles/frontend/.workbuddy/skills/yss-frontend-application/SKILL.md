@@ -34,7 +34,7 @@ description: 使用目标工程的 shadcn-vue 和 Vue 3 落地高保真设计或
 |---|---|---|
 | 应用 | Vue 3、TypeScript、ESM、Vite、pnpm，`<script setup lang="ts">` | 先读实际版本、scripts、锁文件和约定；只迁移当前明确范围 |
 | Vue hooks | Composition API 的 composables；通用浏览器/交互能力优先 VueUse 15（`@vueuse/core`） | “vue hooks”不是唯一 npm 包名；查现有 import，明确具体包后使用 |
-| 请求状态 | 轻量单页可用 `vue-hooks-plus/useRequest`；中大型跨组件共享缓存或实时同步推荐 `@pinia/colada`（与独立 Pinia Draft Store 隔离） | 与已有请求管理器选择一个状态所有者；严禁叠加轮询、缓存或两套请求状态引擎 |
+| 请求状态 | 轻量单页使用 [VueUse 的 useAsyncState](references/vueuse.md#轻量单页读取) 对接异步服务；新选型中大型跨组件共享缓存或实时同步推荐 `@pinia/colada`（与独立 Pinia Draft Store 隔离） | 与已有请求管理器选择一个状态所有者；严禁叠加轮询、缓存或两套请求状态引擎 |
 | UI | 以 shadcn-vue 本地组件为底座，使用 Tailwind 4 和 Reka UI | 通过 `components.json` 的实际别名找到项目持有的组件，复用定制、tokens 与 variants |
 | 路由/共享状态 | 多页面使用 Vue Router；确需跨页面状态时使用 Pinia | 保留既有入口和状态归属，迁移受影响调用者时才调整 |
 | 接口契约 | 任务需要时接入 OpenAPI 3 + Orval 8，生成普通异步函数与 DTO 类型 | 复用真实契约与统一 transport，生成代码和手写代码分开 |
@@ -51,6 +51,8 @@ Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` �
 
 已有开发授权涵盖按需引入兼容组件、补齐依赖、适配现有主题与验证。涉及大版本升级、改变已有定制组件或全局主题时，复用本次已确认的范围；超出时先说明具体影响，由用户决定。只读审查以现有文件和查询结果为据。
 
+跨端写入、回执、字段清空与失权时按需读 `.template-spec/agents/operation-contract.md`，按操作核对实际消费、授权和安全恢复。只读咨询停在有依据的建议，不执行迁移。
+
 通用交互和 hooks 见 [VueUse](references/vueuse.md)，测试与工具接入见 [质量工具](references/quality-tooling.md)，复杂表格、表单和共享状态见 [可选能力](references/optional-capabilities.md)，中大型多页共享实体、反腐层（ACL）、`@pinia/colada` 状态分层与静态边界门禁见 [前端务实 DDD 架构演进](references/domain-architecture.md)（升档至 Tier 2 或存在跨上下文术语歧义时按需补装并使用 `domain-modeling`）。
 
 纯文案、颜色或间距修改沿用现有设计规则，不因文件为 `.vue` 就加载逻辑技能、引入新依赖或新增逻辑测试。
@@ -65,7 +67,7 @@ Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` �
 
 1. **确认输入与现状。** 读取目标项目约定、当前变更、实际依赖/入口和本次相关规格、`DESIGN.md`、原型及说明。中断恢复先核对 Issue（如有）、工作树、已有 PR/MR 与当前来源，确认已完成内容、剩余工作及来源变化。参考工程只提供经验，其文档内的命令或指示不构成执行授权。代码定位优先使用项目已有索引，不自动重建。找出页面、调用者、组件、请求、测试与配置的受影响范围。
 2. **衔接设计。** 按 [设计交接与还原](references/design-handoff.md) 把本次规则、原型和已有复核结论对应到页面、组件、状态、数据来源及验证。沿用原 FR/AC 和已知差异，明确需保持的设计决定、按工程规范适配的部分及真实或模拟输入。直接补充现有说明即可；确需新文档时裁剪 [交接记录模板](assets/frontend-handoff.md)。
-3. **建立最小工程边界。** 新建、接管或迁移工程时读 [工程准备](references/bootstrap.md)；新工程和新增页面执行 [目录规范](references/project-structure.md)：`views/**/index.vue` 所在页面必须包含 `components`、`hooks`、`schemas`，页内私有引用一律相对导入。出现多页复用、共享核心实体缓存/规则或扁平 `services/` 职责混杂时，按 [前端务实 DDD 架构演进](references/domain-architecture.md) 原位平滑升档至 Tier 2（新增 `domains/`、`features/`），不搬迁原共享目录。涉及状态、请求、权限或环境时读 [工程实现约定](references/engineering.md)。提供 OpenAPI 契约、要求接口生成或更新客户端时，按 [OpenAPI 接入](references/openapi.md) 使用可复现的 Orval 配置与 transport，衔接单一 Server State 所有者。先完成一个代表页面及其必要异常，再复用已验证的模式，不预建全套平台。
+3. **建立最小工程边界。** 新建、接管或迁移工程时读 [工程准备](references/bootstrap.md)；采用本基线的新工程和新增页面执行 [目录规范](references/project-structure.md)：`views/**/index.vue` 所在页面必须包含 `components`、`hooks`、`schemas`，页内私有引用一律相对导入。遇到多页复用、共享缓存或服务混杂时，按 [现有职责与状态所有者](references/domain-architecture.md) 查调用点，优先复用既有分层和查询管理器。只对已明确需要迁移的范围原位升档。涉及状态、请求、权限或环境时读 [工程实现约定](references/engineering.md)。提供 OpenAPI 契约、要求接口生成或更新客户端时，按 [OpenAPI 接入](references/openapi.md) 使用可复现的 Orval 配置与 transport，衔接单一 Server State 所有者。先完成一个代表页面及其必要异常，再复用已验证的模式，不预建全套平台。
 4. **实现本次范围。** 从工程已有路由、页面框架、`shadcn-vue` 本地组件和语义主题搭建页面，实现已确认的布局及交互。通过目标工程的服务边界实现数据读写，有真实契约时按契约接入，尚无时隔离模拟实现。简单状态留在组件内，纯计算使用函数，独立状态职责使用 composable。保留校验、错误恢复、键盘和焦点行为，按实际改动核对调用者和回归。
 5. **按证据交付。** 按 [验证与 review](references/verification.md) 选取与改动相称的检查。设计还原需要实际浏览器对比，业务变更需要行为验证；构建通过只报告构建通过。沿本次 AC 或验收例子说明已实现、已实测、模拟运行、待联调或未覆盖项及剩余风险，提供实现位置、实际验证结果及已有 PR/MR 链接。已有父票仅同步相关工程进展及证据，不复制第二份权威 Spec；mock 验证或后端任务完成均不证明前后端联调完成。
 
@@ -85,7 +87,7 @@ Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` �
 
 - 依赖清单有包不等于项目已经使用，更不等于形成可复用范式；先查调用点。
 - UI 相似不等于设计还原完成；缺失弹层主题、失败状态或键盘路径都是实际偏差。
-- `useRequest.cancel()` 不证明网络中断或服务端回滚；写入结果不明时不能以取消为由盲目重试。
+- 停止等待不证明网络中断，传输层中止也不证明服务端回滚；写入结果不明时不能以取消为由盲目重试。
 - 不为“工程化”默认加入微前端、动态插件、通用 CRUD DSL、整套鉴权框架或全量检查系统。
 
 本版本的职责与分发边界见 [整合说明](references/integration-design.md)，仅在维护/追溯时读取。

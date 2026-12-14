@@ -40,6 +40,7 @@
       ".claude/skills/yss-write-docs",
       ".gitignore",
       ".template-spec/agents/backend-architecture-profiles.md",
+      ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
       ".template-spec/agents/issue-tracker.md",
@@ -107,7 +108,8 @@
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
           ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "open-code-review-delegate": [],
         "open-code-review": [],
@@ -129,7 +131,9 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "alibaba-java-code-style": [],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "vue-best-practices": [],
         "modern-web-guidance": [],
         "prototype-review": [],
@@ -170,7 +174,8 @@
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
           ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".template-spec/agents/operation-contract.md"
         ],
         "open-code-review-delegate": [],
         "open-code-review": [],
@@ -192,7 +197,9 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "alibaba-java-code-style": [],
-        "yss-openapi-governance": [],
+        "yss-openapi-governance": [
+          ".template-spec/agents/operation-contract.md"
+        ],
         "vue-best-practices": [],
         "modern-web-guidance": [],
         "prototype-review": [],

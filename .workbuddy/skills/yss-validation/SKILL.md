@@ -7,6 +7,8 @@ description: "接入或排查 YSS Bean Validation、校验消息与校验错误�
 
 处理 YSS Bean Validation 注解、消息资源和校验失败映射；先区分 DTO 校验与当前不可用的历史 EL/parser 请求。
 
+涉及跨端字段或写入时按 `.template-spec/agents/operation-contract.md` 区分边界形状校验与当前业务授权，按字段核对省略、清空、受保护历史项、金额精度和配置版本，提交须按当前规则重验。
+
 ## 源码定位
 
 按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-validation-jsr303` 仅是模块路径提示。

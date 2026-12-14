@@ -5,11 +5,11 @@
 ## 结构与状态归属
 
 - 工程采用 Vue 3、TypeScript、ESM、Vite、pnpm；组件使用 Composition API 与 `<script setup lang="ts">`。迁移范围内直接使用当前 API 并移除旧支持分支，局部任务不顺带迁移全站。
-- 新工程及新增页面执行 [目录规范](project-structure.md)，页面入口组合区块与上下文，页面私有组件负责呈现/交互，页面 hook 负责独立状态流程，页面 schemas 存放渲染结构或其他声明式定义；service 负责接口输入输出与业务映射，transport 负责网络通信。三个页面目录必须存在，内容按真实职责创建，简单组件局部行为仍可在组件内实现。
+- 采用本基线的新工程及新增页面执行 [目录规范](project-structure.md)，页面入口组合区块与上下文，页面私有组件负责呈现/交互，页面 hook 负责独立状态流程，页面 schemas 存放渲染结构或其他声明式定义；service 负责接口输入输出与业务映射，transport 负责网络通信。三个页面目录必须存在，内容按真实职责创建，简单组件局部行为仍可在组件内实现。
 - 新工程统一 `hooks/`；它与 `composables/` 都表示组合式逻辑，但不并行创建两套。存量页面局部修复沿用现状，明确迁移时才移动受影响代码，不擅自全量合并。
 - 用户提到的“Vue hooks”先理解为 Vue 组合式函数。未指定包名时，VueUse 是通用 hooks 的建议来源，不能宣称用户已确认某个同名 npm 包。
 - 组件内局部状态用 `ref`/`reactive`，派生值用 `computed`（对外只读暴露 `readonly`，禁止用 `watch` 做状态镜像拷贝）；纯计算用普通函数。仅需局部状态时不创建 store；跨页面共享且需要统一生命周期的状态再沿用或引入 Pinia。
-- 中大型工程采用 **Server State 与 Client/Draft State 物理隔离**：服务端读缓存推荐 `@pinia/colada`（封装在 `domains/<name>/queries.ts`），编辑草稿归页面局部状态或按实体 ID 分键的独立 Pinia Draft Store，仅在干净已同步态允许服务端水合，编辑中/提交中/失败或冲突态严禁被后台刷新或 WS `resync` 覆盖，登出或切租户时一并清理；详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)。
+- 中大型工程采用 **Server State 与 Client/Draft State 物理隔离**：新选型的服务端读缓存推荐 `@pinia/colada`（已选 Tier 2 时封装在 `domains/<name>/queries.ts`），编辑草稿归页面局部状态或按实体 ID 分键的独立 Pinia Draft Store，仅在干净已同步态允许服务端水合，编辑中/提交中/失败或冲突态严禁被后台刷新或 WS `resync` 覆盖，登出或切租户时一并清理；详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)。
 - 分享、刷新、前进后退后仍应恢复的筛选、排序、页码等由 URL 承载；读取时校验类型与范围。表单草稿、弹窗状态和敏感输入不因方便而写入 URL。
 - props 向下、事件向上；可复用状态逻辑返回调用方需要的状态和动作。DOM 监听、定时器与请求副作用随其所有者清理，勿把全页逻辑堆进万能 `usePage`。
 - VueUse 15 适合监听、尺寸、媒体查询、防抖等通用交互，按 [VueUse 规则](vueuse.md) 检查实际函数/类型、状态归属与生命周期；普通响应式仍用 Vue，纯布局优先 CSS。不能以库的通用清理约定替代具体 pending 工作的取消验证。
@@ -19,7 +19,7 @@
 - 新增路由同时考虑直接输入地址、刷新、前进后退、参数无效和资源不存在；不要依赖“必须先访问列表”才能进入详情。
 - 使用既有认证、权限与会话来源。前端隐藏按钮或守卫用于交互，服务端仍负责授权；不要凭参考工程发明 token、Cookie、角色或租户协议。
 - 区分未登录/会话失效与已登录无权限。认证恢复保留合法的站内目标，避免重定向循环；403 给出无权限状态，不反复重新登录。
-- 编辑页按业务需要处理未保存离开、详情刷新与返回列表后的状态恢复。失败或认证跳转不能静默清空草稿；持久化草稿时遵循数据敏感性与保留范围。
+- 编辑页按业务需要处理未保存离开、详情刷新与返回列表后的状态恢复。同一有效身份下失败或认证跳转保留获准草稿。退出或切换账号、单位后清除旧草稿，撤权后清除不再允许持有的内容。
 
 ## transport 与 service
 
@@ -28,34 +28,28 @@
 - fetch 路径显式处理非成功 HTTP 状态、无内容响应和解析失败；沿用 Axios 路径时核对拦截器是否已经解包响应，不重复取 `data`。
 - 保留网络失败、取消、未认证、无权限、字段校验失败、业务冲突与服务端异常的区别。按真实协议提取安全提示和追踪标识，不假定所有后端都有统一 `code/message/data`。
 - 错误提示只由约定的一层负责，避免 transport 与页面重复 toast。不要把异常转换成空数组或成功结果掩盖失败；日志不包含凭证、敏感表单或完整响应。
-- 支持以真实 OpenAPI 3 契约和 Orval 8 建立生成链，按 [OpenAPI 接入](openapi.md) 使用普通异步函数与 DTO。生成代码与手写适配分开，修复生成来源或手写边界；service 或领域边界（`domains/<name>/`）通过生成函数的 options 传递 AbortSignal，并接入单一 Server State 所有者（中大型共享缓存推荐 `@pinia/colada`，轻量单页可用 `useRequest`）。不因缺少契约而自创生产接口，也不要求先建设接口平台。
+- 支持以真实 OpenAPI 3 契约和 Orval 8 建立生成链，按 [OpenAPI 接入](openapi.md) 使用普通异步函数与 DTO。生成代码与手写适配分开，修复生成来源或手写边界；service 或领域边界（`domains/<name>/`）通过生成函数的 options 传递 AbortSignal，并接入单一 Server State 所有者（新选型中大型共享缓存推荐 `@pinia/colada`，轻量单页用 VueUse 的 `useAsyncState`）。不因缺少契约而自创生产接口，也不要求先建设接口平台。
 
 ## 异步请求状态（Server State 双轨）
 
-按工程规模和缓存需求选择一个单一的 Server State 所有者，**严禁在同一读取路径上叠加两套异步状态引擎**（也不得在 `@pinia/colada` 之外再手写并行的 `AbortController` + `shallowRef` 副本状态机）：
+先按[订阅与会话归属](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)验证已有查询封装，满足时沿用，缺口优先局部补足。新选型按工程规模和缓存需求选择单一 Server State 所有者，**严禁在同一读取路径上叠加两套异步状态引擎**（也不得在 `@pinia/colada` 之外再手写并行的 `AbortController` + `shallowRef` 副本状态机）：
 
-- **中大型工程 / 跨组件共享缓存 / 实时失效同步**：推荐 **`@pinia/colada`**（与独立 Pinia Draft Store 物理隔离，详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)）。`@tanstack/vue-query` 为按需备选，不与 `@pinia/colada` 或 `useRequest` 叠加。
-- **轻量单页 / 无需跨组件共享缓存 / 存量工程**：沿用 `vue-hooks-plus/useRequest`（遵守下方并发与取消规则；新工程不再默认要求引入 `vue-hooks-plus` 及存量 `2.4.3.patch`）。
+- **中大型工程 / 跨组件共享缓存 / 实时失效同步**：推荐 **`@pinia/colada`**（与独立 Pinia Draft Store 物理隔离，详见 [前端务实 DDD 架构演进](domain-architecture.md#server-state-与-clientdraft-state-分层双轨)）。`@tanstack/vue-query` 为按需备选，不与其他请求状态所有者叠加。
+- **轻量单页，无共享缓存需求**。使用 `@vueuse/core` 的 [useAsyncState](vueuse.md#轻量单页读取) 调用普通异步 service。已选原生 Fetch 的工程可按需使用 `useFetch`，不要借此绕过既有客户端、鉴权或错误转换。
 
-### vue-hooks-plus 的请求状态（轻量 / 存量场景）
+### 触发与取消
 
-先核对项目锁定的 vue-hooks-plus 版本及其类型/源码。在线文档可能领先于安装版本，并发、回调与取消行为不能仅凭示例推断。
-
-- `useRequest` 负责 `loading/data/error` 等请求状态；service 仍是普通异步函数，通过已有 transport 通信。VueUse 通用 hooks 不应再为同一请求维护另一份状态或缓存。
-- `manual` 默认是 `false`，初始化会发起请求。查询在参数、认证与租户上下文就绪后选择一个触发入口；自动执行、`onMounted`、立即执行的 watch 不得同时发起同一次请求。
-- 创建、修改、删除等写操作使用 `manual: true`，由明确动作触发。不要把写操作放进自动查询、窗口聚焦刷新、轮询或无条件重试配置。
-- `run` 的错误由 hook 的错误路径处理；`runAsync`/`refreshAsync` 返回 Promise，调用方必须处理 rejection，并保留草稿与错误反馈。不能以存在 `onError` 为由省略调用方的 catch。
-- `cancel()` 取消的是结果处理，不等于终止网络请求，更不能回滚服务端写入。要中断传输，显式把 `AbortSignal` 从请求所有者传入 service，再传到 fetch/支持该能力的 Axios；不要臆造 hook 自动注入 signal。
-- 上述触发与取消语义见 [useRequest 基础文档](https://inhiblabcore.github.io/vue-hooks-plus/hooks/useRequest/basic)。并发规则以安装版本验证为准。
-- 搜索、切换记录、换租户时防止旧响应覆盖新页面：核对库的竞争处理是否覆盖实际回调；必要时用当前请求标识/上下文版本约束结果落地，并取消可取消的旧传输。
-- 超时、断网或取消后的写入结果可能未知。只有契约保证幂等或已确认未执行时才重试；否则保留输入、说明待确认状态，通过现有查询能力确认结果，不能自行发明幂等键协议。
+- 查询在参数、认证和单位上下文就绪后只选一个入口。手动触发时传入函数并设置 `immediate: false`。直接传入已启动的 Promise 无法延迟请求。防抖和定时器只负责触发。
+- 创建、修改和删除只由明确动作发起。沿用原有命令入口，不让自动查询、聚焦刷新或轮询触发写入。VueUse 异步状态不提供业务幂等或回执恢复，不能用 Promise 已结束判断写入成功。
+- 从请求所有者显式传递 `AbortSignal` 到 service 和 transport。切换记录、账号、单位或权限范围时，失效旧作用域并清理旧状态，成功、失败、提示和清理回调均检查归属。
+- 超时、断网或取消后的写入结果可能未知。先按 `.template-spec/agents/operation-contract.md` 核对原身份与当前授权，优先查回执。原样重放须有明确契约、有效原键及完整原载荷。没有依据则保持待核对。
 - 需要缓存时只保留一个缓存所有者。键包含影响数据范围的参数及用户/租户身份；注销、身份或租户切换时清理相关缓存并使旧请求失效，避免迟到响应重新填入旧数据。
 
 ## 表单与可访问性
 
 - 已选 FormKit 的新建或本次改造 Vue 表单按 [表单选型与实现](optional-capabilities.md#表单选型与实现) 组织。同一表单由一个状态所有者管理值、校验反馈和提交。既有校验器经当前表单管道接入，写入由显式投影组装并由服务端执行权限与业务校验。
 - 客户端处理格式与即时反馈，业务校验按现有规则落实；服务端校验结果映射回字段或表单级区域。不要把后端尚未定义的规则当成事实。
-- 提交中阻止重复动作，成功后再按业务约定清理或离开；失败保留用户输入、字段错误和重新提交入口。编辑草稿与服务端已保存值分开，后台刷新不覆盖正在编辑的输入。
+- 提交中阻止重复动作，成功后再按业务约定清理或离开；明确失败时保留获准输入与字段错误，按契约提供修正入口。编辑草稿与服务端已保存值分开，后台刷新不覆盖正在编辑的输入。
 - 原生标签、控件名称、错误关联、键盘操作和可见焦点随组件交付。弹窗需处理初始焦点、关闭及焦点返回；不要为了视觉覆盖 shadcn-vue 原语的交互语义。
 - loading、空数据、加载失败、无权限和局部保存失败分别呈现；不能把失败画成“暂无数据”。具体页面与设计衔接见 [设计交接](design-handoff.md)。
 
