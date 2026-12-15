@@ -20,7 +20,7 @@ description: 安装或升级 YSS CLI 和技能，生成工程脚手架，诊断�
 
 ## 安装或升级程序
 
-在线默认使用 [GitHub 公开发行](https://github.com/iloveZzz/yss-cli/releases)，显式选择 GitLab 时使用 `https://gitlab.yss.test:9443/yss/yss-cli`。优先采用用户指定版本，无指定时查询所选来源的最新正式 Release，排除草稿、预发布和未来发行，固定版本、来源、完整 Rust target 和归档摘要。资产通常为 `yss_<版本>_<完整Rust target>.tar.gz`，Windows 为 `.zip`。按发行实际资产核实当前系统和架构是否有包。自 CLI 3.25.0 起，正式发行版 `yss` 二进制除 CLI 和模板 Bundle 外还内嵌完整的 Node.js 工作台运行时组件（归档保持单文件程序与 `release-manifest.json`，归档与解压上限均为 256 MiB；发行目标通常为 macOS ARM64 `aarch64-apple-darwin` 与 Windows x64 `x86_64-pc-windows-msvc`，以实际 Release 资产为准）。Apple 芯片运行新版工作台需要 macOS 13.5 或以上；项目同步、脚手架等工程命令独立运行。
+在线默认使用 [GitHub 公开发行](https://github.com/iloveZzz/yss-cli/releases)，显式选择 GitLab 时使用 `https://gitlab.yss.test:9443/yss/yss-cli`。优先采用用户指定版本，无指定时查询所选来源的最新正式 Release，排除草稿、预发布和未来发行，固定版本、来源、完整 Rust target 和归档摘要。资产通常为 `yss_<版本>_<完整Rust target>.tar.gz`，Windows 为 `.zip`。按发行实际资产核实当前系统和架构是否有包。当前轻量 Rust CLI 携带模板 Bundle，YSS Desktop 独立提供 Node.js 工作台服务。旧版是否内嵌运行时以对应发行清单和命令帮助为准。Apple 芯片运行新版工作台需要 macOS 13.5 或以上；项目同步、脚手架等工程命令独立运行。
 
 GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_CA_FILE` 和有项目、Release、资产读取权限的受限 PAT `YSS_GITLAB_TOKEN`。核实完整项目路径、Web URL 和动态正数项目 ID。令牌只经内存中的受限请求头发送，URL、参数、日志和产物保持无凭据。`--source` 仅用于在线升级，离线使用 `--artifact` 和 `--sha256`。沿用已选来源及其校验方式。遇到 `NOT_READY` 核实发行和平台资产，遇到 `NETWORK` 核实网络、CA 或访问凭据，遇到 `DIGEST_MISMATCH` 停止使用该归档并核实发布摘要。
 
@@ -34,6 +34,8 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 升级命令可加 `--dry-run` 查看目标版本和归档摘要。核对安装后的程序版本、构建和 `.yss/tool.json` 后，按安装授权配置 PATH 或入口链接。先保留现有入口的恢复方式，切换后重新核对入口解析及实际执行的程序。已有 Rust 安装可以在线更新，例如 `yss upgrade --source <github或gitlab> --to <固定版本> --tool-root <工具目录>`。CLI 更新与工程同步分别执行。
 
 ### 轻量 CLI 与桌面服务
+
+为桌面打包或校验准备 CLI 时，按上节固定最新正式版，比较本机入口与发行清单的版本、target、构建来源及 Bundle 摘要。仅获打包授权时使用隔离程序，不替换用户安装。已获升级授权时，升级后同时核对终端入口与桌面服务实际调用的版本。桌面优先使用 `YSS_WORKBENCH_ENGINEERING_CLI` 指定的路径，否则按服务进程的 PATH 和平台默认目录查找。通过工作台工程目录接口核对 `processVersion` 和 `bundleDigest`。若仍命中旧版，检查覆盖路径和常驻服务，按授权重启后复核。
 
 先核对目标版本帮助。轻量版工程命令、脚手架、团队远程客户端和 `workbench local-scan` 独立运行。使用本机在线功能时启动 YSS Desktop，在设置中选对目录，运行 `yss workbench instances --root . --json` 核实实例。多个实例匹配时指定 `--data-dir <绝对路径>`。运行 `yss workbench` 取得一次性浏览器链接后退出，`--no-open` 只显示链接。在线命令默认只复用已运行服务，兼容 `--if-running` 和 `--port 0`。
 

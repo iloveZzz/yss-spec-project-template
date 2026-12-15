@@ -34,7 +34,7 @@ pnpm --dir workbench-node build
 pnpm --dir workbench-node run package --win nsis --x64 "--config.directories.output=$desktopOutput"
 ```
 
-远端使用 `desktop-release.yml` 的 `yss-desktop-macos-arm64` 或同一 SHA 的手动并行构建，桌面包独立于 CLI。手动 `windows` 只构建 CLI。按实际平台报告校验范围。
+GitHub Actions 的 `macos` 只构建 CLI 和 DSH 插件，`windows` 只构建 CLI。桌面包独立构建。
 
 ## 从安装包提取并核验
 
@@ -42,5 +42,11 @@ pnpm --dir workbench-node run package --win nsis --x64 "--config.directories.out
 - 用户明确要求校验 Windows 候选时，用 7-Zip 检查 NSIS 安装器。若有内嵌应用压缩包，继续解出该载荷。检查应用主程序、`node.exe` 和 `workbench_lock.node` 的 PE Machine 是否为 AMD64（`0x8664`）。安装器引导程序的架构单独记录。
 - 在 `.app/Contents/Resources` 或 Windows `resources` 中核对 `app/package.json`、`app/dist/desktop.js`、`app/dist/cli.js`、`app/build/Release/workbench_lock.node`、`node-runtime/` 内的可执行文件和许可证、`workbench-ui/index.html` 及配置列出的桌面资源。将包内运行时、原生模块和 UI 资源摘要与本次构建输出对照。
 - 在目标平台用包内 Node 执行 `--version`，再用它执行包内 `app/dist/cli.js --version`。需要试跑时，用同一入口执行 `serve --data-dir <隔离空目录绝对路径> --assets <包内 workbench-ui 绝对路径> --port 0 --initialize`，用 `inspect --data-dir <同一绝对路径>` 核对服务和数据目录，完成后正常结束该服务。
+
+## 验证实际调用的 Rust CLI
+
+本地构建和 CI 候选均按入口技能固定的最新正式版验证。包内 `app/dist/cli.js --version` 只核对桌面维护组件。另起隔离服务前，将该进程的 `YSS_WORKBENCH_ENGINEERING_CLI` 设为已校验的 Rust `yss` 绝对路径，不复用已运行实例或旧目录缓存。
+
+通过该实例已认证的 `GET /api/engineering/catalog` 读取 `processVersion` 和 `bundleDigest`，逐项比对指定程序的 `version --json`，并核对 `profileCatalog` 和 `skillCatalog` 可用。仅版本和摘要均匹配且目录可用时报告联调通过。缺字段、请求失败或不匹配时记录差异，核对服务进程环境与实例后复验。保护连接凭据，结束临时服务。独立记录无 CLI 启动结果，隔离验证不代表用户日常入口已升级。
 
 记录实际 HEAD、工作树状态、源码快照、桌面及工具链版本、运行时来源、平台、产物 SHA-256 和已完成的验证。开发候选由 `package` 脚本以 `--publish never` 生成。签名、公证、真实安装、升级和迁移演练按任务授权执行并记录实际结果。正式 Electron 发行按目标检出的签名和更新配置验证对应平台。按桌面发行约定核对 CLI `/releases/latest`。

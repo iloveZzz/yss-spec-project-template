@@ -15,7 +15,7 @@ description: 独立构建、校验和发布 YSS CLI，默认仅 macOS ARM64。
 
 核对目标检出的 `.github/workflows/rust-release.yml`。按 headSha 查找已有运行，核对模板完整提交、版本、目标、构建来源和 SHA256SUMS。轻量版独立产物为 `yss-cli-macos-arm64`，Windows x64 按需手动选择 `windows`。缺少匹配产物且已获授权时，单独构建 CLI 选 `cli`。只有旧版工作流使用联合目录，按对应版本的实际清单取包。
 
-同一提交需要多个产物时可手动选 `macos` 并行构建。桌面和 DSH 插件各自打包，不向 CLI 提供任何运行组件。核实纯工程命令和 `workbench local-scan` 可离线运行，隔离空目录下 `workbench snapshot --json` 返回 `NOT_READY` 且目录未创建。桌面使用独立标签及非 latest 发行，CLI 保留 latest。构建不自动发行。
+手动选择 `macos` 并行构建 CLI 和 DSH 插件。GitHub Actions 不构建可视化桌面端。桌面和 DSH 插件各自打包，不向 CLI 提供任何运行组件。核实纯工程命令和 `workbench local-scan` 可离线运行，隔离空目录下 `workbench snapshot --json` 返回 `NOT_READY` 且目录未创建。桌面使用独立标签及非 latest 发行，CLI 保留 latest。构建不自动发行。
 
 ## 本机构建
 
