@@ -91,7 +91,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/productivity/grilling/SKILL.md",
-        "effectiveHash": "0b344cd85fb58f2ce64374baf3b8f3b392353e1d2dbfaae0f7873c2950ec1bab",
+        "effectiveHash": "f6f975f35be2cd5c89233bfc0c5a94e227706e1ec51a7e7afae1523e93b21fcb",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "0ca4cfe5105d79c6ef6755491492e056c43e88b82666376d8ecd7fac695d96e6",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -150,7 +150,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/implement/SKILL.md",
-        "effectiveHash": "ae8349b7e55fae80519d5d650f98d18a4f6310f6610b0d660d57b9849cc06393",
+        "effectiveHash": "e6d7c559a1c4e7e216f7f16b3d58c03acc91ad7212cbe6ffdd57c00c4ed469cb",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "b49a049477c7eec7f8dd90745dbc3f27bf75617b832d5b5f33c55aab7638a12e",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -672,7 +672,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-spec-progress/SKILL.md",
-        "effectiveHash": "f42e6fa72b287f2625f6684e7e4d6e7060a12325097abbbaf0fde6f0efab76fb",
+        "effectiveHash": "12a357e6fad41f44f1c2d380be4d73e2940f8e4de773333bbbf27dc8f25e23e6",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

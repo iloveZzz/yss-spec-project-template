@@ -564,11 +564,23 @@ function buildSpecProgressSig(item) {
     item?.blocker ?? '',
     item?.progress?.status ?? null,
     item?.progress?.primaryStage ?? null,
-    item?.progress?.lastVerifiedAt ?? null,
+    item?.progress?.goalVersion ?? null,
+    item?.progress?.toSign ?? [],
     item?.progress?.nextAction ?? '',
     item?.progress?.blocker ?? '',
     item?.progress?.summary ?? '',
   ])
+}
+
+// signoff counts grouped reminders, not individual acceptance items. Never
+// substitute the round-wide pending count for the current user's assignment.
+function assignedSignoffs(item) {
+  if (Array.isArray(item.progress?.toSign)) {
+    return new Set(item.progress.toSign.filter(id => typeof id === 'string' && id.length > 0)).size
+  }
+  const reminder = Array.isArray(item.reminders) && item.reminders.find(row => row?.kind === 'signoff')
+  if (reminder && Number.isSafeInteger(reminder.pending) && reminder.pending > 0) return reminder.pending
+  return item.reminderCounts?.signoff > 0 ? null : 0
 }
 
 function handleSessionStart(host, repoRoot, gitRoot, input) {
@@ -637,18 +649,26 @@ function handleSessionStart(host, repoRoot, gitRoot, input) {
       : ''
     const lines = [`[YSS Spec 进度摘要（工作台在线${customDirTag}）] 当前关联 ${matched.length} 条活跃 Spec：`]
     for (const item of matched.slice(0, 5)) {
-      const eff = item.progress?.status || 'unmarked'
+      const eff = item.effectiveStatus || item.progress?.status || item.status || 'unmarked'
       const stage = item.progress?.primaryStage || item.stage || 'unmarked'
-      const src = item.progress?.sourceKind === 'team' ? '团队' : '个人'
+      const stale = item.goalState === 'unverified' || item.progress?.validity === 'unverified'
+      const src = item.progress?.sourceKind === 'team' ? '团队' : item.progress ? '归档' : '个人'
       const flags = []
-      if (item.contentStatus === 'ready' && item.reminderCounts?.ready) flags.push('待用户确认')
-      if (item.needsReconfirmation) flags.push('需重确认')
-      if (item.reminderCounts?.decision) flags.push(`待答复:${item.reminderCounts.decision}`)
-      if (item.reminderCounts?.writeback) flags.push(`待回写:${item.reminderCounts.writeback}`)
+      if (stale) flags.push('最近结果待核实')
+      else {
+        const count = assignedSignoffs(item)
+        if (count !== 0 && !['done', 'canceled', 'cancelled'].includes(eff)) {
+          flags.push(count === null ? '待本人签收' : `待本人签收 ${count} 项`)
+        }
+        if (item.reminderCounts?.decision) flags.push(`待决定或纳入 ${item.reminderCounts.decision} 项`)
+        if (item.reminderCounts?.overdue) flags.push(`阻塞或待复核 ${item.reminderCounts.overdue} 项`)
+        if (item.reminderCounts?.writeback && item.hasSourceProblem) flags.push('Agent 回写受阻')
+        if (item.materialReview && !item.reminderCounts?.overdue) flags.push('关联材料待核实')
+      }
       if (item.ledgerIssue) flags.push('账本异常/待落盘')
       if (item.hasSourceProblem) flags.push('来源异常')
       const flagText = flags.length ? ` | ${flags.join('，')}` : ''
-      lines.push(`- ${item.title || item.sourcePath}（${src}阶段:${stage}，状态:${eff}，内容:${item.contentStatus}${flagText}）`)
+      lines.push(`- ${item.title || item.sourcePath}（${stale ? '最近记录' : src} · ${stage} · ${eff}${flagText}）`)
     }
     if (matched.length > 5) {
       lines.push(`- 其余 ${matched.length - 5} 条可用 \`yss workbench query --entity spec --json\` 查看。`)

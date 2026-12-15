@@ -1,4 +1,4 @@
-# 生命周期进度查询与上报（Node.js 工作台 3.25.x+）
+# 生命周期进度查询与上报
 
 已登记的 Spec 在工作台、DSH 原生会话、Bot 工程交付、日常终端研发及 PR/MR 跟进中共用本指南。业务规则继续由原主 Spec 及关联材料维护，工作台汇总有效进度与个人阶段标记。
 
@@ -33,8 +33,25 @@
 | 用户确认了哪版内容、覆盖什么范围、有无阻塞问题 | `spec-status` 的 `result.content`（`status`、`scope`、`canConfirm`、`blockers`、`artifactDigest`、`confirmedVersion`、`questions`） |
 | 有效进度 vs 本机个人阶段 | `spec-status` / `lifecycle` 的 `result.effective` 与 `result.personal` / `result.stageRecords` |
 | 下一步建议动作与阻塞归因 | `recommend-status` 的 `result.recommendedAction`、`recommendedStage`、`recommendationItems` |
+| 当前采用条款与本人原操作回执 | 帮助与服务均支持时，`yss workbench spec-change status --spec-id "$YSS_SPEC_ID" --json`，查询原回执时加 `--operation-id "$OP"` |
 | 团队共享轮次、采用版本与必验覆盖 | `yss workbench team show --spec-id <TeamSpecID> --json` |
 | 仓库离线元数据与 `.yss/spec-ledger/` 账本异常 | `yss workbench local-scan --root <工程根> --json` |
+
+### 本轮决定与受理
+
+接手先读可执行的已采用内容，核对本次使用的规则、验收、材料版本和终点。`request --json` 的 `result.text` 是摘要，问题、历史分别查 `result.questions` 和 `result.history`。支持时，从 `result.adoptedScope` 读已采用内容，从 `result.progress` 核对轮次、目标版本、在线状态和待办。若有团队轮但 `result.teamScopeMatched` 未核实，先查 `team show`，不能用本机采用版覆盖团队已受理的范围。
+
+当前文件与采用版的差异单列，未纳入的内容不能驱动研发、减少必验项或重开已结束的轮次。采用原文或共享依赖缺失时标明待核实的最小范围，保留其余已证独立的工作。个人讨论及其存在标记、计数留在有权账号的原设备。
+
+| 当前事实 | 应办动作 |
+| --- | --- |
+| 咨询、草稿、排版调整或同一要求已生效 | 沿用原结论。只读查询不写入，单纯文件变化不催签 |
+| 有权人明确提出本轮调整 | 保留原决定与出处。需团队受理时，由有 `decide` 权限的人在工作台提交本轮声明 `declareChange`，指明受影响的步骤或条目。只有受理后才按团队回执显示等待 |
+| 等待后果认可，或决定已定、尚缺调轮权 | 保留旧凭证，暂停冲突动作及相关收尾。独立项继续。前者仅补问缺失的后果，后者由有 `manage` 权限的人按已定目标纳入，不能改写业务决定 |
+| 明确维持原规则或纳入变化 | 前者由有业务决定权者解除对应等待，后者核对受理版本、影响范围与回执。按仍有效的依据重新计算，不重派、不代签 |
+| 未收到回执或团队断线 | 标明最近核实的结果。恢复后查原操作及当前权限，只补尚未受理的部分，不以本机状态代替团队结果 |
+
+按本人当前权限合并同一原因，只突出待本人决定、待本人签收和确有阻塞的事项。团队 `toSign` 仅代表当前账号可办理的条目，`tasks` 用于定位其他待办。已答待回写由获权 Agent 处理。区分探索中、进行中、已完成，另列取消、无记录、无法读取和待核实。详情可查八阶段，无需逐阶段补签。
 
 ## 三、双模进度同步步骤
 
@@ -47,7 +64,13 @@
    ```sh
    yss workbench team report --spec-id "$YSS_TEAM_SPEC" --input report.json --json
    ```
-3. 断网时加 `--save-only` 暂存，恢复联网后使用同一 `operationId` 执行 `team submit`，再用 `team receipt` 与 `team show` 回读实际受理结果。
+3. 在支持按条目上报的版本，`items` 限定本次条目。跨版先从 `progress.items` 逐项核对 `independentFrom`、归属与等待原因，不能用同一步骤中一个可办条目放行整步。迟报保留原 `goalVersion`、`bindingId` 与原候选，不能改成新版已完成。
+4. `candidate` 是本轮目标基线。报告的 `basis` 记录实际受测仓库 `repository`、交付版本 `version` 和所有相关输入 `inputs`（每项含仓库与版本）。附冻结产物时版本对应 `frozenDigest`。确定无上游输入才填空数组。按事实记录适用环境 `environment` 和可核实的组件摘要 `component`。逐项 `evidence` 写明操作、观察、结论、环境和约定原件，`endpoint` 单列实际交付凭证。不能凭测试通过推定已合入或已部署。
+5. 断网时加 `--save-only` 暂存，恢复联网后先查 `team receipt`，未受理时按原 `operationId` 和载荷执行 `team submit`。再查 `team show`。回执 `gaps` 表示缺证，保留原进度与回执，拿到实际依据后再补报。原回执不能改载荷重用。
+
+新轮先核对采用清单、来源、遗漏和必要工作。查因任务可采用明确委托中的交付条件与实际交接，空清单无法证明完成。混合 AC 在实测和本人签收都齐后只计一项，方式不明先核实。退回或失败后重放原操作及新增要求，在 `resolves` 指向原退回或失败，由有权验收人按约定复签。复验被作废时不能退回到退回前的通过记录。
+
+换包即使目标版本未变，也要重新核实联调和实际终点。只有受测组件、全部相关输入、规则与环境仍相同，才可沿用对应的组件实测。新轮满足全部条件由服务结案一次，旧轮保留人工约定。结案不授予提交、合并、部署或其他事项的签收权。
 4. 若对存在活跃团队轮次的 Spec 执行单机 `spec-advance`，仅保存本机私有标记并返还团队轮次提示，不会覆盖团队主进度。
 
 ### 2. 单机模式（未接入 Team Server 或无活跃团队轮次）
@@ -72,10 +95,6 @@
    - 重试同一逻辑操作沿用原 `--request-id` 和原载荷（幂等）；同 ID 配不同载荷会报冲突；修订号过期会报乐观锁冲突。
 4. 写入后回读 `spec-status --spec-id "$YSS_SPEC_ID" --json`，确认个人阶段、状态与摘要一致，并在交付/PR 摘要中附候选快照（`HEAD` commit、`git status --short`）与逐项 AC 实测证据。
 
-以当前身份核对已采用范围、待写回的真实答复和实际进度。团队在办轮次以服务已受理事实为准，个人标记与归档另列。正文编辑不改变采用版，不自动重签或重开。相同原因只提示一次，区分待本人决定、待本人签收、阻塞和待 Agent 回写。个人草稿及其存在标记、计数不得进入共享视图或续办文本。无法在线核实时注明最后可核实的依据，禁止降级写入。
-
-新轮实测项核对操作、结果、候选、环境和原件，指定体验项等有权人逐项签收。退回后按原失败操作复验并复签。达到全部条件与约定终点由服务结案，旧轮沿用原约定。结案不授权提交、合并或部署。
-
 ## 四、用户授权决定与账本同步（红线边界）
 
 以下操作**绝不在自动推进或 Hook 中自动执行**，仅在取得用户明确答复或确认后调用：
@@ -99,6 +118,8 @@
   - 账本同步仅写文件，**严禁自动执行 `git add`、`git commit` 或 `git push`**。
 
 ## 五、交接、关联 Spec 与离线降级
+
+### 关联 Spec 收尾
 
 - **交接与续办**：跨会话接手时沿用同一 `--data-dir`、`specId`（团队 Spec 沿用 `TeamSpecID` 与 `roundId`）、主文件相对路径与采用版本，优先读取 `request` / `spec-status` / `team show`，核对 `materialChanges` 与未决问题后再继续。
 - **变更共用材料后的关联 Spec 复查**：若本轮修改了被其他 Spec 引用的共用规则、原型或契约，使用 `yss workbench query --entity spec --progress-basis effective --include-closed --json` 结合 `spec-status` 与 `recommend-status` 定位受影响的关联 Spec 并注明待复核范围（不再使用已退役的 `workbench impact` 或 `review-materials`）。

@@ -42,7 +42,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
    yss workbench lifecycle-status --root "<工程根目录>" --source "<主Spec相对路径>" --json
    ```
    - 日常单 Spec 读写命令均支持 `--source <主Spec相对路径>`（配合可选 `--root`）与 `--spec-id <SpecID>` 二选一互斥，减少手工抄写本地随机 `specId` 的出错面；未登记路径会返回 `NOT_FOUND` 而绝不新建重复记录。
-   - 团队协作 Spec 同时查询 `yss workbench team show --spec-id "<TeamSpecID>" --json`。
+   - 接手先用 `request` 核对可执行的采用版。帮助与运行服务均支持时，以 `yss workbench spec-change status --spec-id "<SpecID>" --json` 核对 `accepted` 与尚未纳入的内容。团队协作同时查询 `yss workbench team show --spec-id "<TeamSpecID>" --json`。按项目根 `.template-spec/agents/workbench-progress.md` 的「本轮决定与受理」区分个人标记、已受理目标、阻塞原因和下一步。
    - 区分报告 `effective`（有效进度三层投影：团队轮次 > 个人/归档证据 > 个人态）与 `personal`（个人 8 阶段记录），同时说明内容确认态、未决问题（`open`/`deferred`）、账本冲突（`needsReview`/`tamperedId`/`renameChain.ambiguous`）与待落盘账本（`pendingFlushCount`）。
 3. **离线查询**。在线命令默认只连接已运行服务，`--if-running` 兼容旧版。返回 `NOT_READY` 时提示启动 YSS Desktop 并核对目录。快速只读查看可使用纯 Rust 扫描，未完成的写入保留待同步状态。
    ```sh
@@ -52,7 +52,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
 
 ## 三、模式 B：推进客观状态与进度
 
-仅当用户明确要求“同步进度 / 更新阶段状态 / 上报本轮进展 / 刷新登记”时执行，严格按以下顺序：
+用户已授权同步客观进度、上报或刷新时，沿用当前授权。纯查询留在模式 A。
 
 1. **先读后写、核对阻断**：
    - 执行 `spec-status` 与 `recommend-status`（团队 Spec 同时执行 `team show`），核对 `sourceHealth`、`content`、未决阻塞 OQ、账本冲突及 `revision`。
@@ -64,7 +64,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
      ```sh
      yss workbench team report --spec-id "<TeamSpecID>" --input "<report.json>" --json
      ```
-     断网时加 `--save-only` 暂存，恢复联网后执行 `team submit` 并用 `team receipt` 回读受理结果。
+     按项目根 `.template-spec/agents/workbench-progress.md` 的「团队协作模式」核对条目范围、实际交付版本、上游输入与实测环境。断网时加 `--save-only` 暂存，恢复后先查 `team receipt`，未受理的原请求再用 `team submit` 补送。回执列出 `gaps` 时说明已保存的进度和仍缺的证据，补证用新操作保留原回执。
    - **单机模式（无活跃团队轮次）**：使用 `spec-advance` 推进个人阶段与客观状态（优先 `--source "<主Spec相对路径>" --root "<工程根目录>"` 或沿用 `--spec-id "<SpecID>"`，并附稳定 `--request-id` 与可选 `--expected-revision`）：
      ```sh
      yss workbench spec-advance --root "<工程根目录>" --source "<主Spec相对路径>" --stage "<阶段>" --stage-progress "<unmarked|doing|blocked|done|skipped>" --stage-note "<客观依据>" --status "<unmarked|todo|doing|blocked|done|canceled>" --next-action "<下一步>" --request-id "<稳定请求ID>" --json
@@ -75,7 +75,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
 
 以当前身份核对已采用范围、待写回的真实答复和实际进度。团队在办轮次以服务已受理事实为准，个人标记与归档另列。正文编辑不改变采用版，不自动重签或重开。相同原因只提示一次，区分待本人决定、待本人签收、阻塞和待 Agent 回写。个人草稿及其存在标记、计数不得进入共享视图或续办文本。无法在线核实时注明最后可核实的依据，禁止降级写入。
 
-新轮实测项核对操作、结果、候选、环境和原件，指定体验项等有权人逐项签收。退回后按原失败操作复验并复签。达到全部条件与约定终点由服务结案，旧轮沿用原约定。结案不授权提交、合并或部署。
+混合验收按原 AC 计一次，实测与人工签收缺一不可。只按 `toSign` 展示待本人签收项。换包后重新核实联调和终点。保留失败、退回及作废记录，按当前候选重放原操作再由有权人复签。旧轮保留原约定。日常进度与 Hook 不提交本轮声明、不采用变化、不启动自治研发、不签收、不提交代码或部署。
 
 ## 四、模式 C：仅限用户明确授权的决定与账本落盘
 

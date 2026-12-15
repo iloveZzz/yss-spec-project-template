@@ -502,7 +502,8 @@
         "grilling": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-write-docs": [
           ".template-spec/process/document-writing.md",
@@ -717,7 +718,8 @@
         "grilling": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/issue-tracker.md",
-          ".template-spec/agents/issue-tracker-operations.md"
+          ".template-spec/agents/issue-tracker-operations.md",
+          ".template-spec/agents/workbench-progress.md"
         ],
         "yss-write-docs": [
           ".template-spec/process/document-writing.md",
