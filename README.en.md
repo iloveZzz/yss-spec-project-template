@@ -14,6 +14,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.28.0 pairs with CLI 4.1.0. Skill guidance improves specification maintenance within the confirmed scope, reuse of existing decisions and receipts, and development follow-up based on change impact.
+
 Template 5.27.0 pairs with CLI 4.0.0. Skill guidance covers the independent CLI, desktop workbench, and DSH plugin, and supports reusing existing specification decisions and continuing development based on change impact.
 
 Template 5.26.2 pairs with CLI 3.26.2. It adds pragmatic frontend DDD architecture guidance and a zero-dependency boundary ESLint gate for the Frontend starter, with synchronized frontend skills and entry docs.
