@@ -1,6 +1,6 @@
 # 命令参考
 
-通用命令示例以 Rust CLI `3.8.0` 和内嵌 Template `5.8.0` 为基线。下文的浏览器操作按 CLI `3.20.2` 源码核对。先运行 `yss version` 和 `yss --help`，核对已安装版本、源码来源与 Bundle 摘要，再按实际支持的参数和界面操作。项目取得的模板和技能由程序内嵌 Bundle 决定。
+先运行 `yss version` 和 `yss --help` 核对所装程序和模板来源。下文工作台入口按轻量 CLI 设计，旧版以其实际帮助为准。
 
 ## 按场景选择命令
 
@@ -99,7 +99,8 @@ yss workbench --no-open --port 0
 yss workbench snapshot --json
 yss workbench query --entity spec --progress-basis effective --status doing --status blocked --json
 yss workbench query --entity spec --progress-basis effective --activity all --include-closed --json
-yss workbench query --entity task --stage verification --json
+yss workbench instances --root . --json
+yss workbench local-scan --root . --json
 yss workbench query --entity spec --content-status draft --reminder writeback --json
 yss workbench query --entity spec --needs-reconfirmation --json
 yss workbench lifecycle --spec <SpecID> --json
@@ -107,11 +108,11 @@ yss workbench register --root <项目绝对路径> --source <主Spec项目相对
 yss workbench request --spec-id <SpecID> --json
 ```
 
-工作台默认监听 127.0.0.1。关闭浏览器后服务和活动作业继续运行，按 Ctrl-C 或退出 CLI 会停止服务并中断作业。持续服务使用普通输出，读取快照使用 snapshot --json。snapshot、query、lifecycle 和 request 为只读命令，register 与 respond 写入个人数据。查询已有任务和历史可用 CLI，运行 Pi Agent 及接收历史隔离成果从浏览器操作。
+启动 YSS Desktop 并选定数据目录后，`yss workbench` 取得一次性链接、打开浏览器后退出。`--no-open` 只显示链接，`--port` 仅兼容 0。关闭 CLI 或浏览器不停止服务。在线命令默认只连接运行实例，兼容 `--if-running`。离线时返回 `NOT_READY`，可用 `local-scan` 查看本地材料。
 
 query 的 project、spec、stage、status 可重复，同一条件内为 OR，条件间为 AND。默认只看启用记录并隐藏终态，显式选择 done/canceled 时会包括相应终态。`--activity active|inactive|all` 选择启用范围，`--include-closed` 包括终态，`--source-problems` 仅看来源异常，`--q` 搜索文字，`--sort updatedDesc|titleAsc` 选择排序。本轮源码新增可重复的 `--content-status unmarked|draft|ready|confirmed`、`--reminder decision|research|overdue|writeback|ready` 及 `--needs-reconfirmation`，用于 Spec 内容状态、提醒和确认后产物变化筛选。lifecycle 展示调研、分析、规格、原型、交接、实施、验证、交付八阶段，当前关注阶段、Spec 状态与阶段进度分别维护。
 
-个人数据保存在项目和 Git 工作树之外的独立目录，自定义 data-dir 使用真实绝对路径。当前使用 workbench.sqlite3。旧 JSON v1/v2/v3 的只读查询继续读取原文件，首次启动新版工作台或写入时先备份并迁入 SQLite。迁移后的 state.json 保存存储标记。CLI `3.11.0` 的设置页可在线生成一致备份并恢复到新的或空的个人数据目录。纯 CLI 或旧版可退出服务后复制完整目录，维护说明列出适用范围及恢复步骤。[维护与恢复](tutorial-maintenance.md)
+工作台服务独占 Git 工程外的数据目录。多个实例匹配时显式传 `--data-dir <绝对路径>`。CLI 不访问 SQLite。旧库接管和日志模式切换交由桌面随包维护组件，先核对作业、停服并准备独立备份。
 
 register 从主文件的 `yss-spec` JSON 元数据读取范围、关联资源和问题。更新时复用同一登记。登记失败时保留源文件，修复具体错误后重试同一主文件。登记、答复保存、内容就绪和用户确认分别记录。
 

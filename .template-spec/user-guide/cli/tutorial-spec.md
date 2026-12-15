@@ -64,7 +64,7 @@ prototypes/2026-11-14-user-batch-import/
 
 ## 在工作台查看、答复与确认
 
-保存主 Spec 后，登记其项目绝对路径和项目相对路径，再打开工作台。以下路径需要替换为本次实际文件。
+先启动 YSS Desktop 并选择工作台数据目录。保存主 Spec 后，登记其项目绝对路径和项目相对路径，再打开浏览器。以下路径需要替换为本次实际文件。服务离线返回 `NOT_READY`，文件仍保留，可先用 `yss workbench local-scan --root . --json` 扫描。恢复连接后核对原请求回执再续办。
 
 ```text
 yss workbench register --root <Home绝对路径> --source docs/spec/2026-11-14-user-batch-import/2026-11-14-user-batch-import-spec.md --json

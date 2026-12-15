@@ -1015,7 +1015,7 @@ function handleStop(host, repoRoot, gitRoot, input) {
   if (metadataErrors.length > 0) {
     offlineParts.push(`元数据错误：${metadataErrors.slice(0, 2).join('；')}`)
   }
-  offlineParts.push('工作台未运行（离线模式），未核对登记态与待落盘账本；启动工作台后可运行 `$yss-spec-progress` 同步')
+  offlineParts.push('工作台未运行（离线模式），未核对登记态与待落盘账本；启动 YSS Desktop 并核对目录后可运行 `$yss-spec-progress` 同步')
   emitResult(host, 'stop', `[YSS Spec 离线提醒] ${offlineParts.join('；')}。`)
 }
 

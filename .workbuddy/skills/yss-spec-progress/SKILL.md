@@ -5,7 +5,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
 
 # Spec 进度查询、客观状态同步与非阻断 Hooks
 
-本技能是面向 `spec`、`backend`、`frontend` 三个 Profile 的轻量日常入口，配合 `yss-cli`（Node.js 工作台 `3.25.x+`）完成四类明确操作：**只读状态查询**、**客观进度同步**、**用户授权决定落盘**、**可选多宿主非阻断 Hooks 管理**。
+本技能供 Spec、Backend、Frontend 查询状态、同步进度、按用户明确决定写入和管理可选非阻断 Hook。轻量 CLI 通过 YSS Desktop 已有服务操作本机工作台。团队远程命令独立运行。先核对所装版本帮助。
 
 与重型自治技能的边界：
 - 本技能**不**启动编码实现循环、独立自动验收、故障检修或 PR/MR 创建。
@@ -44,7 +44,7 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
    - 日常单 Spec 读写命令均支持 `--source <主Spec相对路径>`（配合可选 `--root`）与 `--spec-id <SpecID>` 二选一互斥，减少手工抄写本地随机 `specId` 的出错面；未登记路径会返回 `NOT_FOUND` 而绝不新建重复记录。
    - 团队协作 Spec 同时查询 `yss workbench team show --spec-id "<TeamSpecID>" --json`。
    - 区分报告 `effective`（有效进度三层投影：团队轮次 > 个人/归档证据 > 个人态）与 `personal`（个人 8 阶段记录），同时说明内容确认态、未决问题（`open`/`deferred`）、账本冲突（`needsReview`/`tamperedId`/`renameChain.ambiguous`）与待落盘账本（`pendingFlushCount`）。
-3. **工作台离线降级**：若 `--if-running` 返回 `NOT_READY` 且用户仅做快速只读查看，使用纯离线扫描（不冷启动 Node 工作台）：
+3. **离线查询**。在线命令默认只连接已运行服务，`--if-running` 兼容旧版。返回 `NOT_READY` 时提示启动 YSS Desktop 并核对目录。快速只读查看可使用纯 Rust 扫描，未完成的写入保留待同步状态。
    ```sh
    yss workbench local-scan --root "<工程根目录>" --json
    ```
@@ -73,12 +73,16 @@ description: 日常查询 Spec 有效与个人进度、同步客观阶段状态�
      - 若对含活跃团队轮次的 Spec 执行 `spec-advance`，仅保存个人私有标记并在结果中明示团队轮次仍为主进度。
 4. **回读验证**：写入后必须重新执行 `spec-status`（或 `team show`）回读实际保存值，如实汇报变更前后状态、是否仍待用户确认内容或人工业务验收。
 
+以当前身份核对已采用范围、待写回的真实答复和实际进度。团队在办轮次以服务已受理事实为准，个人标记与归档另列。正文编辑不改变采用版，不自动重签或重开。相同原因只提示一次，区分待本人决定、待本人签收、阻塞和待 Agent 回写。个人草稿及其存在标记、计数不得进入共享视图或续办文本。无法在线核实时注明最后可核实的依据，禁止降级写入。
+
+新轮实测项核对操作、结果、候选、环境和原件，指定体验项等有权人逐项签收。退回后按原失败操作复验并复签。达到全部条件与约定终点由服务结案，旧轮沿用原约定。结案不授权提交、合并或部署。
+
 ## 四、模式 C：仅限用户明确授权的决定与账本落盘
 
 以下操作涉及用户业务决定或账本落盘，**绝不在自动推进或 Hook 中隐式执行**，仅在用户给出明确答复/指令后调用：
 
 - **记录真实答复或延期**：先核对 `request` / `spec-status` 返回的当前 `questionId` 与 `questionDigest`，再执行 `yss workbench respond --root "<工程根目录>" --source "<主Spec相对路径>" --question-id "<OQ>" --question-digest "<摘要>" --kind answer|defer ... --request-id "<稳定ID>" --json`（亦可改传 `--spec-id "<SpecID>"`）；并发冲突裁决后若正文 `appliedDecisionId` 未对齐，先按授权回写正文再继续。
-- **记录整稿内容确认**：仅当用户明确确认当前版本范围与产物后，用 `spec-status` 读回的 `scope` 与 `artifactDigest` 原值执行 `yss workbench confirm-content --root "<工程根目录>" --source "<主Spec相对路径>" --scope "<完整范围>" --artifact-digest "<摘要>" --request-id "<稳定ID>" --expected-revision "<修订号>" --json`（亦可改传 `--spec-id "<SpecID>"`）。
+- **记录已明确采用的范围**：首次或增量采用均可复用有权人明确指令。只在已采用内容与本次明确变化恰好覆盖当前材料、对应验收和适用交互，且获准记录时，用 `spec-status` 读回的 `scope` 与 `artifactDigest` 原值执行 `yss workbench confirm-content --root "<工程根目录>" --source "<主Spec相对路径>" --scope "<完整范围>" --artifact-digest "<摘要>" --request-id "<稳定ID>" --expected-revision "<修订号>" --json`（亦可改传 `--spec-id "<SpecID>"`）。
 - **导出或重试落盘账本**：`yss workbench ledger-export --root "<工程根目录>" --source "<主Spec相对路径>" --request-id "<稳定ID>" --json`（幂等导出有效账本，拒绝覆盖冻结失配旧确认）；目录权限恢复后对挂起事件执行 `yss workbench ledger-retry --root "<工程根目录>" --source "<主Spec相对路径>" --json`（复用原事件 ID）。
 - 所有账本落盘仅写文件，**严禁自动执行 `git add`、`git commit`、`git push`**。
 
@@ -105,7 +109,7 @@ node .agents/skills/yss-spec-progress/scripts/configure-hooks.mjs --host pi --ro
 
 ## 六、不可逾越的红线
 
-1. **不替代用户业务确认**：绝不自动运行 `confirm-content` 或伪造业务验收签收；达到确认条件时只做清晰提示。
+1. **不替代用户业务确认**：查询、Hook 和客观推进不得调用 `confirm-content`，不得代签。有明确授权时按模式 C 记录一次。未覆盖的修改先隔离，整稿接口不得代为扩大范围。
 2. **不替业务拍板**：遇到未决 `open` 问题、未排除范围的 `deferred`、账本 `needsReview` 冲突或篡改告警时必须暂停受影响推进。
 3. **不越权执行 Git 写操作**：状态查询、推进、账本导出/重试与三点 Hook 全程严禁 `git add`/`commit`/`push`/切分支。
 4. **不绕过权限与安全保护**：严守 Team Server 项目/角色权限与本机工作台只读会话、`LOCKED` 占锁、`stalled` 保护及路径边界。

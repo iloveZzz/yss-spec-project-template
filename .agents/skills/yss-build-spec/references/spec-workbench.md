@@ -12,6 +12,8 @@
 
 先从当前会话启动信息、已有续办文本等核实工作台数据目录。使用自定义目录时，以下所有命令统一使用 `yss workbench --data-dir <已核实的绝对路径> ...`；只有确认使用默认目录时才省略。已有目录不可改用默认目录重新登记，可查事实自行核实，不要求用户重复提供。
 
+轻量 CLI 的在线命令只复用 YSS Desktop 服务。`NOT_READY` 时保留本地 Spec 与待同步项，提示启动桌面并核对数据目录，继续不依赖工作台的已授权工作。快速查看可用 `yss workbench local-scan --root <项目绝对路径> --json`，注明未核对登记态和待落盘账本。非阻断 Hook 保留 `--if-running` 兼容旧版。请求结果不明时先核对原请求及实际版本，不换库或重复提交。
+
 ```sh
 yss workbench register --root <项目绝对路径> --source <主Spec的项目相对路径> --json
 yss workbench --if-running register --root <项目绝对路径> --source <主Spec的项目相对路径> --refresh-only --json

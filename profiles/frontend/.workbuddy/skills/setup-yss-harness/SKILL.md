@@ -10,7 +10,7 @@ description: 安装或升级 YSS CLI 和技能，生成工程脚手架，诊断�
 | 用户目标 | 操作 |
 | --- | --- |
 | 查版本、安装状态、同步冲突或技能发现 | 保持只读。用 `version`、`doctor`、命令预览或[宿主发现参考](references/host-compatibility.md)定位问题 |
-| 安装或升级 CLI | 安装或升级 Rust 程序，回读工具收据、生效入口，并在跨版本升级到 3.25.0+ 时按需接管旧工作台数据 |
+| 安装或升级 CLI | 安装或升级 Rust 程序，回读工具收据、生效入口及模板来源。工作台按需另装 YSS Desktop |
 | 单独安装或更新 Agent 技能 | 按指定宿主和范围使用独立技能来源 |
 | 给工程安装、补装或更新受管技能 | 按目录状态使用 `init`、`attach`、`skills ensure` 或 `sync` |
 | 完整初始化或接入单个工程 | 按[工程初始化与协作配置](references/project-onboarding.md)安排源码、技能、Git、远程、Issue tracker 与 triage 标签。已有配置优先复用，目标未定时继续能独立完成的工作 |
@@ -33,25 +33,19 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 
 升级命令可加 `--dry-run` 查看目标版本和归档摘要。核对安装后的程序版本、构建和 `.yss/tool.json` 后，按安装授权配置 PATH 或入口链接。先保留现有入口的恢复方式，切换后重新核对入口解析及实际执行的程序。已有 Rust 安装可以在线更新，例如 `yss upgrade --source <github或gitlab> --to <固定版本> --tool-root <工具目录>`。CLI 更新与工程同步分别执行。
 
-### 升级到 3.25.0+ 后的本机工作台数据接管
+### 轻量 CLI 与桌面服务
 
-若本机已有 `3.24.0` 及更早版本的旧 Rust 工作台数据目录，升级 CLI 到 `3.25.0+` 后须按授权显式接管旧 SQLite 数据（保留独立冷备，不覆盖原目录）：
+先核对目标版本帮助。轻量版工程命令、脚手架、团队远程客户端和 `workbench local-scan` 独立运行。使用本机在线功能时启动 YSS Desktop，在设置中选对目录，运行 `yss workbench instances --root . --json` 核实实例。多个实例匹配时指定 `--data-dir <绝对路径>`。运行 `yss workbench` 取得一次性浏览器链接后退出，`--no-open` 只显示链接。在线命令默认只复用已运行服务，兼容 `--if-running` 和 `--port 0`。
 
-1. 先正常停止旧 Rust 工作台服务；若仅存在更早的原始 JSON，先在旧入口完成 SQLite 转换。
-2. 曾有在途/中断作业或桌面 Pi 草稿时，先只读核查并按需取回草稿：
-
-```text
-yss workbench --data-dir <原数据目录> recovery-inventory --json
-yss workbench --data-dir <原数据目录> recover-desktop-draft --editor-id <编辑器ID> --json
-```
-
-3. 执行离线冷备并接管旧 SQLite 数据目录；仅当核查存在历史 `recoveryRequired` 作业且用户明确确认原样带入、再于新工作台核实收口时，追加 `--carry-recovery-required`：
+从 3.26.6 升级 CLI 保留业务库、原运行缓存、常驻偏好及在途作业。独立保留旧程序、收据和备份，升级器禁止直接降级。需要接管更早的 Rust 数据时，先在旧版本核对未完成作业、取回草稿，原始 JSON 先在旧入口转为 SQLite。经授权停服后，按目标检出 `docs/desktop-build.md` 在桌面资源目录调用随包组件。macOS 使用 `./node-runtime/node ./app/dist/cli.js`，Windows 使用对应的 node.exe。
 
 ```text
-yss workbench --data-dir <原数据目录> adopt --backup-dir <独立冷备绝对路径>
+./node-runtime/node ./app/dist/cli.js adopt --data-dir <旧库隔离副本> --backup-dir <独立新备份目录>
+./node-runtime/node ./app/dist/cli.js storage-upgrade-wal --data-dir <已接管目录> --cold-backup <独立冷备文件路径>
+./node-runtime/node ./app/dist/cli.js storage-downgrade-delete --data-dir <已接管目录>
 ```
 
-首次运行 `yss workbench` 会从内嵌归档装配经校验的本机 Node.js 工作台组件。需要切换已接管 SQLite 的日志模式时，停服后按帮助使用 `yss workbench --data-dir <数据目录> storage-upgrade-wal --cold-backup <冷备文件绝对路径>` 或 `storage-downgrade-delete`。`3.25.0` 起旧 Rust 本地工作台 HTTP 服务端、旧单机生命周期写入和内置 Spec AI Agent 派发已退役；团队 Spec 协作使用 `yss workbench team`，Spec 办理在 DSH 原生会话或工作台进行，已有隔离成果可在工作台「全部执行记录」核对后接收。
+以上操作按需单独执行。仅当已明确决定原样带入历史待恢复作业时，接管可加 `--carry-recovery-required`。保留备份、目录锁和恢复检查。恢复后在桌面设置选择目标目录。
 
 ## 项目中的受管技能
 
@@ -117,7 +111,7 @@ Vue 目标目录必须尚未存在。生成器复制内嵌 starter 并修改 `pa
 | `LOCKED` 或 `CONCURRENT_CHANGE` | 等同一根的写入结束，重新检查现场并预览；可安全重试时再继续 |
 | `RECOVERY_REQUIRED` 或 `result.transactions.pending` 有记录 | 用 `yss recover --root <根目录> --dry-run --json` 核对恢复条件及范围，按授权执行并回读 `doctor`。恢复预检发现文件漂移时保留现场 |
 | `result.transactions.cleanupPending` 有记录 | 用 `recover` 重试已提交事务的清理，再回读清理状态。单有清理待办时，预览可能返回 `unchanged`。Windows 程序被占用时分别报告提交和清理结果，入口缺失时使用经校验的独立程序恢复 |
-| `yss workbench` 报缺少 Node.js 运行时（`NOT_READY`）、旧 SQLite 未接管或平台不支持（`UNSUPPORTED_PLATFORM`） | 核对所用程序是否为含随包 Node.js 运行时的正式发行版，Apple 芯片须确认系统为 macOS 13.5+；旧 Rust 工作台数据目录按上文停服后执行 `workbench --data-dir <原数据目录> adopt --backup-dir <独立冷备绝对路径>`，不手工删改数据库或锁文件 |
+| 工作台返回 `NOT_READY` 或实例不匹配 | 启动 YSS Desktop，核对目录、协议及能力。离线快速查看用 `yss workbench local-scan --root . --json`。写入未核实先查询原请求，不自动改库重试 |
 
 Rust 项目收据是 `.yss/project.json`（`format: yss.project`、`formatVersion: 1`）。发现旧 Go 标记、旧 `.yss.json` 或旧工具收据时保留旧目录，按授权在合适的新目录接入。旧插件、保存计划和 `plan/apply` 等已退役入口以当前帮助为准。保护现有收据、本地文件、路径权限、符号链接和子模块边界。
 

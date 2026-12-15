@@ -13,7 +13,7 @@
 | 确定性推荐下一步 | `yss workbench recommend-status --spec-id <SpecID> --json` | 按 1–7 优先级只读给出 `recommendedAction`，绝不自动触发内容确认或业务验收 |
 | 生命周期详情与续办 | `yss workbench lifecycle --spec <SpecID> --json` / `lifecycle-status --spec-id <SpecID> --json` / `request --spec-id <SpecID> --json` | 只读查看阶段记录、有效汇总与续办上下文；`lifecycle-issue --spec-id <SpecID> --json` 仅保留只读查询 |
 | 纯离线扫描（零冷启动） | `yss workbench local-scan --root <工程根> [--spec-path <相对路径>] --json` | 工作台未运行时直接扫描主 Spec 元数据与 `.yss/spec-ledger/`；查询需标明“工作台未运行，未核对登记态与待落盘账本” |
-| 复用运行中工作台（非冷启动） | 在 `workbench` 后追加 `--if-running` | 仅复用已运行工作台会话；未运行时立即返回 `NOT_READY`，不冷启动 Node 进程（供 Hook 与轻量脚本使用） |
+| 连接桌面工作台 | 在线命令默认只连接已运行的服务，兼容 `--if-running` | 轻量 CLI 不启动服务。遇到 `NOT_READY` 时请启动 YSS Desktop 并选择原目录，Hook 离线扫描且不阻断工作 |
 | 刷新登记与标题 | `yss workbench register --root <工程根> --source <主Spec相对路径> [--refresh-only] --json` | `--refresh-only` 仅刷新已登记启用项，未登记路径返回 `registered: false` 不新建重复条目 |
 | 单机推进个人客观进度 | `yss workbench spec-advance --spec-id <SpecID> --stage <阶段> --stage-progress <unmarked\|doing\|blocked\|done\|skipped> ... --request-id <稳定ID> --json` | 更新单机 8 阶段记录与 `stage`/`status`/`nextAction`/`blocker`；支持 `--expected-revision` 乐观锁与 `requestId` 幂等 |
 | 团队共享轮次查询与上报 | `yss workbench team list\|show\|locate\|report\|submit\|pending\|receipt\|bind` | 存在活跃团队共享轮次时优先通过 `team report` 上报步骤状态与逐项实测 `evidence`；断网 `--save-only` 暂存，联网 `team submit` 补交 |
@@ -72,12 +72,16 @@
    - 重试同一逻辑操作沿用原 `--request-id` 和原载荷（幂等）；同 ID 配不同载荷会报冲突；修订号过期会报乐观锁冲突。
 4. 写入后回读 `spec-status --spec-id "$YSS_SPEC_ID" --json`，确认个人阶段、状态与摘要一致，并在交付/PR 摘要中附候选快照（`HEAD` commit、`git status --short`）与逐项 AC 实测证据。
 
+以当前身份核对已采用范围、待写回的真实答复和实际进度。团队在办轮次以服务已受理事实为准，个人标记与归档另列。正文编辑不改变采用版，不自动重签或重开。相同原因只提示一次，区分待本人决定、待本人签收、阻塞和待 Agent 回写。个人草稿及其存在标记、计数不得进入共享视图或续办文本。无法在线核实时注明最后可核实的依据，禁止降级写入。
+
+新轮实测项核对操作、结果、候选、环境和原件，指定体验项等有权人逐项签收。退回后按原失败操作复验并复签。达到全部条件与约定终点由服务结案，旧轮沿用原约定。结案不授权提交、合并或部署。
+
 ## 四、用户授权决定与账本同步（红线边界）
 
 以下操作**绝不在自动推进或 Hook 中自动执行**，仅在取得用户明确答复或确认后调用：
 
 - **记录答复或延期**：核对 `spec-status` / `request` 的当前问题 `digest` 后执行 `yss workbench respond --spec-id "$YSS_SPEC_ID" --question-id OQ-01 --question-digest "$DIGEST" --kind answer --answer "..." --request-id "resp-01" --json`（延期传 `--kind defer`、`--reason`、`--impact`、`--excluded-scope` 及 `--review-at` + `--review-utc-offset-minutes` 或 `--review-when`）。并发冲突裁决后若正文 `appliedDecisionId` 未对齐会进入 `pendingWriteback`，须按授权回写正文对齐后再继续。
-- **记录整稿内容确认**：仅当用户明确确认当前版本与范围时，使用 `spec-status` 原值执行：
+- **记录已明确采用的范围**：有权人已明确本轮变化及其后果时沿用原指令。仅在既有采用与增量恰好覆盖全部当前材料且获准记录时，使用 `spec-status` 原值执行：
   ```sh
   yss workbench confirm-content --spec-id "$YSS_SPEC_ID" \
     --scope "$YSS_CONFIRMED_SCOPE" \

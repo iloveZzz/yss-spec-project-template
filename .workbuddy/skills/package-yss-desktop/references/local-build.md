@@ -34,7 +34,7 @@ pnpm --dir workbench-node build
 pnpm --dir workbench-node run package --win nsis --x64 "--config.directories.output=$desktopOutput"
 ```
 
-使用远端 Electron 构建时，检查实际工作流入口和平台结果。当前 GitHub 联合构建默认仅 macOS ARM64，手动 Windows 选项仅构建 CLI。平台环境缺失时，交付已构建并校验的平台，注明其余平台的状态。
+远端使用 `desktop-release.yml` 的 `yss-desktop-macos-arm64` 或同一 SHA 的手动并行构建，桌面包独立于 CLI。手动 `windows` 只构建 CLI。按实际平台报告校验范围。
 
 ## 从安装包提取并核验
 

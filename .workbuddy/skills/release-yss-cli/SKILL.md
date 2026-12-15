@@ -1,6 +1,6 @@
 ---
 name: release-yss-cli
-description: 构建、校验和发布 YSS CLI，默认仅 macOS ARM64，可与桌面端共用构建。
+description: 独立构建、校验和发布 YSS CLI，默认仅 macOS ARM64。
 ---
 
 # YSS CLI 构建与发布
@@ -13,18 +13,17 @@ description: 构建、校验和发布 YSS CLI，默认仅 macOS ARM64，可与�
 
 ## 优先复用同一提交的产物
 
-核对实际 `.github/workflows/rust-release.yml`。先查目标 SHA 的 GitHub Actions，已有匹配运行就等待或下载 `yss-macos-arm64`。核对 headSha、模板完整提交、版本、目标和 SHA256SUMS。仅需 CLI 时取 cli 目录。没有匹配运行且获授权时才手动触发，Windows CLI 用 windows 选项。构建不自动发行。
+核对目标检出的 `.github/workflows/rust-release.yml`。按 headSha 查找已有运行，核对模板完整提交、版本、目标、构建来源和 SHA256SUMS。轻量版独立产物为 `yss-cli-macos-arm64`，Windows x64 按需手动选择 `windows`。缺少匹配产物且已获授权时，单独构建 CLI 选 `cli`。只有旧版工作流使用联合目录，按对应版本的实际清单取包。
 
-与桌面端一起交付时只构建一次 UI、Node 服务和原生模块。使用同一份已校验 Node 和生产依赖。桌面独立标签、校验清单和非 latest 发行，CLI 保留 latest。只发布实际请求的产物。
+同一提交需要多个产物时可手动选 `macos` 并行构建。桌面和 DSH 插件各自打包，不向 CLI 提供任何运行组件。核实纯工程命令和 `workbench local-scan` 可离线运行，隔离空目录下 `workbench snapshot --json` 返回 `NOT_READY` 且目录未创建。桌面使用独立标签及非 latest 发行，CLI 保留 latest。构建不自动发行。
 
 ## 本机构建
 
-从目标检出的 docs/desktop-build.md 按「离线 CLI 候选」装配暂存目录。先生成 Bundle，使用锁定依赖和同一 Cargo 缓存。内部打包工具可加 `--config 'profile.dev.package.miniz_oxide.opt-level=3'` 加速压缩。
+轻量版仅需 Rust 工具链、平台编译工具与模板源码。先生成 Bundle，再编译用户程序。可给构建打包工具的 Cargo 命令增加 `--config 'profile.dev.package.miniz_oxide.opt-level=3'` 加速压缩。
 
 ```text
 cargo run --locked --bin yss-bundle -- --source-root <模板绝对路径> --out assets/bundle.tar.gz
-cargo run --locked --bin yss-bundle -- workbench-runtime --source-root <暂存目录> --out <运行时归档>
-YSS_WORKBENCH_NODE_ARCHIVE=<运行时归档> cargo build --locked --release --bin yss --target <target>
+cargo build --locked --release --bin yss --target <target>
 cargo run --locked --bin yss-bundle -- package --binary <实际程序> --version <Cargo中的版本> --target <target> --out <发行归档>
 ```
 

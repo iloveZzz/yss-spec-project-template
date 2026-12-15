@@ -197,7 +197,7 @@ node .agents/skills/yss-spec-progress/scripts/configure-hooks.mjs --host all --r
    - 检查非交互 Shell 的 `PATH` 是否能找到 `yss`（找不到时 Hook 自动静默 fail-open，可在环境或命令中配置 `YSS_BIN=/absolute/path/to/yss`）；
    - 检查当前仓库是否存在主 Spec 或已在线关联工作台（无任何 Spec 且未关联时默认静默零噪音）。
 2. **显示「工作台未运行（离线模式）」或「工作台冲突提示」？**
-   - 「工作台未运行（离线模式）」是正常离线降级行为：Hook 刻意不冷启动 Node 工作台以保证毫秒级低摩擦；启动 `yss workbench` 后下次触发将自动复用唯一匹配的运行中实例（包括自定义 `--data-dir`）。
+   - 「工作台未运行（离线模式）」表示已用纯 Rust `local-scan` 降级。Hook 始终非阻断，保留 `--if-running` 兼容旧版，不安装依赖、不启动服务。启动 YSS Desktop 并选择原目录后，下次触发会复用匹配实例。CLI 的 `yss workbench` 仅打开浏览器。
    - 「工作台冲突提示」表示本机同时运行了多个已登记当前仓库的工作台实例（`AMBIGUOUS_WORKBENCH`）。为防止串库误写，Hook 不会自动择库写入；请运行 `yss workbench instances --root . --json` 查看全部运行中实例，并通过 `YSS_WORKBENCH_DATA_DIR` 或停掉多余测试实例消除歧义。
 3. **修改了普通代码但 `Stop` 没有提醒？**
    - 仅当当前仓库存在在线关联的活跃 Spec 或本轮修改了本地主 Spec，且存在会话启动后新增的未同步改动（排除会话前既有脏文件与 `.yss/spec-ledger/**`）时才会触发单次提醒。
