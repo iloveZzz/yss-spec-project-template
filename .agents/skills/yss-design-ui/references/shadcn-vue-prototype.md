@@ -14,7 +14,7 @@
 
 1. 新建时在用户约定位置创建新的空原型目录；存在任何用户文件时停止，另选新目录，不覆盖、不静默升级。复制本技能 `assets/prototype/package.json`、`pnpm-lock.yaml`、[Vite 配置](../assets/prototype/vite.config.ts) 和许可证到新目录。命令在该原型目录执行，不在技能或生产目录安装。
 2. 根据页面需要查清组件文件及依赖，例如 `ui/button/`、`ui/card/` 下必要文件。优先核对 `assets/shadcn-vue-authoring/registry-manifest.json` 中路径与 SHA-256，匹配时复制快照到新原型 `src/components/ui/`。未随附的已登记组件，将每个 `source_url` 的 `https://github.com/unovue/shadcn-vue/blob/` 前缀替换为 `https://raw.githubusercontent.com/unovue/shadcn-vue/`，保留提交及路径；下载至原型目录外的新临时文件，核对摘要后复制。清单外官方组件按下节处理。模板 vendor 保持原样，目标原型的局部适配另记差异；不得使用可变 registry 或凭空补充未知文件。
-3. 创建 `src/lib/utils.ts`，以 `clsx` 和 `tailwind-merge` 实现 `cn(...inputs) = twMerge(clsx(inputs))`；创建 `index.html`、`src/main.ts`、`src/App.vue` 和 `src/style.css`；入口导入 CSS 和 App。CSS 使用 `@import "tailwindcss";` 和 `@import "tw-animate-css";`，以支持固定组件中的动画工具类，并依据原型实际组件需要提供语义变量与 `@theme inline` 映射。动画可按设计意图调整或关闭，尊重用户的减少动态效果偏好。
+3. 创建 `src/lib/utils.ts`，以 `clsx` 和 `tailwind-merge` 实现 `cn(...inputs) = twMerge(clsx(inputs))`；创建 `index.html`、`src/main.ts`、`src/App.vue` 和 `src/style.css`；入口导入 CSS 和 App。CSS 使用 `@import "tailwindcss";` 和 `@import "tw-animate-css";`，以支持固定组件中的动画工具类，并依据原型实际组件需要提供语义变量与 `@theme inline` 映射。涉及弹窗、抽屉或菜单时，应用[弹层稳定性](#弹层稳定性)。
 4. 使用 pnpm 10.32.1 在原型目录执行 `pnpm install --frozen-lockfile`，再执行 `pnpm exec vite --host 127.0.0.1`。本机无对应版本时先在隔离工具环境准备，不修改用户全局配置。浏览器实际打开页面后才声称已渲染；需要交互时实际操作要验证的路径。
 
 原型默认模拟数据，不连接真实接口。记录组件来源与摘要、实际包及锁文件、许可证、运行方式、实际检查和未验证范围。网络、组件、依赖或浏览器不可用时保留已有设计成果，说明具体缺口；按用户需要交付可审阅的降级成果，列出未取得的组件和未验证的交互，不声称原型已运行或使用未取得组件。
@@ -40,3 +40,10 @@
 复用 Vue 页面示例时，选择 `assets/vue-business-patterns/` 中的入口及实际导入文件，放入新原型 `src/`，由 `src/main.ts` 导入入口；`workspace.ts`/页面依赖的组件按清单补齐。配置 JSON 只用于识别入口和场景，例如 `approval-standard.config.json` 指向 `approval-standard.ts` 和 `approval.scenarios.json`。将该场景 JSON 包装为 `public/scenarios.js` 中的 `window.prototypeScenarioContract`，并复制 `scenario-runtime.js` 到 `public/`；数据包装见 [产品原型](product-prototype.md)。HTML 先加载场景数据普通脚本，再加载运行器普通脚本，最后加载 Vue 模块入口。场景选择器与运行器共用该合同，无需额外的选项全局变量。
 
 先执行 `pnpm exec vite build`，再实际打开页面，核对场景选项并操作切换、主要动作、失败重试和重置；未知场景 hash 应显示错误，不能回退正常场景。默认构建目录不等于支持 file:// 离线运行，需要离线交付时另外检查资源、路径与实际打开结果。不调用旧自定义构建/导出命令。
+
+## 弹层稳定性
+
+- 复用全局 `prototype-theme.css` 的浮层规则，检查 Teleport 后实际命中的 `data-slot`、`data-state` 和 CSS 层级。默认遮罩与面板同步淡入、同步即时关闭。锚定菜单定位后直接呈现。保留组件的居中与碰撞定位，避免叠加缩放、位移和尺寸过渡。已有项目动效按项目规范适配，勿改固定组件快照。
+- 将开关状态与最后一次显示的内容分开。关闭不能先清空标题、表单、选项或切到下一条记录。若有退场动画，保留原内容与尺寸到实际退场结束，快速重开时旧回调不得清空新内容。减少动态效果时同步完成，避免依赖定时器或只等动画事件。
+- 同一任务的列表、详情和编辑页共用外框与遮罩。按流程和可用视口确定高度，标题与操作区保持位置，正文独立滚动。搜索结果、校验提示和图片加载不能让弹窗反复重居中。短确认框仍可按内容定高。
+- 菜单打开弹窗或抽屉叠加弹窗时，只让最上层管理焦点。关闭后按触发方式返回仍可见的入口或合理后继，用 `preventScroll` 避免页面跳动。保留键盘焦点提示。实测普通动效和减少动效下的开关与切换过程，关注首帧、关闭前最后一帧及快速重开。
