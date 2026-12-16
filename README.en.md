@@ -14,6 +14,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.30.0 pairs with CLI 4.3.0. This release adds the OpenUI prototyping skill, examples of declarative field revisions and shared guidance for desktop and mobile overlays.
+
 Template 5.29.0 pairs with CLI 4.2.0. Desktop packaging guidance now covers local builds, verification of the latest stable CLI and integration checks.
 
 Template 5.28.0 pairs with CLI 4.1.0. Skill guidance improves specification maintenance within the confirmed scope, reuse of existing decisions and receipts, and development follow-up based on change impact.
