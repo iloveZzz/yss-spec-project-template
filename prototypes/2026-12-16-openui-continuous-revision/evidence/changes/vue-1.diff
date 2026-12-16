@@ -1,0 +1,29 @@
+--- a/plain/src/App.vue
++++ b/plain/src/App.vue
+@@ -121,5 +121,5 @@
+       ></Sheet
+     >
+-    <Dialog
++    <Sheet
+       :open="!!draft"
+       @update:open="
+@@ -128,7 +128,7 @@
+         }
+       "
+-      ><DialogContent v-if="draft" class="record" @interact-outside.prevent>
+-        <DialogTitle>{{ selected ? '编辑联系人' : '新增联系人' }}</DialogTitle><DialogDescription
+-          >联系人类型 · {{ draft.type }}　跟进人 · {{ draft.owner }}</DialogDescription
++      ><SheetContent v-if="draft" class="record" @interact-outside.prevent>
++        <SheetTitle>{{ selected ? '编辑联系人' : '新增联系人' }}</SheetTitle><SheetDescription
++          >联系人类型 · {{ draft.type }}　跟进人 · {{ draft.owner }}</SheetDescription
+         >
+         <form @submit.prevent="save">
+@@ -147,6 +147,6 @@
+             ><Button type="submit">保存</Button>
+           </div>
+-        </form></DialogContent
+-      ></Dialog
++        </form></SheetContent
++      ></Sheet
+     >
+   </main>

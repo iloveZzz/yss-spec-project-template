@@ -1,0 +1,5 @@
+root = Workspace([tools, list, results, trace])
+tools = ActionBar(["precheck", "submit", "retry"])
+list = BusinessList(["id", "title", "owner", "state", "select"])
+results = Results(["issues"])
+trace = History(["history"])

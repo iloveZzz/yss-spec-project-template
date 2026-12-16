@@ -1,0 +1,12 @@
+{
+  "source": "资料审批",
+  "version": "1",
+  "base": {
+    "页面": "3667d1a28734944c52f145dd474db0e4ad2af54c0f0a3c9774ceeb24d1da09d5",
+    "表单": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "组件及绑定": "c26aeebe1b552982eee043904bf58de537882033723160d83354e98ef31aa0ac"
+  },
+  "changes": {
+    "page": "root = Workspace([list, tools, results, trace])\nlist = BusinessList([\"id\",\"title\",\"owner\",\"state\",\"select\"])\ntools = ActionBar([\"precheck\",\"submit\",\"retry\"])\nresults = Results([\"issues\"])\ntrace = History([\"history\"])"
+  }
+}

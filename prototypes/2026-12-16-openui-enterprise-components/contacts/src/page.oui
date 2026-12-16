@@ -1,0 +1,6 @@
+root = Workspace([filter, tools, list, pager, panel])
+filter = FilterBar(["name", "owner", "search", "reset"])
+tools = ActionBar(["create"])
+list = BusinessList(["id", "name", "type", "owner", "note", "detail"])
+pager = Pagination(["prev", "next"])
+panel = ContactForm(["dialog", "name", "note", "save", "cancel"])

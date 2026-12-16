@@ -1,0 +1,7 @@
+root = Workspace([rail, search, tools, directories, documents, dialogs])
+rail = FileNavigation(["create","import","assistant","templates","recent","home","shared","stars","trash"])
+search = SearchHeader(["search","download","notifications","account"])
+tools = FileToolbar(["filter","sort","view"])
+directories = FolderGrid(["open","count"])
+documents = FileGallery(["preview","star","updated"])
+dialogs = FileActions(["create","rename","remove","restore"])

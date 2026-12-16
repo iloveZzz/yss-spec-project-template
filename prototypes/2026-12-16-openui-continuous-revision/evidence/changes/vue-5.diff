@@ -1,0 +1,25 @@
+--- a/plain/src/App.vue
++++ b/plain/src/App.vue
+@@ -148,22 +148,4 @@
+               ><Input id="contact-phone" v-model="draft.phone" />
+             </div>
+-            <div v-if="draft.note !== undefined" class="note">
+-              <Label for="contact-note">备注</Label><Textarea id="contact-note" v-model="draft.note" />
+-            </div>
+-          </div>
+-          <div v-if="draft.note !== undefined" class="row">
+-            <Button type="button" variant="outline" @click="draft.pending = true">移除备注</Button
+-            ><template v-if="draft.pending"
+-              ><p>将放弃备注「{{ draft.note }}」，其他输入保留</p>
+-              <Button type="button" @click="delete draft.pending">保留备注</Button
+-              ><Button
+-                type="button"
+-                @click="
+-                  delete draft.note
+-                  delete draft.pending
+-                "
+-                >确认移除</Button
+-              ></template
+-            >
+           </div>
+           <div class="row end">

@@ -1,0 +1,11 @@
+--- a/plain/src/App.vue
++++ b/plain/src/App.vue
+@@ -176,3 +176,8 @@
+   color: #ba2929;
+ }
++@media (min-width: 600px) {
++  .fields {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
+ </style>

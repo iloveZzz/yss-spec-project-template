@@ -1,0 +1,12 @@
+{
+  "source": "就诊记录",
+  "version": "1",
+  "base": {
+    "页面": "055b5eea770b02f69ebf745c0c99e4f7b1cec74fb1d7e937f6594c147bb62094",
+    "表单": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "组件及绑定": "c26aeebe1b552982eee043904bf58de537882033723160d83354e98ef31aa0ac"
+  },
+  "changes": {
+    "page": "root = Workspace([filters, views, rows, board, groups, details])\nfilters = PatientQuery([\"search\",\"reset\"])\nviews = VisitViews([\"list\",\"stages\",\"patients\"])\nrows = BusinessList([\"name\",\"code\",\"title\",\"stage\",\"status\",\"area\",\"open\"])\nboard = StageBoard([\"住院\",\"术前检查\",\"手术\",\"术后监护\",\"出院\",\"已结束\"])\ngroups = PatientCards([\"detail\"])\ndetails = RecordDrawer([\"materials\",\"overview\",\"follow\",\"team\",\"consult\"])"
+  }
+}

@@ -1,0 +1,33 @@
+--- a/plain/src/App.vue
++++ b/plain/src/App.vue
+@@ -75,5 +75,5 @@
+           ><TableRow
+             ><TableHead>联系人姓名</TableHead><TableHead>联系人类型</TableHead
+-            ><TableHead>跟进人</TableHead><TableHead>备注</TableHead
++            ><TableHead>跟进人</TableHead><TableHead>备注</TableHead><TableHead>联系电话</TableHead
+             ><TableHead>操作</TableHead></TableRow
+           ></TableHeader
+@@ -86,4 +86,5 @@
+             ><TableCell>{{ r.owner }}</TableCell
+             ><TableCell>{{ r.note }}</TableCell
++            ><TableCell>{{ r.phone }}</TableCell
+             ><TableCell><Button variant="link" @click="selected = r">查看</Button></TableCell></TableRow
+           ></TableBody
+@@ -114,4 +115,8 @@
+             <dd>{{ selected.note }}</dd>
+           </div>
++          <div>
++            <dt>联系电话</dt>
++            <dd>{{ selected.phone }}</dd>
++          </div>
+         </dl>
+         <div class="row end">
+@@ -138,4 +143,8 @@
+               ><Input id="contact-name" v-model="draft.name" @input="error = ''" />
+               <p role="alert" v-if="error">{{ error }}</p>
++            </div>
++            <div>
++              <Label for="contact-phone">联系电话</Label
++              ><Input id="contact-phone" v-model="draft.phone" />
+             </div>
+             <div class="note">

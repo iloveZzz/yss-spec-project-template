@@ -1,0 +1,37 @@
+--- a/plain/src/App.vue
++++ b/plain/src/App.vue
+@@ -62,4 +62,8 @@
+     <p v-if="message" role="status" class="feedback">{{ message }}</p>
+     <section class="surface workspace">
++      <div class="row toolbar">
++        <strong>联系人列表 · {{ rows.length }}</strong
++        ><span class="push" /><Button @click="edit">新增联系人</Button>
++      </div>
+       <form class="filters row" @submit.prevent="query = input.trim()">
+         <Label for="query">联系人姓名</Label
+@@ -67,13 +71,9 @@
+         ><Button variant="outline" type="button" @click="input = query = ''">重置</Button>
+       </form>
+-      <div class="row toolbar">
+-        <strong>联系人列表 · {{ rows.length }}</strong
+-        ><span class="push" /><Button @click="edit">新增联系人</Button>
+-      </div>
+       <Table>
+         <TableHeader
+           ><TableRow
+-            ><TableHead>联系人姓名</TableHead><TableHead>联系人类型</TableHead
+-            ><TableHead>跟进人</TableHead><TableHead>备注</TableHead><TableHead>联系电话</TableHead
++            ><TableHead>联系人姓名</TableHead><TableHead>联系电话</TableHead
++            ><TableHead>联系人类型</TableHead><TableHead>跟进人</TableHead><TableHead>备注</TableHead
+             ><TableHead>操作</TableHead></TableRow
+           ></TableHeader
+@@ -83,8 +83,8 @@
+             ><TableCell
+               ><Button variant="link" @click="selected = r">{{ r.name }}</Button></TableCell
++            ><TableCell>{{ r.phone }}</TableCell
+             ><TableCell>{{ r.type }}</TableCell
+             ><TableCell>{{ r.owner }}</TableCell
+             ><TableCell>{{ r.note }}</TableCell
+-            ><TableCell>{{ r.phone }}</TableCell
+             ><TableCell><Button variant="link" @click="selected = r">查看</Button></TableCell></TableRow
+           ></TableBody

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的文件 · 参考图与 OpenUI 实测对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:#242e41;font:14px/1.5 "PingFang SC",sans-serif}
+header{padding:16px 2%;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:white;border-bottom:1px solid #dbe3ea}
+b{font-size:17px}small{font-size:13px;color:#65758f}
+a{margin-left:auto;color:#087bf1;text-decoration:none}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;flex-wrap:wrap}
+button{color:inherit;font:inherit;cursor:pointer;background:white;border:1px solid #dde4ed;border-radius:7px;padding:6px 13px}
+button:hover{border-color:#137ef0;color:#137ef0}
+main{position:relative;--split:50%;box-shadow:0 2px 12px #23335215}
+img{width:100%;display:block}
+#original{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:none;margin:0}
+main:focus-within{outline:2px solid #087bf1}
+i{position:absolute;pointer-events:none;top:0;bottom:0;left:var(--split);width:2px;background:#1676ef}
+i:after{content:'↔';position:absolute;background:#1676ef;color:white;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;font:22px/35px system-ui;text-align:center;width:35px}
+p{text-align:center;color:#55657b}
+@media(max-width:600px){header small{display:none}}
+</style>
+<header><b>我的文件</b><small>3961 × 1487 · 左侧为参考图，右侧为 OpenUI 实测截图</small><a href="http://127.0.0.1:5497/" target="_blank" rel="noopener">操作原型 ↗</a></header>
+<nav><button data-percent="100">参考图</button><button data-percent="50">左右对比</button><button data-percent="0">OpenUI 实测</button></nav>
+<main>
+<img src="screens/reference-size.png" alt="OpenUI 浏览器截图">
+<img id="original" src="src/artwork.png" alt="用户提供的参考图">
+<i></i><input type="range" min="0" max="100" value="50" aria-label="左侧参考图所占比例">
+</main>
+<p>拖动分隔线，或用左右方向键调整对比位置。</p>
+<script>
+const main=document.querySelector('main'), range=document.querySelector('input')
+function show(value){
+ range.value=value
+ main.style.setProperty('--split',value+'%')
+ document.querySelector('i').hidden=Number(value)===0||Number(value)===100
+}
+range.oninput=()=>show(range.value)
+for(const button of document.querySelectorAll('button'))button.onclick=()=>show(button.dataset.percent)
+</script>
+</html>

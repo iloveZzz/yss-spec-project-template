@@ -86,4 +86,3 @@ span > svg {
   }
 }
 </style>
-

@@ -1,0 +1,5 @@
+root = Workspace([filter, tools, list, panel])
+filter = FilterBar(["name","search","reset"])
+tools = ActionBar(["create"])
+list = BusinessList(["name","type","owner","note","detail"])
+panel = ContactForm(["dialog","single","name","note","save","cancel"])

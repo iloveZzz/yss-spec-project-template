@@ -1,0 +1,13 @@
+{
+  "source": "联系人",
+  "version": "1",
+  "base": {
+    "页面": "81b0599035ff558f1826680ce36fbd3d5da6b3535cad449693ac2dea5979b8a3",
+    "表单": "c9139fd927b5f04aa4e6646836b73fe7759ec942cc2ce222c56a0b14a874d14e",
+    "组件及绑定": "c26aeebe1b552982eee043904bf58de537882033723160d83354e98ef31aa0ac"
+  },
+  "changes": {
+    "page": "root = Workspace([filter, tools, list, panel])\nfilter = FilterBar([\"name\",\"search\",\"reset\"])\ntools = ActionBar([\"create\"])\nlist = BusinessList([\"name\",\"type\",\"owner\",\"note\",\"phone\",\"detail\"])\npanel = ContactForm([\"drawer\",\"double\",\"name\",\"phone\",\"note\",\"save\",\"cancel\"])",
+    "form": "{\n  \"properties\": {\n    \"name\": {\n      \"maxLength\": 100,\n      \"title\": \"联系人姓名\",\n      \"type\": \"string\"\n    },\n    \"note\": {\n      \"title\": \"备注\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"owner\": {\n      \"readOnly\": true,\n      \"title\": \"跟进人\",\n      \"type\": \"string\"\n    },\n    \"phone\": {\n      \"title\": \"联系电话\",\n      \"type\": \"string\"\n    },\n    \"type\": {\n      \"readOnly\": true,\n      \"title\": \"联系人类型\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"name\"\n  ],\n  \"type\": \"object\"\n}"
+  }
+}
