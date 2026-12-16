@@ -21,6 +21,8 @@ yss sync --root <受管目录>
 
 组件工程使用 `shadcn-vue`，以工程的 `components.json` 和本地导出为准。`vueuse-functions` 提供官方函数索引及离线参考，按项目版本选用组合式函数。Vue 3 状态与组件逻辑使用 `vue-best-practices`，需要可复用的组合式接口时使用 `create-adaptable-composable`，梳理模块边界、接口深度与可测试性时使用默认提供的 `codebase-design`。纯文案与样式不因此引入 composable。设计、原型复核、逻辑原型和词汇维护可分别补装 `yss-design-ui`、`prototype-review`、`yss-prototype-logic`、`domain-modeling`。需要由 A2UI 1.0 消息组合交互原型时，可按需选用 `yss-a2ui-prototype`。不一次加载全部技能，不把可选设计方法变成开发前置。
 
+需要 OpenUI 或要求组合可复用业务组件时，使用 `yss-openui-prototype`（Spec 预装，Frontend 按需补装）。
+
 涉及 FormKit 表单、验证、Schema 或自定义输入时，使用两种模式均默认提供的 `formkit`。先读依赖锁及项目中的 FormKit 配置，按工程版本优先查 Vue 或 Nuxt 官方用法。表单视觉沿用项目已有的 shadcn-vue 组件和主题，FormKit npm 依赖按任务采用。
 
 涉及现代 CSS 布局/滚动/动效、无障碍与语义细节、CWV 性能、客户端安全、原生 Web API 或组件库未覆盖的自研交互时，使用默认提供的 `modern-web-guidance` 按需检索平台最佳实践与 Baseline 兼容策略；遵循 YSS 工程栈优先与 Baseline Widely Available 基线，不以原生控件绕过本地 `shadcn-vue`/`FormKit`/`VueUse`，`legacy-scan` 仅限显式存量现代化体检。

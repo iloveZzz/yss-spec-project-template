@@ -19,6 +19,7 @@ instance_distribution:
   - to-spec
   - yss-design-ui
   - yss-a2ui-prototype
+  - yss-openui-prototype
   - yss-prototype-logic
   - prototype-review
   - to-tickets
@@ -784,6 +785,9 @@ skill_dependencies:
   yss-a2ui-prototype:
   - skill: yss-design-ui
     type: context-required
+  yss-openui-prototype:
+  - skill: yss-design-ui
+    type: context-required
   yss-design-ui:
   - skill: yss-write-docs
     type: context-conditional
@@ -1497,6 +1501,15 @@ skills:
   - backend
   stack: java
 - id: yss-a2ui-prototype
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: true
+  aliases: []
+  impacts:
+  - prototype
+  - frontend
+  stack: vue
+- id: yss-openui-prototype
   layer: specialist
   maturity: supported
   instance_default_discoverable: true

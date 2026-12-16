@@ -331,6 +331,15 @@ skills:
   - prototype
   - frontend
   stack: vue
+- id: yss-openui-prototype
+  layer: specialist
+  maturity: supported
+  instance_default_discoverable: false
+  aliases: []
+  impacts:
+  - prototype
+  - frontend
+  stack: vue
 - id: yss-design-ui
   layer: core
   maturity: supported
@@ -362,6 +371,9 @@ skills:
   - discovery
 skill_dependencies:
   yss-a2ui-prototype:
+  - skill: yss-design-ui
+    type: context-required
+  yss-openui-prototype:
   - skill: yss-design-ui
     type: context-required
   yss-design-ui:

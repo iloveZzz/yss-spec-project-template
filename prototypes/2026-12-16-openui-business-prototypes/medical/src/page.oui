@@ -1,0 +1,7 @@
+root = Workspace([filters, views, rows, board, groups, details])
+filters = PatientQuery(["search", "reset"])
+views = VisitViews(["list", "stages", "patients"])
+rows = BusinessList(["name", "code", "title", "stage", "status", "area", "open"])
+board = StageBoard(["住院", "术前检查", "手术", "术后监护", "出院", "已结束"])
+groups = PatientCards(["detail"])
+details = RecordDrawer(["overview", "team", "consult", "materials"])

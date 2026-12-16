@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: "组合 OpenUI 业务原型"
+  short_description: "组合业务组件，生成可独立运行、可局部改稿的交互原型"
+  default_prompt: "使用 $yss-openui-prototype，按现有业务规则与设计基线组合可操作原型，验证独立运行和改稿保护。"

@@ -29,6 +29,7 @@
       ".agents/skills/vue-best-practices",
       ".agents/skills/vueuse-functions",
       ".agents/skills/yss-a2ui-prototype",
+      ".agents/skills/yss-openui-prototype",
       ".agents/skills/yss-application-deploy",
       ".agents/skills/yss-deliver-pr-mr",
       ".agents/skills/yss-design-ui",
@@ -118,6 +119,7 @@
       ".workbuddy/skills/vue-best-practices",
       ".workbuddy/skills/vueuse-functions",
       ".workbuddy/skills/yss-a2ui-prototype",
+      ".workbuddy/skills/yss-openui-prototype",
       ".workbuddy/skills/yss-application-deploy",
       ".workbuddy/skills/yss-deliver-pr-mr",
       ".workbuddy/skills/yss-design-ui",
@@ -432,6 +434,9 @@
         ],
         "yss-a2ui-prototype": [
           "yss-design-ui"
+        ],
+        "yss-openui-prototype": [
+          "yss-design-ui"
         ]
       },
       "skillReferences": {
@@ -578,6 +583,9 @@
         "yss-a2ui-prototype": [
           ".template-spec/design/tokens/variables.css"
         ],
+        "yss-openui-prototype": [
+          ".template-spec/design/tokens/variables.css"
+        ],
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
@@ -647,6 +655,9 @@
           "yss-research"
         ],
         "yss-a2ui-prototype": [
+          "yss-design-ui"
+        ],
+        "yss-openui-prototype": [
           "yss-design-ui"
         ]
       },
@@ -792,6 +803,9 @@
           ".template-spec/agents/issue-tracker-operations.md"
         ],
         "yss-a2ui-prototype": [
+          ".template-spec/design/tokens/variables.css"
+        ],
+        "yss-openui-prototype": [
           ".template-spec/design/tokens/variables.css"
         ],
         "yss-home-repo": [

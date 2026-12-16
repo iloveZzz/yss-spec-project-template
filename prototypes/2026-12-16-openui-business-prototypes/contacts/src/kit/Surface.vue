@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { onErrorCaptured } from 'vue'
+import { Renderer } from '@openuidev/vue-lang'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import type { Scene } from './scene'
+const { scene } = defineProps<{ scene: Scene; examples?: Record<string, string> }>()
+const { library, page, error, editing, draft, warning, busy, apply, cancel, edit, fail } = scene
+onErrorCaptured((e) => {
+  fail('组件未能显示 · ' + e.message)
+  return false
+})
+function updateDraft(value:string|number) {
+  draft.value = String(value)
+  warning.value = error.value = ''
+}
+function reported(errors: { severity?: string; message: string }[]) {
+  const e = errors.find((e) => e.severity !== 'warning')
+  if (e) fail('OpenUI · ' + e.message)
+}
+</script>
+<template>
+  <div v-if="error && !editing" class="alert" role="alert">
+    {{ error }} <Button variant="outline" @click="edit">修正组合</Button>
+  </div>
+  <Renderer v-if="page" :library="library" :response="page" :is-streaming="false" @error="reported" />
+  <Dialog
+    :open="editing"
+    @update:open="
+      (v) => {
+        if (!v && !busy) cancel()
+      }
+    "
+  >
+    <DialogContent class="editor">
+      <DialogHeader
+        ><DialogTitle>修改页面组合</DialogTitle
+        ><DialogDescription
+          >仅更新这次预览。可复制下方内容保存到 page.oui。</DialogDescription
+        ></DialogHeader
+      >
+      <div class="row">
+        <Button
+          v-for="(source, name) in examples"
+          :key="name"
+          variant="outline"
+          @click="updateDraft(source)"
+          >{{ name }}</Button
+        >
+      </div>
+      <Textarea
+        aria-label="OpenUI 页面描述"
+        :model-value="draft"
+        @update:model-value="updateDraft"
+        spellcheck="false"
+      />
+      <div role="alert" v-if="warning || error" class="alert">{{ error || warning }}</div>
+      <div class="row end">
+        <Button variant="outline" :disabled="busy" @click="cancel">放弃改稿</Button
+        ><Button :disabled="busy" @click="apply(!!warning)">{{
+          warning ? '确认影响并应用' : '应用改稿'
+        }}</Button>
+      </div>
+    </DialogContent>
+  </Dialog>
+</template>

@@ -5,6 +5,8 @@ description: 设计页面结构、视觉和交互，制作界面原型与说明�
 
 # 产品设计与 UI 原型
 
+用户指定 OpenUI 或要求组合可复用业务组件时，按需使用同项目 `yss-openui-prototype`。普通页面继续使用本方法。局部修改已有 Vue 或 A2UI 原型时沿用原方式，除非用户明确要求迁移。
+
 承担产品设计和 UI 原型制作。先读已有规格、业务决定、DESIGN.md、页面与组件约定，按 [设计方法](references/spec-design.md) 明确任务、信息结构、操作及状态。缺少事实交给 `.agents/skills/yss-research/SKILL.md`；先复用已有答复。影响本次交付且只有业务方能决定的取舍，当轮按 `grilling`（`.agents/skills/grilling/SKILL.md`）向用户澄清，说明影响和建议，不用视觉选择替代业务决定。
 
 写入交互说明、原型或相关工作台记录前，先按[设计方法](references/spec-design.md)核对本轮归属。

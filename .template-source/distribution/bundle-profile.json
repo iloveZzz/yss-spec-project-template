@@ -338,6 +338,7 @@
         "to-spec",
         "yss-design-ui",
         "yss-a2ui-prototype",
+        "yss-openui-prototype",
         "yss-prototype-logic",
         "prototype-review",
         "to-tickets",
@@ -407,6 +408,9 @@
           "yss-dto"
         ],
         "yss-a2ui-prototype": [
+          "yss-design-ui"
+        ],
+        "yss-openui-prototype": [
           "yss-design-ui"
         ]
       },
@@ -671,6 +675,9 @@
         "yss-a2ui-prototype": [
           ".template-spec/design/tokens/variables.css"
         ],
+        "yss-openui-prototype": [
+          ".template-spec/design/tokens/variables.css"
+        ],
         "yss-home-repo": [
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
@@ -715,6 +722,7 @@
         "to-spec",
         "yss-design-ui",
         "yss-a2ui-prototype",
+        "yss-openui-prototype",
         "yss-prototype-logic",
         "prototype-review",
         "to-tickets",
@@ -750,6 +758,9 @@
           "yss-dto"
         ],
         "yss-a2ui-prototype": [
+          "yss-design-ui"
+        ],
+        "yss-openui-prototype": [
           "yss-design-ui"
         ]
       },
@@ -1012,6 +1023,9 @@
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "yss-a2ui-prototype": [
+          ".template-spec/design/tokens/variables.css"
+        ],
+        "yss-openui-prototype": [
           ".template-spec/design/tokens/variables.css"
         ],
         "yss-home-repo": [

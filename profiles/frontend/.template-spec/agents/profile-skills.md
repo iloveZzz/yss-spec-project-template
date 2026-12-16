@@ -2,7 +2,7 @@
 
 工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy`、`maintain` 或 `review` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-Spec、Backend、Frontend 默认分别为 24、48、25 项。测试、部署、运行维护三类专项工程各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 25、48、25 项。测试、部署、运行维护三类专项工程各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 存量研发问题从哪里进入
 
@@ -55,9 +55,9 @@ Spec、Backend、Frontend 默认分别为 24、48、25 项。测试、部署、�
 
 `implement` 与 `to-tickets` 也在 Spec、Backend 和 Frontend 中默认提供。其共享入口与 Backend 专有覆盖的职责分别见下文。
 
-## Spec：默认 24 项
+## Spec：默认 25 项
 
-Spec 在共用 9 项之外预装以下 15 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
+Spec 在共用 9 项之外预装以下 16 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
 
 准备 Spec 交接要点和提示词用 `yss-build-spec`。明确要求通过 PR/MR 交付选定规格、原型及交互说明时，用 `yss-deliver-pr-mr` 形成真实文件变更并按授权完成交付。
 
@@ -69,6 +69,7 @@ Spec 在共用 9 项之外预装以下 15 项，覆盖事实与规则分析、�
 | `domain-modeling` | 统一业务词汇、关系、边界与关键决定，为规则和原型提供一致含义；不据此生成生产库表 |
 | `yss-design-ui` | 根据本次选定规则设计产品 UI、交互和高保真原型；具体业务逻辑试验可使用 `yss-prototype-logic` |
 | `yss-a2ui-prototype` | 用 A2UI 1.0 消息动态组合 Vue 3 与 shadcn-vue 高保真交互原型，验证结构变化、数据绑定和用户动作 |
+| `yss-openui-prototype` | 指定 OpenUI 或要求组合可复用业务组件时，制作独立交互原型、保留现场改稿或另建旧版复现工程 |
 | `yss-prototype-logic` | 用代表输入验证业务行为、状态和异常组合；试验结果不自动成为生产实现 |
 | `prototype-review` | 对照实际规格与原型复核承诺行为、适用视觉和可访问性；结论用于修订本次范围 |
 | `yss-map-decisions` | 显式为跨会话的大型工作从模糊目标起图，梳理已有决定、未知与依赖，暂时问不清的保留为空白 |
@@ -143,7 +144,7 @@ Frontend 在共用 9 项之外预装以下 16 项。测试与质量工具方法�
 | `code-review`、`codebase-design`、`diagnosing-bugs` | 分别审查前端候选及关联行为、梳理模块接口深度与接缝可测试性、诊断故障或性能问题；按实际涉及的 Vue 和应用行为选用专业技能，只读审计不自动修改代码 |
 | `using-git-worktrees`、`resolving-merge-conflicts` | 分别处理确需隔离的并发工作、实际 Git 冲突；保留已有未提交修改 |
 
-Frontend 有 12 项可按需补装。除下节的专项技能与 OCR 审查技能（`open-code-review-delegate`、`open-code-review`）外，还有 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
+Frontend 有 13 项可按需补装。除下节的专项技能与 OCR 审查技能（`open-code-review-delegate`、`open-code-review`）外，还有 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`yss-openui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
 
 应用技能随包取得原型与前端接续参考，可用已有结论定位设计决定、演示边界与待复验状态。由 `yss-frontend-application` 更新正式页面、只读对照或提供回写证据，`yss-design-ui` 接续已确认的原型修订。涉及异步反馈时用 `yss-frontend-loading`，单独复核原型时用 `prototype-review`。
 
