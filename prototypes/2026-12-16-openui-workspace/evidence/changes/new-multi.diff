@@ -1,0 +1,32 @@
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_delivery_channels","note"])
++view = Details(["name","x_delivery_channels","note"])
++edit = Editor(["name","x_delivery_channels","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,19 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_delivery_channels": {
++      "type": "array",
++      "title": "交付渠道",
++      "uniqueItems": true,
++      "items": {
++        "type": "string",
++        "oneOf": [
++          { "const": "email", "title": "邮件" },
++          { "const": "onsite", "title": "现场" },
++          { "const": "express", "title": "快递" }
++        ]
++      }
++    },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

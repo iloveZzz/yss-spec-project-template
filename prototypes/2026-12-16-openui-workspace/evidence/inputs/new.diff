@@ -1,0 +1,1211 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -1,485 +1,182 @@
+ <script setup lang="ts">
+-import { computed, h, reactive, ref, nextTick, watch } from 'vue'
+-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+-import {
+-  Layers,
+-  FolderKanban,
+-  Star,
+-  CalendarDays,
+-  NotebookPen,
+-  ChevronRight,
+-  ArrowLeft,
+-  Search,
+-  Plus,
+-  SlidersHorizontal,
+-  RotateCcw,
+-  Monitor,
+-  Smartphone,
+-  Pencil,
+-  ArrowUpRight,
+-} from '@lucide/vue'
++import { computed, h, nextTick, ref } from 'vue'
++import { createReusableTemplate } from '@vueuse/core'
+ import { Button } from '@/components/ui/button'
+-import { Input } from '@/components/ui/input'
+-import {
+-  Table,
+-  TableBody,
+-  TableRow,
+-  TableHead,
+-  TableHeader,
+-  TableCell,
+-} from '@/components/ui/table'
+-import WorkspaceShell from './kit/WorkspaceShell.vue'
+-import ViewDeck from './kit/ViewDeck.vue'
++import BusinessList from './kit/BusinessList.vue'
++import RecordFields from './kit/RecordFields.vue'
++import RecordPanel from './kit/RecordPanel.vue'
++import SchemaFields from './kit/SchemaFields.vue'
+ import RevisionSurface from './kit/RevisionSurface.vue'
+-import SchemaFields from './kit/SchemaFields.vue'
+-import RecordFields from './kit/RecordFields.vue'
+-import ClearField from './kit/ClearField.vue'
++import { createRevision } from './kit/revision'
+ import { createFields, fieldBlock } from './kit/fields'
+-import { block } from './kit/scene'
+-import { createRevision } from './kit/revision'
+-import { move } from './kit/document'
+-import { useWorkspacePages } from './kit/useWorkspacePages'
+-import { sampleProjects, type Project } from './projects'
+-import ProjectMark from './ProjectMark.vue'
+ import page from './page.oui?raw'
+-import initial from './project.form.schema.json?raw'
+-import './workspace.css'
++import form from './task.form.schema.json?raw'
+ 
+-type Values = Record<string, string>
+-const projects = ref(sampleProjects())
+-const favorites = reactive(new Set(['P101', 'P104', 'P106']))
+-const drafts = reactive(new Map<string, Values>())
+-const errors = ref<Values>({})
+-const pages = computed(() => [
+-  { key: 'all', label: '全部项目', icon: FolderKanban, count: projects.value.length },
+-  { key: 'stars', label: '我的收藏', icon: Star, count: favorites.size },
+-  { key: 'calendar', label: '交付日程', icon: CalendarDays },
+-  { key: 'drafts', label: '草稿箱', icon: NotebookPen, count: drafts.size },
+-])
+-const lookup = (id: string) => projects.value.find((r) => r.id === id)
+-const { route, navigate, warning } = useWorkspacePages(
+-  () => pages.value.map((p) => p.key),
+-  (id, view) => (id === 'new' ? view === 'edit' : !!lookup(id)),
+-)
+-const current = computed(() => pages.value.find((item) => item.key === route.value.page)!)
+-const narrow = useMediaQuery('(max-width: 760px)')
+-const phone = ref(new URLSearchParams(location.search).get('mode') === 'mobile')
+-const mobile = computed(() => narrow.value || phone.value)
+-const compact = ref(false)
+-const filters = reactive<Record<string, string>>({})
+-const query = computed({
+-  get: () => filters[current.value.key] ?? '',
+-  set: (v) => (filters[current.value.key] = v),
+-})
+-const viewOverride = ref<'cards' | 'list'>()
+-const editingId = computed(() => route.value.id)
+-const active = computed(() => lookup(editingId.value))
+-const draft = computed(() => drafts.get(editingId.value) ?? active.value ?? {})
+-const message = ref('')
+-const [DefineProjects, Projects] = createReusableTemplate()
+-const [DefineDetails, Details] = createReusableTemplate()
+-const [DefineSchedule, Schedule] = createReusableTemplate()
+-const [DefineEditor, Editor] = createReusableTemplate()
++// This trusted definition must stay independent of the editable form.
+ const core = {
+   type: 'object',
+   required: ['name'],
+   properties: {
+-    name: { type: 'string', title: '项目名称' },
++    name: { type: 'string', title: '任务名称' },
+     note: { type: 'string', title: '备注', 'x-widget': 'textarea' },
+   },
+ }
+-const access = () => true
++const keys = Object.keys(core.properties)
++const access = () => true // Single local role. Replace with the host's current access check.
+ const fields = createFields(
+   JSON.stringify(core),
+   { list: 'Records', detail: 'Details', edit: 'Editor' },
+   access,
+ )
+-const listFirst = (slots: string[]) => slots.indexOf('list') < slots.indexOf('cards')
+-const stages = [
+-  { text: '项目总数', key: '' },
+-  { text: '进行中', key: 'active' },
+-  { text: '待评审', key: 'review' },
+-  { text: '已完成', key: 'done' },
+-]
++type Row = Record<string, string> & { id: string }
++const rows = ref<Row[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
++const active = ref<Row>(),
++  editing = ref(false),
++  draft = ref<Record<string, string>>({}),
++  errors = ref<Record<string, string>>({})
++const [DefinePanel, Panel] = createReusableTemplate()
++function display(k: string, v: string) {
++  return fields.display(schema.value, k, v)
++}
++function entries(keys: string[], value: (k: string) => string) {
++  return Object.fromEntries(keys.map((k) => [k, value(k)]))
++}
+ const scene = createRevision(
+   page,
+   {
+-    Layout: block(() => null, ['navigation', 'filters', 'cards', 'list'], ['summary']),
+     Records: fieldBlock(
+-      () => (route.value.view === 'index' && route.value.page !== 'calendar' ? h(Projects) : null),
+-      ['name'],
+-      ['note'],
++      (a) =>
++        h(BusinessList<Row>, {
++          rows: rows.value.map((r) => ({
++            id: r.id,
++            ...entries(a, (k) => display(k, r[k]) || '—'),
++          })),
++          columns: entries(a, (k) => schema.value.properties[k].title),
++          openLabel: '查看',
++          onOpen: (r) => {
++            active.value = rows.value.find((row) => row.id === r.id)
++          },
++        }),
++      keys,
+     ),
+-    Schedule: block(
+-      () => (route.value.view === 'index' && route.value.page === 'calendar' ? h(Schedule) : null),
+-      ['date', 'open'],
+-    ),
+-    Details: fieldBlock(
+-      () => (route.value.view === 'detail' && active.value ? h(Details) : null),
+-      ['name'],
+-      ['note'],
+-    ),
+-    Editor: fieldBlock(() => (route.value.view === 'edit' ? h(Editor) : null), ['name'], ['note']),
++    Details: fieldBlock(() => (active.value && !editing.value ? h(Panel) : null), keys),
++    Editor: fieldBlock(() => (editing.value ? h(Panel) : null), keys),
+   },
+   {
+-    name: '项目空间',
++    name: '任务',
+     version: '1',
+-    form: initial,
++    form,
+     access,
+-    check(nodes, form) {
+-      fields.check(nodes, form)
+-      const phase = (
+-        form.properties as Record<string, { oneOf?: { const: string; title: string }[] }>
+-      ).x_phase
+-      if (
+-        !phase?.oneOf ||
+-        !stages
+-          .slice(1)
+-          .every(({ key, text }) => phase.oneOf?.some((o) => o.const === key && o.title === text))
+-      )
+-        throw Error('项目概览依赖进行中、待评审和已完成阶段')
+-      if (
+-        (form.properties as Record<string, { 'x-widget'?: string }>).x_due?.['x-widget'] !== 'date'
+-      )
+-        throw Error('交付日程依赖 x_due 日期定义')
+-    },
+-    changes: {
+-      列表优先: ({ nodes }) => move(nodes.Layout, 'list'),
+-      卡片优先: ({ nodes }) => move(nodes.Layout, 'cards'),
+-      隐藏概览: ({ nodes }) => {
+-        nodes.Layout = nodes.Layout.filter((k) => k !== 'summary')
+-      },
+-      显示概览: ({ nodes }) => {
+-        if (!nodes.Layout.includes('summary')) nodes.Layout.push('summary')
+-      },
+-      交付日期前移: ({ nodes }) => move(nodes.Records, 'x_due', 'name'),
+-    },
++    check: fields.check,
+     losses: (prev, next, a, b) =>
+-      Array.from(drafts).flatMap(([id, data]) =>
+-        fields.losses(
+-          prev,
+-          next,
+-          a,
+-          b,
+-          (lookup(id)?.name ?? '新项目') + ' · ' + id,
+-          data,
+-          lookup(id) ?? {},
+-        ),
+-      ),
+-    applied(prev, next, a, b) {
+-      for (const [id, data] of drafts) fields.reconcile(prev, next, a, b, data, lookup(id) ?? {})
+-      fields.remember(b)
+-      if (listFirst(prev.Layout) !== listFirst(next.Layout)) viewOverride.value = undefined
+-      errors.value = {}
++      editing.value
++        ? fields.losses(
++            prev,
++            next,
++            a,
++            b,
++            active.value ? '任务 #' + active.value.id : '新增任务',
++            draft.value,
++            active.value ?? {},
++          )
++        : [],
++    applied: (prev, next, a, b) =>
++      fields.reconcile(prev, next, a, b, draft.value, active.value ?? {}),
++    focus() {
++      if (editing.value) focusName()
+     },
+   },
+ )
+ if (scene.live.value) fields.remember(scene.live.value.form)
++const schema = computed(() => fields.parse(scene.live.value?.form || form))
+ const layout = scene.layout
+-const schema = computed(() => fields.parse(scene.live.value?.form ?? initial))
+-const columns = computed(() => layout.value.Records ?? [])
+-const title = (key: string) => schema.value.properties[key].title
+-const value = (r: Project, k: string) => fields.display(schema.value, k, r[k]) || '—'
+-const defaultView = computed(() => (listFirst(layout.value.Layout ?? []) ? 'list' : 'cards'))
+-const view = computed({
+-  get: () => viewOverride.value ?? defaultView.value,
+-  set: (v: 'list' | 'cards') => (viewOverride.value = v),
+-})
+-const items = computed<Project[]>(() => {
+-  if (current.value.key === 'stars') return projects.value.filter((r) => favorites.has(r.id))
+-  if (current.value.key === 'drafts')
+-    return Array.from(drafts, ([id, data]) => ({
+-      ...data,
+-      id,
+-      name: data.name?.trim() || '未命名项目',
+-    }))
+-  return projects.value
+-})
+-const visible = computed(() =>
+-  items.value.filter((r) =>
+-    r.name.toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase()),
++const details = computed(() =>
++  Object.fromEntries(
++    layout.value.Details.map((k) => [
++      schema.value.properties[k].title,
++      display(k, active.value![k]),
++    ]),
+   ),
+ )
+-const timeline = computed(() =>
+-  [...projects.value].sort((a, b) =>
+-    (a.x_due || '待安排').localeCompare(b.x_due || '待安排', 'en'),
+-  ),
+-)
+-function change(key: string, v: string) {
+-  drafts.set(editingId.value, { ...draft.value, [key]: v })
+-  delete errors.value[key]
++function focusName() {
++  nextTick(() => document.getElementById('task-name')?.focus())
+ }
+-function go(id: string, editing = false) {
+-  navigate(
+-    current.value.key,
+-    editing || id === 'new' || current.value.key === 'drafts' ? 'edit' : 'detail',
+-    id,
+-  )
++function edit() {
++  draft.value = entries(layout.value.Editor, (k) => active.value?.[k] ?? '')
++  errors.value = {}
++  editing.value = true
+ }
+-function back() {
+-  navigate(current.value.key)
+-}
+-function cancel() {
+-  drafts.delete(editingId.value)
+-  back()
++function close() {
++  if (!editing.value) active.value = undefined
++  editing.value = false
+ }
+ function save() {
+-  const data = draft.value
+-  const name = data.name?.trim()
+-  errors.value = fields.validate(schema.value, layout.value, data, active.value ?? {})
+-  if (!name) errors.value.name = '请输入项目名称'
++  if (!access() || !editing.value) return
++  const name = draft.value.name.trim()
++  errors.value = fields.validate(schema.value, layout.value, draft.value, active.value ?? {})
++  if (!name) errors.value.name = '请输入任务名称'
+   const first = layout.value.Editor.find((k) => errors.value[k])
+   if (first) {
+-    nextTick(() => document.getElementById('project-' + first)?.focus())
++    nextTick(() => document.getElementById('task-' + first)?.focus())
+     return
+   }
+-  const row: Project = {
+-    id: 'P' + (101 + projects.value.length),
+-    ...active.value,
+-    ...fields.patch(schema.value, layout.value, data, active.value ?? {}),
+-    name,
+-  }
+-  if (active.value) Object.assign(active.value, row)
+-  else projects.value.unshift(row)
+-  drafts.delete(editingId.value)
+-  navigate(current.value.key === 'drafts' ? 'all' : current.value.key, 'detail', row.id, true)
+-  message.value = '已保存项目'
++  const row = active.value ?? { id: String(rows.value.length + 1) }
++  Object.assign(row, fields.patch(schema.value, layout.value, draft.value, row), { name })
++  if (!active.value) rows.value.push(row)
++  active.value = row
++  close()
+ }
+-function star(id: string) {
+-  if (favorites.has(id)) favorites.delete(id)
+-  else favorites.add(id)
+-}
+-function reset() {
+-  history.replaceState(null, '', location.pathname + location.search)
+-  location.reload()
+-}
+-const heading = computed(() =>
+-  route.value.view === 'index'
+-    ? current.value.label
+-    : route.value.view === 'edit'
+-      ? active.value
+-        ? '编辑项目'
+-        : '新增项目'
+-      : active.value?.name,
+-)
+-watch(
+-  route,
+-  () => {
+-    errors.value = {}
+-    message.value = ''
+-    document.title = heading.value + ' · 项目空间'
+-  },
+-  { immediate: true, flush: 'sync' },
+-)
+ </script>
+ <template>
+-  <WorkspaceShell
+-    v-model:compact="compact"
+-    :class="{ preview: phone && !narrow }"
+-    :mode="mobile ? 'mobile' : 'desktop'"
+-    title="项目空间"
+-    :items="pages"
+-    :page="current.key"
+-    @navigate="(page) => navigate(page)"
+-  >
+-    <template #logo
+-      ><span class="logo"><Layers :size="19" /></span
+-    ></template>
+-    <template #aside
+-      ><div class="who">
+-        <b>林</b>
+-        <div>林遥<small>设计协作组</small></div>
+-      </div></template
+-    >
+-    <template #top>
+-      <span v-if="!mobile" class="crumb">交付中心 <ChevronRight :size="14" /></span>
+-      <strong>{{ current.label }}</strong>
++  <main class="frame">
++    <div class="heading row">
++      <h1>任务列表</h1>
+       <span class="push" />
+-      <Button
+-        v-if="!narrow"
+-        variant="ghost"
+-        :aria-label="phone ? '桌面模式' : '移动模式'"
+-        @click="phone = !phone"
+-        ><Monitor v-if="phone" /><Smartphone v-else />{{ phone ? '桌面' : '移动' }}模式</Button
+-      >
+-      <Button variant="outline" aria-label="修改组合" @click="scene.edit"
+-        ><SlidersHorizontal /><span v-if="!mobile">修改组合</span></Button
+-      >
+-      <Button variant="ghost" aria-label="重置样例" title="重置样例" @click="reset"
+-        ><RotateCcw
+-      /></Button>
+-    </template>
+-    <div class="project-page">
+-      <div class="row page-heading">
+-        <Button v-if="route.view !== 'index'" variant="ghost" aria-label="返回列表" @click="back"
+-          ><ArrowLeft
+-        /></Button>
+-        <h1 data-page-heading tabindex="-1">{{ heading }}</h1>
+-        <span v-if="current.count !== undefined && route.view === 'index'" class="qty">{{
+-          current.count
+-        }}</span>
+-        <span class="push" />
+-        <Button v-if="route.view === 'index' && current.key === 'all'" @click="go('new', true)"
+-          ><Plus />新增项目</Button
++      <Button variant="outline" @click="scene.edit">修改组合</Button>
++      <Button :disabled="!scene.live.value || !access()" @click="edit">新增任务</Button>
++    </div>
++    <section class="surface">
++      <DefinePanel>
++        <RecordPanel
++          open
++          :drawer="!editing"
++          :locked="scene.editing.value"
++          :title="editing ? (active ? '编辑任务' : '新增任务') : '任务详情'"
++          @close="close"
+         >
+-        <Button v-if="route.view === 'detail' && active" @click="go(active.id, true)"
+-          ><Pencil />{{ drafts.has(active.id) ? '继续编辑' : '编辑' }}</Button
+-        >
+-      </div>
+-      <p v-if="warning" role="alert" class="alert">{{ warning }}</p>
+-      <p v-if="message" role="status" class="feedback">{{ message }}</p>
+-      <DefineProjects>
+-        <div
+-          v-if="layout.Layout.includes('summary') && current.key === 'all' && !mobile"
+-          class="overview"
+-        >
+-          <div v-for="item in stages" :key="item.key">
+-            <span>{{ item.text }}</span><b>{{
+-              projects.filter((r) => !item.key || r.x_phase === item.key).length
+-            }}</b>
+-          </div>
+-        </div>
+-        <ViewDeck v-model="view" :mobile="mobile" :rows="visible" empty="没有匹配的项目">
+-          <template #filters>
+-            <div class="find">
+-              <Search :size="16" /><ClearField label="搜索项目" v-model="query"
+-                ><Input v-model="query" aria-label="搜索项目" placeholder="搜索项目名称"
+-              /></ClearField>
++          <form v-if="editing" @submit.prevent="save">
++            <SchemaFields
++              prefix="task-"
++              :schema="schema"
++              :display="display"
++              :groups="[layout.Editor]"
++              :double="false"
++              :values="draft"
++              :errors="errors"
++              @change="
++                (k, v) => {
++                  draft[k] = v
++                  delete errors[k]
++                }
++              "
++            />
++            <div class="row mt-5">
++              <Button type="button" variant="ghost" @click="scene.edit">修改组合</Button
++              ><span class="push" /><Button type="button" variant="outline" @click="close"
++                >取消</Button
++              ><Button type="submit">保存</Button>
+             </div>
+-            <span v-if="current.key === 'drafts'" class="count">仅在本次会话保留</span>
+-          </template>
+-          <template #empty
+-            ><Button v-if="query" variant="link" @click="query = ''">清空搜索</Button></template
++          </form>
++          <template v-else-if="active"
++            ><RecordFields :items="details" />
++            <div class="row end">
++              <Button variant="outline" @click="close">关闭详情</Button
++              ><Button @click="edit">编辑</Button>
++            </div></template
+           >
+-          <template #card="{ row }">
+-            <article class="project-card">
+-              <div class="row">
+-                <ProjectMark :id="row.id" />
+-                <div class="subject">
+-                  <Button variant="link" @click="go(row.id)">{{ row.name }}</Button><small>{{
+-                    row.id === 'new' ? '新建草稿' : row.id
+-                  }}</small>
+-                </div>
+-                <Button
+-                  v-if="row.id !== 'new'"
+-                  :aria-pressed="favorites.has(row.id)"
+-                  :aria-label="'收藏 ' + row.name"
+-                  variant="ghost"
+-                  class="pin"
+-                  @click="star(row.id)"
+-                  ><Star
+-                /></Button>
+-              </div>
+-              <dl>
+-                <template v-for="k in columns.filter((k) => k !== 'name')" :key="k"
+-                  ><dt>{{ title(k) }}</dt>
+-                  <dd :class="{ phase: k === 'x_phase' }" :data-phase="row[k]">
+-                    {{ value(row, k) }}
+-                  </dd></template
+-                >
+-              </dl>
+-            </article>
+-          </template>
+-          <template #mobile="{ row }">
+-            <article class="project-card phone-card">
+-              <div class="row">
+-                <ProjectMark :id="row.id" /><Button
+-                  class="subject"
+-                  variant="link"
+-                  @click="go(row.id)"
+-                  >{{ row.name }}</Button
+-                >
+-                <Button
+-                  v-if="row.id !== 'new'"
+-                  variant="ghost"
+-                  class="pin"
+-                  :aria-pressed="favorites.has(row.id)"
+-                  :aria-label="'收藏 ' + row.name"
+-                  @click="star(row.id)"
+-                  ><Star
+-                /></Button>
+-              </div>
+-              <dl>
+-                <template v-for="k in columns.filter((k) => k !== 'name')" :key="k"
+-                  ><dt>{{ title(k) }}</dt>
+-                  <dd>{{ value(row, k) }}</dd></template
+-                >
+-              </dl>
+-            </article>
+-          </template>
+-          <template #list>
+-            <Table class="project-table"
+-              ><TableHeader
+-                ><TableRow
+-                  ><TableHead v-for="k in columns" :key="k">{{ title(k) }}</TableHead
+-                  ><TableHead>收藏</TableHead></TableRow
+-                ></TableHeader
+-              >
+-              <TableBody
+-                ><TableRow v-for="row in visible" :key="row.id">
+-                  <TableCell v-for="k in columns" :key="k"
+-                    ><Button v-if="k === 'name'" variant="link" @click="go(row.id)">{{
+-                      row.name
+-                    }}</Button
+-                    ><span v-else>{{ value(row, k) }}</span></TableCell
+-                  >
+-                  <TableCell
+-                    ><Button
+-                      v-if="row.id !== 'new'"
+-                      class="pin"
+-                      :aria-pressed="favorites.has(row.id)"
+-                      :aria-label="'收藏 ' + row.name"
+-                      variant="ghost"
+-                      @click="star(row.id)"
+-                      ><Star /></Button
+-                  ></TableCell> </TableRow></TableBody
+-            ></Table>
+-          </template>
+-        </ViewDeck>
+-      </DefineProjects>
+-      <DefineSchedule>
+-        <section class="paper agenda">
+-          <div v-for="row in timeline" :key="row.id" class="row">
+-            <time>{{ row.x_due || '待安排' }}</time><Button variant="link" @click="go(row.id)">{{
+-              row.name
+-            }}</Button
+-            ><span class="push" /><ArrowUpRight :size="16" />
+-          </div>
+-        </section>
+-      </DefineSchedule>
+-      <DefineDetails>
+-        <section v-if="active" class="paper">
+-          <div class="row banner">
+-            <ProjectMark :id="active.id" /><span>{{ active.id }}</span
+-            ><span class="push" /><span v-if="drafts.has(active.id)" class="tag amber"
+-              >有未保存的草稿</span
+-            >
+-          </div>
+-          <RecordFields
+-            :items="Object.fromEntries(layout.Details.map((k) => [title(k), value(active!, k)]))"
+-          />
+-        </section>
+-      </DefineDetails>
+-      <DefineEditor>
+-        <form class="paper" @submit.prevent="save">
+-          <p class="count">切换页面保留输入，刷新会清空本次会话。</p>
+-          <SchemaFields
+-            :prefix="'project-'"
+-            :schema="schema"
+-            :groups="[layout.Editor]"
+-            :double="!mobile"
+-            :values="draft"
+-            :errors="errors"
+-            :display="(k, v) => fields.display(schema, k, v)"
+-            @change="change"
+-          />
+-          <div class="row end form-actions">
+-            <Button type="button" variant="outline" @click="cancel">放弃编辑</Button
+-            ><Button type="submit">保存项目</Button>
+-          </div>
+-        </form>
+-      </DefineEditor>
++        </RecordPanel>
++      </DefinePanel>
+       <RevisionSurface :scene="scene" />
+-    </div>
+-  </WorkspaceShell>
++    </section>
++  </main>
+ </template>
+--- a/src/ProjectMark.vue
++++ /dev/null
+@@ -1,55 +0,0 @@
+-<script setup lang="ts">
+-import {
+-  BookOpen,
+-  MapPin,
+-  PanelsTopLeft,
+-  MessageCircle,
+-  Signpost,
+-  ChartColumn,
+-  Library,
+-  Compass,
+-  Smartphone,
+-} from '@lucide/vue'
+-import { computed } from 'vue'
+-const props = defineProps<{ id: string }>()
+-const icons = [
+-  BookOpen,
+-  MapPin,
+-  PanelsTopLeft,
+-  MessageCircle,
+-  Signpost,
+-  ChartColumn,
+-  Library,
+-  Compass,
+-  Smartphone,
+-]
+-const tones = [
+-  '#3867D3',
+-  '#C4682D',
+-  '#0B877B',
+-  '#8B55C7',
+-  '#B04E70',
+-  '#327DAB',
+-  '#526BA6',
+-  '#987332',
+-  '#447B52',
+-]
+-const i = computed(() => Math.abs((parseInt(props.id.slice(1)) || 101) - 101) % icons.length)
+-</script>
+-<template>
+-  <span class="mark" :style="{ '--tone': tones[i] }"
+-    ><component :is="icons[i]" :size="21" aria-hidden="true"
+-  /></span>
+-</template>
+-<style scoped>
+-.mark {
+-  display: inline-grid;
+-  place-items: center;
+-  flex: none;
+-  width: 40px;
+-  height: 40px;
+-  border-radius: 11px;
+-  background: color-mix(in srgb, var(--tone) 11%, white);
+-  color: var(--tone);
+-}
+-</style>
+--- a/src/kit/RevisionSurface.vue
++++ b/src/kit/RevisionSurface.vue
+@@ -180,7 +180,7 @@
+           </div>
+           <div v-if="candidate.losses.length" class="alert">
+             <strong>将放弃未保存输入</strong>
+-            <p v-for="item in candidate.losses" :key="JSON.stringify([item.object, item.field])">
++            <p v-for="item in candidate.losses" :key="item.field">
+               {{ item.object }} · {{ item.field }}「{{ item.value || '已清空' }}」
+             </p>
+           </div>
+--- a/src/kit/WorkspaceShell.vue
++++ b/src/kit/WorkspaceShell.vue
+@@ -134,9 +134,6 @@
+   gap: 18px;
+ }
+ .area {
+-  margin: 0;
+-  padding: 0;
+-  max-width: none;
+   min-width: 0;
+ }
+ .stage {
+--- a/src/kit/revision.ts
++++ b/src/kit/revision.ts
+@@ -1,5 +1,5 @@
+ import { computed, nextTick, ref, shallowRef } from 'vue'
+-import { widget, options as fieldOptions, type Field } from './fieldValues'
++import { widget } from './fieldValues'
+ import { createRuntime, type Block, type Layout } from './scene'
+ import { readPage, printPage, type Document } from './document'
+ 
+@@ -105,12 +105,12 @@
+       if (same(a[k], b[k])) continue
+       const f = b[k] ?? a[k]
+       const type = widget(f)
+-      function summary(v?: Field) {
+-        if (!v) return '无'
+-        const items = fieldOptions(v)
+-        if (!items) return JSON.stringify(v)
+-        return items.map((o) => o.title + ' (' + o.const + ')').join('、') || '无可选项'
+-      }
++      const summary = (v?: { oneOf?: { title: string; const: string }[] }) =>
++        v?.oneOf
++          ?.map((o: { title: string; const: string }) => o.title + ' (' + o.const + ')')
++          .join('、') ||
++        JSON.stringify(v) ||
++        '无'
+       changes.push(
+         (!b[k] ? '移除' : !a[k] ? '新增' : '修改') +
+           ' · ' +
+--- a/src/kit/useWorkspacePages.ts
++++ /dev/null
+@@ -1,61 +0,0 @@
+-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+-export type Route = { page: string; view: 'index' | 'detail' | 'edit'; id: string }
+-
+-// State is owned by the host. The URL only carries non-sensitive identifiers.
+-export function useWorkspacePages(
+-  pages: () => string[],
+-  available: (id: string, view: string) => boolean,
+-) {
+-  const route = ref<Route>({ page: pages()[0], view: 'index', id: '' })
+-  const warning = ref('')
+-  const positions = new Map<string, number>()
+-  const key = (r: Route) => [r.page, r.view, r.id].map(encodeURIComponent).join('/')
+-  function read() {
+-    const old = route.value
+-    positions.set(key(old), window.scrollY)
+-    let parts: string[] = []
+-    try {
+-      parts = location.hash.slice(1).split('/').map(decodeURIComponent)
+-    } catch {
+-      /*invalid link*/
+-    }
+-    const [page, view, id] = parts
+-    const valid =
+-      pages().includes(page) &&
+-      parts.length === 3 &&
+-      (view === 'index' ? id === '' : (view === 'detail' || view === 'edit') && available(id, view))
+-    const next: Route = valid
+-      ? { page, view: view as Route['view'], id }
+-      : { page: pages()[0], view: 'index', id: '' }
+-    warning.value = valid || !location.hash ? '' : '该页面或记录不可用，已返回可访问的列表。'
+-    if (!valid) history.replaceState(null, '', '#' + key(next))
+-    route.value = next
+-    nextTick(() =>
+-      requestAnimationFrame(() => {
+-        if (key(route.value) !== key(next)) return
+-        document.querySelector<HTMLElement>('[data-page-heading]')?.focus({ preventScroll: true })
+-        window.scrollTo(0, positions.get(key(next)) ?? 0)
+-      }),
+-    )
+-  }
+-  function navigate(page: string, view: Route['view'] = 'index', id = '', replace = false) {
+-    const hash = '#' + key({ page, view, id })
+-    if (location.hash !== hash) {
+-      if (replace) history.replaceState(null, '', hash)
+-      else history.pushState(null, '', hash)
+-    }
+-    read()
+-  }
+-  let restoration: ScrollRestoration
+-  onMounted(() => {
+-    restoration = history.scrollRestoration
+-    history.scrollRestoration = 'manual'
+-    read()
+-    window.addEventListener('hashchange', read)
+-  })
+-  onUnmounted(() => {
+-    window.removeEventListener('hashchange', read)
+-    history.scrollRestoration = restoration
+-  })
+-  return { route: computed(() => route.value), navigate, warning, recheck: read }
+-}
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,6 +1,4 @@
+-root = Workspace([controls, projects, schedule, details, editor])
+-controls = Layout(["navigation","filters","cards","list","summary"])
+-projects = Records(["name","x_phase","x_due","x_budget","x_team"])
+-schedule = Schedule(["date","open"])
+-details = Details(["name","x_phase","x_due","x_budget","x_team","note"])
+-editor = Editor(["name","x_phase","x_due","x_budget","x_team","note"])
++root = Workspace([list, view, edit])
++list = Records(["name","note"])
++view = Details(["name","note"])
++edit = Editor(["name","note"])
+--- a/src/project.form.schema.json
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  "type": "object",
+-  "required": ["name"],
+-  "properties": {
+-    "name": { "type": "string", "title": "项目名称" },
+-    "note": { "type": "string", "title": "备注", "x-widget": "textarea" },
+-    "x_phase": {
+-      "type": "string",
+-      "title": "项目阶段",
+-      "oneOf": [
+-        { "const": "research", "title": "调研中" },
+-        { "const": "active", "title": "进行中" },
+-        { "const": "review", "title": "待评审" },
+-        { "const": "done", "title": "已完成" }
+-      ]
+-    },
+-    "x_due": { "type": "string", "title": "交付日期", "x-widget": "date" },
+-    "x_budget": { "type": "string", "title": "预算（元）", "x-widget": "money" },
+-    "x_team": {
+-      "type": "array",
+-      "title": "参与团队",
+-      "uniqueItems": true,
+-      "items": {
+-        "type": "string",
+-        "oneOf": [
+-          { "const": "design", "title": "设计" },
+-          { "const": "product", "title": "产品" },
+-          { "const": "ops", "title": "运营" },
+-          { "const": "dev", "title": "研发" }
+-        ]
+-      }
+-    }
+-  }
+-}
+--- a/src/projects.ts
++++ /dev/null
+@@ -1,58 +0,0 @@
+-import { pack } from './kit/fieldValues'
+-export type Project = { id: string } & Record<string, string>
+-export function sampleProjects(): Project[] {
+-  return [
+-    [
+-      '产品手册改版',
+-      'active',
+-      '2026-12-21',
+-      '12500',
+-      'design product',
+-      '统一产品插图与功能说明，交付可打印文件。',
+-    ],
+-    [
+-      '城市巡展物料',
+-      'review',
+-      '2026-12-18',
+-      '32600',
+-      'design ops',
+-      '确认三座城市的展台尺寸与配送窗口。',
+-    ],
+-    [
+-      '服务中心工作台',
+-      'active',
+-      '2027-01-08',
+-      '68000',
+-      'product dev',
+-      '梳理客服常用入口与工单处理顺序。',
+-    ],
+-    ['客户体验回访', 'research', '2026-12-29', '8600', 'ops product', '按使用场景整理首轮访谈。'],
+-    [
+-      '门店导视更新',
+-      'active',
+-      '2026-12-24',
+-      '25300',
+-      'design ops',
+-      '核对入口、收银台与等候区标识。',
+-    ],
+-    ['年度数据看板', 'review', '2026-12-23', '41600', 'product dev', '核对指标说明和导出格式。'],
+-    ['团队知识库整理', 'done', '2026-12-09', '3200', 'dev ops', '归档旧手册并检查索引。'],
+-    [
+-      '新客户入门指南',
+-      'research',
+-      '2027-01-12',
+-      '9200',
+-      'product design',
+-      '明确首次使用的关键任务。',
+-    ],
+-    ['移动端导航优化', 'done', '2026-12-10', '17850', 'design dev', '已交付触控与无障碍方案。'],
+-  ].map(([name, x_phase, x_due, x_budget, teams, note], i) => ({
+-    id: 'P' + (101 + i),
+-    name,
+-    x_phase,
+-    x_due,
+-    x_budget: x_budget + '.00',
+-    x_team: pack(teams.split(' ')),
+-    note,
+-  }))
+-}
+--- /dev/null
++++ b/src/task.form.schema.json
+@@ -0,0 +1,8 @@
++{
++  "type": "object",
++  "required": ["name"],
++  "properties": {
++    "name": { "type": "string", "title": "任务名称" },
++    "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
++  }
++}
+--- a/src/workspace.css
++++ /dev/null
+@@ -1,295 +0,0 @@
+-.studio.preview,
+-.studio.preview .rail {
+-  width: 430px;
+-  margin-inline: auto;
+-  box-shadow: 0 2px 24px #223f6318;
+-}
+-.studio .logo,
+-.studio .who b {
+-  display: grid;
+-  place-items: center;
+-  width: 30px;
+-  height: 30px;
+-  background: #315bd2;
+-  border-radius: 9px;
+-  color: white;
+-}
+-.studio .who,
+-.studio .crumb {
+-  display: flex;
+-  align-items: center;
+-  gap: 12px;
+-  color: #68778a;
+-}
+-.studio .who {
+-  padding: 16px 10px 0;
+-  border-top: 1px solid #e4e9f1;
+-  color: #263449;
+-}
+-.studio .who small {
+-  display: block;
+-  color: #737e91;
+-}
+-.studio .who b {
+-  border-radius: 50%;
+-  color: #155e5a;
+-  background: #d7eeea;
+-}
+-.project-page .page-heading {
+-  margin: 4px 0 20px;
+-  flex-wrap: nowrap;
+-}
+-.project-page h1 {
+-  font-size: 22px;
+-  font-weight: 650;
+-  outline: none;
+-  line-height: 1.45;
+-  overflow-wrap: anywhere;
+-}
+-.project-page .qty {
+-  color: #68778e;
+-  font-size: 16px;
+-}
+-.project-page .overview,
+-.project-page .paper,
+-.project-page .project-card,
+-.project-page [data-slot='table-container'] {
+-  background: white;
+-  border: 1px solid #e1e6ef;
+-  border-radius: 10px;
+-  box-shadow: 0 2px 3px #16315203;
+-}
+-.project-page .overview {
+-  display: grid;
+-  grid-template-columns: repeat(4, 1fr);
+-  margin-bottom: 22px;
+-  padding-block: 18px;
+-}
+-.overview > div {
+-  padding-inline: 24px;
+-  display: grid;
+-  gap: 4px;
+-  color: #626f85;
+-  font-size: 13px;
+-}
+-.overview > div + div {
+-  border-left: 1px solid #e9eef4;
+-}
+-.overview b {
+-  font-size: 25px;
+-  line-height: 1.25;
+-  color: #1e2a41;
+-  font-weight: 600;
+-}
+-.project-page .find {
+-  position: relative;
+-  width: min(280px, 100%);
+-}
+-.project-page .find > svg {
+-  position: absolute;
+-  left: 10px;
+-  top: 50%;
+-  transform: translateY(-50%);
+-  z-index: 1;
+-  color: #728199;
+-  pointer-events: none;
+-}
+-.project-page .find input {
+-  padding-left: 34px;
+-  background: white;
+-}
+-.project-page .project-card {
+-  padding: 18px;
+-  min-width: 0;
+-}
+-.project-page .project-card:hover {
+-  border-color: #c6d3ea;
+-  box-shadow: 0 3px 10px #17397009;
+-}
+-.project-card .row {
+-  flex-wrap: nowrap;
+-}
+-.project-card div.subject {
+-  display: grid;
+-  gap: 2px;
+-  min-width: 0;
+-}
+-.project-card .subject small {
+-  font-size: 12px;
+-  color: #707d93;
+-}
+-.project-card .subject button[data-slot='button'],
+-.project-card button.subject,
+-.agenda button[data-slot='button'] {
+-  justify-content: start;
+-  color: #1a2a42;
+-  white-space: normal;
+-  overflow-wrap: anywhere;
+-  height: auto;
+-  font-size: 16px;
+-  text-align: left;
+-  line-height: 1.4;
+-  font-weight: 600;
+-  min-width: 0;
+-}
+-.project-page .pin {
+-  margin-left: auto;
+-  color: #78869d;
+-  padding: 0;
+-  width: 32px;
+-  flex: none;
+-}
+-.project-page .pin svg {
+-  width: 18px;
+-  height: 18px;
+-}
+-.project-page .pin[aria-pressed='true'] svg {
+-  color: #db9008;
+-  fill: #ffc957;
+-}
+-.project-card dl {
+-  display: grid;
+-  grid-template-columns: auto minmax(0, 1fr);
+-  align-items: center;
+-  row-gap: 10px;
+-  column-gap: 12px;
+-  margin-top: 18px;
+-  font-size: 13px;
+-}
+-.project-card dt {
+-  color: #697890;
+-}
+-.project-card dd {
+-  margin: 0;
+-  text-align: right;
+-  overflow-wrap: anywhere;
+-  font-variant-numeric: tabular-nums;
+-}
+-.project-card .phase {
+-  justify-self: end;
+-  border-radius: 5px;
+-  padding: 1px 7px;
+-  background: #eef1f6;
+-  color: #485773;
+-  font-size: 12px;
+-  font-weight: 500;
+-}
+-.project-card [data-phase='active'] {
+-  background: #eaf1ff;
+-  color: #2452c0;
+-}
+-.project-card [data-phase='review'] {
+-  background: #fff3dd;
+-  color: #895005;
+-}
+-.project-card [data-phase='done'] {
+-  background: #def5ec;
+-  color: #126545;
+-}
+-.project-page .paper {
+-  width: min(820px, 100%);
+-  padding: 22px;
+-}
+-.paper .form-actions,
+-.paper .banner {
+-  border-top: 1px solid #e5e9f1;
+-  padding-top: 18px;
+-  margin-top: 20px;
+-}
+-.paper .banner {
+-  border-top: none;
+-  padding-top: 0;
+-  margin: 0 0 20px;
+-  color: #6b798f;
+-}
+-.project-page .agenda {
+-  padding-block: 4px;
+-}
+-.agenda .row {
+-  padding-block: 14px;
+-  gap: 20px;
+-  flex-wrap: nowrap;
+-}
+-.agenda .row + .row {
+-  border-top: 1px solid #e7eaf2;
+-}
+-.agenda time {
+-  width: 100px;
+-  flex: none;
+-  color: #536887;
+-  font-variant-numeric: tabular-nums;
+-}
+-.agenda button[data-slot='button'] {
+-  font-size: 14px;
+-}
+-.agenda svg {
+-  color: #8190a8;
+-  flex: none;
+-}
+-.mobile .project-page h1 {
+-  font-size: 19px;
+-}
+-.mobile .project-page .find {
+-  width: 100%;
+-}
+-.mobile .project-page .page-heading {
+-  margin: 0 0 12px;
+-}
+-.mobile .project-page .paper,
+-.mobile .phone-card {
+-  padding: 14px;
+-}
+-.mobile .project-page .agenda .row {
+-  gap: 8px;
+-  padding-block: 6px;
+-}
+-.mobile .project-card dl {
+-  margin-top: 12px;
+-  row-gap: 7px;
+-  font-size: 14px;
+-}
+-.studio.mobile :is([data-slot='button'], [data-slot='input']) {
+-  min-height: 44px;
+-}
+-.studio.mobile .pin {
+-  width: 44px;
+-}
+-.mobile .form-actions {
+-  position: sticky;
+-  bottom: calc(62px + env(safe-area-inset-bottom));
+-  padding: 10px 0;
+-  background: white;
+-  z-index: 2;
+-}
+-.mobile .form-actions button {
+-  flex: 1;
+-}
+-.studio.mobile input,
+-.studio.mobile textarea {
+-  font-size: 16px;
+-}
+-.studio.mobile .top {
+-  gap: 6px;
+-}
+-.studio.mobile .top button {
+-  padding-inline: 9px;
+-  min-width: 44px;
+-}
+-
+-.studio.mobile .field-group > div > label {
+-  min-height: 0;
+-}
+-.studio.mobile .field-group {
+-  gap: 14px;
+-}
+-.studio.mobile .field-group input,
+-.studio.mobile .field-group textarea {
+-  scroll-margin-block: 80px 150px;
+-}
+-.studio.mobile .choices label {
+-  min-height: 44px;
+-}
+-.studio.mobile .paper .form-actions {
+-  bottom: calc(61px + env(safe-area-inset-bottom));
+-  box-shadow: 0 8px 0 white;
+-}

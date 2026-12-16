@@ -1,0 +1,13 @@
+{
+  "source": "设备借用",
+  "version": "1",
+  "base": {
+    "页面": "b926ac63303cb2bb62ba8327d7cd5bf3dd69d7e5dd0d35916e16a24cb3f490fb",
+    "表单": "c46961b0ff824674d99fb357194d0db2bcfc9db905f80714dd4b5a04efa5a595",
+    "组件及绑定": "07a8a9dfaf65e3c9ec831b239a92f49e2b0f01e03aa3a7bad718e1e42949217c"
+  },
+  "changes": {
+    "page": "root = Workspace([inventory, operations, receipt, log, list, view, edit])\ninventory = BusinessList([\"title\",\"id\",\"state\",\"select\"])\noperations = ActionBar([\"precheck\",\"submit\",\"retry\"])\nreceipt = Results([\"issues\"])\nlog = History([\"history\"])\nlist = Records([\"id\",\"name\",\"x_tag\",\"x_memo\",\"note\"])\nview = Details([\"id\",\"name\",\"x_tag\",\"x_memo\",\"note\"])\nedit = Editor([\"x_tag\",\"x_memo\",\"note\"])",
+    "form": "{\n  \"properties\": {\n    \"id\": {\n      \"readOnly\": true,\n      \"title\": \"资产编号\",\n      \"type\": \"string\"\n    },\n    \"name\": {\n      \"readOnly\": true,\n      \"title\": \"设备名称\",\n      \"type\": \"string\"\n    },\n    \"note\": {\n      \"title\": \"备注\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"x_memo\": {\n      \"title\": \"随附清单\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"x_tag\": {\n      \"title\": \"出库批号\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [],\n  \"type\": \"object\"\n}"
+  }
+}

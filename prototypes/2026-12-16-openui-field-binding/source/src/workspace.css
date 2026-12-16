@@ -1,0 +1,295 @@
+.studio.preview,
+.studio.preview .rail {
+  width: 430px;
+  margin-inline: auto;
+  box-shadow: 0 2px 24px #223f6318;
+}
+.studio .logo,
+.studio .who b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #315bd2;
+  border-radius: 9px;
+  color: white;
+}
+.studio .who,
+.studio .crumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #68778a;
+}
+.studio .who {
+  padding: 16px 10px 0;
+  border-top: 1px solid #e4e9f1;
+  color: #263449;
+}
+.studio .who small {
+  display: block;
+  color: #737e91;
+}
+.studio .who b {
+  border-radius: 50%;
+  color: #155e5a;
+  background: #d7eeea;
+}
+.project-page .page-heading {
+  margin: 4px 0 20px;
+  flex-wrap: nowrap;
+}
+.project-page h1 {
+  font-size: 22px;
+  font-weight: 650;
+  outline: none;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.project-page .qty {
+  color: #68778e;
+  font-size: 16px;
+}
+.project-page .overview,
+.project-page .paper,
+.project-page .project-card,
+.project-page [data-slot='table-container'] {
+  background: white;
+  border: 1px solid #e1e6ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 3px #16315203;
+}
+.project-page .overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 22px;
+  padding-block: 18px;
+}
+.overview > div {
+  padding-inline: 24px;
+  display: grid;
+  gap: 4px;
+  color: #626f85;
+  font-size: 13px;
+}
+.overview > div + div {
+  border-left: 1px solid #e9eef4;
+}
+.overview b {
+  font-size: 25px;
+  line-height: 1.25;
+  color: #1e2a41;
+  font-weight: 600;
+}
+.project-page .find {
+  position: relative;
+  width: min(280px, 100%);
+}
+.project-page .find > svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: #728199;
+  pointer-events: none;
+}
+.project-page .find input {
+  padding-left: 34px;
+  background: white;
+}
+.project-page .project-card {
+  padding: 18px;
+  min-width: 0;
+}
+.project-page .project-card:hover {
+  border-color: #c6d3ea;
+  box-shadow: 0 3px 10px #17397009;
+}
+.project-card .row {
+  flex-wrap: nowrap;
+}
+.project-card div.subject {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.project-card .subject small {
+  font-size: 12px;
+  color: #707d93;
+}
+.project-card .subject button[data-slot='button'],
+.project-card button.subject,
+.agenda button[data-slot='button'] {
+  justify-content: start;
+  color: #1a2a42;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  font-size: 16px;
+  text-align: left;
+  line-height: 1.4;
+  font-weight: 600;
+  min-width: 0;
+}
+.project-page .pin {
+  margin-left: auto;
+  color: #78869d;
+  padding: 0;
+  width: 32px;
+  flex: none;
+}
+.project-page .pin svg {
+  width: 18px;
+  height: 18px;
+}
+.project-page .pin[aria-pressed='true'] svg {
+  color: #db9008;
+  fill: #ffc957;
+}
+.project-card dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  row-gap: 10px;
+  column-gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.project-card dt {
+  color: #697890;
+}
+.project-card dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.project-card .phase {
+  justify-self: end;
+  border-radius: 5px;
+  padding: 1px 7px;
+  background: #eef1f6;
+  color: #485773;
+  font-size: 12px;
+  font-weight: 500;
+}
+.project-card [data-phase='active'] {
+  background: #eaf1ff;
+  color: #2452c0;
+}
+.project-card [data-phase='review'] {
+  background: #fff3dd;
+  color: #895005;
+}
+.project-card [data-phase='done'] {
+  background: #def5ec;
+  color: #126545;
+}
+.project-page .paper {
+  width: min(820px, 100%);
+  padding: 22px;
+}
+.paper .form-actions,
+.paper .banner {
+  border-top: 1px solid #e5e9f1;
+  padding-top: 18px;
+  margin-top: 20px;
+}
+.paper .banner {
+  border-top: none;
+  padding-top: 0;
+  margin: 0 0 20px;
+  color: #6b798f;
+}
+.project-page .agenda {
+  padding-block: 4px;
+}
+.agenda .row {
+  padding-block: 14px;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+.agenda .row + .row {
+  border-top: 1px solid #e7eaf2;
+}
+.agenda time {
+  width: 100px;
+  flex: none;
+  color: #536887;
+  font-variant-numeric: tabular-nums;
+}
+.agenda button[data-slot='button'] {
+  font-size: 14px;
+}
+.agenda svg {
+  color: #8190a8;
+  flex: none;
+}
+.mobile .project-page h1 {
+  font-size: 19px;
+}
+.mobile .project-page .find {
+  width: 100%;
+}
+.mobile .project-page .page-heading {
+  margin: 0 0 12px;
+}
+.mobile .project-page .paper,
+.mobile .phone-card {
+  padding: 14px;
+}
+.mobile .project-page .agenda .row {
+  gap: 8px;
+  padding-block: 6px;
+}
+.mobile .project-card dl {
+  margin-top: 12px;
+  row-gap: 7px;
+  font-size: 14px;
+}
+.studio.mobile :is([data-slot='button'], [data-slot='input']) {
+  min-height: 44px;
+}
+.studio.mobile .pin {
+  width: 44px;
+}
+.mobile .form-actions {
+  position: sticky;
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  padding: 10px 0;
+  background: white;
+  z-index: 2;
+}
+.mobile .form-actions button {
+  flex: 1;
+}
+.studio.mobile input,
+.studio.mobile textarea {
+  font-size: 16px;
+}
+.studio.mobile .top {
+  gap: 6px;
+}
+.studio.mobile .top button {
+  padding-inline: 9px;
+  min-width: 44px;
+}
+
+.studio.mobile .field-group > div > label {
+  min-height: 0;
+}
+.studio.mobile .field-group {
+  gap: 14px;
+}
+.studio.mobile .field-group input,
+.studio.mobile .field-group textarea {
+  scroll-margin-block: 80px 150px;
+}
+.studio.mobile .choices label {
+  min-height: 44px;
+}
+.studio.mobile .paper .form-actions {
+  bottom: calc(61px + env(safe-area-inset-bottom));
+  box-shadow: 0 8px 0 white;
+}

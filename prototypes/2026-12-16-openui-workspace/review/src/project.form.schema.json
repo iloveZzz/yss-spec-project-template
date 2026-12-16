@@ -1,0 +1,79 @@
+{
+  "properties": {
+    "name": {
+      "title": "项目名称",
+      "type": "string"
+    },
+    "note": {
+      "title": "备注",
+      "type": "string",
+      "x-widget": "textarea"
+    },
+    "x_budget": {
+      "title": "预算（元）",
+      "type": "string",
+      "x-widget": "money"
+    },
+    "x_due": {
+      "title": "交付日期",
+      "type": "string",
+      "x-widget": "date"
+    },
+    "x_owner": {
+      "title": "交付负责人",
+      "type": "string"
+    },
+    "x_phase": {
+      "oneOf": [
+        {
+          "const": "research",
+          "title": "调研中"
+        },
+        {
+          "const": "active",
+          "title": "进行中"
+        },
+        {
+          "const": "review",
+          "title": "待评审"
+        },
+        {
+          "const": "done",
+          "title": "已完成"
+        }
+      ],
+      "title": "项目阶段",
+      "type": "string"
+    },
+    "x_team": {
+      "items": {
+        "oneOf": [
+          {
+            "const": "design",
+            "title": "设计"
+          },
+          {
+            "const": "product",
+            "title": "产品"
+          },
+          {
+            "const": "ops",
+            "title": "运营"
+          },
+          {
+            "const": "dev",
+            "title": "研发"
+          }
+        ],
+        "type": "string"
+      },
+      "title": "参与团队",
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

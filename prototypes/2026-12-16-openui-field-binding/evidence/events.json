@@ -1,0 +1,294 @@
+[
+  {
+    "run": "vue-multi-1",
+    "thread": "01a27db7-52f4-7be1-b2d6-2dae0b971382",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 440ms"
+    ],
+    "usage": {
+      "input_tokens": 112512,
+      "cached_input_tokens": 91352,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 760,
+      "reasoning_output_tokens": 12
+    }
+  },
+  {
+    "run": "vue-multi-2",
+    "thread": "01a27dc0-e173-7180-9f37-2235ad118b2e",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 386ms"
+    ],
+    "usage": {
+      "input_tokens": 105906,
+      "cached_input_tokens": 86159,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 873,
+      "reasoning_output_tokens": 9
+    }
+  },
+  {
+    "run": "vue-pair-1",
+    "thread": "01a27db5-e187-7693-a40d-8a9748ab6f0f",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 416ms"
+    ],
+    "usage": {
+      "input_tokens": 131595,
+      "cached_input_tokens": 110715,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1214,
+      "reasoning_output_tokens": 26
+    }
+  },
+  {
+    "run": "vue-pair-2",
+    "thread": "01a27dc4-108f-7831-bbcf-d6c960f0c84b",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 396ms"
+    ],
+    "usage": {
+      "input_tokens": 86878,
+      "cached_input_tokens": 67289,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1038,
+      "reasoning_output_tokens": 25
+    }
+  },
+  {
+    "run": "old-multi-1",
+    "thread": "01a27db4-5cc3-7373-b3ad-c6e7a5919584",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 445ms"
+    ],
+    "usage": {
+      "input_tokens": 157980,
+      "cached_input_tokens": 135447,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 627,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "old-multi-2",
+    "thread": "01a27dc5-79e0-7882-895d-0fd8648ee100",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 457ms"
+    ],
+    "usage": {
+      "input_tokens": 117873,
+      "cached_input_tokens": 94742,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 552,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "old-pair-1",
+    "thread": "01a27db9-0f86-70a2-859a-2bdcc775e80f",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 465ms"
+    ],
+    "usage": {
+      "input_tokens": 117935,
+      "cached_input_tokens": 95678,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 543,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "old-pair-2",
+    "thread": "01a27dbf-ca6e-73f1-9e2b-9d9b1c23ab3c",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 476ms"
+    ],
+    "usage": {
+      "input_tokens": 117072,
+      "cached_input_tokens": 93836,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 523,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "new-multi-1",
+    "thread": "01a27dbc-ab0e-7713-98e9-8afdfeca8b7b",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 473ms"
+    ],
+    "usage": {
+      "input_tokens": 91192,
+      "cached_input_tokens": 71368,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 506,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "new-multi-2",
+    "thread": "01a27dbe-149a-7190-866d-5c654307c965",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 472ms"
+    ],
+    "usage": {
+      "input_tokens": 88452,
+      "cached_input_tokens": 69730,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 473,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "new-pair-1",
+    "thread": "01a27dba-f473-7f02-bde8-09dfc464608f",
+    "commandExitCodes": [
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 483ms"
+    ],
+    "usage": {
+      "input_tokens": 69561,
+      "cached_input_tokens": 51064,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 386,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "run": "new-pair-2",
+    "thread": "01a27dc2-6686-7222-a42d-6ff78e675481",
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "build": [
+      "    \"build\": \"vite build --base ./\",",
+      "    \"typecheck\": \"vue-tsc --noEmit\"",
+      "> vue-tsc --noEmit",
+      "> vite build --base ./",
+      "✓ built in 460ms"
+    ],
+    "usage": {
+      "input_tokens": 89150,
+      "cached_input_tokens": 69812,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 447,
+      "reasoning_output_tokens": 0
+    }
+  }
+]

@@ -1,0 +1,11 @@
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,8 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_review_date": { "type": "string", "title": "复盘日期", "x-widget": "date", "x-ui": { "after": "name" } },
++    "x_outsourcing_cost": { "type": "string", "title": "外协支出", "x-widget": "money", "x-ui": { "after": "x_review_date" } },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

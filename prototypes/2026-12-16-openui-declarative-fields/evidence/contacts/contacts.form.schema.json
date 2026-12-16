@@ -1,0 +1,46 @@
+{
+  "properties": {
+    "name": {
+      "maxLength": 100,
+      "title": "联系人姓名",
+      "type": "string"
+    },
+    "note": {
+      "title": "备注",
+      "type": "string",
+      "x-widget": "textarea"
+    },
+    "owner": {
+      "readOnly": true,
+      "title": "跟进人",
+      "type": "string"
+    },
+    "type": {
+      "readOnly": true,
+      "title": "联系人类型",
+      "type": "string"
+    },
+    "x_visit": {
+      "oneOf": [
+        {
+          "const": "0",
+          "title": "预约到访"
+        },
+        {
+          "const": "1",
+          "title": "远程会议"
+        },
+        {
+          "const": "2",
+          "title": "电话接待"
+        }
+      ],
+      "title": "接待方式",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "type": "object"
+}

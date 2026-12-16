@@ -1,0 +1,13 @@
+{
+  "source": "联系人管理",
+  "version": "1",
+  "base": {
+    "页面": "259b701d784e95384791d4dd0a56efa1f34062c594cb1628ae28e69fff4ae46f",
+    "表单": "c9139fd927b5f04aa4e6646836b73fe7759ec942cc2ce222c56a0b14a874d14e",
+    "组件及绑定": "07a8a9dfaf65e3c9ec831b239a92f49e2b0f01e03aa3a7bad718e1e42949217c"
+  },
+  "changes": {
+    "page": "root = Workspace([list, view, edit])\nlist = Records([\"name\",\"x_visit\",\"type\",\"owner\",\"note\"])\nview = Details([\"name\",\"x_visit\",\"type\",\"owner\",\"note\"])\nedit = Editor([\"name\",\"x_visit\",\"note\"])",
+    "form": "{\n  \"properties\": {\n    \"name\": {\n      \"maxLength\": 100,\n      \"title\": \"联系人姓名\",\n      \"type\": \"string\"\n    },\n    \"note\": {\n      \"title\": \"备注\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"owner\": {\n      \"readOnly\": true,\n      \"title\": \"跟进人\",\n      \"type\": \"string\"\n    },\n    \"type\": {\n      \"readOnly\": true,\n      \"title\": \"联系人类型\",\n      \"type\": \"string\"\n    },\n    \"x_visit\": {\n      \"oneOf\": [\n        {\n          \"const\": \"0\",\n          \"title\": \"预约到访\"\n        },\n        {\n          \"const\": \"1\",\n          \"title\": \"远程会议\"\n        },\n        {\n          \"const\": \"2\",\n          \"title\": \"电话接待\"\n        }\n      ],\n      \"title\": \"接待方式\",\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"name\"\n  ],\n  \"type\": \"object\"\n}"
+  }
+}

@@ -1,0 +1,84 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { ref, nextTick } from 'vue'
+ import { Button } from '@/components/ui/button'
++import { Checkbox } from '@/components/ui/checkbox'
+ import { Input } from '@/components/ui/input'
+ import { Textarea } from '@/components/ui/textarea'
+ import { Label } from '@/components/ui/label'
+@@ -8,14 +9,25 @@
+ import BusinessList from './kit/BusinessList.vue'
+ import RecordPanel from './kit/RecordPanel.vue'
+ import RecordFields from './kit/RecordFields.vue'
+-type Task = { id: string; name: string; note: string }
++const channels = ['邮件', '现场', '快递'] as const
++type Channel = (typeof channels)[number]
++type Task = { id: string; name: string; channels?: Channel[]; note: string }
+ const rows = ref<Task[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
+ const active = ref<Task>(),
+   editing = ref(false),
+   error = ref('')
+-const draft = ref({ name: '', note: '' })
++const draft = ref({ name: '', channels: [] as Channel[], note: '' })
++function setChannel(channel: Channel, checked: boolean) {
++  draft.value.channels = channels.filter(item =>
++    item === channel ? checked : draft.value.channels.includes(item)
++  )
++}
+ function edit() {
+-  draft.value = { name: active.value?.name ?? '', note: active.value?.note ?? '' }
++  draft.value = {
++    name: active.value?.name ?? '',
++    channels: active.value?.channels?.slice() ?? [],
++    note: active.value?.note ?? '',
++  }
+   editing.value = true
+   error.value = ''
+ }
+@@ -46,10 +58,12 @@
+     <section class="surface">
+       <BusinessList
+         :rows="rows"
+-        :columns="{ name: '任务名称', note: '备注' }"
++        :columns="{ name: '任务名称', channels: '交付渠道', note: '备注' }"
+         open-label="查看"
+         @open="active = $event"
+-      />
++      >
++        <template #channels="{ row }">{{ row.channels?.join('、') }}</template>
++      </BusinessList>
+       <RecordPanel
+         :open="editing || !!active"
+         :drawer="!editing"
+@@ -66,6 +80,18 @@
+               @input="error = ''"
+           /></ClearField>
+           <p v-if="error" role="alert">{{ error }}</p>
++          <fieldset class="my-4">
++            <legend class="mb-2 font-medium">交付渠道</legend>
++            <div class="row">
++              <Label v-for="channel in channels" :key="channel">
++                <Checkbox
++                  :model-value="draft.channels.includes(channel)"
++                  @update:model-value="setChannel(channel, $event === true)"
++                />
++                {{ channel }}
++              </Label>
++            </div>
++          </fieldset>
+           <Label for="task-note">备注</Label
+           ><ClearField v-model="draft.note" label="备注"
+             ><Textarea id="task-note" v-model="draft.note" placeholder="请输入备注"
+@@ -76,7 +102,9 @@
+           </div>
+         </form>
+         <template v-else-if="active"
+-          ><RecordFields :items="{ 任务名称: active.name, 备注: active.note }" />
++          ><RecordFields
++            :items="{ 任务名称: active.name, 交付渠道: active.channels?.join('、') ?? '', 备注: active.note }"
++          />
+           <div class="row end">
+             <Button variant="outline" @click="close">关闭详情</Button
+             ><Button @click="edit">编辑</Button>

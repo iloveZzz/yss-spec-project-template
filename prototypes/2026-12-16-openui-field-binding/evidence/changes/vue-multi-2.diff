@@ -1,0 +1,77 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -1,6 +1,8 @@
+ <script setup lang="ts">
+ import { ref, nextTick } from 'vue'
+ import { Button } from '@/components/ui/button'
++import { Checkbox } from '@/components/ui/checkbox'
++import { CheckboxGroupRoot } from 'reka-ui'
+ import { Input } from '@/components/ui/input'
+ import { Textarea } from '@/components/ui/textarea'
+ import { Label } from '@/components/ui/label'
+@@ -8,14 +10,22 @@
+ import BusinessList from './kit/BusinessList.vue'
+ import RecordPanel from './kit/RecordPanel.vue'
+ import RecordFields from './kit/RecordFields.vue'
+-type Task = { id: string; name: string; note: string }
++const materialOptions = ['签收单', '照片', '回执']
++type Task = { id: string; name: string; materials?: string[]; note: string }
++function materialNames(task: Task) {
++  return materialOptions.filter(item => task.materials?.includes(item)).join('、')
++}
+ const rows = ref<Task[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
+ const active = ref<Task>(),
+   editing = ref(false),
+   error = ref('')
+-const draft = ref({ name: '', note: '' })
++const draft = ref({ name: '', materials: [] as string[], note: '' })
+ function edit() {
+-  draft.value = { name: active.value?.name ?? '', note: active.value?.note ?? '' }
++  draft.value = {
++    name: active.value?.name ?? '',
++    materials: [...(active.value?.materials ?? [])],
++    note: active.value?.note ?? '',
++  }
+   editing.value = true
+   error.value = ''
+ }
+@@ -46,10 +56,12 @@
+     <section class="surface">
+       <BusinessList
+         :rows="rows"
+-        :columns="{ name: '任务名称', note: '备注' }"
++        :columns="{ name: '任务名称', materials: '验收材料', note: '备注' }"
+         open-label="查看"
+         @open="active = $event"
+-      />
++      >
++        <template #materials="{ row }">{{ materialNames(row) || '—' }}</template>
++      </BusinessList>
+       <RecordPanel
+         :open="editing || !!active"
+         :drawer="!editing"
+@@ -66,6 +78,15 @@
+               @input="error = ''"
+           /></ClearField>
+           <p v-if="error" role="alert">{{ error }}</p>
++          <fieldset class="mt-4">
++            <legend>验收材料</legend>
++            <CheckboxGroupRoot v-model="draft.materials" class="row" aria-label="验收材料">
++              <div v-for="item in materialOptions" :key="item" class="row">
++                <Checkbox :id="'material-' + item" :value="item" />
++                <Label :for="'material-' + item" class="!m-0">{{ item }}</Label>
++              </div>
++            </CheckboxGroupRoot>
++          </fieldset>
+           <Label for="task-note">备注</Label
+           ><ClearField v-model="draft.note" label="备注"
+             ><Textarea id="task-note" v-model="draft.note" placeholder="请输入备注"
+@@ -76,7 +97,7 @@
+           </div>
+         </form>
+         <template v-else-if="active"
+-          ><RecordFields :items="{ 任务名称: active.name, 备注: active.note }" />
++          ><RecordFields :items="{ 任务名称: active.name, 验收材料: materialNames(active), 备注: active.note }" />
+           <div class="row end">
+             <Button variant="outline" @click="close">关闭详情</Button
+             ><Button @click="edit">编辑</Button>

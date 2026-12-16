@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "title": "任务名称" },
+    "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+  }
+}

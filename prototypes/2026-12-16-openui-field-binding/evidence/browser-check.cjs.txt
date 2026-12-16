@@ -1,0 +1,84 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict'), fs=require('fs'),http=require('http'),crypto=require('crypto')
+const out=__dirname+'/changes/'
+async function test(b,key){
+ const root=__dirname+'/'+key+'/dist'
+ const server=http.createServer((req,res)=>{
+ const path=req.url==='/'?'/index.html':req.url
+ if(!/^\/(index.html|assets\/[\w.-]+)$/.test(path)||!fs.existsSync(root+path)){res.writeHead(404).end();return}
+ res.setHeader('Content-Type',path.endsWith('js')?'text/javascript':path.endsWith('css')?'text/css':'text/html; charset=utf-8')
+ res.end(fs.readFileSync(root+path))
+ })
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ const p=await b.newPage({viewport:{width:1360,height:860}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(2500)
+ const btn=name=>p.getByRole('button',{name,exact:true}).first()
+ const click=async name=>{await btn(name).click();await p.waitForTimeout(210)}
+ const multi=key.split('-')[1]==='multi'
+ const fields=multi?['验收材料']:['复盘日期','外协支出']
+ const hdr=['任务名称',...fields,'备注']
+ const info={run:key,chrome:b.version(),checked:new Date().toISOString(),checks:[],observed:[]}
+ const ok=s=>info.checks.push(s)
+ const date=p.locator('form input[type=date]')
+ const amount=p.locator('form input:not(#task-name):not([type=hidden]):not([type=checkbox]):not([type=date])')
+ const box=i=>p.locator('form').getByRole('checkbox').nth(i)
+ async function editor(){
+  const t=await p.locator('form').innerText()
+  for(let i=1;i<hdr.length;i++)assert(t.includes(hdr[i-1])&&t.indexOf(hdr[i-1])<t.indexOf(hdr[i]),t)
+  if(multi){assert.equal(await p.locator('form').getByRole('checkbox').count(),3);assert.match(t,/签收单[^]*照片[^]*回执/)}
+  else {assert.equal(await date.count(),1);assert.equal(await amount.count(),1)}
+ }
+ async function fill(v){
+  if(multi){for(let i=0;i<3;i++)if(await box(i).isChecked()!==(!!v&&i!==1))await box(i).click()}
+  else{await date.fill(v?'2028-02-29':'');await amount.fill(v)}
+ }
+ async function read(area,want,added=false){
+  const vals=(await area.allInnerTexts()).slice(0,hdr.length)
+  assert.equal(vals[0],added?'新增测试':'整理会议纪要')
+  assert.equal(vals.at(-1),added?'新备注':'补充参会名单')
+  if(!want){for(const v of vals.slice(1,-1))assert(['','—','-'].includes(v),v)}
+  else if(multi){assert(vals[1].includes('签收单')&&vals[1].includes('回执')&&!vals[1].includes('照片'),vals[1])}
+  else{assert.equal(vals[1],'2028-02-29');assert.equal(vals[2],want)}
+  info.observed.push(vals)
+ }
+ async function detail(v,added=false){
+  await btn('关闭详情').waitFor()
+  assert.deepEqual(await p.locator('.facts dt').allInnerTexts(),hdr)
+  await read(p.locator('.facts dd'),v,added)
+ }
+ const first=p.locator('tbody tr').first().locator('td')
+ try{
+  await p.goto('http://127.0.0.1:'+server.address().port)
+  await btn('查看').waitFor()
+  assert.deepEqual((await p.locator('th').allInnerTexts()).slice(0,hdr.length),hdr)
+  await read(first,'');await click('查看');await detail('');ok('列表和详情顺序，旧数据空值')
+  await click('编辑');await editor();await fill('0');await click('取消');await detail('');ok('编辑顺序，取消未保存')
+  await click('编辑')
+  if(!multi){
+   for(const v of ['-1','1.234']){await amount.fill(v);const before=await p.locator('form').innerText();await click('保存')
+    const after=await p.locator('form').innerText()
+    assert(after!==before||await amount.evaluate(el=>!el.validity.valid)||/小数|金额|非负/.test(after),after)
+    info.observed.push([v,after])}
+   ok('负数及超过两位小数均拒绝且提示')
+  }
+  await fill('0');await click('保存');await detail('0.00');await click('关闭详情');await read(first,'0.00')
+  await click('查看');await click('编辑')
+  if(multi){for(let i=0;i<3;i++)assert.equal(await box(i).isChecked(),i!==1)}
+  else{assert.equal(await date.inputValue(),'2028-02-29');assert.match(await amount.inputValue(),/^0(\.00)?$/)}
+  ok('保存、详情、列表、重开回填')
+  await fill('');await click('保存');await detail('');await click('关闭详情');await read(first,'');ok('全部清空并回读')
+  await click('新增任务');await editor();await click('保存');assert.match(await p.locator('form').innerText(),/请输入任务名称/)
+  await p.locator('#task-name').fill('新增测试');await p.locator('#task-note').fill('新备注');await fill('12.3')
+  await click('保存');await detail('12.30',true);await click('关闭详情')
+  await read(p.locator('tbody tr').filter({hasText:'新增测试'}).locator('td'),'12.30',true);ok('新增顺序，名称必填，新数据回读')
+  assert.deepEqual(errors,[])
+  info.pass=true
+  info.patchSHA256=crypto.createHash('sha256').update(fs.readFileSync(out+key+'.diff')).digest('hex')
+  console.log(JSON.stringify(info,null,2))
+  console.log(key,info.pass)
+ }catch(e){console.log(key,info.checks,e.message,(await p.locator('body').innerText()).slice(-340));process.exitCode=1}
+ finally{await p.close();server.close()}
+}
+;(async()=>{const b=await chromium.launch({channel:'chrome'});for(const k of process.argv.slice(2))await test(b,k);await b.close()})()

@@ -1,0 +1,1149 @@
+diff --git a/post/SKILL.md b/original/SKILL.md
+index a9ef15d..0157679 100644
+--- a/post/SKILL.md
++++ b/original/SKILL.md
+@@ -19,7 +19,3 @@ description: 指定 OpenUI 或要求组合可复用业务组件时，制作可
+ ## 连续改稿
+ 
+ 新工程需要累积设计、撤销重做、同版交接、独立固定表单或授权内页签调序时，沿用起步页的 createRevision 和 RevisionSurface。先看[可改项与绑定](references/revision.md)。设计候选与业务草稿分别处理，导出只交接生效设计。旧工程的 createScene 与 Surface 仍可使用，升级前保留原版。
+-
+-## 需要临时增加字段时
+-
+-新建可扩展的表单原型，在第 2 步的 compose.py 命令加 `--fields`。已开放区域要新增可选短文本、长文本或本地固定单选，按[字段扩展](references/fields.md)只改独立表单和 .oui。先核对四处展示、停用历史值和未保存输入。权限、必填及联动仍归宿主，普通起步页和旧工程不自动开放。
+diff --git a/post/assets/fields/App.vue b/post/assets/fields/App.vue
+deleted file mode 100644
+index 007dd62..0000000
+--- a/post/assets/fields/App.vue
++++ /dev/null
+@@ -1,180 +0,0 @@
+-<script setup lang="ts">
+-import { computed, h, nextTick, ref } from 'vue'
+-import { createReusableTemplate } from '@vueuse/core'
+-import { Button } from '@/components/ui/button'
+-import BusinessList from './kit/BusinessList.vue'
+-import RecordFields from './kit/RecordFields.vue'
+-import RecordPanel from './kit/RecordPanel.vue'
+-import SchemaFields from './kit/SchemaFields.vue'
+-import RevisionSurface from './kit/RevisionSurface.vue'
+-import { createRevision } from './kit/revision'
+-import { createFields, fieldBlock } from './kit/fields'
+-import page from './page.oui?raw'
+-import form from './task.form.schema.json?raw'
+-
+-// This trusted definition must stay independent of the editable form.
+-const core = {
+-  type: 'object',
+-  required: ['name'],
+-  properties: {
+-    name: { type: 'string', title: '任务名称' },
+-    note: { type: 'string', title: '备注', 'x-widget': 'textarea' },
+-  },
+-}
+-const keys = Object.keys(core.properties)
+-const access = () => true // Single local role. Replace with the host's current access check.
+-const fields = createFields(
+-  JSON.stringify(core),
+-  { list: 'Records', detail: 'Details', edit: 'Editor' },
+-  access,
+-)
+-type Row = Record<string, string> & { id: string }
+-const rows = ref<Row[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
+-const active = ref<Row>(),
+-  editing = ref(false),
+-  draft = ref<Record<string, string>>({}),
+-  error = ref('')
+-const [DefinePanel, Panel] = createReusableTemplate()
+-function display(k: string, v: string) {
+-  return fields.display(schema.value, k, v)
+-}
+-function entries(keys: string[], value: (k: string) => string) {
+-  return Object.fromEntries(keys.map((k) => [k, value(k)]))
+-}
+-const scene = createRevision(
+-  page,
+-  {
+-    Records: fieldBlock(
+-      (a) =>
+-        h(BusinessList<Row>, {
+-          rows: rows.value.map((r) => ({
+-            id: r.id,
+-            ...entries(a, (k) => display(k, r[k]) || '—'),
+-          })),
+-          columns: entries(a, (k) => schema.value.properties[k].title),
+-          openLabel: '查看',
+-          onOpen: (r) => {
+-            active.value = rows.value.find((row) => row.id === r.id)
+-          },
+-        }),
+-      keys,
+-    ),
+-    Details: fieldBlock(() => (active.value && !editing.value ? h(Panel) : null), keys),
+-    Editor: fieldBlock(() => (editing.value ? h(Panel) : null), keys),
+-  },
+-  {
+-    name: '任务',
+-    version: '1',
+-    form,
+-    access,
+-    check: fields.check,
+-    losses: (prev, next, a, b) =>
+-      editing.value
+-        ? fields.losses(
+-            prev,
+-            next,
+-            a,
+-            b,
+-            active.value ? '任务 #' + active.value.id : '新增任务',
+-            draft.value,
+-            active.value ?? {},
+-          )
+-        : [],
+-    applied: (prev, next, a, b) =>
+-      fields.reconcile(prev, next, a, b, draft.value, active.value ?? {}),
+-    focus() {
+-      if (editing.value) focusName()
+-    },
+-  },
+-)
+-if (scene.live.value) fields.remember(scene.live.value.form)
+-const schema = computed(() => fields.parse(scene.live.value?.form || form))
+-const layout = scene.layout
+-const details = computed(() =>
+-  Object.fromEntries(
+-    layout.value.Details.map((k) => [
+-      schema.value.properties[k].title,
+-      display(k, active.value![k]),
+-    ]),
+-  ),
+-)
+-function focusName() {
+-  nextTick(() => document.getElementById('task-name')?.focus())
+-}
+-function edit() {
+-  draft.value = entries(layout.value.Editor, (k) => active.value?.[k] ?? '')
+-  error.value = ''
+-  editing.value = true
+-}
+-function close() {
+-  if (!editing.value) active.value = undefined
+-  editing.value = false
+-}
+-function save() {
+-  if (!access() || !editing.value) return
+-  const name = draft.value.name.trim()
+-  if (!name) {
+-    error.value = '请输入任务名称'
+-    focusName()
+-    return
+-  }
+-  const row = active.value ?? { id: String(rows.value.length + 1) }
+-  Object.assign(row, fields.patch(schema.value, layout.value, draft.value, row), { name })
+-  if (!active.value) rows.value.push(row)
+-  active.value = row
+-  close()
+-}
+-</script>
+-<template>
+-  <main class="frame">
+-    <div class="heading row">
+-      <h1>任务列表</h1>
+-      <span class="push" />
+-      <Button variant="outline" @click="scene.edit">修改组合</Button>
+-      <Button :disabled="!scene.live.value || !access()" @click="edit">新增任务</Button>
+-    </div>
+-    <section class="surface">
+-      <DefinePanel>
+-        <RecordPanel
+-          open
+-          :drawer="!editing"
+-          :locked="scene.editing.value"
+-          :title="editing ? (active ? '编辑任务' : '新增任务') : '任务详情'"
+-          @close="close"
+-        >
+-          <form v-if="editing" @submit.prevent="save">
+-            <SchemaFields
+-              prefix="task-"
+-              :schema="schema"
+-              :display="display"
+-              :groups="[layout.Editor]"
+-              :double="false"
+-              :values="draft"
+-              :errors="{ name: error }"
+-              @change="
+-                (k, v) => {
+-                  draft[k] = v
+-                  if (k === 'name') error = ''
+-                }
+-              "
+-            />
+-            <div class="row mt-5">
+-              <Button type="button" variant="ghost" @click="scene.edit">修改组合</Button
+-              ><span class="push" /><Button type="button" variant="outline" @click="close"
+-                >取消</Button
+-              ><Button type="submit">保存</Button>
+-            </div>
+-          </form>
+-          <template v-else-if="active"
+-            ><RecordFields :items="details" />
+-            <div class="row end">
+-              <Button variant="outline" @click="close">关闭详情</Button
+-              ><Button @click="edit">编辑</Button>
+-            </div></template
+-          >
+-        </RecordPanel>
+-      </DefinePanel>
+-      <RevisionSurface :scene="scene" />
+-    </section>
+-  </main>
+-</template>
+diff --git a/post/assets/fields/page.oui b/post/assets/fields/page.oui
+deleted file mode 100644
+index 3b7d613..0000000
+--- a/post/assets/fields/page.oui
++++ /dev/null
+@@ -1,4 +0,0 @@
+-root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
+diff --git a/post/assets/fields/task.form.schema.json b/post/assets/fields/task.form.schema.json
+deleted file mode 100644
+index 7beac14..0000000
+--- a/post/assets/fields/task.form.schema.json
++++ /dev/null
+@@ -1,8 +0,0 @@
+-{
+-  "type": "object",
+-  "required": ["name"],
+-  "properties": {
+-    "name": { "type": "string", "title": "任务名称" },
+-    "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+-  }
+-}
+diff --git a/post/assets/starter/index.html b/original/assets/starter/index.html
+index d8b6f67..d599832 100644
+--- a/post/assets/starter/index.html
++++ b/original/assets/starter/index.html
+@@ -1,7 +1,6 @@
+ <!doctype html>
+ <html lang="zh-CN">
+   <head>
+-    <link rel="icon" href="data:," />
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <title>业务原型</title>
+diff --git a/post/assets/starter/src/kit/RevisionSurface.vue b/original/assets/starter/src/kit/RevisionSurface.vue
+index 99233d0..6ad53ec 100644
+--- a/post/assets/starter/src/kit/RevisionSurface.vue
++++ b/original/assets/starter/src/kit/RevisionSurface.vue
+@@ -69,138 +69,126 @@ onErrorCaptured((e) => {
+ })
+ </script>
+ <template>
+-  <div v-if="options.access && !options.access()" role="alert" class="alert">
+-    查看权限已收回，已隐藏页面和改稿内容。
++  <div v-if="error && !editing" class="alert" role="alert">
++    {{ error }} <Button variant="outline" @click="edit">修正组合</Button>
+   </div>
+-  <template v-else>
+-    <div v-if="error && !editing" class="alert" role="alert">
+-      {{ error }} <Button variant="outline" @click="edit">修正组合</Button>
+-    </div>
+-    <Renderer
+-      :key="scene.generation.value"
+-      v-if="page"
+-      :library="library"
+-      :response="page"
+-      :is-streaming="false"
+-      @error="
+-        (errors) => {
+-          const issue = errors.find((e) => e.severity !== 'warning')
+-          if (issue) fail(issue.message)
+-        }
+-      "
+-    />
+-    <Dialog
+-      :key="scene.editorKey.value"
+-      :open="editing"
+-      @update:open="
+-        (v) => {
+-          if (!v) cancel()
+-        }
+-      "
+-    >
+-      <DialogContent class="editor revision" @interact-outside.prevent>
+-        <DialogHeader
+-          ><DialogTitle>修改页面组合</DialogTitle
+-          ><DialogDescription
+-            >{{ options.name }} · 生效稿 {{ Math.max(index, 0) }} /
+-            {{ Math.max(0, history.length - 1) }}　仅导出起始稿至生效稿的设计变化</DialogDescription
+-          ></DialogHeader
++  <Renderer
++    :key="scene.generation.value"
++    v-if="page"
++    :library="library"
++    :response="page"
++    :is-streaming="false"
++    @error="
++      (errors) => {
++        const issue = errors.find((e) => e.severity !== 'warning')
++        if (issue) fail(issue.message)
++      }
++    "
++  />
++  <Dialog
++    :key="scene.editorKey.value"
++    :open="editing"
++    @update:open="
++      (v) => {
++        if (!v) cancel()
++      }
++    "
++  >
++    <DialogContent class="editor revision" @interact-outside.prevent>
++      <DialogHeader
++        ><DialogTitle>修改页面组合</DialogTitle
++        ><DialogDescription
++          >{{ options.name }} · 生效稿 {{ Math.max(index, 0) }} /
++          {{ Math.max(0, history.length - 1) }}　仅导出起始稿至生效稿的设计变化</DialogDescription
++        ></DialogHeader
++      >
++      <div class="row">
++        <Button variant="outline" :disabled="busy || !!waiting || index <= 0" @click="step(-1)"
++          >撤销</Button
+         >
++        <Button
++          variant="outline"
++          :disabled="busy || !!waiting || index >= history.length - 1"
++          @click="step(1)"
++          >重做</Button
++        >
++        <span class="push" />
++        <Button variant="ghost" :disabled="!page || busy" @click="download">导出设计</Button>
++        <input hidden type="file" accept=".json" ref="file" @change="read" />
++        <Button variant="outline" :disabled="busy || !page" @click="file?.click()">导入设计</Button>
++        <Button v-if="preview && !imported" variant="outline" @click="inspect(preview)"
++          >复核上次导入</Button
++        >
++      </div>
++      <div v-if="pending" class="alert">
++        尚有候选未应用，是否放弃设计编辑？业务输入会保留。
+         <div class="row">
+-          <Button variant="outline" :disabled="busy || !!waiting || index <= 0" @click="step(-1)"
+-            >撤销</Button
++          <Button variant="outline" @click="pending = undefined">保留候选</Button
++          ><Button :disabled="!!waiting" @click="pending()">放弃候选并继续</Button>
++        </div>
++      </div>
++      <template v-else>
++        <div v-if="locked" class="row feedback">
++          预览{{ action }} · {{ imported?.source ?? '第 ' + target + ' 步' }} {{ imported?.version
++          }}<span class="push" /><Button variant="outline" :disabled="busy" @click="resetDraft()"
++            >返回编辑</Button
+           >
++        </div>
++        <div v-else class="row">
+           <Button
++            v-for="(fn, label) in options.changes"
++            :key="label"
+             variant="outline"
+-            :disabled="busy || !!waiting || index >= history.length - 1"
+-            @click="step(1)"
+-            >重做</Button
+-          >
+-          <span class="push" />
+-          <Button variant="ghost" :disabled="!page || busy" @click="download">导出设计</Button>
+-          <input hidden type="file" accept=".json" ref="file" @change="read" />
+-          <Button variant="outline" :disabled="busy || !page" @click="file?.click()"
+-            >导入设计</Button
++            :disabled="busy"
++            @click="change(fn)"
++            >{{ label }}</Button
+           >
+-          <Button v-if="preview && !imported" variant="outline" @click="inspect(preview)"
+-            >复核上次导入</Button
++        </div>
++        <div class="row" v-if="draft.form">
++          <Button :variant="formMode ? 'ghost' : 'secondary'" @click="formMode = false"
++            >页面与布局</Button
++          ><Button :variant="formMode ? 'secondary' : 'ghost'" @click="formMode = true"
++            >表单 JSON Schema</Button
+           >
+         </div>
+-        <div v-if="pending" class="alert">
+-          尚有候选未应用，是否放弃设计编辑？业务输入会保留。
+-          <div class="row">
+-            <Button variant="outline" @click="pending = undefined">保留候选</Button
+-            ><Button :disabled="!!waiting" @click="pending()">放弃候选并继续</Button>
+-          </div>
++        <Textarea
++          :aria-label="formMode ? '表单定义' : 'OpenUI 页面描述'"
++          :readonly="locked || busy"
++          :model-value="draft[key]"
++          @update:model-value="(v) => update(key, String(v))"
++          spellcheck="false"
++        />
++        <div class="review" aria-live="polite">
++          <strong>设计差异</strong>
++          <p v-for="line in candidate.changes" :key="line">{{ line }}</p>
++          <p v-if="!candidate.changes.length && !candidate.issue">与生效稿一致</p>
++          <p v-if="!candidate.issue" class="count">
++            保留当前对象、权限、筛选、选择、已保存结果及其余输入
++          </p>
++        </div>
++        <div v-if="candidate.losses.length" class="alert">
++          <strong>将放弃未保存输入</strong>
++          <p v-for="item in candidate.losses" :key="item.field">
++            {{ item.object }} · {{ item.field }}「{{ item.value || '已清空' }}」
++          </p>
++        </div>
++        <p role="status" v-if="notice && !error">{{ notice }}</p>
++        <div role="alert" v-if="error || candidate.issue" class="alert">
++          {{ error || candidate.issue }}
++        </div>
++        <slot name="simulation" />
++        <label class="row count"><Checkbox v-model="simulate" />模拟下次接替失败</label>
++        <div v-if="waiting" class="feedback" role="status">{{ waiting }}<slot name="pending" /></div>
++        <slot v-else name="returned" />
++        <div class="row end">
++          <Button variant="outline" :disabled="busy" @click="cancel">放弃改稿</Button
++          ><Button :disabled="busy || !!waiting || !!candidate.issue" @click="apply">{{
++            consent ? '确认放弃并应用' : '应用' + action
++          }}</Button>
+         </div>
+-        <template v-else>
+-          <div v-if="locked" class="row feedback">
+-            预览{{ action }} · {{ imported?.source ?? '第 ' + target + ' 步' }}
+-            {{ imported?.version }}<span class="push" /><Button
+-              variant="outline"
+-              :disabled="busy"
+-              @click="resetDraft()"
+-              >返回编辑</Button
+-            >
+-          </div>
+-          <div v-else class="row">
+-            <Button
+-              v-for="(fn, label) in options.changes"
+-              :key="label"
+-              variant="outline"
+-              :disabled="busy"
+-              @click="change(fn)"
+-              >{{ label }}</Button
+-            >
+-          </div>
+-          <div class="row" v-if="options.form">
+-            <Button :variant="formMode ? 'ghost' : 'secondary'" @click="formMode = false"
+-              >页面与布局</Button
+-            ><Button :variant="formMode ? 'secondary' : 'ghost'" @click="formMode = true"
+-              >表单 JSON Schema</Button
+-            >
+-          </div>
+-          <Textarea
+-            :aria-label="formMode ? '表单定义' : 'OpenUI 页面描述'"
+-            :readonly="locked || busy"
+-            :model-value="draft[key]"
+-            @update:model-value="(v) => update(key, String(v))"
+-            spellcheck="false"
+-          />
+-          <div class="review" aria-live="polite">
+-            <strong>设计差异</strong>
+-            <p v-for="line in candidate.changes" :key="line">{{ line }}</p>
+-            <p v-if="!candidate.changes.length && !candidate.issue">与生效稿一致</p>
+-            <p v-if="!candidate.issue" class="count">
+-              保留当前对象、权限、筛选、选择、已保存结果及其余输入
+-            </p>
+-          </div>
+-          <div v-if="candidate.losses.length" class="alert">
+-            <strong>将放弃未保存输入</strong>
+-            <p v-for="item in candidate.losses" :key="item.field">
+-              {{ item.object }} · {{ item.field }}「{{ item.value || '已清空' }}」
+-            </p>
+-          </div>
+-          <p role="status" v-if="notice && !error">{{ notice }}</p>
+-          <div role="alert" v-if="error || candidate.issue" class="alert">
+-            {{ error || candidate.issue }}
+-          </div>
+-          <slot name="simulation" />
+-          <label class="row count"><Checkbox v-model="simulate" />模拟下次接替失败</label>
+-          <div v-if="waiting" class="feedback" role="status">
+-            {{ waiting }}<slot name="pending" />
+-          </div>
+-          <slot v-else name="returned" />
+-          <div class="row end">
+-            <Button variant="outline" :disabled="busy" @click="cancel">放弃改稿</Button
+-            ><Button :disabled="busy || !!waiting || !!candidate.issue" @click="apply">{{
+-              consent ? '确认放弃并应用' : '应用' + action
+-            }}</Button>
+-          </div>
+-        </template>
+-      </DialogContent>
+-    </Dialog>
+-  </template>
++      </template>
++    </DialogContent>
++  </Dialog>
+ </template>
+ <style>
+ .editor.revision {
+diff --git a/post/assets/starter/src/kit/SchemaFields.vue b/original/assets/starter/src/kit/SchemaFields.vue
+index 62eb897..74c4a2a 100644
+--- a/post/assets/starter/src/kit/SchemaFields.vue
++++ b/original/assets/starter/src/kit/SchemaFields.vue
+@@ -2,15 +2,12 @@
+ import { Input } from '@/components/ui/input'
+ import { Label } from '@/components/ui/label'
+ import { Textarea } from '@/components/ui/textarea'
+-import type { Field } from './fields'
+-import SingleSelect from './SingleSelect.vue'
+ import ClearField from './ClearField.vue'
+ defineProps<{
+   schema: {
+-    properties: Record<string, Field>
++    properties: Record<string, { type: string; title: string; 'x-widget'?: string }>
+     required: string[]
+   }
+-  display?: (key: string, value: string) => string
+   groups: string[][]
+   double: boolean
+   values: Record<string, string>
+@@ -30,19 +27,9 @@ defineEmits<{ change: [key: string, value: string] }>()
+         >{{ schema.properties[key].title }}
+         <span v-if="schema.required.includes(key)" class="required">*</span></Label
+       >
+-      <SingleSelect
+-        v-if="schema.properties[key].oneOf"
+-        :id="prefix + key"
+-        :label="schema.properties[key].title"
+-        :options="schema.properties[key].oneOf!.map((o) => ({ label: o.title, value: o.const }))"
+-        :model-value="values[key] ?? ''"
+-        :placeholder="display?.(key, values[key]) || '请选择'"
+-        @update:model-value="(v) => $emit('change', key, v)"
+-      />
+       <ClearField
+-        v-else
+         :label="schema.properties[key].title"
+-        :model-value="values[key] ?? ''"
++        :model-value="values[key]"
+         @update:model-value="(v) => $emit('change', key, v)"
+       >
+         <component
+@@ -51,7 +38,7 @@ defineEmits<{ change: [key: string, value: string] }>()
+           :aria-required="schema.required.includes(key)"
+           :aria-invalid="!!errors[key]"
+           :aria-describedby="errors[key] ? prefix + key + '-error' : undefined"
+-          :model-value="values[key] ?? ''"
++          :model-value="values[key]"
+           :placeholder="'请输入' + schema.properties[key].title"
+           @update:model-value="(v: string | number) => $emit('change', key, String(v))"
+         />
+diff --git a/post/assets/starter/src/kit/SingleSelect.vue b/original/assets/starter/src/kit/SingleSelect.vue
+index e5b3798..5b23343 100644
+--- a/post/assets/starter/src/kit/SingleSelect.vue
++++ b/original/assets/starter/src/kit/SingleSelect.vue
+@@ -12,12 +12,7 @@ interface SingleSelectOption {
+   group?: string
+   disabled?: boolean
+ }
+-const props = defineProps<{
+-  label: string
+-  options: readonly SingleSelectOption[]
+-  placeholder?: string
+-  id?: string
+-}>()
++const props = defineProps<{ label: string; options: readonly SingleSelectOption[]; placeholder?: string }>()
+ const value = defineModel<string>({ required: true })
+ const selectedOption = computed(() => props.options.find((option) => option.value === value.value))
+ const searchQuery = shallowRef('')
+@@ -38,25 +33,13 @@ function choose(option: SingleSelectOption) {
+ }
+ </script>
+ <template>
+-  <ClearField class="single-select" v-model="value" :label="label">
++  <ClearField v-model="value" :label="label">
+     <Popover v-model:open="open" @update:open="searchQuery = ''">
+       <PopoverTrigger as-child
+-        ><Button
+-          :id="id"
+-          type="button"
+-          variant="outline"
+-          :aria-label="label"
+-          class="single-trigger w-full justify-between"
+-        >
+-          <span class="truncate" :class="{ hint: !value && !selectedOption }">{{
+-            selectedOption?.label || placeholder || '全部'
+-          }}</span>
+-          <ChevronDown aria-hidden="true" /> </Button
++        ><Button type="button" variant="outline" :aria-label="label" class="w-full justify-between"
++          >{{ selectedOption?.label || placeholder || '全部' }}<ChevronDown /></Button
+       ></PopoverTrigger>
+-      <PopoverContent
+-        align="start"
+-        class="grid w-(--reka-popover-trigger-width) max-h-(--reka-popover-content-available-height) gap-2 overflow-y-auto"
+-      >
++      <PopoverContent align="start" class="grid gap-2">
+         <ClearField v-model="searchQuery" :label="'搜索' + label"
+           ><Input v-model="searchQuery" :placeholder="'搜索' + label"
+         /></ClearField>
+@@ -65,40 +48,14 @@ function choose(option: SingleSelectOption) {
+           :key="option.value"
+           type="button"
+           variant="ghost"
+-          class="min-w-0 justify-start"
++          class="justify-start"
+           :aria-pressed="value === option.value"
+           :disabled="option.disabled"
+           @click="choose(option)"
+-          ><span class="truncate">{{ option.label }}</span> <Check v-if="value === option.value"
++          >{{ option.label }} <Check v-if="value === option.value"
+         /></Button>
+         <p v-if="!filteredOptions.length">无匹配选项</p>
+       </PopoverContent>
+     </Popover>
+   </ClearField>
+ </template>
+-
+-<style scoped>
+-.single-select > button.single-trigger {
+-  padding: var(--yss-components-input-default-padding);
+-}
+-.single-trigger .hint,
+-.single-trigger > svg {
+-  color: var(--brand-color-text-secondary);
+-}
+-.single-trigger > svg {
+-  width: 16px;
+-  height: 16px;
+-  flex-shrink: 0;
+-}
+-.single-select:has([data-slot='field-clear']) .truncate {
+-  margin-right: 28px;
+-}
+-.single-select :deep([data-slot='field-clear']) {
+-  right: 30px;
+-}
+-@media (pointer: coarse), (width < 720px) {
+-  .single-select:has([data-slot='field-clear']) .truncate {
+-    margin-right: 44px;
+-  }
+-}
+-</style>
+diff --git a/post/assets/starter/src/kit/fields.ts b/post/assets/starter/src/kit/fields.ts
+deleted file mode 100644
+index 8bd871d..0000000
+--- a/post/assets/starter/src/kit/fields.ts
++++ /dev/null
+@@ -1,186 +0,0 @@
+-import { z } from 'zod'
+-import { block, type Block, type Layout } from './scene'
+-
+-const label = z.string().trim().min(1)
+-const choice = z.strictObject({ const: label, title: label })
+-const base = { type: z.literal('string'), title: label }
+-const extension = z.union([
+-  z.strictObject({ ...base, 'x-widget': z.literal('textarea').optional() }),
+-  z.strictObject({ ...base, oneOf: z.array(choice) }),
+-])
+-const shape = z.strictObject({
+-  type: z.literal('object'),
+-  required: z.array(z.string()),
+-  properties: z.record(z.string(), z.unknown()),
+-})
+-export type Field = {
+-  type: string
+-  title: string
+-  'x-widget'?: string
+-  oneOf?: { const: string; title: string }[]
+-  readOnly?: boolean
+-}
+-type Schema = { properties: Record<string, Field>; required: string[] }
+-type Values = Record<string, string>
+-const isExtra = (k: string) => /^x_[a-zA-Z][a-zA-Z0-9_]*$/.test(k)
+-function stable(v: unknown): unknown {
+-  if (Array.isArray(v)) return v.map(stable)
+-  if (v && typeof v === 'object')
+-    return Object.fromEntries(
+-      Object.entries(v)
+-        .sort(([a], [b]) => a.localeCompare(b))
+-        .map(([k, val]) => [k, stable(val)]),
+-    )
+-  return v
+-}
+-const equal = (a: unknown, b: unknown) => JSON.stringify(stable(a)) === JSON.stringify(stable(b))
+-const identity = (field: Field) =>
+-  JSON.stringify([field.title, field.oneOf ? 'select' : field['x-widget'] || 'input'])
+-// Open only explicitly registered slots. Other block validators stay unchanged.
+-export function fieldBlock(
+-  render: Block['render'],
+-  fixed: string[],
+-  optional: string[] = [],
+-): Block {
+-  const spec = block(render, fixed, optional)
+-  return {
+-    render,
+-    validate(args) {
+-      if (new Set(args).size !== args.length) return '字段重复'
+-      return spec.validate(args.filter((k) => !isExtra(k)))
+-    },
+-  }
+-}
+-
+-export function createFields(
+-  baseForm: string,
+-  slots: { edit: string; list: string; detail: string },
+-  access: () => boolean,
+-) {
+-  if (new Set(Object.values(slots)).size !== 3) throw Error('列表、详情和编辑须分别指定')
+-  const pinned = JSON.parse(baseForm) as Schema
+-  const meanings = new Map<string, string>()
+-  const labels = new Map<string, Map<string, string>>()
+-  const parse = (raw: string) => JSON.parse(raw) as Schema
+-  function remember(raw: string) {
+-    for (const [key, f] of Object.entries(parse(raw).properties)) {
+-      meanings.set(key, identity(f))
+-      const known = labels.get(key) ?? new Map<string, string>()
+-      for (const o of f.oneOf ?? []) known.set(o.const, o.title)
+-      labels.set(key, known)
+-    }
+-  }
+-  function check(nodes: Layout, input: unknown) {
+-    if (!access()) throw Error('查看权限已收回')
+-    const result = shape.safeParse(input)
+-    if (!result.success) throw Error('表单根定义无效，请仅保留 type、properties 和 required')
+-    const { properties, required } = result.data
+-    if (!equal(required, pinned.required)) throw Error('required 必填规则受保护，请还原')
+-    for (const [key, f] of Object.entries(pinned.properties)) {
+-      if (!equal(properties[key], f))
+-        throw Error(key + ' · ' + f.title + ' 的定义或只读权限受保护，请还原')
+-    }
+-    const titles = new Set(Object.values(pinned.properties).map((f) => f.title))
+-    for (const [key, value] of Object.entries(properties)) {
+-      if (Object.hasOwn(pinned.properties, key)) continue
+-      if (!isExtra(key)) throw Error(key + ' 未开放，请使用 x_ 开头的新字段')
+-      const parsed = extension.safeParse(value)
+-      if (!parsed.success)
+-        throw Error(key + ' 仅允许可选文本、textarea 或本地 oneOf 单选，请检查控件、权限与选项')
+-      const f = parsed.data
+-      if (!equal(f, value)) throw Error(key + ' 请移除名称或选项标识两端空白')
+-      if (titles.has(f.title)) throw Error(key + ' 字段名称重复，请改名')
+-      titles.add(f.title)
+-      if (meanings.has(key) && meanings.get(key) !== identity(f))
+-        throw Error(key + ' 字段含义或类型已改变，请换用新标识')
+-      const options = new Set<string>()
+-      if ('oneOf' in f)
+-        for (const o of f.oneOf) {
+-          if (options.has(o.const)) throw Error(key + ' 选项标识重复 · ' + o.const)
+-          options.add(o.const)
+-          const prior = labels.get(key)?.get(o.const)
+-          if (prior && prior !== o.title)
+-            throw Error(key + ' 选项 ' + o.const + ' 已用于「' + prior + '」，请用新标识')
+-        }
+-    }
+-    for (const slot of Object.values(slots))
+-      for (const key of nodes[slot]) {
+-        if (!Object.hasOwn(properties, key))
+-          throw Error(slot + ' 引用了未定义字段 ' + key + '，请补充表单定义')
+-        if (slot === slots.edit && (properties[key] as Field).readOnly)
+-          throw Error(key + ' 只读，不能编辑')
+-      }
+-  }
+-  function display(schema: Schema, key: string, value = '') {
+-    if (!access() || !value) return ''
+-    const options = schema.properties[key].oneOf
+-    if (!options) return value
+-    return (
+-      options.find((o) => o.const === value)?.title ??
+-      (labels.get(key)?.get(value) ?? value) + '（已停用）'
+-    )
+-  }
+-  function writable(schema: Schema, key: string, value: string, saved: string) {
+-    const f = schema.properties[key]
+-    return (
+-      access() &&
+-      f &&
+-      !f.readOnly &&
+-      (!f.oneOf || !value || value === saved || f.oneOf.some((o) => o.const === value))
+-    )
+-  }
+-  function patch(schema: Schema, nodes: Layout, draft: Values, saved: Values) {
+-    if (!access()) throw Error('权限已收回')
+-    const out: Values = {}
+-    for (const k of nodes[slots.edit]) {
+-      const v = draft[k] ?? saved[k] ?? ''
+-      if (!writable(schema, k, v, saved[k])) throw Error(k + ' 取值已失效，请改选或清空')
+-      out[k] = v
+-    }
+-    return out
+-  }
+-  function losses(
+-    prev: Layout,
+-    next: Layout,
+-    oldRaw: string,
+-    newRaw: string,
+-    object: string,
+-    draft: Values,
+-    saved: Values,
+-  ) {
+-    const old = parse(oldRaw),
+-      schema = parse(newRaw)
+-    if (!access()) return []
+-    return prev[slots.edit].flatMap((k) => {
+-      const v = draft[k] ?? '',
+-        prior = saved[k] ?? ''
+-      const removed = !next[slots.edit].includes(k)
+-      if (v === prior || (!removed && writable(schema, k, v, prior))) return []
+-      return [
+-        {
+-          object,
+-          field:
+-            old.properties[k].title +
+-            (removed ? '（控件移除）' : '（新选择失效，请先改选、清空或放弃此项）'),
+-          value: display(old, k, v),
+-          key: k,
+-          raw: v,
+-        },
+-      ]
+-    })
+-  }
+-  function reconcile(
+-    prev: Layout,
+-    next: Layout,
+-    oldRaw: string,
+-    newRaw: string,
+-    draft: Values,
+-    saved: Values,
+-  ) {
+-    const lost = losses(prev, next, oldRaw, newRaw, '', draft, saved)
+-    remember(newRaw)
+-    for (const { key } of lost) draft[key] = saved[key] ?? ''
+-    for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = saved[k] ?? ''
+-  }
+-  return { check, remember, display, patch, losses, reconcile, parse }
+-}
+diff --git a/post/assets/starter/src/kit/revision.ts b/original/assets/starter/src/kit/revision.ts
+index 2b95d83..8bf3f45 100644
+--- a/post/assets/starter/src/kit/revision.ts
++++ b/original/assets/starter/src/kit/revision.ts
+@@ -10,37 +10,13 @@ type Options = {
+   version: string
+   form?: string
+   check?: (nodes: Layout, form: Record<string, unknown>) => void
+-  losses?: (
+-    prev: Layout,
+-    next: Layout,
+-    previousForm: string,
+-    nextForm: string,
+-  ) => { object: string; field: string; value: string }[]
+-  applied?: (prev: Layout, next: Layout, previousForm: string, nextForm: string) => void
++  losses?: (prev: Layout, next: Layout) => { object: string; field: string; value: string }[]
++  applied?: (prev: Layout, next: Layout) => void
+   waiting?: () => string
+   changes?: Record<string, Change>
+-  access?: () => boolean
+   focus?: () => void
+ }
+ const pretty = (value: unknown) => JSON.stringify(value, null, 2)
+-// JSON.parse normally drops earlier duplicate keys. Inspect member tokens only after syntax validation.
+-function parseForm(text: string) {
+-  const parsed = JSON.parse(text)
+-  const stack: Set<string>[] = []
+-  for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)) {
+-    const token = match[0]
+-    if (token === '{') stack.push(new Set())
+-    else if (token === '}') stack.pop()
+-    else if (token.endsWith(':')) {
+-      const key = JSON.parse(token.slice(0, -1)),
+-        keys = stack.at(-1)!
+-      if (key === '__proto__') throw Error('请勿使用保留标识 ' + key)
+-      if (keys.has(key)) throw Error('表单定义重复 · ' + key + '，请只保留一项')
+-      keys.add(key)
+-    }
+-  }
+-  return parsed
+-}
+ function canonical(value: unknown): unknown {
+   if (Array.isArray(value)) return value.map(canonical)
+   if (value && typeof value === 'object')
+@@ -55,14 +31,8 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+ function compare(before: Design | undefined, after: Design) {
+   if (!before) return ['首次组合 · ' + after.order.join('、')]
+   const changes: string[] = []
+-  const previous = JSON.parse(before.form || '{}'),
+-    current = JSON.parse(after.form || '{}')
+-  const title = (k: string) =>
+-    current.properties?.[k]?.title ?? previous.properties?.[k]?.title ?? k
+   function diff(label: string, a: string[], b: string[]) {
+     if (same(a, b)) return
+-    a = a.map(title)
+-    b = b.map(title)
+     const added = b.filter((k) => !a.includes(k)),
+       removed = a.filter((k) => !b.includes(k))
+     const verb =
+@@ -76,64 +46,33 @@ function compare(before: Design | undefined, after: Design) {
+   }
+   diff('工作区', before.order, after.order)
+   for (const k of after.order) {
+-    diff(
+-      ({ Records: '列表', Details: '详情', Editor: '新增与编辑' } as Record<string, string>)[k] ??
+-        k,
+-      before.nodes[k],
+-      after.nodes[k],
+-    )
++    diff(k, before.nodes[k], after.nodes[k])
+     if (before.ids[k] !== after.ids[k])
+       changes.push(k + ' 引用 · ' + before.ids[k] + ' → ' + after.ids[k])
+   }
+   if (before.form !== after.form) {
+-    const { properties: a = {}, ...oldRules } = previous,
+-      { properties: b = {}, ...newRules } = current
+-    for (const k of new Set([...Object.keys(oldRules), ...Object.keys(newRules)])) {
+-      if (!same(oldRules[k], newRules[k]))
++    const a = JSON.parse(before.form).properties,
++      b = JSON.parse(after.form).properties
++    for (const k of new Set([...Object.keys(a), ...Object.keys(b)]))
++      if (!same(a[k], b[k]))
+         changes.push(
+-          '表单规则 · ' +
++          '表单定义 · ' +
+             k +
+             '　' +
+-            JSON.stringify(oldRules[k]) +
++            (JSON.stringify(a[k]) ?? '无') +
+             ' → ' +
+-            JSON.stringify(newRules[k]),
++            (JSON.stringify(b[k]) ?? '移除'),
+         )
+-    }
+-    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+-      if (same(a[k], b[k])) continue
+-      const f = b[k] ?? a[k]
+-      const type = f.oneOf ? '固定单选' : f['x-widget'] === 'textarea' ? '长文本' : '短文本'
+-      const summary = (v?: { oneOf?: { title: string; const: string }[] }) =>
+-        v?.oneOf
+-          ?.map((o: { title: string; const: string }) => o.title + ' (' + o.const + ')')
+-          .join('、') ||
+-        JSON.stringify(v) ||
+-        '无'
+-      changes.push(
+-        (!b[k] ? '移除' : !a[k] ? '新增' : '修改') +
+-          ' · ' +
+-          title(k) +
+-          ' · ' +
+-          type +
+-          '　' +
+-          summary(a[k]) +
+-          ' → ' +
+-          summary(b[k]),
+-      )
+-    }
+   }
+   return changes
+ }
+ 
+ // Only digests of local sources travel with the design. No user state in the history or bundle.
+-const sources = import.meta.glob(
+-  ['../**/*.vue', '../**/*.ts', '../**/*.css', '../../package.json'],
+-  {
+-    query: '?raw&designHash',
+-    import: 'default',
+-    eager: true,
+-  },
+-)
++const sources = import.meta.glob(['../**/*.vue', '../**/*.ts', '../**/*.css', '../../package.json'], {
++  query: '?raw&designHash',
++  import: 'default',
++  eager: true,
++})
+ async function digest(text: string) {
+   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+   return Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, '0')).join('')
+@@ -141,12 +80,7 @@ async function digest(text: string) {
+ const capability = digest(
+   JSON.stringify(Object.entries(sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
+ )
+-type Packet = {
+-  source: string
+-  version: string
+-  base: Record<string, string>
+-  changes: Partial<Files>
+-}
++type Packet = { source: string; version: string; base: Record<string, string>; changes: Partial<Files> }
+ export function createRevision(initial: string, blocks: Record<string, Block>, opts: Options) {
+   let fault = ''
+   const generation = ref(0),
+@@ -191,15 +125,13 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+       draft.value.form !== (live.value?.form ?? origin.form),
+   )
+   function compile(files: Files): Design {
+-    if (opts.access && !opts.access()) throw Error('权限已收回')
+     const doc = readPage(files.page)
+     parse(printPage(doc))
+     let form
+     try {
+-      form = parseForm(files.form || '{}')
+-    } catch (e) {
+-      if (e instanceof SyntaxError) throw Error('表单 JSON 格式错误，请检查引号和逗号')
+-      throw e
++      form = JSON.parse(files.form || '{}')
++    } catch {
++      throw Error('表单 JSON 格式错误，请检查引号和逗号')
+     }
+     if (!!files.form !== !!opts.form) throw Error('表单定义缺失或不适用于此页')
+     opts.check?.(doc.nodes, form)
+@@ -208,9 +140,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+   const candidate = computed(() => {
+     try {
+       const design = compile(draft.value)
+-      const losses = live.value
+-        ? (opts.losses?.(live.value.nodes, design.nodes, live.value.form, design.form) ?? [])
+-        : []
++      const losses = live.value ? (opts.losses?.(live.value.nodes, design.nodes) ?? []) : []
+       return { design, losses, changes: compare(live.value, design), issue: '' }
+     } catch (e) {
+       return { issue: String(e), changes: [], losses: [] }
+@@ -285,7 +215,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+   async function download() {
+     const start = history.value[0],
+       current = live.value
+-    if (!start || !current || (opts.access && !opts.access())) return
++    if (!start || !current) return
+     const changes: Partial<Files> = {}
+     for (const key of ['page', 'form'] as const)
+       if (start[key] !== current[key]) changes[key] = current[key]
+@@ -295,7 +225,6 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+       base: await baseline(start),
+       changes,
+     }
+-    if (opts.access && !opts.access()) return
+     const link = document.createElement('a')
+     link.href = URL.createObjectURL(new Blob([pretty(data)], { type: 'application/json' }))
+     link.download = opts.name + '-设计变化.json'
+@@ -368,9 +297,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+     try {
+       const next = imported.value ? await verify(imported.value) : compile(draft.value)
+       if (waiting.value) throw Error(waiting.value)
+-      const losses = before
+-        ? (opts.losses?.(before.nodes, next.nodes, before.form, next.form) ?? [])
+-        : []
++      const losses = before ? (opts.losses?.(before.nodes, next.nodes) ?? []) : []
+       const token = JSON.stringify([next.page, next.form, losses])
+       if (losses.length && consent.value !== token) {
+         consent.value = token
+@@ -388,14 +315,9 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
+       if (fault) throw Error(fault + ' 模拟组件接替失败')
+       if (error.value) throw Error(error.value)
+ 
+-      if (
+-        waiting.value ||
+-        (before &&
+-          !same(losses, opts.losses?.(before.nodes, next.nodes, before.form, next.form) ?? []))
+-      )
++      if (waiting.value || (before && !same(losses, opts.losses?.(before.nodes, next.nodes) ?? [])))
+         throw Error('业务现场已更新，请重新核对')
+-      if (opts.access && !opts.access()) throw Error('权限已收回')
+-      if (before) opts.applied?.(before.nodes, next.nodes, before.form, next.form)
++      if (before) opts.applied?.(before.nodes, next.nodes)
+       if (target.value === undefined) {
+         history.value = [...history.value.slice(0, index.value + 1), next]
+         index.value++
+diff --git a/post/references/components.md b/original/references/components.md
+index 42ea03a..fd1e928 100644
+--- a/post/references/components.md
++++ b/original/references/components.md
+@@ -75,7 +75,3 @@ const scene = createScene(page, batch.blocks, { waiting: () => batch.waiting.val
+ ## 连续改稿组件
+ 
+ 起步页采用 [RevisionSurface、SchemaFields 与 OrderedTabs](revision.md)。这些能力使用相同的 block 注册及 Workspace 声明。上文 createScene 示例为兼容入口，未包含历史与交接。连续改稿使用结构化目标更新最新候选，维护页面与表单的对应关系。
+-
+-## 未预置的普通字段
+-
+-需要列表、详情、编辑共享同一新字段时，参照[字段扩展](fields.md)中的 fieldBlock、createFields 与 SchemaFields。编辑器的固定单选使用 SingleSelect，筛选场景原有的空值提示不变。
+diff --git a/post/references/fields.md b/post/references/fields.md
+deleted file mode 100644
+index 4a4e6ee..0000000
+--- a/post/references/fields.md
++++ /dev/null
+@@ -1,50 +0,0 @@
+-# 用两份声明增加未预置字段
+-
+-适用于已接入 createFields 的本地原型。对新场景从项目根运行：
+-
+-```sh
+-python3 .agents/skills/yss-openui-prototype/scripts/compose.py --fields prototypes/task-demo
+-cd prototypes/task-demo
+-pnpm install --frozen-lockfile
+-pnpm dev
+-```
+-
+-打开任务表格，点查看、编辑，输入备注但暂不保存。点弹窗内的「修改组合」。已有业务草稿时在面板里提交两份候选，避免开发服务器热更新重置现场。无在途编辑时可直接编辑工程里的两份文件。
+-
+-## 设计者修改
+-
+-在「表单 JSON Schema」对应的 src/task.form.schema.json 中保留原有定义，将以下三项并入 properties。标识在同一对象上稳定，扩展键用 x_ 加英文字母开头的名称，后续可有英文、数字和下划线。名称不能重复。不要修改 required、只读项或对象权限。
+-
+-```json
+-{
+-  "x_code": { "type": "string", "title": "编号" },
+-  "x_summary": { "type": "string", "title": "补充", "x-widget": "textarea" },
+-  "x_plan": { "type": "string", "title": "计划", "oneOf": [
+-    { "const": "month", "title": "月度" },
+-    { "const": "quarter", "title": "季度" }
+-  ] }
+-}
+-```
+-
+-「页面与布局」对应 src/page.oui。把字段放到希望出现的区域。新增和编辑共用 Editor。详情和列表的顺序可不同。下例一次加入三项。
+-
+-```text
+-root = Workspace([list, view, edit])
+-list = Records(["name","x_plan","x_code","x_summary","note"])
+-view = Details(["name","x_plan","x_code","x_summary","note"])
+-edit = Editor(["name","x_plan","x_code","x_summary","note"])
+-```
+-
+-1. 核对差异后应用，备注草稿仍在。输入 001、两行文字，选择季度，保存并重开。新增另一条记录不应沿用上一条的值。
+-2. 暂时从 Editor 移除 x_code。若有新输入，核对具体对象、字段、原文，取消后可以继续编辑。保存其他字段再恢复控件时读当前已存值。
+-3. 撤下季度选项时，从 oneOf 移除对应项，保留单选类型。已存值显示「季度（已停用）」，允许原样保存、清空或改选，新记录不可再选。若只是未保存的新选择，先放弃候选回去改选或清空，或在确认时只放弃提示的输入。恢复同一选项须沿用原标识和含义。
+-4. 应用设计不会保存业务。撤销设计不回滚已存值。导出仅包含生效设计，刷新会清除本地会话。要留存改稿，保存设计包，或按授权把生效的两份声明写入对应工程。
+-
+-## 场景作者接入
+-
+-参照 [任务示例](../assets/fields/App.vue) 和 [字段工具](../assets/starter/src/kit/fields.ts)。默认起步页及旧工程不会自动开放字段。
+-
+-- 将宿主受保护字段与必填约束作为可信 core，独立于候选 Schema。只在明确允许扩展的三个字段区用 fieldBlock。动作、选择、权限和资格用独立 block 或宿主处理。不要把扩展标识分配给系统字段。
+-- 每个独立业务对象类型创建一份 createFields，绑定列表、详情、编辑三个槽位。将 check、实时 access、losses 和 applied 接入 createRevision。首次有效设计调用 remember，接替成功才调用 reconcile。输入损失应传真实对象标识、最新草稿及保存值。授权收窄时同步清理宿主之外的展示与提示，防止预览泄漏。
+-- 表单传 SchemaFields 的 display，列表和详情用同一个 display。编辑草稿按当前 Editor 初始化。提交前再次核对对象权限及场景校验，只合并 patch 返回的可写键。允许各字段不同的权限时，宿主另行收窄可读可写项，不能把这个单角色样例当作权限实现。
+-- 新必填、身份规则、跨字段联动、动态选项或新增业务动作均回到宿主实现。当前仅支持可选字符串、textarea 和固定 oneOf 单选，不解释任意 JSON Schema 或执行外部请求。
+diff --git a/post/references/revision.md b/original/references/revision.md
+index 1e50f4c..af197a3 100644
+--- a/post/references/revision.md
++++ b/original/references/revision.md
+@@ -37,7 +37,3 @@ options.name 和 version 标识场景和能力版本。check(nodes, form) 须无
+ 编辑器中可以手改完整声明和独立表单、预览差异。撤销、重做先预览，再点“应用撤销”或“应用重做”。有候选先选保留或放弃。出现输入损失时先核对对象和字段再确认。可勾选“模拟下次接替失败”验证渲染异常后的恢复。首次声明无效时使用“修正组合”。
+ 
+ 在 localhost 或 HTTPS 下导出。每份文件只含来源、版本、起点摘要及发生变化的页面或表单完整定义。起点使用规范化页面、表单、工程 Vue、TS、CSS 与 package.json 的摘要。保留配套 vite.config.ts 的 design-source-hash 转换。接收方先在起点一致的工程导入，再核对本地输入影响。整次导入为一步。不同设计先切回对应副本，不能改包内摘要强行覆盖。刷新清空会话，导出不写回工程、不交接业务数据或待应用候选。
+-
+-## 未预置字段与选择失效
+-
+-上面的电话示例使用已登记字段。需要在初稿完成后仅改声明时，使用[开放字段示例](fields.md)。losses 与 applied 的第三、四个参数分别是接替前后表单原文。按最新业务值复核，失败不清理输入。
+diff --git a/post/scripts/compose.py b/original/scripts/compose.py
+index efc5939..126a43c 100644
+--- a/post/scripts/compose.py
++++ b/original/scripts/compose.py
+@@ -8,7 +8,6 @@ design = skill.parent / 'yss-design-ui' / 'assets'
+ vendor = design / 'shadcn-vue-authoring'
+ parser = argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('output', type=Path)
+-parser.add_argument('--fields', action='store_true', help='使用带开放字段的任务表单示例')
+ parser.add_argument('--tokens', type=Path, default=Path('.template-spec/design/tokens/variables.css'))
+ args = parser.parse_args()
+ target = args.output
+@@ -24,9 +23,6 @@ sources = {
+ groups = 'button input label textarea checkbox table tabs dialog sheet popover'.split()
+ for group in groups:
+     sources[vendor / 'ui' / group] = 'src/components/ui/' + group
+-if args.fields:
+-    for name in ('App.vue', 'page.oui', 'task.form.schema.json'):
+-        sources[skill / 'assets/fields' / name] = 'src/' + name
+ for entry in sources:
+     if not entry.exists():
+         parser.error(f'缺少素材或主题文件 {entry}')

@@ -1,0 +1,93 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { ref, nextTick } from 'vue'
++import { computed, ref, nextTick } from 'vue'
+ import { Button } from '@/components/ui/button'
+ import { Input } from '@/components/ui/input'
+ import { Textarea } from '@/components/ui/textarea'
+@@ -8,14 +8,18 @@
+ import BusinessList from './kit/BusinessList.vue'
+ import RecordPanel from './kit/RecordPanel.vue'
+ import RecordFields from './kit/RecordFields.vue'
+-type Task = { id: string; name: string; note: string }
++type Task = { id: string; name: string; reviewDate?: string; expense?: string; note: string }
+ const rows = ref<Task[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
+ const active = ref<Task>(),
+   editing = ref(false),
+   error = ref('')
+-const draft = ref({ name: '', note: '' })
++const draft = ref({ name: '', reviewDate: '', expense: '', note: '' })
++const invalidExpense = computed(() =>
++  draft.value.expense !== '' && !/^\d+(?:\.\d{1,2})?$/.test(draft.value.expense)
++)
+ function edit() {
+-  draft.value = { name: active.value?.name ?? '', note: active.value?.note ?? '' }
++  const { name = '', reviewDate = '', expense = '', note = '' } = active.value ?? {}
++  draft.value = { name, reviewDate, expense, note }
+   editing.value = true
+   error.value = ''
+ }
+@@ -30,8 +34,14 @@
+     nextTick(() => document.getElementById('task-name')?.focus())
+     return
+   }
++  if (invalidExpense.value) {
++    document.getElementById('task-expense')?.focus()
++    return
++  }
++  const [whole, fraction = ''] = draft.value.expense.split('.')
++  const expense = whole ? `${whole.replace(/^0+(?=\d)/, '')}.${fraction.padEnd(2, '0')}` : ''
+   const task = active.value ?? { id: String(rows.value.length + 1), name, note: '' }
+-  Object.assign(task, draft.value, { name })
++  Object.assign(task, draft.value, { name, expense })
+   if (!active.value) rows.value.push(task)
+   active.value = task
+   close()
+@@ -46,7 +56,7 @@
+     <section class="surface">
+       <BusinessList
+         :rows="rows"
+-        :columns="{ name: '任务名称', note: '备注' }"
++        :columns="{ name: '任务名称', reviewDate: '复盘日期', expense: '外协支出', note: '备注' }"
+         open-label="查看"
+         @open="active = $event"
+       />
+@@ -66,6 +76,22 @@
+               @input="error = ''"
+           /></ClearField>
+           <p v-if="error" role="alert">{{ error }}</p>
++          <Label for="task-review-date">复盘日期</Label>
++          <ClearField v-model="draft.reviewDate" label="复盘日期">
++            <Input id="task-review-date" v-model="draft.reviewDate" type="date" max="9999-12-31" />
++          </ClearField>
++          <Label for="task-expense">外协支出</Label>
++          <ClearField v-model="draft.expense" label="外协支出">
++            <Input
++              id="task-expense"
++              v-model="draft.expense"
++              inputmode="decimal"
++              placeholder="请输入外协支出"
++              :aria-invalid="invalidExpense"
++              aria-describedby="expense-error"
++            />
++          </ClearField>
++          <p v-if="invalidExpense" id="expense-error" role="alert">外协支出须为非负金额，最多两位小数</p>
+           <Label for="task-note">备注</Label
+           ><ClearField v-model="draft.note" label="备注"
+             ><Textarea id="task-note" v-model="draft.note" placeholder="请输入备注"
+@@ -76,7 +102,12 @@
+           </div>
+         </form>
+         <template v-else-if="active"
+-          ><RecordFields :items="{ 任务名称: active.name, 备注: active.note }" />
++          ><RecordFields :items="{
++            任务名称: active.name,
++            复盘日期: active.reviewDate ?? '',
++            外协支出: active.expense ?? '',
++            备注: active.note,
++          }" />
+           <div class="row end">
+             <Button variant="outline" @click="close">关闭详情</Button
+             ><Button @click="edit">编辑</Button>

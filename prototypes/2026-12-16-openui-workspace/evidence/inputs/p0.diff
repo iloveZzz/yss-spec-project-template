@@ -1,0 +1,869 @@
+--- a/project.mjs
++++ /dev/null
+@@ -1,101 +0,0 @@
+-// Convert an applied design from this local project into another editable source tree.
+-import { createHash } from 'node:crypto'
+-import { dirname, join, resolve, sep } from 'node:path'
+-import { fileURLToPath } from 'node:url'
+-import {
+-  lstatSync,
+-  mkdirSync,
+-  readdirSync,
+-  readFileSync,
+-  realpathSync,
+-  rmSync,
+-  writeFileSync,
+-} from 'node:fs'
+-
+-const root = dirname(fileURLToPath(import.meta.url))
+-const mainFiles = [
+-  'index.html',
+-  'package.json',
+-  'pnpm-lock.yaml',
+-  'tsconfig.json',
+-  'vite.config.ts',
+-  'project.mjs',
+-  'COMPONENT-SOURCES.md',
+-  'SHADCN-LICENSE.txt',
+-  'YSS-DESIGN-LICENSE.txt',
+-]
+-const sha = (data) => createHash('sha256').update(data).digest('hex')
+-function sourceTree() {
+-  const files = new Map()
+-  function visit(name) {
+-    const full = join(root, name)
+-    const stat = lstatSync(full)
+-    if (stat.isSymbolicLink()) throw Error('不复制链接 · ' + name)
+-    if (stat.isDirectory()) {
+-      for (const n of readdirSync(full).sort()) {
+-        if (n.startsWith('.') || ['dist', 'node_modules'].includes(n)) continue
+-        visit(name + '/' + n)
+-      }
+-    } else if (
+-      stat.isFile() &&
+-      (mainFiles.includes(name) ||
+-        /\.(vue|ts|js|css|oui|json|svg|png|webp|jpe?g|woff2?)$/i.test(name))
+-    ) {
+-      files.set(name, readFileSync(full))
+-    } else throw Error('请先核对未支持的工程资源 · ' + name)
+-  }
+-  for (const f of [...mainFiles, 'src']) visit(f)
+-  return files
+-}
+-export function projectHash(files = sourceTree()) {
+-  return sha(JSON.stringify([...files].map(([name, data]) => [name, sha(data)])))
+-}
+-function createCopy(input, output) {
+-  if (!input || !output)
+-    throw Error('用法：node project.mjs 设计副本.json 已存在父目录下的新工程名')
+-  const target = resolve(output)
+-  const parent = realpathSync(dirname(target))
+-  if (parent === root || parent.startsWith(root + sep)) throw Error('新工程须在原工程之外')
+-  const files = sourceTree()
+-  const { payload, checksum } = JSON.parse(readFileSync(input, 'utf8'))
+-  if (!payload || checksum !== sha(JSON.stringify(payload)))
+-    throw Error('固化文件不完整，请从生效稿重新导出')
+-  const { format, base, entries } = payload
+-  if (format !== 'openui-project/1' || base !== projectHash(files))
+-    throw Error('工程基线不匹配，请回到导出时的源码版本')
+-  if (!Array.isArray(entries) || entries.length < 1 || entries.length > 2)
+-    throw Error('缺少设计声明')
+-  for (const [i, entry] of entries.entries()) {
+-    const suffix = i === 0 ? '.oui' : '.form.schema.json'
+-    // Never use an output path supplied by the packet.
+-    const matched = [...files].filter(
+-      ([path, data]) =>
+-        path.endsWith(suffix) && sha(data.toString().replaceAll('\r\n', '\n')) === entry.origin,
+-    )
+-    if (matched.length !== 1 || typeof entry.text !== 'string' || !entry.text.trim())
+-      throw Error('无法唯一定位原始声明 · ' + suffix)
+-    if (i === 1) JSON.parse(entry.text)
+-    files.set(matched[0][0], Buffer.from(entry.text + '\n'))
+-  }
+-  mkdirSync(target)
+-  try {
+-    for (const [name, data] of files) {
+-      const file = join(target, name)
+-      mkdirSync(dirname(file), { recursive: true })
+-      writeFileSync(file, data, { flag: 'wx' })
+-    }
+-    writeFileSync(join(target, '.gitignore'), 'node_modules/\ndist/\n')
+-  } catch (e) {
+-    rmSync(target, { recursive: true, force: true })
+-    throw e
+-  }
+-  console.log(target)
+-}
+-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+-  try {
+-    createCopy(process.argv[2], process.argv[3])
+-  } catch (e) {
+-    console.error(e.message)
+-    process.exitCode = 1
+-  }
+-}
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -33,7 +33,7 @@
+ const active = ref<Row>(),
+   editing = ref(false),
+   draft = ref<Record<string, string>>({}),
+-  errors = ref<Record<string, string>>({})
++  error = ref('')
+ const [DefinePanel, Panel] = createReusableTemplate()
+ function display(k: string, v: string) {
+   return fields.display(schema.value, k, v)
+@@ -103,7 +103,7 @@
+ }
+ function edit() {
+   draft.value = entries(layout.value.Editor, (k) => active.value?.[k] ?? '')
+-  errors.value = {}
++  error.value = ''
+   editing.value = true
+ }
+ function close() {
+@@ -113,11 +113,9 @@
+ function save() {
+   if (!access() || !editing.value) return
+   const name = draft.value.name.trim()
+-  errors.value = fields.validate(schema.value, layout.value, draft.value, active.value ?? {})
+-  if (!name) errors.value.name = '请输入任务名称'
+-  const first = layout.value.Editor.find((k) => errors.value[k])
+-  if (first) {
+-    nextTick(() => document.getElementById('task-' + first)?.focus())
++  if (!name) {
++    error.value = '请输入任务名称'
++    focusName()
+     return
+   }
+   const row = active.value ?? { id: String(rows.value.length + 1) }
+@@ -152,11 +150,11 @@
+               :groups="[layout.Editor]"
+               :double="false"
+               :values="draft"
+-              :errors="errors"
++              :errors="{ name: error }"
+               @change="
+                 (k, v) => {
+                   draft[k] = v
+-                  delete errors[k]
++                  if (k === 'name') error = ''
+                 }
+               "
+             />
+--- a/src/kit/ChoiceGroup.vue
++++ /dev/null
+@@ -1,67 +0,0 @@
+-<script setup lang="ts">
+-import { computed } from 'vue'
+-import { Checkbox } from '@/components/ui/checkbox'
+-import { Label } from '@/components/ui/label'
+-import { type Option, pack, unpack } from './fieldValues'
+-const props = defineProps<{
+-  id: string
+-  label: string
+-  options: Option[]
+-  modelValue: string
+-  display?: (value: string) => string
+-}>()
+-const emit = defineEmits<{ change: [value: string] }>()
+-const selected = computed(() => unpack(props.modelValue))
+-const retired = computed(() =>
+-  selected.value.filter((k) => !props.options.some((o) => o.const === k)),
+-)
+-function toggle(id: string, checked: boolean) {
+-  const keep = new Set(selected.value)
+-  if (checked) keep.add(id)
+-  else keep.delete(id)
+-  emit(
+-    'change',
+-    pack([...props.options.map((o) => o.const), ...retired.value].filter((k) => keep.has(k))),
+-  )
+-}
+-</script>
+-<template>
+-  <div class="choices" role="group" :aria-label="label" :id="id" tabindex="-1">
+-    <Label v-for="option in options" :key="option.const">
+-      <Checkbox
+-        :aria-label="option.title"
+-        :model-value="selected.includes(option.const)"
+-        @update:model-value="(v) => toggle(option.const, v === true)"
+-      />{{ option.title }}
+-    </Label>
+-    <Label v-for="k in retired" :key="k" class="retired">
+-      <Checkbox :model-value="true" @update:model-value="(v) => toggle(k, v === true)" />{{
+-        display?.(pack([k])) ?? k
+-      }}
+-    </Label>
+-  </div>
+-</template>
+-<style scoped>
+-.choices {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 6px 18px;
+-}
+-.choices label {
+-  display: flex;
+-  gap: 8px;
+-  align-items: center;
+-  min-height: 32px;
+-  margin: 0;
+-  cursor: pointer;
+-  overflow-wrap: anywhere;
+-}
+-.choices .retired {
+-  color: #936320;
+-}
+-@media (pointer: coarse), (max-width: 720px) {
+-  .choices label {
+-    min-height: 44px;
+-  }
+-}
+-</style>
+--- a/src/kit/RevisionSurface.vue
++++ b/src/kit/RevisionSurface.vue
+@@ -118,9 +118,6 @@
+           >
+           <span class="push" />
+           <Button variant="ghost" :disabled="!page || busy" @click="download">导出设计</Button>
+-          <Button variant="outline" :disabled="busy || !!waiting || !page" @click="scene.freeze"
+-            >固化工程</Button
+-          >
+           <input hidden type="file" accept=".json" ref="file" @change="read" />
+           <Button variant="outline" :disabled="busy || !page" @click="file?.click()"
+             >导入设计</Button
+--- a/src/kit/SchemaFields.vue
++++ b/src/kit/SchemaFields.vue
+@@ -3,7 +3,6 @@
+ import { Label } from '@/components/ui/label'
+ import { Textarea } from '@/components/ui/textarea'
+ import type { Field } from './fields'
+-import ChoiceGroup from './ChoiceGroup.vue'
+ import SingleSelect from './SingleSelect.vue'
+ import ClearField from './ClearField.vue'
+ defineProps<{
+@@ -31,17 +30,8 @@
+         >{{ schema.properties[key].title }}
+         <span v-if="schema.required.includes(key)" class="required">*</span></Label
+       >
+-      <ChoiceGroup
+-        v-if="schema.properties[key].items"
+-        :id="prefix + key"
+-        :label="schema.properties[key].title"
+-        :options="schema.properties[key].items!.oneOf"
+-        :model-value="values[key] ?? ''"
+-        :display="display ? (v) => display!(key, v) : undefined"
+-        @change="(v) => $emit('change', key, v)"
+-      />
+       <SingleSelect
+-        v-else-if="schema.properties[key].oneOf"
++        v-if="schema.properties[key].oneOf"
+         :id="prefix + key"
+         :label="schema.properties[key].title"
+         :options="schema.properties[key].oneOf!.map((o) => ({ label: o.title, value: o.const }))"
+@@ -58,8 +48,6 @@
+         <component
+           :is="schema.properties[key]['x-widget'] === 'textarea' ? Textarea : Input"
+           :id="prefix + key"
+-          :type="schema.properties[key]['x-widget'] === 'date' ? 'date' : undefined"
+-          :inputmode="schema.properties[key]['x-widget'] === 'money' ? 'decimal' : undefined"
+           :aria-required="schema.required.includes(key)"
+           :aria-invalid="!!errors[key]"
+           :aria-describedby="errors[key] ? prefix + key + '-error' : undefined"
+--- a/src/kit/ViewDeck.vue
++++ /dev/null
+@@ -1,86 +0,0 @@
+-<script setup lang="ts" generic="T extends { id: string }">
+-import { Button } from '@/components/ui/button'
+-import { LayoutGrid, List } from '@lucide/vue'
+-defineProps<{ rows: T[]; mobile: boolean; empty: string }>()
+-const view = defineModel<'list' | 'cards'>({ required: true })
+-</script>
+-<template>
+-  <section class="deck" :class="{ handheld: mobile }">
+-    <header>
+-      <slot name="filters" />
+-      <div v-if="!mobile" role="group" aria-label="切换视图" class="switch">
+-        <Button
+-          variant="ghost"
+-          aria-label="列表视图"
+-          :aria-pressed="view === 'list'"
+-          @click="view = 'list'"
+-          ><List
+-        /></Button>
+-        <Button
+-          variant="ghost"
+-          aria-label="卡片视图"
+-          :aria-pressed="view === 'cards'"
+-          @click="view = 'cards'"
+-          ><LayoutGrid
+-        /></Button>
+-      </div>
+-    </header>
+-    <div v-if="!rows.length" class="empty" role="status">{{ empty }}<slot name="empty" /></div>
+-    <div v-else-if="mobile" class="phone-list">
+-      <slot v-for="row in rows" :key="row.id" name="mobile" :row="row" />
+-    </div>
+-    <div v-else-if="view === 'cards'" class="tiles">
+-      <slot v-for="row in rows" :key="row.id" name="card" :row="row" />
+-    </div>
+-    <slot v-else name="list" />
+-    <footer v-if="$slots.footer"><slot name="footer" /></footer>
+-  </section>
+-</template>
+-<style scoped>
+-.deck {
+-  min-width: 0;
+-}
+-header {
+-  display: flex;
+-  align-items: center;
+-  gap: 12px;
+-  margin-bottom: 16px;
+-  flex-wrap: wrap;
+-}
+-.switch {
+-  display: flex;
+-  gap: 2px;
+-  background: #e9edf4;
+-  border-radius: 7px;
+-  padding: 3px;
+-  margin-left: auto;
+-}
+-.switch button {
+-  height: 27px;
+-  min-height: 27px;
+-  padding: 0 9px;
+-  color: #68778e;
+-}
+-.switch button[aria-pressed='true'] {
+-  background: white;
+-  color: #244ea7;
+-  box-shadow: 0 1px 3px #2037601a;
+-}
+-.tiles {
+-  display: grid;
+-  grid-template-columns: repeat(auto-fill, minmax(min(284px, 100%), 1fr));
+-  gap: 16px;
+-}
+-.phone-list {
+-  display: grid;
+-  gap: 12px;
+-  grid-template-columns: minmax(0, 1fr);
+-}
+-footer {
+-  display: flex;
+-  gap: 12px;
+-  align-items: center;
+-  margin-top: 14px;
+-  flex-wrap: wrap;
+-}
+-</style>
+--- a/src/kit/WorkspaceShell.vue
++++ /dev/null
+@@ -1,178 +0,0 @@
+-<script setup lang="ts">
+-import { computed, type Component } from 'vue'
+-import { Button } from '@/components/ui/button'
+-import { PanelLeftClose, PanelLeftOpen } from '@lucide/vue'
+-type Destination = { key: string; label: string; icon: Component; count?: number }
+-const props = defineProps<{
+-  title: string
+-  items: Destination[]
+-  mode: 'desktop' | 'mobile'
+-  page: string
+-}>()
+-const compact = defineModel<boolean>('compact', { default: false })
+-const emit = defineEmits<{ navigate: [page: string] }>()
+-const mobile = computed(() => props.mode === 'mobile')
+-</script>
+-<template>
+-  <div class="studio" :class="{ compact: compact && !mobile, mobile }">
+-    <aside class="rail">
+-      <div v-if="!mobile" class="brand">
+-        <slot name="logo" /><strong v-if="!compact">{{ title }}</strong>
+-      </div>
+-      <nav aria-label="工作区导航">
+-        <Button
+-          v-for="item in items"
+-          :key="item.key"
+-          variant="ghost"
+-          :title="item.label"
+-          :aria-label="item.label"
+-          :aria-current="page === item.key ? 'page' : undefined"
+-          @click="emit('navigate', item.key)"
+-        >
+-          <component :is="item.icon" :size="18" />
+-          <template v-if="mobile || !compact"
+-            >{{ item.label
+-            }}<small v-if="!mobile && item.count !== undefined">{{ item.count }}</small></template
+-          >
+-        </Button>
+-      </nav>
+-      <div v-if="!mobile" class="rail-foot">
+-        <slot v-if="!compact" name="aside" />
+-        <Button
+-          variant="ghost"
+-          :aria-label="compact ? '展开导航' : '收起导航'"
+-          @click="compact = !compact"
+-        >
+-          <PanelLeftOpen v-if="compact" /><PanelLeftClose v-else /><span v-if="!compact"
+-            >收起导航</span
+-          >
+-        </Button>
+-      </div>
+-    </aside>
+-    <main class="area">
+-      <header class="top"><slot name="top" /></header>
+-      <div class="stage"><slot /></div>
+-    </main>
+-  </div>
+-</template>
+-<style scoped>
+-.studio {
+-  --rail: 208px;
+-  min-height: 100dvh;
+-  background: #f5f7fa;
+-  display: grid;
+-  grid-template-columns: var(--rail) minmax(0, 1fr);
+-  color: #1d2638;
+-}
+-.compact {
+-  --rail: 68px;
+-}
+-.rail {
+-  position: sticky;
+-  top: 0;
+-  height: 100dvh;
+-  background: white;
+-  border-right: 1px solid #e4e9f1;
+-  display: flex;
+-  flex-direction: column;
+-  padding: 0 12px 16px;
+-}
+-.brand,
+-.top {
+-  height: 62px;
+-  display: flex;
+-  align-items: center;
+-  gap: 10px;
+-}
+-.brand {
+-  font-size: 17px;
+-  padding: 0 8px;
+-  white-space: nowrap;
+-}
+-.top {
+-  background: white;
+-  border-bottom: 1px solid #e4e9f1;
+-  padding-inline: 26px;
+-  position: sticky;
+-  top: 0;
+-  z-index: 5;
+-}
+-nav {
+-  display: grid;
+-  gap: 5px;
+-  margin-top: 20px;
+-}
+-.rail button {
+-  display: flex;
+-  justify-content: flex-start;
+-  gap: 12px;
+-  width: 100%;
+-  height: 40px;
+-  padding: 0 13px;
+-  color: #465268;
+-  border-radius: 7px;
+-}
+-.compact .rail button {
+-  justify-content: center;
+-}
+-.rail button:hover {
+-  background: #f4f6fa;
+-}
+-.rail button[aria-current] {
+-  background: #eaf1ff;
+-  color: #2355c8;
+-  font-weight: 600;
+-}
+-.rail small {
+-  margin-left: auto;
+-  font-size: 12px;
+-  font-variant-numeric: tabular-nums;
+-}
+-.rail-foot {
+-  margin-top: auto;
+-  display: grid;
+-  gap: 18px;
+-}
+-.area {
+-  min-width: 0;
+-}
+-.stage {
+-  padding: 22px 26px;
+-  max-width: 1560px;
+-  margin: auto;
+-}
+-.mobile {
+-  display: block;
+-  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+-}
+-.mobile .rail {
+-  position: fixed;
+-  inset: auto 0 0;
+-  z-index: 10;
+-  height: auto;
+-  border-top: 1px solid #e1e6ed;
+-  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+-}
+-.mobile nav {
+-  display: flex;
+-  margin: 0;
+-  gap: 0;
+-}
+-.mobile nav button {
+-  flex: 1;
+-  flex-direction: column;
+-  justify-content: center;
+-  height: 52px;
+-  gap: 3px;
+-  font-size: 12px;
+-  background: none;
+-  padding: 0;
+-}
+-.mobile .stage {
+-  padding: 14px 12px;
+-}
+-.mobile .top {
+-  height: 56px;
+-  padding: 0 14px;
+-}
+-</style>
+--- a/src/kit/fieldValues.ts
++++ /dev/null
+@@ -1,51 +0,0 @@
+-export type Option = { const: string; title: string }
+-export type Field = {
+-  type: string
+-  title: string
+-  'x-widget'?: string
+-  oneOf?: Option[]
+-  items?: { oneOf: Option[] }
+-  readOnly?: boolean
+-}
+-export function widget(f: Field) {
+-  return f.items
+-    ? '多选'
+-    : f.oneOf
+-      ? '固定单选'
+-      : (({ textarea: '长文本', money: '金额', date: '日期' } as Record<string, string>)[
+-          f['x-widget'] ?? ''
+-        ] ?? '短文本')
+-}
+-// The existing mock record boundary stores strings. Keep arbitrary option ids lossless.
+-export function unpack(raw = ''): string[] {
+-  if (!raw) return []
+-  const a: unknown = JSON.parse(raw)
+-  if (!Array.isArray(a) || !a.every((x) => typeof x === 'string') || new Set(a).size !== a.length)
+-    throw Error('多选值应为不重复的选项标识')
+-  return a
+-}
+-export function pack(items: string[]) {
+-  return items.length ? JSON.stringify(items) : ''
+-}
+-export const options = (f: Field) => f.items?.oneOf ?? f.oneOf
+-export function money(value: string) {
+-  if (!value) return ''
+-  const [whole, fraction = ''] = value.split('.')
+-  return whole.replace(/^0+(?=\d)/, '') + '.' + fraction.padEnd(2, '0')
+-}
+-export function invalid(f: Field, value: string) {
+-  if (!value) return ''
+-  if (f['x-widget'] === 'money' && !/^\d+(?:\.\d{1,2})?$/.test(value))
+-    return '请输入非负金额，最多两位小数'
+-  if (f['x-widget'] === 'date') {
+-    const date = new Date(value + 'T00:00:00Z')
+-    if (
+-      !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+-      value.startsWith('0000') ||
+-      isNaN(date.valueOf()) ||
+-      date.toISOString().slice(0, 10) !== value
+-    )
+-      return '请选择有效日期'
+-  }
+-  return ''
+-}
+--- a/src/kit/fields.ts
++++ b/src/kit/fields.ts
+@@ -1,13 +1,3 @@
+-import {
+-  type Field,
+-  invalid,
+-  widget,
+-  money,
+-  options as fieldOptions,
+-  pack,
+-  unpack,
+-} from './fieldValues'
+-export type { Field } from './fieldValues'
+ import { z } from 'zod'
+ import { block, type Block, type Layout } from './scene'
+ 
+@@ -15,20 +5,21 @@
+ const choice = z.strictObject({ const: label, title: label })
+ const base = { type: z.literal('string'), title: label }
+ const extension = z.union([
+-  z.strictObject({ ...base, 'x-widget': z.enum(['textarea', 'date', 'money']).optional() }),
++  z.strictObject({ ...base, 'x-widget': z.literal('textarea').optional() }),
+   z.strictObject({ ...base, oneOf: z.array(choice) }),
+-  z.strictObject({
+-    type: z.literal('array'),
+-    title: label,
+-    uniqueItems: z.literal(true),
+-    items: z.strictObject({ type: z.literal('string'), oneOf: z.array(choice) }),
+-  }),
+ ])
+ const shape = z.strictObject({
+   type: z.literal('object'),
+   required: z.array(z.string()),
+   properties: z.record(z.string(), z.unknown()),
+ })
++export type Field = {
++  type: string
++  title: string
++  'x-widget'?: string
++  oneOf?: { const: string; title: string }[]
++  readOnly?: boolean
++}
+ type Schema = { properties: Record<string, Field>; required: string[] }
+ type Values = Record<string, string>
+ const isExtra = (k: string) => /^x_[a-zA-Z][a-zA-Z0-9_]*$/.test(k)
+@@ -43,7 +34,8 @@
+   return v
+ }
+ const equal = (a: unknown, b: unknown) => JSON.stringify(stable(a)) === JSON.stringify(stable(b))
+-const identity = (field: Field) => JSON.stringify([field.title, widget(field)])
++const identity = (field: Field) =>
++  JSON.stringify([field.title, field.oneOf ? 'select' : field['x-widget'] || 'input'])
+ // Open only explicitly registered slots. Other block validators stay unchanged.
+ export function fieldBlock(
+   render: Block['render'],
+@@ -74,7 +66,7 @@
+     for (const [key, f] of Object.entries(parse(raw).properties)) {
+       meanings.set(key, identity(f))
+       const known = labels.get(key) ?? new Map<string, string>()
+-      for (const o of fieldOptions(f) ?? []) known.set(o.const, o.title)
++      for (const o of f.oneOf ?? []) known.set(o.const, o.title)
+       labels.set(key, known)
+     }
+   }
+@@ -94,9 +86,7 @@
+       if (!isExtra(key)) throw Error(key + ' 未开放，请使用 x_ 开头的新字段')
+       const parsed = extension.safeParse(value)
+       if (!parsed.success)
+-        throw Error(
+-          key + ' 仅允许可选文本、长文本、日期、金额或本地固定选项，请检查控件、权限与选项',
+-        )
++        throw Error(key + ' 仅允许可选文本、textarea 或本地 oneOf 单选，请检查控件、权限与选项')
+       const f = parsed.data
+       if (!equal(f, value)) throw Error(key + ' 请移除名称或选项标识两端空白')
+       if (titles.has(f.title)) throw Error(key + ' 字段名称重复，请改名')
+@@ -104,13 +94,14 @@
+       if (meanings.has(key) && meanings.get(key) !== identity(f))
+         throw Error(key + ' 字段含义或类型已改变，请换用新标识')
+       const options = new Set<string>()
+-      for (const o of fieldOptions(f) ?? []) {
+-        if (options.has(o.const)) throw Error(key + ' 选项标识重复 · ' + o.const)
+-        options.add(o.const)
+-        const prior = labels.get(key)?.get(o.const)
+-        if (prior && prior !== o.title)
+-          throw Error(key + ' 选项 ' + o.const + ' 已用于「' + prior + '」，请用新标识')
+-      }
++      if ('oneOf' in f)
++        for (const o of f.oneOf) {
++          if (options.has(o.const)) throw Error(key + ' 选项标识重复 · ' + o.const)
++          options.add(o.const)
++          const prior = labels.get(key)?.get(o.const)
++          if (prior && prior !== o.title)
++            throw Error(key + ' 选项 ' + o.const + ' 已用于「' + prior + '」，请用新标识')
++        }
+     }
+     for (const slot of Object.values(slots))
+       for (const key of nodes[slot]) {
+@@ -122,42 +113,29 @@
+   }
+   function display(schema: Schema, key: string, value = '') {
+     if (!access() || !value) return ''
+-    const field = schema.properties[key]
+-    if (field['x-widget'] === 'money' && !invalid(field, value)) return money(value)
+-    const choices = fieldOptions(field)
+-    if (!choices) return value
+-    const labelFor = (id: string) =>
+-      choices.find((o) => o.const === id)?.title ?? (labels.get(key)?.get(id) ?? id) + '（已停用）'
+-    return field.items ? unpack(value).map(labelFor).join('、') : labelFor(value)
+-  }
+-  function obsolete(f: Field, value: string, prior: string) {
+-    const choices = fieldOptions(f)
+-    if (!choices || !value) return []
+-    const previous = f.items ? unpack(prior) : [prior]
+-    return (f.items ? unpack(value) : [value]).filter(
+-      (k) => !previous.includes(k) && !choices.some((o) => o.const === k),
++    const options = schema.properties[key].oneOf
++    if (!options) return value
++    return (
++      options.find((o) => o.const === value)?.title ??
++      (labels.get(key)?.get(value) ?? value) + '（已停用）'
+     )
+   }
+-  function validate(schema: Schema, nodes: Layout, draft: Values, saved: Values) {
+-    if (!access()) throw Error('权限已收回')
+-    const errors: Values = {}
+-    for (const key of nodes[slots.edit]) {
+-      const field = schema.properties[key],
+-        v = draft[key] ?? saved[key] ?? ''
+-      const issue = invalid(field, v)
+-      if (field.readOnly || obsolete(field, v, saved[key] ?? '').length)
+-        errors[key] = '取值不可写，请改选或清空'
+-      else if (issue) errors[key] = issue
+-    }
+-    return errors
++  function writable(schema: Schema, key: string, value: string, saved: string) {
++    const f = schema.properties[key]
++    return (
++      access() &&
++      f &&
++      !f.readOnly &&
++      (!f.oneOf || !value || value === saved || f.oneOf.some((o) => o.const === value))
++    )
+   }
+   function patch(schema: Schema, nodes: Layout, draft: Values, saved: Values) {
+-    const issue = Object.entries(validate(schema, nodes, draft, saved))[0]
+-    if (issue) throw Error(issue.join(' · '))
++    if (!access()) throw Error('权限已收回')
+     const out: Values = {}
+     for (const k of nodes[slots.edit]) {
+       const v = draft[k] ?? saved[k] ?? ''
+-      out[k] = schema.properties[k]['x-widget'] === 'money' ? money(v) : v
++      if (!writable(schema, k, v, saved[k])) throw Error(k + ' 取值已失效，请改选或清空')
++      out[k] = v
+     }
+     return out
+   }
+@@ -177,18 +155,14 @@
+       const v = draft[k] ?? '',
+         prior = saved[k] ?? ''
+       const removed = !next[slots.edit].includes(k)
+-      const expired = removed ? [] : obsolete(schema.properties[k], v, prior)
+-      if (v === prior || (!removed && !expired.length)) return []
+-      const partial = !removed && !!schema.properties[k].items
+-      const restore = partial ? pack(unpack(v).filter((id) => !expired.includes(id))) : prior
++      if (v === prior || (!removed && writable(schema, k, v, prior))) return []
+       return [
+         {
+           object,
+           field:
+             old.properties[k].title +
+             (removed ? '（控件移除）' : '（新选择失效，请先改选、清空或放弃此项）'),
+-          value: display(old, k, partial ? pack(expired) : v),
+-          restore,
++          value: display(old, k, v),
+           key: k,
+           raw: v,
+         },
+@@ -205,8 +179,8 @@
+   ) {
+     const lost = losses(prev, next, oldRaw, newRaw, '', draft, saved)
+     remember(newRaw)
+-    for (const { key, restore } of lost) draft[key] = restore
++    for (const { key } of lost) draft[key] = saved[key] ?? ''
+     for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = saved[k] ?? ''
+   }
+-  return { validate, check, remember, display, patch, losses, reconcile, parse }
++  return { check, remember, display, patch, losses, reconcile, parse }
+ }
+--- a/src/kit/revision.ts
++++ b/src/kit/revision.ts
+@@ -1,9 +1,7 @@
+ import { computed, nextTick, ref, shallowRef } from 'vue'
+-import { widget } from './fieldValues'
+ import { createRuntime, type Block, type Layout } from './scene'
+ import { readPage, printPage, type Document } from './document'
+ 
+-declare const __OPENUI_PROJECT_HASH__: string
+ type Files = { page: string; form: string }
+ type Design = Files & Document
+ export type Change = (draft: Document, form: { properties: Record<string, unknown> }) => void
+@@ -104,7 +102,7 @@
+     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+       if (same(a[k], b[k])) continue
+       const f = b[k] ?? a[k]
+-      const type = widget(f)
++      const type = f.oneOf ? '固定单选' : f['x-widget'] === 'textarea' ? '长文本' : '短文本'
+       const summary = (v?: { oneOf?: { title: string; const: string }[] }) =>
+         v?.oneOf
+           ?.map((o: { title: string; const: string }) => o.title + ' (' + o.const + ')')
+@@ -298,30 +296,9 @@
+       changes,
+     }
+     if (opts.access && !opts.access()) return
+-    saveFile(data, '设计变化')
+-  }
+-  async function freeze() {
+-    const current = live.value
+-    if (!current || busy.value || waiting.value || (opts.access && !opts.access())) return
+-    const entries = []
+-    for (const key of ['page', 'form'] as const) {
+-      if (origin[key])
+-        entries.push({
+-          origin: await digest(origin[key].replaceAll('\r\n', '\n')),
+-          text: current[key],
+-        })
+-    }
+-    const payload = { format: 'openui-project/1', base: __OPENUI_PROJECT_HASH__, entries }
+-    const checksum = await digest(JSON.stringify(payload))
+-    if (live.value !== current || waiting.value || busy.value || (opts.access && !opts.access()))
+-      return
+-    saveFile({ payload, checksum }, '工程副本')
+-    notice.value = '已导出生效设计。请在原工程运行 node project.mjs 导出文件 新目录。'
+-  }
+-  function saveFile(data: unknown, suffix: string) {
+     const link = document.createElement('a')
+     link.href = URL.createObjectURL(new Blob([pretty(data)], { type: 'application/json' }))
+-    link.download = opts.name + '-' + suffix + '.json'
++    link.download = opts.name + '-设计变化.json'
+     link.click()
+     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+   }
+@@ -479,7 +456,6 @@
+     fail,
+     simulate,
+     download,
+-    freeze,
+     load,
+     preview,
+     inspect,
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -4,7 +4,6 @@
+     "target": "ES2022",
+     "moduleResolution": "Bundler",
+     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+-    "allowJs": true,
+     "strict": true,
+     "skipLibCheck": true,
+     "types": ["vite/client"],
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -4,10 +4,7 @@
+ import vue from '@vitejs/plugin-vue'
+ import tailwindcss from '@tailwindcss/vite'
+ 
+-import { projectHash } from './project.mjs'
+-
+ export default defineConfig({
+-  define: { __OPENUI_PROJECT_HASH__: JSON.stringify(projectHash()) },
+   plugins: [
+     {
+       name: 'design-source-hash',

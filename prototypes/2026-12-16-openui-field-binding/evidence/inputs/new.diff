@@ -1,0 +1,181 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -90,6 +90,7 @@
+     },
+   },
+ )
++if (scene.live.value) fields.remember(scene.live.value.form)
+ const schema = computed(() => fields.parse(scene.live.value?.form || form))
+ const layout = scene.layout
+ const details = computed(() =>
+--- a/src/kit/RevisionSurface.vue
++++ b/src/kit/RevisionSurface.vue
+@@ -198,7 +198,7 @@
+             {{ waiting }}<slot name="pending" />
+           </div>
+           <slot v-else name="returned" />
+-          <div class="row end revision-actions">
++          <div class="row end">
+             <Button variant="outline" :disabled="busy" @click="cancel">放弃改稿</Button
+             ><Button :disabled="busy || !!waiting || !!candidate.issue" @click="apply">{{
+               consent ? '确认放弃并应用' : '应用' + action
+@@ -215,15 +215,6 @@
+   gap: 12px;
+   overflow-wrap: anywhere;
+ }
+-.revision .revision-actions {
+-  position: sticky;
+-  bottom: -1px;
+-  background: var(--brand-color-bg-elevated, white);
+-  padding-block: 8px;
+-  margin-bottom: -8px;
+-  border-top: 1px solid var(--yss-colors-border);
+-  box-shadow: 0 16px 0 0 var(--brand-color-bg-elevated, white);
+-}
+ .revision .impact {
+   color: #884909;
+   margin-top: 8px;
+@@ -245,10 +236,6 @@
+ }
+ .revision .row {
+   gap: 8px;
+-}
+-.revision label[data-slot],
+-.revision .count {
+-  min-height: 0;
+ }
+ .revision label {
+   cursor: pointer;
+--- a/src/kit/fieldValues.ts
++++ b/src/kit/fieldValues.ts
+@@ -1,5 +1,5 @@
++export type Option = { const: string; title: string }
+ import type { Presentation } from './fieldLayout'
+-export type Option = { const: string; title: string }
+ export type Field = {
+   'x-ui'?: Presentation
+   type: string
+--- a/src/kit/fields.ts
++++ b/src/kit/fields.ts
+@@ -77,7 +77,6 @@
+   function bindings(rows: () => Values[]) {
+     return {
+       registry: () => registry,
+-      remember,
+       resolve: (nodes: Layout, form: Record<string, unknown>) =>
+         bind(nodes, form.properties as Record<string, Field>, targets),
+       impact: (prev: Layout, next: Layout, a: string, b: string) =>
+@@ -216,6 +215,7 @@
+     saved: Values,
+   ) {
+     const lost = losses(prev, next, oldRaw, newRaw, '', draft, saved)
++    remember(newRaw)
+     for (const { key, restore } of lost) draft[key] = restore
+     for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = saved[k] ?? ''
+   }
+--- a/src/kit/revision.ts
++++ b/src/kit/revision.ts
+@@ -14,7 +14,6 @@
+   resolve?: (nodes: Layout, form: Record<string, unknown>) => Layout
+   impact?: (prev: Layout, next: Layout, previousForm: string, nextForm: string) => string[]
+   registry?: () => Record<string, Field>
+-  remember?: (form: string) => void
+   check?: (nodes: Layout, form: Record<string, unknown>) => void
+   losses?: (
+     prev: Layout,
+@@ -71,22 +70,18 @@
+     k
+   function diff(label: string, a: string[], b: string[]) {
+     if (same(a, b)) return
+-    const added = b.filter((k) => !a.includes(k)).map(title)
+-    const removed = a
+-      .filter((k) => !b.includes(k))
+-      .map((k) => previous.properties?.[k]?.['x-ui']?.label ?? previous.properties?.[k]?.title ?? k)
+-    const reordered = !same(
+-      a.filter((k) => b.includes(k)),
+-      b.filter((k) => a.includes(k)),
+-    )
+-    const verb = [
+-      added.length ? '新增 ' + added.join('、') : '',
+-      removed.length ? '移除 ' + removed.join('、') : '',
+-      reordered ? '调序' : '',
+-    ]
+-      .filter(Boolean)
+-      .join('，')
+-    changes.push(label + ' · ' + verb + (b.length ? '　' + b.map(title).join(' / ') : ''))
++    a = a.map(title)
++    b = b.map(title)
++    const added = b.filter((k) => !a.includes(k)),
++      removed = a.filter((k) => !b.includes(k))
++    const verb =
++      [
++        added.length ? '新增 ' + added.join('、') : '',
++        removed.length ? '移除 ' + removed.join('、') : '',
++      ]
++        .filter(Boolean)
++        .join('，') || '调序'
++    changes.push(label + ' · ' + verb + '　' + a.join(' / ') + ' → ' + b.join(' / '))
+   }
+   diff('工作区', before.order, after.order)
+   for (const k of after.order) {
+@@ -123,27 +118,24 @@
+         if (from !== to)
+           changes.push('显示改名 · ' + from + ' → ' + to + '，保留标识 ' + k + ' 和已存值')
+       }
+-      function summary(v: Field) {
+-        const items = fieldOptions(v),
+-          ui = v['x-ui']
+-        const labels = { list: '列表', detail: '详情', editor: '新增与编辑' }
+-        const details = [
+-          items ? items.map((o) => o.title + ' (' + o.const + ')').join('、') || '无可选项' : '',
+-          ui?.after ? '排在「' + title(ui.after) + '」后' : '',
+-          ui?.views ? ui.views.map((v) => labels[v]).join('、') || '全部隐藏' : '',
+-          ui?.placeholder ? '提示「' + ui.placeholder + '」' : '',
+-          v.readOnly ? '只读' : '',
+-        ]
+-        return details.filter(Boolean).join('，')
++      function summary(v?: Field) {
++        if (!v) return '无'
++        const items = fieldOptions(v)
++        if (!items) return JSON.stringify(v)
++        if (v['x-ui']) return JSON.stringify(v)
++        return items.map((o) => o.title + ' (' + o.const + ')').join('、') || '无可选项'
+       }
+-      const left = a[k] ? summary(a[k]) : '',
+-        right = b[k] ? summary(b[k]) : ''
+-      const change = (!b[k] ? '移除' : !a[k] ? '新增' : '修改') + ' · ' + title(k) + ' · ' + type
+-      if (!a[k] || !b[k]) changes.push([change, left || right].filter(Boolean).join('　'))
+-      else if (left !== right)
+-        changes.push(change + '　' + (left || '默认') + ' → ' + (right || '默认'))
+-      else if ((a[k]['x-ui']?.label ?? a[k].title) === (b[k]['x-ui']?.label ?? b[k].title))
+-        changes.push(change + '　' + JSON.stringify(a[k]) + ' → ' + JSON.stringify(b[k]))
++      changes.push(
++        (!b[k] ? '移除' : !a[k] ? '新增' : '修改') +
++          ' · ' +
++          title(k) +
++          ' · ' +
++          type +
++          '　' +
++          summary(a[k]) +
++          ' → ' +
++          summary(b[k]),
++      )
+     }
+   }
+   if (before.page !== after.page && before.rendered === after.rendered)
+@@ -463,7 +455,6 @@
+         throw Error('业务现场已更新，请重新核对')
+       if (opts.access && !opts.access()) throw Error('权限已收回')
+       if (before) opts.applied?.(before.nodes, next.nodes, before.form, next.form)
+-      opts.remember?.(next.form)
+       if (target.value === undefined) {
+         history.value = [...history.value.slice(0, index.value + 1), next]
+         index.value++
+@@ -488,7 +479,6 @@
+   }
+   try {
+     live.value = compile(origin)
+-    opts.remember?.(live.value.form)
+     history.value = [live.value]
+     index.value = 0
+     resetDraft()

@@ -1,0 +1,65 @@
+--- a/src/kit/SchemaFields.vue
++++ b/src/kit/SchemaFields.vue
+@@ -47,6 +47,7 @@
+       >
+         <component
+           :is="schema.properties[key]['x-widget'] === 'textarea' ? Textarea : Input"
++          v-bind="schema.properties[key]['x-widget'] === 'date' ? { type: 'date', max: '9999-12-31' } : {}"
+           :id="prefix + key"
+           :aria-required="schema.required.includes(key)"
+           :aria-invalid="!!errors[key]"
+--- a/src/kit/fields.ts
++++ b/src/kit/fields.ts
+@@ -5,7 +5,7 @@
+ const choice = z.strictObject({ const: label, title: label })
+ const base = { type: z.literal('string'), title: label }
+ const extension = z.union([
+-  z.strictObject({ ...base, 'x-widget': z.literal('textarea').optional() }),
++  z.strictObject({ ...base, 'x-widget': z.enum(['textarea', 'date']).optional() }),
+   z.strictObject({ ...base, oneOf: z.array(choice) }),
+ ])
+ const shape = z.strictObject({
+@@ -86,7 +86,7 @@
+       if (!isExtra(key)) throw Error(key + ' 未开放，请使用 x_ 开头的新字段')
+       const parsed = extension.safeParse(value)
+       if (!parsed.success)
+-        throw Error(key + ' 仅允许可选文本、textarea 或本地 oneOf 单选，请检查控件、权限与选项')
++        throw Error(key + ' 仅允许可选文本、textarea、date 或本地 oneOf 单选，请检查控件、权限与选项')
+       const f = parsed.data
+       if (!equal(f, value)) throw Error(key + ' 请移除名称或选项标识两端空白')
+       if (titles.has(f.title)) throw Error(key + ' 字段名称重复，请改名')
+--- a/src/kit/revision.ts
++++ b/src/kit/revision.ts
+@@ -102,7 +102,11 @@
+     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+       if (same(a[k], b[k])) continue
+       const f = b[k] ?? a[k]
+-      const type = f.oneOf ? '固定单选' : f['x-widget'] === 'textarea' ? '长文本' : '短文本'
++      const type = f.oneOf
++        ? '固定单选'
++        : f['x-widget'] === 'date'
++          ? '日期'
++          : f['x-widget'] === 'textarea' ? '长文本' : '短文本'
+       const summary = (v?: { oneOf?: { title: string; const: string }[] }) =>
+         v?.oneOf
+           ?.map((o: { title: string; const: string }) => o.title + ' (' + o.const + ')')
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_reviewDate","note"])
++view = Details(["name","x_reviewDate","note"])
++edit = Editor(["name","x_reviewDate","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,7 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_reviewDate": { "type": "string", "title": "复核日期", "x-widget": "date" },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

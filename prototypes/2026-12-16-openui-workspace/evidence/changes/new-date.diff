@@ -1,0 +1,20 @@
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_review_date","note"])
++view = Details(["name","x_review_date","note"])
++edit = Editor(["name","x_review_date","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,7 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_review_date": { "type": "string", "title": "复核日期", "x-widget": "date" },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

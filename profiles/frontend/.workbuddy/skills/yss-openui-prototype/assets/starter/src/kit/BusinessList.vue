@@ -2,8 +2,9 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
-defineProps<{
+const props = defineProps<{
   rows: R[]
+  loading?: boolean
   columns: Record<string, string>
   selection?: string[]
   disabledReason?: (row: R) => string
@@ -13,7 +14,7 @@ defineProps<{
 const emit = defineEmits<{ select: [row: R, value: boolean]; open: [row: R] }>()
 </script>
 <template>
-  <Table>
+  <Table :aria-busy="props.loading || undefined">
     <TableHeader
       ><TableRow>
         <TableHead v-if="selection" class="check">选择</TableHead>
@@ -43,5 +44,5 @@ const emit = defineEmits<{ select: [row: R, value: boolean]; open: [row: R] }>()
       </TableRow>
     </TableBody>
   </Table>
-  <p class="empty" v-if="!rows.length">{{ empty || '暂无数据' }}</p>
+  <p class="empty" v-if="!loading && !rows.length" role="status">{{ empty || '暂无数据' }}</p>
 </template>

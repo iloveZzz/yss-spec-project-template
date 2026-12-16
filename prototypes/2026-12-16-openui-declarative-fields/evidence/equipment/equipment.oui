@@ -1,0 +1,8 @@
+root = Workspace([inventory, operations, receipt, log, list, view, edit])
+inventory = BusinessList(["title","id","state","select"])
+operations = ActionBar(["precheck","submit","retry"])
+receipt = Results(["issues"])
+log = History(["history"])
+list = Records(["id","name","x_tag","x_memo","note"])
+view = Details(["id","name","x_tag","x_memo","note"])
+edit = Editor(["x_tag","x_memo","note"])

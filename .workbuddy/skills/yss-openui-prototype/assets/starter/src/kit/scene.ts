@@ -1,8 +1,9 @@
-import { h, ref, shallowRef, nextTick, type VNodeChild } from 'vue'
+import { computed, h, ref, shallowRef, nextTick, type VNodeChild } from 'vue'
 import { createLibrary, createParser, defineComponent } from '@openuidev/vue-lang'
 import { z } from 'zod'
 
-type Block = { render: (args: string[]) => VNodeChild; validate: (args: string[]) => string }
+import { readPage } from './document'
+export type Block = { render: (args: string[]) => VNodeChild; validate: (args: string[]) => string }
 export type Layout = Record<string, string[]>
 
 // One mandatory instance per business slot. Dependencies remain in the host.
@@ -19,21 +20,7 @@ export function block(render: Block['render'], required: string[] = [], optional
   }
 }
 
-export function createScene(
-  initial: string,
-  blocks: Record<string, Block>,
-  options: {
-    check?: (layout: Layout) => string
-    impact?: (prev: Layout, next: Layout) => string
-    applied?: (prev: Layout, next: Layout) => void
-  } = {},
-) {
-  const error = ref(''),
-    warning = ref(''),
-    editing = ref(false),
-    draft = ref(initial)
-  const page = shallowRef(''),
-    layout = shallowRef<Layout>({})
+export function createRuntime(blocks: Record<string, Block>, check?: (nodes: Layout) => string) {
   const entries = Object.entries(blocks)
   const library = createLibrary({
     root: 'Workspace',
@@ -61,40 +48,17 @@ export function createScene(
   })
   const parser = createParser(library.toJSONSchema(), 'Workspace')
   function parse(source: string): Layout {
-    // Only accept a flat, complete document of named nodes and literal string arrays.
-    const lines = source
-      .trim()
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter(Boolean)
-    const root = lines.shift()?.match(/^root\s*=\s*Workspace\(\[([\w, ]+)\]\)$/)
-    if (!root) throw Error('第 1 行需要 root = Workspace([…])')
-    const names = root[1].split(',').map((k) => k.trim())
-    const ids = new Set<string>(),
-      nodes: Layout = Object.create(null)
-    lines.forEach((line, i) => {
-      const m = line.match(/^(\w+)\s*=\s*(\w+)\((\[.*\])\)$/)
-      const at = '第 ' + (i + 2) + ' 条声明'
-      if (!m) throw Error(at + ' 格式无效，参数须为字符串数组')
-      const [, id, kind, raw] = m
-      if (!Object.hasOwn(blocks, kind)) throw Error(at + ' 未注册组件 ' + kind)
-      if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(id) || id in Object.prototype) throw Error(at + ' 无效标识')
-      if (id === 'root' || ids.has(id) || nodes[kind]) throw Error(at + ' 标识或组件重复')
-      let args: string[]
-      try {
-        args = z.array(z.string()).parse(JSON.parse(raw))
-      } catch {
-        throw Error(at + ' ' + kind + ' 需要字符串数组')
-      }
-      const problem = blocks[kind].validate(args)
-      if (problem) throw Error(kind + ' · ' + problem)
-      nodes[kind] = args
-      ids.add(id)
-    })
-    if (names.length !== ids.size || new Set(names).size !== ids.size || names.some((n) => !ids.has(n)))
-      throw Error('工作区引用缺失、重复或存在未使用的声明')
+    const doc = readPage(source)
+    const { nodes, order, ids } = doc
+    for (const key of order) {
+      const at = ids[key] + ' / ' + key
+      if (!Object.hasOwn(blocks, key))
+        throw Error(at + ' 未注册组件，请替换为 ' + Object.keys(blocks).join('、'))
+      const issue = blocks[key].validate(nodes[key])
+      if (issue) throw Error(at + ' · ' + issue + '，请核对组件参数及动作')
+    }
     for (const [key] of entries) if (!nodes[key]) throw Error('缺少组件 ' + key)
-    const issue = options.check?.(nodes)
+    const issue = check?.(nodes)
     if (issue) throw Error(issue)
     const result = parser.parse(source)
     if (
@@ -104,8 +68,43 @@ export function createScene(
       result.meta.unresolved?.length
     )
       throw Error('OpenUI 无法解析完整页面，请检查组件和引用')
+    const children = result.root.props.children as {
+      componentId: string
+      typeName: string
+      props: { args: unknown }
+    }[]
+    if (!Array.isArray(children) || children.length !== order.length)
+      throw Error('Workspace 显示数量不符，请核对引用')
+    order.forEach((kind, i) => {
+      const child = children[i]
+      if (
+        child?.typeName !== kind ||
+        child.componentId !== ids[kind] ||
+        JSON.stringify(child.props.args) !== JSON.stringify(nodes[kind])
+      )
+        throw Error(kind + ' 的实际解析与声明不符，请更正标识和参数')
+    })
     return nodes
   }
+  return { library, parse }
+}
+export function createScene(
+  initial: string,
+  blocks: Record<string, Block>,
+  options: {
+    waiting?: () => string
+    check?: (layout: Layout) => string
+    impact?: (prev: Layout, next: Layout) => string
+    applied?: (prev: Layout, next: Layout) => void
+  } = {},
+) {
+  const error = ref(''),
+    warning = ref(''),
+    editing = ref(false),
+    draft = ref(initial)
+  const page = shallowRef(''),
+    layout = shallowRef<Layout>({})
+  const { library, parse } = createRuntime(blocks, options.check)
   let previous = { source: '', nodes: {} as Layout }
   const busy = ref(false)
   function fail(message: string) {
@@ -122,8 +121,9 @@ export function createScene(
     error.value = warning.value = ''
     editing.value = true
   }
+  const waiting = computed(() => options.waiting?.() || '')
   async function apply(accept = false) {
-    if (busy.value) return
+    if (busy.value || waiting.value) return
     error.value = ''
     const candidate = draft.value.trim()
     let nodes: Layout
@@ -144,7 +144,10 @@ export function createScene(
     page.value = candidate
     layout.value = nodes
     try {
+      // Vue Lang 1.3 reports render errors from a post-flush nextTick commit.
+      // Let that commit and its recovery updates finish before discarding any inputs.
       await nextTick()
+      await new Promise<void>((resolve) => setTimeout(resolve, 0))
       if (!error.value && page.value === candidate) {
         options.applied?.(previous.nodes, nodes)
         warning.value = ''
@@ -167,6 +170,20 @@ export function createScene(
   } catch (e) {
     error.value = String((e as Error).message)
   }
-  return { library, layout, page, error, warning, editing, draft, busy, apply, edit, cancel, fail }
+  return {
+    waiting,
+    library,
+    layout,
+    page,
+    error,
+    warning,
+    editing,
+    draft,
+    busy,
+    apply,
+    edit,
+    cancel,
+    fail,
+  }
 }
 export type Scene = ReturnType<typeof createScene>

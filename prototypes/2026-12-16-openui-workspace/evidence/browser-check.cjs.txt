@@ -1,0 +1,78 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict'), fs=require('fs'),http=require('http'),crypto=require('crypto')
+const out=__dirname+'/changes/'
+async function test(b,key){
+ const root=__dirname+'/'+key+'/dist'
+ const server=http.createServer((req,res)=>{
+ const path=req.url==='/'?'/index.html':req.url
+ if(!/^\/(index.html|assets\/[\w.-]+)$/.test(path)||!fs.existsSync(root+path)){res.writeHead(404).end();return}
+ res.setHeader('Content-Type',path.endsWith('js')?'text/javascript':path.endsWith('css')?'text/css':'text/html; charset=utf-8')
+ res.end(fs.readFileSync(root+path))
+ })
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ const p=await b.newPage({viewport:{width:1360,height:860}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(2500)
+ const btn=name=>p.getByRole('button',{name,exact:true}).first()
+ const click=async name=>{await btn(name).click();await p.waitForTimeout(210)}
+ const t=key.split('-')[1],multi=t==='multi',money=t==='money'
+ const label={date:'复核日期',money:'材料费',multi:'交付渠道'}[t]
+ const hdr=['任务名称',label,'备注']
+ const info={run:key,chrome:b.version(),checked:new Date().toISOString(),checks:[],observed:[]}
+ const ok=s=>info.checks.push(s)
+ const fill=v=>input.fill(v),input=p.locator('form input:not(#task-name):not([type=hidden]):not([type=checkbox])')
+ const cells=p.locator('tbody tr').first().locator('td')
+ const dd=p.locator('.facts dd')
+ const empty=v=>assert(['','—','-'].includes(v),v)
+ const verify=(v,want)=>{if(want===''){empty(v);return}if(multi){assert(v.includes('邮件')&&v.includes('快递')&&!v.includes('现场'),v)}else assert.equal(v,want)}
+ const box=i=>p.locator('form').getByRole('checkbox').nth(i)
+ async function editor(){
+ const text=await p.locator('form').innerText()
+ assert(text.indexOf('任务名称')<text.indexOf(label)&&text.indexOf(label)<text.indexOf('备注'),text)
+ if(multi){assert.equal(await p.locator('form').getByRole('checkbox').count(),3);assert.match(text,/邮件[^]*现场[^]*快递/)}
+ else if(!money)assert.equal(await input.getAttribute('type'),'date')
+ }
+ async function select(value){
+ if(!multi)return fill(value)
+ for(let i=0;i<3;i++){const desired=!!value&&i!==1;if(await box(i).isChecked()!==desired)await box(i).click()}
+ }
+ async function detail(want,name='整理会议纪要',note='补充参会名单'){
+ await btn('关闭详情').waitFor()
+ assert.deepEqual(await p.locator('.facts dt').allInnerTexts(),hdr)
+ const d=await dd.allInnerTexts();assert.equal(d[0],name);assert.equal(d[2],note);verify(d[1],want);info.observed.push(d)
+ }
+ try{
+ await p.goto('http://127.0.0.1:'+server.address().port)
+ await btn('查看').waitFor()
+ assert.deepEqual((await p.locator('th').allInnerTexts()).slice(0,3),hdr)
+ empty(await cells.nth(1).innerText())
+ await click('查看');await detail('');ok('列表与查看顺序、旧记录空值')
+ const val=money?'0':multi?'邮件、快递':'2028-02-29',want=money?'0.00':val
+ await click('编辑');await editor();await select(val);await click('取消');await detail('');ok('编辑顺序、取消无写入')
+ await click('编辑')
+ if(money){
+ for(const bad of ['-1','1.234']){await fill(bad);await click('保存');const msg=await p.locator('form [role=alert]').innerText();assert(msg.length);info.observed.push([bad,msg])}
+ ok('负数、三位小数阻止保存且提示')
+ }
+ await select(val);await click('保存');await detail(want)
+ await click('关闭详情');verify(await cells.nth(1).innerText(),want);ok('编辑保存、详情和列表回读')
+ await click('查看');await click('编辑')
+ if(multi){for(let i=0;i<3;i++)assert.equal(await box(i).isChecked(),i!==1)}
+ else if(money)assert.match(await input.inputValue(),/^0(\.00)?$/)
+ else assert.equal(await input.inputValue(),val)
+ await select('');await click('保存');await detail('');await click('关闭详情');empty(await cells.nth(1).innerText());ok('重新编辑回填、清空保存')
+ await click('新增任务');await editor();await click('保存');assert.match(await p.locator('form').innerText(),/请输入任务名称/)
+ await p.locator('#task-name').fill('另建任务');await p.locator('#task-note').fill('验收备注');await select(money?'12.3':val)
+ await click('保存');await detail(money?'12.30':want,'另建任务','验收备注');await click('关闭详情')
+ const row=p.locator('tbody tr').filter({hasText:'另建任务'})
+ verify(await row.locator('td').nth(1).innerText(),money?'12.30':want);ok('新增顺序、必填拦截、新记录保存回读')
+ assert.deepEqual(errors,[])
+ info.pass=true
+ info.patchSHA256=crypto.createHash('sha256').update(fs.readFileSync(out+key+'.diff')).digest('hex')
+ console.log(JSON.stringify(info,null,2))
+ console.log(key,info.pass)
+ }catch(e){console.log(key,info.checks,e.message,(await p.locator('body').innerText()).slice(-340));process.exitCode=1}
+ finally{await p.close();server.close()}
+}
+;(async()=>{const b=await chromium.launch({channel:'chrome'});for(const k of process.argv.slice(2))await test(b,k);await b.close()})()

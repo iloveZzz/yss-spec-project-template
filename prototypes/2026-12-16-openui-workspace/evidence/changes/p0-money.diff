@@ -1,0 +1,87 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -33,10 +33,13 @@
+ const active = ref<Row>(),
+   editing = ref(false),
+   draft = ref<Record<string, string>>({}),
+-  error = ref('')
++  errors = ref<Record<string, string>>({})
+ const [DefinePanel, Panel] = createReusableTemplate()
+ function display(k: string, v: string) {
+-  return fields.display(schema.value, k, v)
++  const value = fields.display(schema.value, k, v)
++  if (k !== 'x_materialFee' || !value) return value
++  const [whole, fraction = ''] = value.split('.')
++  return whole.replace(/^0+(?=\d)/, '') + '.' + fraction.padEnd(2, '0')
+ }
+ function entries(keys: string[], value: (k: string) => string) {
+   return Object.fromEntries(keys.map((k) => [k, value(k)]))
+@@ -103,7 +106,7 @@
+ }
+ function edit() {
+   draft.value = entries(layout.value.Editor, (k) => active.value?.[k] ?? '')
+-  error.value = ''
++  errors.value = {}
+   editing.value = true
+ }
+ function close() {
+@@ -113,13 +116,20 @@
+ function save() {
+   if (!access() || !editing.value) return
+   const name = draft.value.name.trim()
+-  if (!name) {
+-    error.value = '请输入任务名称'
+-    focusName()
++  const row = active.value ?? { id: String(rows.value.length + 1) }
++  const patch = fields.patch(schema.value, layout.value, draft.value, row)
++  const fee = patch.x_materialFee
++  errors.value = {}
++  if (!name) errors.value.name = '请输入任务名称'
++  if (fee && !/^\d+(?:\.\d{1,2})?$/.test(fee)) {
++    errors.value.x_materialFee = '材料费须为非负金额，最多保留两位小数'
++  }
++  if (!name) return focusName()
++  if (errors.value.x_materialFee) {
++    document.getElementById('task-x_materialFee')?.focus()
+     return
+   }
+-  const row = active.value ?? { id: String(rows.value.length + 1) }
+-  Object.assign(row, fields.patch(schema.value, layout.value, draft.value, row), { name })
++  Object.assign(row, patch, { name })
+   if (!active.value) rows.value.push(row)
+   active.value = row
+   close()
+@@ -150,11 +160,11 @@
+               :groups="[layout.Editor]"
+               :double="false"
+               :values="draft"
+-              :errors="{ name: error }"
++              :errors="errors"
+               @change="
+                 (k, v) => {
+                   draft[k] = v
+-                  if (k === 'name') error = ''
++                  delete errors[k]
+                 }
+               "
+             />
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_materialFee","note"])
++view = Details(["name","x_materialFee","note"])
++edit = Editor(["name","x_materialFee","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,7 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_materialFee": { "type": "string", "title": "材料费" },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

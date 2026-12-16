@@ -1,0 +1,95 @@
+{
+  "payload": {
+    "format": "openui-project/2",
+    "base": "4ce64e45069a92aec2e5b15c2656e8c66ec1c6e99240d4d9f76bfc71d0cb57af",
+    "entries": [
+      {
+        "origin": "2954c2fbd481edf72279578de7c17991822d3eaeb8289bac8c0a06435e742203",
+        "text": "root = Workspace([controls, projects, schedule, details, editor])\ncontrols = Layout([\"navigation\",\"filters\",\"cards\",\"list\",\"summary\"])\nprojects = Records([\"name\",\"x_phase\",\"x_due\",\"x_budget\",\"x_team\"])\nschedule = Schedule([\"date\",\"open\"])\ndetails = Details([\"name\",\"x_phase\",\"x_due\",\"x_budget\",\"x_team\",\"note\"])\neditor = Editor([\"name\",\"x_phase\",\"x_due\",\"x_budget\",\"x_team\",\"note\"])"
+      },
+      {
+        "origin": "3e9aefac705b511bc52e3af22f852058a4589519471e47590a3985fc62f15ebc",
+        "text": "{\n  \"properties\": {\n    \"name\": {\n      \"title\": \"项目名称\",\n      \"type\": \"string\"\n    },\n    \"note\": {\n      \"title\": \"备注\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"x_budget\": {\n      \"title\": \"预算（元）\",\n      \"type\": \"string\",\n      \"x-ui\": {\n        \"after\": \"name\",\n        \"label\": \"预算金额（元）\",\n        \"placeholder\": \"填写项目预算\"\n      },\n      \"x-widget\": \"money\"\n    },\n    \"x_due\": {\n      \"title\": \"交付日期\",\n      \"type\": \"string\",\n      \"x-widget\": \"date\"\n    },\n    \"x_owner\": {\n      \"title\": \"交付负责人\",\n      \"type\": \"string\",\n      \"x-ui\": {\n        \"after\": \"x_budget\"\n      }\n    },\n    \"x_phase\": {\n      \"oneOf\": [\n        {\n          \"const\": \"research\",\n          \"title\": \"调研中\"\n        },\n        {\n          \"const\": \"active\",\n          \"title\": \"进行中\"\n        },\n        {\n          \"const\": \"review\",\n          \"title\": \"待评审\"\n        },\n        {\n          \"const\": \"done\",\n          \"title\": \"已完成\"\n        }\n      ],\n      \"title\": \"项目阶段\",\n      \"type\": \"string\"\n    },\n    \"x_status\": {\n      \"oneOf\": [\n        {\n          \"const\": \"phone\",\n          \"title\": \"电话\"\n        }\n      ],\n      \"title\": \"对接方式\",\n      \"type\": \"string\",\n      \"x-ui\": {\n        \"after\": \"x_owner\"\n      }\n    },\n    \"x_team\": {\n      \"items\": {\n        \"oneOf\": [\n          {\n            \"const\": \"product\",\n            \"title\": \"产品\"\n          },\n          {\n            \"const\": \"ops\",\n            \"title\": \"运营\"\n          },\n          {\n            \"const\": \"dev\",\n            \"title\": \"研发\"\n          }\n        ],\n        \"type\": \"string\"\n      },\n      \"title\": \"参与团队\",\n      \"type\": \"array\",\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"name\"\n  ],\n  \"type\": \"object\"\n}"
+      }
+    ],
+    "registry": {
+      "x_phase": {
+        "type": "string",
+        "title": "项目阶段",
+        "oneOf": [
+          {
+            "const": "research",
+            "title": "调研中"
+          },
+          {
+            "const": "active",
+            "title": "进行中"
+          },
+          {
+            "const": "review",
+            "title": "待评审"
+          },
+          {
+            "const": "done",
+            "title": "已完成"
+          }
+        ]
+      },
+      "x_due": {
+        "type": "string",
+        "title": "交付日期",
+        "x-widget": "date"
+      },
+      "x_budget": {
+        "type": "string",
+        "title": "预算（元）",
+        "x-widget": "money"
+      },
+      "x_team": {
+        "type": "array",
+        "title": "参与团队",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "oneOf": [
+            {
+              "const": "design",
+              "title": "设计"
+            },
+            {
+              "const": "product",
+              "title": "产品"
+            },
+            {
+              "const": "ops",
+              "title": "运营"
+            },
+            {
+              "const": "dev",
+              "title": "研发"
+            }
+          ]
+        }
+      },
+      "x_owner": {
+        "type": "string",
+        "title": "交付负责人"
+      },
+      "x_status": {
+        "type": "string",
+        "title": "对接方式",
+        "oneOf": [
+          {
+            "const": "visit",
+            "title": "上门"
+          },
+          {
+            "const": "phone",
+            "title": "电话"
+          }
+        ]
+      }
+    }
+  },
+  "checksum": "98407a74e2d633b562eec2a73a105fc28f61da598a93272c1506105a915f5eba"
+}

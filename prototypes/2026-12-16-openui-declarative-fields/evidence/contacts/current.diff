@@ -1,0 +1,87 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -11,6 +11,7 @@
+ import FilterBar from './kit/FilterBar.vue'
+ import RecordPanel from './kit/RecordPanel.vue'
+ import RecordFields from './kit/RecordFields.vue'
++import SingleSelect from './kit/SingleSelect.vue'
+ import SchemaFields from './kit/SchemaFields.vue'
+ import { loans } from './equipment'
+ import contactPage from './contacts.oui?raw'
+@@ -60,7 +61,7 @@
+ const isNew = computed(() => !active.value || (device && !registered.value.has(active.value.id)))
+ const subject = computed(() => active.value?.name || '新联系人')
+ const editable = device ? deviceKeys : contactKeys
+-const read = (row: Row, k: string) => row[k] || ''
++const read = (row: Row, k: string) => k==='x_visit'?fixed.properties[k].oneOf.find((o:{const:string})=>o.const===row[k])?.title??'':row[k]||''
+ function focus(key: string) {
+   nextTick(() => requestAnimationFrame(() => document.getElementById(key)?.focus()))
+ }
+@@ -250,12 +251,12 @@
+             "
+           />
+           <form @submit.prevent="save">
+-            <SchemaFields
++            <template v-for="field in layout.Editor" :key="field"><template v-if="field==='x_visit'"><label>接待方式</label><SingleSelect label="接待方式" v-model="draft.x_visit" placeholder="请选择" :options="fixed.properties.x_visit.oneOf.map((o:{title:string; const:string})=>({label:o.title,value:o.const}))" /></template><SchemaFields v-else
+               prefix="field-"
+               :schema="definition"
+               :values="draft"
+               :errors="{ name: error }"
+-              :groups="[layout.Editor]"
++              :groups="[[field]]"
+               :double="false"
+               @change="
+                 (k, v) => {
+@@ -264,7 +265,7 @@
+                 }
+               "
+             />
+-            <div class="row foot">
++            </template><div class="row foot">
+               <Button type="button" variant="ghost" @click="scene.edit"
+                 ><SlidersHorizontal />修改组合</Button
+               ><span class="push" /><Button type="button" variant="outline" @click="close"
+--- a/src/contactsFields.ts
++++ b/src/contactsFields.ts
+@@ -1 +1 @@
+-export const editable = ['name', 'note']
++export const editable = ['name','x_visit','note']
+--- a/src/contacts.form.schema.json
++++ b/src/contacts.form.schema.json
+@@ -23,6 +23,24 @@
+       "type": "string",
+       "title": "备注",
+       "x-widget": "textarea"
++    },
++    "x_visit": {
++      "type": "string",
++      "title": "接待方式",
++      "oneOf": [
++        {
++          "const": "0",
++          "title": "预约到访"
++        },
++        {
++          "const": "1",
++          "title": "远程会议"
++        },
++        {
++          "const": "2",
++          "title": "电话接待"
++        }
++      ]
+     }
+   }
+-}
++}
+\ No newline at end of file
+--- a/src/contacts.oui
++++ b/src/contacts.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name", "type", "owner", "note"])
+-view = Details(["name", "type", "owner", "note"])
+-edit = Editor(["name", "note"])
++list = Records(["name","x_visit", "type", "owner", "note"])
++view = Details(["name","x_visit", "type", "owner", "note"])
++edit = Editor(["name","x_visit", "note"])

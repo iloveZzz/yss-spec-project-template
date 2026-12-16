@@ -1,0 +1,335 @@
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -8,7 +8,7 @@
+ import SchemaFields from './kit/SchemaFields.vue'
+ import RevisionSurface from './kit/RevisionSurface.vue'
+ import { createRevision } from './kit/revision'
+-import { createFields, fieldBlock } from './kit/fields'
++import { createFields, fieldBlock, type FieldValue } from './kit/fields'
+ import page from './page.oui?raw'
+ import form from './task.form.schema.json?raw'
+ 
+@@ -28,17 +28,17 @@
+   { list: 'Records', detail: 'Details', edit: 'Editor' },
+   access,
+ )
+-type Row = Record<string, string> & { id: string }
++type Row = Record<string, FieldValue> & { id: string }
+ const rows = ref<Row[]>([{ id: '1', name: '整理会议纪要', note: '补充参会名单' }])
+ const active = ref<Row>(),
+   editing = ref(false),
+-  draft = ref<Record<string, string>>({}),
++  draft = ref<Record<string, FieldValue>>({}),
+   error = ref('')
+ const [DefinePanel, Panel] = createReusableTemplate()
+-function display(k: string, v: string) {
++function display(k: string, v: FieldValue) {
+   return fields.display(schema.value, k, v)
+ }
+-function entries(keys: string[], value: (k: string) => string) {
++function entries<T>(keys: string[], value: (k: string) => T) {
+   return Object.fromEntries(keys.map((k) => [k, value(k)]))
+ }
+ const scene = createRevision(
+@@ -102,7 +102,7 @@
+   nextTick(() => document.getElementById('task-name')?.focus())
+ }
+ function edit() {
+-  draft.value = entries(layout.value.Editor, (k) => active.value?.[k] ?? '')
++  draft.value = entries(layout.value.Editor, (k) => fields.initial(schema.value, k, active.value ?? {}))
+   error.value = ''
+   editing.value = true
+ }
+@@ -112,7 +112,7 @@
+ }
+ function save() {
+   if (!access() || !editing.value) return
+-  const name = draft.value.name.trim()
++  const name = String(draft.value.name).trim()
+   if (!name) {
+     error.value = '请输入任务名称'
+     focusName()
+--- a/src/kit/SchemaFields.vue
++++ b/src/kit/SchemaFields.vue
+@@ -1,23 +1,39 @@
+ <script setup lang="ts">
++import { Checkbox } from '@/components/ui/checkbox'
+ import { Input } from '@/components/ui/input'
+ import { Label } from '@/components/ui/label'
+ import { Textarea } from '@/components/ui/textarea'
+-import type { Field } from './fields'
++import type { Field, FieldValue } from './fields'
+ import SingleSelect from './SingleSelect.vue'
+ import ClearField from './ClearField.vue'
+-defineProps<{
++const props = defineProps<{
+   schema: {
+     properties: Record<string, Field>
+     required: string[]
+   }
+-  display?: (key: string, value: string) => string
++  display?: (key: string, value: FieldValue) => string
+   groups: string[][]
+   double: boolean
+-  values: Record<string, string>
++  values: Record<string, FieldValue>
+   errors: Record<string, string>
+   prefix: string
+ }>()
+-defineEmits<{ change: [key: string, value: string] }>()
++const emit = defineEmits<{ change: [key: string, value: FieldValue] }>()
++function selected(key: string) {
++  const value = props.values[key]
++  return Array.isArray(value) ? value : []
++}
++function options(key: string) {
++  const choices = props.schema.properties[key].items!.oneOf
++  const retired = selected(key).filter((id) => !choices.some((o) => o.const === id))
++  return [...choices, ...retired.map((id) => ({ const: id, title: props.display?.(key, [id]) ?? id }))]
++}
++function toggle(key: string, id: string, checked: boolean) {
++  const next = new Set(selected(key))
++  if (checked) next.add(id)
++  else next.delete(id)
++  emit('change', key, options(key).map((o) => o.const).filter((id) => next.has(id)))
++}
+ </script>
+ <template>
+   <div v-for="(group, i) in groups" :key="i" class="field-group" :class="{ double }">
+@@ -26,7 +42,20 @@
+       :key="key"
+       :class="{ span: schema.properties[key]['x-widget'] === 'textarea' }"
+     >
+-      <Label :for="prefix + key"
++      <fieldset v-if="schema.properties[key].items">
++        <legend class="mb-2 text-sm font-medium">{{ schema.properties[key].title }}</legend>
++        <div class="flex flex-wrap gap-4">
++          <Label v-for="(option, index) in options(key)" :key="option.const" :for="prefix + key + '-' + index">
++            <Checkbox
++              :id="prefix + key + '-' + index"
++              :model-value="selected(key).includes(option.const)"
++              @update:model-value="toggle(key, option.const, $event === true)"
++            />
++            {{ option.title }}
++          </Label>
++        </div>
++      </fieldset>
++      <Label v-else :for="prefix + key"
+         >{{ schema.properties[key].title }}
+         <span v-if="schema.required.includes(key)" class="required">*</span></Label
+       >
+@@ -35,14 +64,14 @@
+         :id="prefix + key"
+         :label="schema.properties[key].title"
+         :options="schema.properties[key].oneOf!.map((o) => ({ label: o.title, value: o.const }))"
+-        :model-value="values[key] ?? ''"
++        :model-value="String(values[key] ?? '')"
+         :placeholder="display?.(key, values[key]) || '请选择'"
+         @update:model-value="(v) => $emit('change', key, v)"
+       />
+       <ClearField
+-        v-else
++        v-else-if="!schema.properties[key].items"
+         :label="schema.properties[key].title"
+-        :model-value="values[key] ?? ''"
++        :model-value="String(values[key] ?? '')"
+         @update:model-value="(v) => $emit('change', key, v)"
+       >
+         <component
+@@ -51,7 +80,7 @@
+           :aria-required="schema.required.includes(key)"
+           :aria-invalid="!!errors[key]"
+           :aria-describedby="errors[key] ? prefix + key + '-error' : undefined"
+-          :model-value="values[key] ?? ''"
++          :model-value="String(values[key] ?? '')"
+           :placeholder="'请输入' + schema.properties[key].title"
+           @update:model-value="(v: string | number) => $emit('change', key, String(v))"
+         />
+--- a/src/kit/fields.ts
++++ b/src/kit/fields.ts
+@@ -4,9 +4,11 @@
+ const label = z.string().trim().min(1)
+ const choice = z.strictObject({ const: label, title: label })
+ const base = { type: z.literal('string'), title: label }
++const items = z.strictObject({ type: z.literal('string'), oneOf: z.array(choice) })
+ const extension = z.union([
+   z.strictObject({ ...base, 'x-widget': z.literal('textarea').optional() }),
+   z.strictObject({ ...base, oneOf: z.array(choice) }),
++  z.strictObject({ type: z.literal('array'), title: label, uniqueItems: z.literal(true), items }),
+ ])
+ const shape = z.strictObject({
+   type: z.literal('object'),
+@@ -18,10 +20,13 @@
+   title: string
+   'x-widget'?: string
+   oneOf?: { const: string; title: string }[]
++  items?: z.infer<typeof items>
+   readOnly?: boolean
+ }
+ type Schema = { properties: Record<string, Field>; required: string[] }
+-type Values = Record<string, string>
++export type FieldValue = string | string[]
++type Values = Record<string, FieldValue>
++const choices = (f: Field) => f.items?.oneOf ?? f.oneOf
+ const isExtra = (k: string) => /^x_[a-zA-Z][a-zA-Z0-9_]*$/.test(k)
+ function stable(v: unknown): unknown {
+   if (Array.isArray(v)) return v.map(stable)
+@@ -35,7 +40,7 @@
+ }
+ const equal = (a: unknown, b: unknown) => JSON.stringify(stable(a)) === JSON.stringify(stable(b))
+ const identity = (field: Field) =>
+-  JSON.stringify([field.title, field.oneOf ? 'select' : field['x-widget'] || 'input'])
++  JSON.stringify([field.title, field.items ? 'checkboxes' : field.oneOf ? 'select' : field['x-widget'] || 'input'])
+ // Open only explicitly registered slots. Other block validators stay unchanged.
+ export function fieldBlock(
+   render: Block['render'],
+@@ -66,7 +71,7 @@
+     for (const [key, f] of Object.entries(parse(raw).properties)) {
+       meanings.set(key, identity(f))
+       const known = labels.get(key) ?? new Map<string, string>()
+-      for (const o of f.oneOf ?? []) known.set(o.const, o.title)
++      for (const o of choices(f) ?? []) known.set(o.const, o.title)
+       labels.set(key, known)
+     }
+   }
+@@ -86,7 +91,7 @@
+       if (!isExtra(key)) throw Error(key + ' 未开放，请使用 x_ 开头的新字段')
+       const parsed = extension.safeParse(value)
+       if (!parsed.success)
+-        throw Error(key + ' 仅允许可选文本、textarea 或本地 oneOf 单选，请检查控件、权限与选项')
++        throw Error(key + ' 仅允许可选文本、textarea、单选或复选框组，请检查控件、权限与选项')
+       const f = parsed.data
+       if (!equal(f, value)) throw Error(key + ' 请移除名称或选项标识两端空白')
+       if (titles.has(f.title)) throw Error(key + ' 字段名称重复，请改名')
+@@ -94,14 +99,13 @@
+       if (meanings.has(key) && meanings.get(key) !== identity(f))
+         throw Error(key + ' 字段含义或类型已改变，请换用新标识')
+       const options = new Set<string>()
+-      if ('oneOf' in f)
+-        for (const o of f.oneOf) {
+-          if (options.has(o.const)) throw Error(key + ' 选项标识重复 · ' + o.const)
+-          options.add(o.const)
+-          const prior = labels.get(key)?.get(o.const)
+-          if (prior && prior !== o.title)
+-            throw Error(key + ' 选项 ' + o.const + ' 已用于「' + prior + '」，请用新标识')
+-        }
++      for (const o of choices(f) ?? []) {
++        if (options.has(o.const)) throw Error(key + ' 选项标识重复 · ' + o.const)
++        options.add(o.const)
++        const prior = labels.get(key)?.get(o.const)
++        if (prior && prior !== o.title)
++          throw Error(key + ' 选项 ' + o.const + ' 已用于「' + prior + '」，请用新标识')
++      }
+     }
+     for (const slot of Object.values(slots))
+       for (const key of nodes[slot]) {
+@@ -111,29 +115,35 @@
+           throw Error(key + ' 只读，不能编辑')
+       }
+   }
+-  function display(schema: Schema, key: string, value = '') {
++  function display(schema: Schema, key: string, value: FieldValue = '') {
+     if (!access() || !value) return ''
+-    const options = schema.properties[key].oneOf
+-    if (!options) return value
+-    return (
+-      options.find((o) => o.const === value)?.title ??
+-      (labels.get(key)?.get(value) ?? value) + '（已停用）'
+-    )
++    const options = choices(schema.properties[key])
++    if (!options) return String(value)
++    const title = (id: string) =>
++      options.find((o) => o.const === id)?.title ??
++      (labels.get(key)?.get(id) ?? id) + '（已停用）'
++    return Array.isArray(value) ? value.map(title).join('、') : title(value)
+   }
+-  function writable(schema: Schema, key: string, value: string, saved: string) {
++  function writable(schema: Schema, key: string, value: FieldValue, saved: FieldValue) {
+     const f = schema.properties[key]
+-    return (
+-      access() &&
+-      f &&
+-      !f.readOnly &&
++    if (!access() || !f || f.readOnly) return false
++    if (f.items) {
++      const allowed = new Set(f.items.oneOf.map((o) => o.const))
++      if (Array.isArray(saved)) saved.forEach((id) => allowed.add(id))
++      return Array.isArray(value) && new Set(value).size === value.length &&
++        value.every((id) => allowed.has(id))
++    }
++    return typeof value === 'string' &&
+       (!f.oneOf || !value || value === saved || f.oneOf.some((o) => o.const === value))
+-    )
++  }
++  function initial(schema: Schema, key: string, saved: Values) {
++    return saved[key] ?? (schema.properties[key].items ? [] : '')
+   }
+   function patch(schema: Schema, nodes: Layout, draft: Values, saved: Values) {
+     if (!access()) throw Error('权限已收回')
+     const out: Values = {}
+     for (const k of nodes[slots.edit]) {
+-      const v = draft[k] ?? saved[k] ?? ''
++      const v = draft[k] ?? initial(schema, k, saved)
+       if (!writable(schema, k, v, saved[k])) throw Error(k + ' 取值已失效，请改选或清空')
+       out[k] = v
+     }
+@@ -152,10 +162,10 @@
+       schema = parse(newRaw)
+     if (!access()) return []
+     return prev[slots.edit].flatMap((k) => {
+-      const v = draft[k] ?? '',
+-        prior = saved[k] ?? ''
++      const prior = initial(old, k, saved)
++      const v = draft[k] ?? prior
+       const removed = !next[slots.edit].includes(k)
+-      if (v === prior || (!removed && writable(schema, k, v, prior))) return []
++      if (equal(v, prior) || (!removed && writable(schema, k, v, prior))) return []
+       return [
+         {
+           object,
+@@ -178,9 +188,10 @@
+     saved: Values,
+   ) {
+     const lost = losses(prev, next, oldRaw, newRaw, '', draft, saved)
++    const old = parse(oldRaw), schema = parse(newRaw)
+     remember(newRaw)
+-    for (const { key } of lost) draft[key] = saved[key] ?? ''
+-    for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = saved[k] ?? ''
++    for (const { key } of lost) draft[key] = initial(old, key, saved)
++    for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = initial(schema, k, saved)
+   }
+-  return { check, remember, display, patch, losses, reconcile, parse }
++  return { initial, check, remember, display, patch, losses, reconcile, parse }
+ }
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_delivery","note"])
++view = Details(["name","x_delivery","note"])
++edit = Editor(["name","x_delivery","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,19 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_delivery": {
++      "type": "array",
++      "title": "交付渠道",
++      "uniqueItems": true,
++      "items": {
++        "type": "string",
++        "oneOf": [
++          { "const": "email", "title": "邮件" },
++          { "const": "onsite", "title": "现场" },
++          { "const": "express", "title": "快递" }
++        ]
++      }
++    },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

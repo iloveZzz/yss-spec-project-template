@@ -1,0 +1,6 @@
+root = Workspace([controls, projects, schedule, details, editor])
+controls = Layout(["navigation","filters","cards","list","summary"])
+projects = Records(["name","x_phase","x_due","x_budget","x_team"])
+schedule = Schedule(["date","open"])
+details = Details(["name","x_phase","x_due","x_budget","x_team","note"])
+editor = Editor(["name","x_phase","x_due","x_budget","x_team","note"])

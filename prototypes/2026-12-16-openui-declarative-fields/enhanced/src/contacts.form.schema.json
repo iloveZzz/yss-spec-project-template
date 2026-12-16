@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "联系人姓名",
+      "maxLength": 100
+    },
+    "type": {
+      "type": "string",
+      "title": "联系人类型",
+      "readOnly": true
+    },
+    "owner": {
+      "type": "string",
+      "title": "跟进人",
+      "readOnly": true
+    },
+    "note": {
+      "type": "string",
+      "title": "备注",
+      "x-widget": "textarea"
+    }
+  }
+}

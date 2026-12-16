@@ -1,0 +1,4 @@
+root = Workspace([list, view, edit])
+list = Records(["name","x_visit","type","owner","note"])
+view = Details(["name","x_visit","type","owner","note"])
+edit = Editor(["name","x_visit","note"])

@@ -1,0 +1,1 @@
+{"x_preference":{"type":"string","title":"回访周期","oneOf":[{"const":"1","title":"隔周一次"},{"const":"2","title":"每月一次"},{"const":"3","title":"每季一次"}]}}

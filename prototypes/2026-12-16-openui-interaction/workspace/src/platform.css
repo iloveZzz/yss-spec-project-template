@@ -1,0 +1,323 @@
+/* OpenUI presentation roles. Body portals must see the same mode as the page. */
+:root {
+  --oui-hover: #253e6810;
+  --oui-success: #08765b;
+  --oui-success-bg: #e8f6f1;
+  --oui-warning: #925005;
+  --oui-warning-bg: #fff4e3;
+  --oui-star: #af6400;
+  --oui-star-fill: #ffc253;
+  --oui-divider: #e8edf4;
+  --oui-neutral: #52617a;
+  --oui-neutral-bg: #eef2f7;
+  --oui-ease: cubic-bezier(0.2, 0.76, 0.25, 1);
+  --oui-settle: cubic-bezier(0.2, 0.86, 0.24, 1.06);
+  --oui-nav-focus: #62666c;
+  --oui-blur: none;
+  --oui-nav-blur: none;
+  --oui-top: #f1f5fa;
+  --oui-sidebar: #eff4fc;
+  --oui-mist: white;
+  --oui-chrome: #f5f5f7;
+  --oui-selected: #e3eeff;
+  --oui-thumb-shadow: 0 2px 5px -1px #2444641e, 0 0 1px #162e4f22;
+  --oui-glass-shadow:
+    inset 0 1.2px 1px #ffffffda, inset 0 0 0 1px #ffffffb0, inset 0 -1px 1px #abc1d54d,
+    0 1px 2px #1024480a, 0 5px 15px -8px #18365b23;
+  --oui-shadow: 0 2px 5px #18315306, 0 8px 22px -13px #18315313;
+  --oui-canvas: #f5f5f7;
+  --oui-background:
+    radial-gradient(108% 47% at 1% -3%, #ffebd5 0%, #fff1de99 29%, transparent 67%),
+    radial-gradient(110% 55% at 94% -7%, #ccdefb 0%, #daebff99 51%, transparent 79%),
+    radial-gradient(85% 42% at 3% 109%, #cde7fa 0%, transparent 80%),
+    radial-gradient(95% 33% at 94% 106%, #e4dff9 0%, transparent 85%),
+    linear-gradient(#f0f5fb, #f3f5fa 56%, #edf2fb);
+  --brand-font-family:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft Yahei',
+    sans-serif;
+  --yss-colors-text-title: #141923;
+  --yss-colors-text: #343a46;
+  --yss-colors-text-secondary: #626977;
+  --yss-colors-border: #243a5b21;
+  --yss-colors-border-control: transparent;
+  --yss-colors-primary-control: #245fe5;
+  --yss-colors-primary-bg: #e9effc;
+  --yss-colors-error-text: #c12b35;
+  --yss-colors-error-bg: #ffeff0;
+  --brand-color-text: var(--yss-colors-text);
+  --brand-color-text-secondary: var(--yss-colors-text-secondary);
+  --brand-color-border: var(--yss-colors-border-control);
+  --yss-color-primary-control: var(--yss-colors-primary-control);
+  --brand-motion-duration-fast: 130ms;
+  --brand-motion-duration-mid: 210ms;
+  --brand-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --prototype-control-height: 44px;
+  --oui-body: 15px;
+  --oui-field: 16px;
+  --oui-field-height: 46px;
+  --oui-field-bg: #f2f5fa;
+  --oui-field-radius: 15px;
+  --oui-field-padding: 10px 13px;
+  --oui-gap: 16px;
+  --oui-label-gap: 7px;
+  --oui-panel-radius: 23px;
+  --oui-control-radius: 17px;
+  --oui-button-height: 50px;
+  --oui-overlay: #0e15274a;
+}
+@supports (backdrop-filter: blur(8px)) {
+  :root {
+    --oui-blur: blur(17px) saturate(1.35);
+    --oui-nav-blur: blur(24px) saturate(1.55);
+    --oui-mist: #ffffff8a;
+    --oui-chrome: #ffffff40;
+    --oui-selected: linear-gradient(150deg, #e3eeffc2, #ffffffca);
+    --oui-top: linear-gradient(102deg, #ffead2a8, #edf6faad 45%, #dfebffb8), #ffffff85;
+    --oui-sidebar: linear-gradient(170deg, #ffffff29, #f2f6fbc7 43%, #f2f6fba8), #ffffff2b;
+  }
+}
+@media (width >= 720px) {
+  :root:not(:has(.studio.mobile)) {
+    --oui-background:
+      linear-gradient(#f6f9fe52, #f6f9fe9c),
+      radial-gradient(ellipse 55% 69% at 0% 0%, #ffe5be, #feeddd9e 38%, transparent 90%),
+      radial-gradient(ellipse 51% 70% at 94% 104%, #dfd6fd91, transparent 90%),
+      linear-gradient(180deg, #f5faff4d, #f4f6fb99 65%, #ebeffc55),
+      url('./tide.svg') center / cover no-repeat;
+    --oui-canvas: #e6eef8;
+    --oui-success: #11654f;
+    --oui-success-bg: #e5f6ef;
+    --oui-warning: #85531b;
+    --oui-warning-bg: #fff5e4;
+    --yss-colors-text-title: #19263e;
+    --yss-colors-text: #1c273c;
+    --yss-colors-text-secondary: #556279;
+    --yss-colors-border: #dfe5ef;
+    --yss-colors-border-control: #ccd7e8;
+    --yss-colors-primary-control: #365fd5;
+    --yss-colors-primary-control-hover: #2a50bd;
+    --yss-colors-primary-control-active: #254fbc;
+    --yss-colors-primary-bg: #edf3ff;
+    --yss-colors-error-text: #a12830;
+    --yss-colors-error-bg: #fff0f1;
+    --oui-shadow: 0 2px 4px #18315306, 0 7px 20px -12px #18315319;
+    --oui-overlay: rgb(25 34 55 / 24%);
+    --oui-body: 13px;
+    --oui-panel-radius: 12px;
+    --oui-control-radius: 8px;
+    --oui-field-radius: 8px;
+    --oui-field-height: 44px;
+    --oui-button-height: 44px;
+    --oui-field-bg: white;
+  }
+}
+@media (width >= 720px) and (pointer: fine) {
+  :root:not(:has(.studio.mobile)) {
+    --prototype-control-height: 24px;
+    --oui-field-height: 24px;
+    --oui-field: 12px;
+    --oui-field-radius: 6px;
+    --oui-control-radius: 6px;
+    --oui-field-padding: 2px 8px;
+    --oui-gap: 10px;
+    --oui-label-gap: 4px;
+    --oui-button-height: 24px;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root,
+  :root:not(:has(.studio.mobile)) {
+    --oui-background: none;
+    --oui-canvas: #f5f7fa;
+    --oui-mist: #fff;
+    --oui-chrome: #f5f7fa;
+    --oui-blur: none;
+    --oui-nav-blur: none;
+    --oui-top: #f4f7ff;
+    --oui-sidebar: #f4f7ff;
+    --oui-selected: #dbe9ff;
+    --oui-glass-shadow: inset 0 0 0 1px #8d9db5;
+    --yss-colors-border-control: #8d9db5;
+    --yss-colors-text-secondary: #38445b;
+  }
+}
+body {
+  font: var(--oui-body)/1.45 var(--brand-font-family);
+  background: var(--oui-background) fixed;
+  background-color: var(--oui-canvas);
+  color: var(--brand-color-text);
+  -webkit-font-smoothing: antialiased;
+}
+body:has(.studio.preview) {
+  background: #e4e9f2;
+}
+.studio.preview {
+  background: var(--oui-background) fixed;
+  background-color: var(--oui-canvas);
+}
+body :is(h1, h2, h3, strong) {
+  color: var(--yss-colors-text-title);
+}
+body [data-slot='button'] {
+  border-radius: var(--oui-control-radius);
+  font-size: var(--oui-field);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body [data-slot='button']:is(:not([data-variant]), [data-variant='default']) {
+  min-height: var(--oui-button-height);
+  background-image: linear-gradient(180deg, #ffffff24, transparent 78%);
+  box-shadow:
+    inset 0 1px 0 #ffffffa8,
+    0 1px 3px #25303f17;
+}
+body :is([data-slot='input'], [data-slot='textarea']),
+body .single-select > button.single-trigger {
+  font-size: var(--oui-field);
+  border-radius: var(--oui-field-radius);
+  background: var(--oui-field-bg);
+  padding: var(--oui-field-padding);
+  border-color: var(--brand-color-border);
+  min-height: var(--oui-field-height);
+  line-height: 1.4;
+}
+body .clear-field:has([data-slot='field-clear']) > :is(input, textarea) {
+  padding-right: calc(var(--prototype-control-height) + 6px);
+}
+body .field-group > div > [data-slot='label'] {
+  margin: 0 0 var(--oui-label-gap);
+  font-size: var(--oui-field);
+  min-height: 0;
+}
+
+body .field-group .choices label {
+  font-size: var(--oui-field);
+  margin: 0;
+  min-height: var(--prototype-control-height);
+}
+body .field-group .required {
+  color: var(--yss-colors-error-text);
+}
+body :is(.single-trigger, [data-slot='input'], [data-slot='textarea'])[aria-invalid='true'] {
+  border-color: var(--yss-colors-error-text);
+}
+body :is([data-slot='table-cell'], [data-slot='table-head']) {
+  font-size: 13px;
+}
+body
+  :is(
+    .frame .surface,
+    .workspace .surface,
+    .record[data-slot='dialog-content'],
+    .editor[data-slot='dialog-content']
+  ) {
+  border-radius: var(--oui-panel-radius);
+  box-shadow: var(--oui-shadow);
+}
+body :is([data-slot='dialog-overlay'], [data-slot='sheet-overlay']) {
+  background: var(--oui-overlay);
+}
+body :is([data-slot='dialog-content'], [data-slot='popover-content'], [data-slot='sheet-content']) {
+  box-shadow:
+    inset 0 1px #ffffffe6,
+    0 12px 34px -12px #19223747;
+  backdrop-filter: var(--oui-blur);
+}
+body .picker.anchor-picker .option {
+  min-height: max(28px, var(--prototype-control-height));
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio.mobile button[data-slot='button']:not([data-record]),
+  .touch-picker button[data-slot] {
+    transition:
+      scale 180ms var(--oui-settle),
+      background-color 170ms ease,
+      color 170ms ease;
+  }
+  .studio.mobile button[data-slot='button']:not([data-record]):active:enabled,
+  .touch-picker button[data-slot]:enabled:active {
+    scale: 0.97;
+    transition-duration: 80ms;
+  }
+}
+body .picker.touch-picker[data-slot] {
+  background: var(--oui-popup, white);
+  backdrop-filter: var(--oui-nav-blur);
+  box-shadow:
+    var(--oui-glass-shadow),
+    0 12px 50px #09153026;
+}
+@supports (backdrop-filter: blur(8px)) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    body .picker.touch-picker {
+      --oui-popup: #ffffffca;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Adjacent overlay belongs only to this picker, including inside another dialog. */
+  body [data-slot='dialog-overlay'][data-state='closed']:has(+ .touch-picker) {
+    animation: oui-dim-out 160ms ease-in both !important;
+  }
+  @keyframes oui-dim-out {
+    to {
+      opacity: 0;
+    }
+  }
+  /* Follow the finger directly. Ease back only after an incomplete pull. */
+  body .picker.touch-picker.at-rest[data-state='open'] {
+    transition: transform 180ms ease-out !important;
+  }
+  body .picker.touch-picker[data-state='open'] {
+    animation: oui-present 210ms var(--oui-ease) backwards !important;
+  }
+  body .picker.touch-picker[data-state='closed'] {
+    animation: oui-dismiss 160ms ease-in both !important;
+    pointer-events: none;
+  }
+  @keyframes oui-present {
+    from {
+      opacity: 0.2;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(var(--pull, 0px));
+    }
+  }
+  @keyframes oui-dismiss {
+    to {
+      opacity: 0;
+      transform: translateY(calc(var(--pull, 0px) + 16px));
+    }
+  }
+}
+
+/* Multi-line fields and checkboxes retain their own size and visible bounds. */
+body textarea[data-slot='textarea'] {
+  min-height: max(72px, calc(2 * var(--oui-field-height)));
+}
+body .editor textarea[data-slot='textarea'] {
+  min-height: 155px;
+}
+body [data-slot='checkbox'][data-state='unchecked'] {
+  border: 1px solid #939eb1;
+  background: white;
+}
+body :is(.form-actions, .record, .revision-actions) button[data-variant='outline'] {
+  background: var(--yss-colors-primary-bg);
+  border: 1px solid var(--yss-colors-border);
+  color: var(--yss-color-primary-control);
+}
+@media (forced-colors: active) {
+  body [data-slot='checkbox'][data-state='unchecked'] {
+    border-color: ButtonText;
+  }
+  body .mobile nav button[aria-current],
+  body .mobile .overview button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

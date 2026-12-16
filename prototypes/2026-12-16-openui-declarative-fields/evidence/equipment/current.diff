@@ -1,0 +1,37 @@
+--- a/src/equipmentFields.ts
++++ b/src/equipmentFields.ts
+@@ -1 +1 @@
+-export const editable = ['note']
++export const editable = ['x_tag','x_memo','note']
+--- a/src/equipment.form.schema.json
++++ b/src/equipment.form.schema.json
+@@ -16,6 +16,15 @@
+       "type": "string",
+       "title": "备注",
+       "x-widget": "textarea"
++    },
++    "x_tag": {
++      "type": "string",
++      "title": "出库批号"
++    },
++    "x_memo": {
++      "type": "string",
++      "title": "随附清单",
++      "x-widget": "textarea"
+     }
+   }
+-}
++}
+\ No newline at end of file
+--- a/src/equipment.oui
++++ b/src/equipment.oui
+@@ -3,6 +3,6 @@
+ operations = ActionBar(["precheck","submit","retry"])
+ receipt = Results(["issues"])
+ log = History(["history"])
+-list = Records(["id", "name", "note"])
+-view = Details(["id", "name", "note"])
+-edit = Editor(["note"])
++list = Records(["id", "name", "x_tag","x_memo","note"])
++view = Details(["id", "name", "x_tag","x_memo","note"])
++edit = Editor(["x_tag","x_memo","note"])

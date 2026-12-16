@@ -1,0 +1,30 @@
+{
+  "properties": {
+    "id": {
+      "readOnly": true,
+      "title": "资产编号",
+      "type": "string"
+    },
+    "name": {
+      "readOnly": true,
+      "title": "设备名称",
+      "type": "string"
+    },
+    "note": {
+      "title": "备注",
+      "type": "string",
+      "x-widget": "textarea"
+    },
+    "x_memo": {
+      "title": "随附清单",
+      "type": "string",
+      "x-widget": "textarea"
+    },
+    "x_tag": {
+      "title": "出库批号",
+      "type": "string"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

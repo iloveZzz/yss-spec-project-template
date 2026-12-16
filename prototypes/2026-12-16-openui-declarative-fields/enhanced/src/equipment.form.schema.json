@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": [],
+  "properties": {
+    "id": {
+      "type": "string",
+      "title": "资产编号",
+      "readOnly": true
+    },
+    "name": {
+      "type": "string",
+      "title": "设备名称",
+      "readOnly": true
+    },
+    "note": {
+      "type": "string",
+      "title": "备注",
+      "x-widget": "textarea"
+    }
+  }
+}

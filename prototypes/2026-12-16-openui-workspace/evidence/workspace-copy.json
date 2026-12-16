@@ -1,0 +1,17 @@
+{
+  "payload": {
+    "format": "openui-project/1",
+    "base": "717fb1041bee84cddf7a1a76790a7a9af886e387a8b3718b0bbd89b80ad06ba0",
+    "entries": [
+      {
+        "origin": "2954c2fbd481edf72279578de7c17991822d3eaeb8289bac8c0a06435e742203",
+        "text": "root = Workspace([controls, projects, schedule, details, editor])\ncontrols = Layout([\"list\",\"navigation\",\"filters\",\"cards\"])\nprojects = Records([\"name\",\"x_due\",\"x_owner\",\"x_phase\",\"x_budget\",\"x_team\"])\nschedule = Schedule([\"date\",\"open\"])\ndetails = Details([\"name\",\"x_owner\",\"x_phase\",\"x_due\",\"x_budget\",\"x_team\",\"note\"])\neditor = Editor([\"name\",\"x_owner\",\"x_phase\",\"x_due\",\"x_budget\",\"x_team\",\"note\"])"
+      },
+      {
+        "origin": "3e9aefac705b511bc52e3af22f852058a4589519471e47590a3985fc62f15ebc",
+        "text": "{\n  \"properties\": {\n    \"name\": {\n      \"title\": \"项目名称\",\n      \"type\": \"string\"\n    },\n    \"note\": {\n      \"title\": \"备注\",\n      \"type\": \"string\",\n      \"x-widget\": \"textarea\"\n    },\n    \"x_budget\": {\n      \"title\": \"预算（元）\",\n      \"type\": \"string\",\n      \"x-widget\": \"money\"\n    },\n    \"x_due\": {\n      \"title\": \"交付日期\",\n      \"type\": \"string\",\n      \"x-widget\": \"date\"\n    },\n    \"x_owner\": {\n      \"title\": \"交付负责人\",\n      \"type\": \"string\"\n    },\n    \"x_phase\": {\n      \"oneOf\": [\n        {\n          \"const\": \"research\",\n          \"title\": \"调研中\"\n        },\n        {\n          \"const\": \"active\",\n          \"title\": \"进行中\"\n        },\n        {\n          \"const\": \"review\",\n          \"title\": \"待评审\"\n        },\n        {\n          \"const\": \"done\",\n          \"title\": \"已完成\"\n        }\n      ],\n      \"title\": \"项目阶段\",\n      \"type\": \"string\"\n    },\n    \"x_team\": {\n      \"items\": {\n        \"oneOf\": [\n          {\n            \"const\": \"design\",\n            \"title\": \"设计\"\n          },\n          {\n            \"const\": \"product\",\n            \"title\": \"产品\"\n          },\n          {\n            \"const\": \"ops\",\n            \"title\": \"运营\"\n          },\n          {\n            \"const\": \"dev\",\n            \"title\": \"研发\"\n          }\n        ],\n        \"type\": \"string\"\n      },\n      \"title\": \"参与团队\",\n      \"type\": \"array\",\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"name\"\n  ],\n  \"type\": \"object\"\n}"
+      }
+    ]
+  },
+  "checksum": "4ad61137debbd0c58d6fda2643f676f1072da99c1d2d34a355d9f8de18c3245c"
+}

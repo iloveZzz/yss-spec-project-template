@@ -1,0 +1,23 @@
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,20 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_acceptanceMaterials": {
++      "type": "array",
++      "title": "验收材料",
++      "x-ui": { "after": "name" },
++      "uniqueItems": true,
++      "items": {
++        "type": "string",
++        "oneOf": [
++          { "const": "signedSlip", "title": "签收单" },
++          { "const": "photo", "title": "照片" },
++          { "const": "receipt", "title": "回执" }
++        ]
++      }
++    },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }

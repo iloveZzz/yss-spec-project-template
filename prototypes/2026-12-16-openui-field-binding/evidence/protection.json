@@ -1,0 +1,13 @@
+{
+  "rejections": [
+    "固化文件不完整",
+    "已用于「设计」",
+    "缺少字段含义",
+    "EEXIST",
+    "原工程之外",
+    "工程基线不匹配",
+    "不复制链接"
+  ],
+  "secondCopyRegistryUnchanged": true,
+  "readmePathsValid": true
+}

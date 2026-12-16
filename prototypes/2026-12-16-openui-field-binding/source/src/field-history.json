@@ -1,0 +1,60 @@
+{
+  "x_phase": {
+    "type": "string",
+    "title": "项目阶段",
+    "oneOf": [
+      {
+        "const": "research",
+        "title": "调研中"
+      },
+      {
+        "const": "active",
+        "title": "进行中"
+      },
+      {
+        "const": "review",
+        "title": "待评审"
+      },
+      {
+        "const": "done",
+        "title": "已完成"
+      }
+    ]
+  },
+  "x_due": {
+    "type": "string",
+    "title": "交付日期",
+    "x-widget": "date"
+  },
+  "x_budget": {
+    "type": "string",
+    "title": "预算（元）",
+    "x-widget": "money"
+  },
+  "x_team": {
+    "type": "array",
+    "title": "参与团队",
+    "uniqueItems": true,
+    "items": {
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "design",
+          "title": "设计"
+        },
+        {
+          "const": "product",
+          "title": "产品"
+        },
+        {
+          "const": "ops",
+          "title": "运营"
+        },
+        {
+          "const": "dev",
+          "title": "研发"
+        }
+      ]
+    }
+  }
+}

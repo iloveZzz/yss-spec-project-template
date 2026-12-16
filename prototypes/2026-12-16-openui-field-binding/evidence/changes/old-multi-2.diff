@@ -1,0 +1,32 @@
+--- a/src/page.oui
++++ b/src/page.oui
+@@ -1,4 +1,4 @@
+ root = Workspace([list, view, edit])
+-list = Records(["name","note"])
+-view = Details(["name","note"])
+-edit = Editor(["name","note"])
++list = Records(["name","x_materials","note"])
++view = Details(["name","x_materials","note"])
++edit = Editor(["name","x_materials","note"])
+--- a/src/task.form.schema.json
++++ b/src/task.form.schema.json
+@@ -3,6 +3,19 @@
+   "required": ["name"],
+   "properties": {
+     "name": { "type": "string", "title": "任务名称" },
++    "x_materials": {
++      "type": "array",
++      "title": "验收材料",
++      "uniqueItems": true,
++      "items": {
++        "type": "string",
++        "oneOf": [
++          { "const": "signedSlip", "title": "签收单" },
++          { "const": "photo", "title": "照片" },
++          { "const": "receipt", "title": "回执" }
++        ]
++      }
++    },
+     "note": { "type": "string", "title": "备注", "x-widget": "textarea" }
+   }
+ }
