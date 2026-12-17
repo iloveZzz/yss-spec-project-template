@@ -2,7 +2,7 @@
 
 工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy`、`maintain` 或 `review` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-Spec、Backend、Frontend 默认分别为 25、48、25 项。测试、部署、运行维护三类专项工程各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 25、48、26 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 存量研发问题从哪里进入
 
@@ -37,7 +37,7 @@ Spec、Backend、Frontend 默认分别为 25、48、25 项。测试、部署、�
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 79 项、Backend 66 项、Frontend 37 项，Test、Deploy、Maintain 各 8 项，Review 17 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 81 项、Backend 66 项、Frontend 38 项，Test 10 项，Deploy、Maintain 各 8 项，Review 17 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
 ## Spec、Backend、Frontend 共用的基础协作技能（9 项）
 
@@ -57,7 +57,7 @@ Spec、Backend、Frontend 默认分别为 25、48、25 项。测试、部署、�
 
 ## Spec：默认 25 项
 
-Spec 在共用 9 项之外预装以下 16 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
+Spec 在共用 9 项之外预装以下 17 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
 
 准备 Spec 交接要点和提示词用 `yss-build-spec`。明确要求通过 PR/MR 交付选定规格、原型及交互说明时，用 `yss-deliver-pr-mr` 形成真实文件变更并按授权完成交付。
 
@@ -124,14 +124,15 @@ Backend 在共用 9 项之外预装以下 39 项。较完整的后端研发由 `
 
 按需能力包括 `yss-spec-autopilot`、`retro`、`yss-backend-spec-review`、`yss-up-springboot3`、`yss-security-algorithm`、`writing-for-agents`、`maintaining-skills` 等。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。需求差异核验、版本迁移、既有安全组件排查或技能维护命中时再选用相应技能；`yss-security-algorithm` 保持禁止新生产接入的限制。普通工程不默认安装上游插件或执行发行类动作。
 
-## Frontend：默认 25 项
+## Frontend：默认 26 项
 
-Frontend 在共用 9 项之外预装以下 16 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
+Frontend 在共用 9 项之外预装以下 17 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |
 | `implement` | 按明确研发请求协调来源、范围、依赖、恢复与结果，前端具体实现交给应用技能；局部修改与只读 review 可直接进入专业技能 |
 | `to-tickets` | 明确要求拆票时按意图区分业务票和工程票；工程票沿可观察行为组织，不按组件、hooks 或技术层机械拆分 |
+| `prototype-review` | 按规格核对原型的行为、视觉和可访问性，记录前端交接要点 |
 | `yss-frontend-application` | 承接选定规格、高保真原型、已有复核结论或 API，用目标工程组件、主题、路由和服务实现已确认的体验并验证 |
 | `yss-frontend-scaffold-generator` | 仅在不存在的新目录需要新应用时生成 starter，再由应用技能实现业务；已有工程和只读 review 不生成脚手架 |
 | `yss-frontend-loading` | 按真实请求、权限及回执实现或审查冷启动、导航、分区加载、表格刷新、追加和异步写入的用户反馈及恢复 |
@@ -144,7 +145,7 @@ Frontend 在共用 9 项之外预装以下 16 项。测试与质量工具方法�
 | `code-review`、`codebase-design`、`diagnosing-bugs` | 分别审查前端候选及关联行为、梳理模块接口深度与接缝可测试性、诊断故障或性能问题；按实际涉及的 Vue 和应用行为选用专业技能，只读审计不自动修改代码 |
 | `using-git-worktrees`、`resolving-merge-conflicts` | 分别处理确需隔离的并发工作、实际 Git 冲突；保留已有未提交修改 |
 
-Frontend 有 13 项可按需补装。除下节的专项技能与 OCR 审查技能（`open-code-review-delegate`、`open-code-review`）外，还有 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`yss-openui-prototype`、`prototype-review`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
+Frontend 有 12 项可按需补装。除下节的专项技能与 OCR 审查技能（`open-code-review-delegate`、`open-code-review`）外，还有 `yss-spec-autopilot`、`yss-design-ui`、`yss-a2ui-prototype`、`yss-openui-prototype`、`yss-prototype-logic`、`domain-modeling` 和 `retro`。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。补装设计技能时，Bundle 同时补齐其声明的原型、复核与研究依赖；安装不等于执行。设计、原型和业务分析技能按实际任务选用，沿用已经确认的设计。
 
 应用技能随包取得原型与前端接续参考，可用已有结论定位设计决定、演示边界与待复验状态。由 `yss-frontend-application` 更新正式页面、只读对照或提供回写证据，`yss-design-ui` 接续已确认的原型修订。涉及异步反馈时用 `yss-frontend-loading`，单独复核原型时用 `prototype-review`。
 
@@ -152,11 +153,11 @@ Frontend 有 13 项可按需补装。除下节的专项技能与 OCR 审查技�
 
 ## 测试、部署、运行维护与代码审查
 
-测试、部署、运行维护三类专项工程默认安装 `setup-yss-harness`、`yss-help` 和本职技能；代码审查（`review`）工程默认安装 `code-review`、`open-code-review-delegate`、`open-code-review`、`yss-home-repo`、`yss-research`、`setup-yss-harness` 和 `yss-help`（`project` 模式另生成 `user-owned` 的 `.opencodereview/rule.json` 初始规则模板，并开放语言/领域规范按需补装）。七类工程均可从自己的目录按需补装下面任一项，保留单个主身份。
+测试、部署、运行维护三类专项工程默认安装 `setup-yss-harness`、`yss-help` 和本职技能。测试工程另含 `prototype-review` 与 `diagnosing-bugs`。代码审查（`review`）工程默认安装 `code-review`、`open-code-review-delegate`、`open-code-review`、`yss-home-repo`、`yss-research`、`setup-yss-harness` 和 `yss-help`（`project` 模式另生成 `user-owned` 的 `.opencodereview/rule.json` 初始规则模板，并开放语言/领域规范按需补装）。七类工程均可从自己的目录按需补装下面任一项，保留单个主身份。
 
 | 工程类型 | 本职技能 | 交付结果 |
 | --- | --- | --- |
-| `test` | `yss-integration-testing` | 运行跨仓用例并核实业务终态 |
+| `test` | `yss-integration-testing`、`prototype-review`、`diagnosing-bugs` | 运行跨仓用例，独立复核原型，定位故障并核实业务终态 |
 | `deploy` | `yss-application-deploy` | 经已有通道发布并回读运行版本和业务结果 |
 | `maintain` | `yss-service-maintenance` | 核实用户影响并复验授权缓解结果 |
 | `review` | `code-review`、`open-code-review-delegate`、`open-code-review` | 结合本机 OCR 确定性文件筛选/多语言规则（无 OCR 时优雅降级）输出 YSS 三轴只读审查报告、文件覆盖率与行为影响摘要 |

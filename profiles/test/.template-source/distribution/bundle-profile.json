@@ -4,8 +4,10 @@
   "manifest": {
     "allowFiles": [
       ".agents/skills/code-review",
+      ".agents/skills/diagnosing-bugs",
       ".agents/skills/open-code-review",
       ".agents/skills/open-code-review-delegate",
+      ".agents/skills/prototype-review",
       ".agents/skills/setup-yss-harness",
       ".agents/skills/setup-yss-harness/references/host-compatibility.md",
       ".agents/skills/yss-application-deploy",
@@ -13,8 +15,10 @@
       ".agents/skills/yss-integration-testing",
       ".agents/skills/yss-service-maintenance",
       ".claude/skills/code-review",
+      ".claude/skills/diagnosing-bugs",
       ".claude/skills/open-code-review",
       ".claude/skills/open-code-review-delegate",
+      ".claude/skills/prototype-review",
       ".claude/skills/setup-yss-harness",
       ".claude/skills/yss-application-deploy",
       ".claude/skills/yss-help",
@@ -22,16 +26,19 @@
       ".claude/skills/yss-service-maintenance",
       ".gitignore",
       ".template-spec/agents/backend-architecture-profiles.md",
-      ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
       ".template-spec/agents/issue-tracker.md",
+      ".template-spec/agents/matt-skills-adaptation.md",
+      ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/profile-skills.md",
       ".template-spec/agents/triage-labels.md",
       ".template-spec/agents/workbench-progress.md",
       ".workbuddy/skills/code-review",
+      ".workbuddy/skills/diagnosing-bugs",
       ".workbuddy/skills/open-code-review",
       ".workbuddy/skills/open-code-review-delegate",
+      ".workbuddy/skills/prototype-review",
       ".workbuddy/skills/setup-yss-harness",
       ".workbuddy/skills/yss-application-deploy",
       ".workbuddy/skills/yss-help",
@@ -59,7 +66,9 @@
       "skills": [
         "yss-integration-testing",
         "setup-yss-harness",
-        "yss-help"
+        "yss-help",
+        "prototype-review",
+        "diagnosing-bugs"
       ],
       "files": [
         ".gitignore",
@@ -89,6 +98,13 @@
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
+        ],
+        "prototype-review": [
+          ".template-spec/agents/workbench-progress.md"
+        ],
+        "diagnosing-bugs": [
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       },
       "entries": {
@@ -103,7 +119,9 @@
       "skills": [
         "yss-integration-testing",
         "setup-yss-harness",
-        "yss-help"
+        "yss-help",
+        "prototype-review",
+        "diagnosing-bugs"
       ],
       "files": [
         ".gitignore",
@@ -133,6 +151,13 @@
           ".template-spec/agents/workbench-progress.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
+        ],
+        "prototype-review": [
+          ".template-spec/agents/workbench-progress.md"
+        ],
+        "diagnosing-bugs": [
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/home-repo-navigation.md"
         ]
       },
       "entries": {

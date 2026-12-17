@@ -392,7 +392,8 @@
         "pr",
         "yss-deliver-pr-mr",
         "using-git-worktrees",
-        "resolving-merge-conflicts"
+        "resolving-merge-conflicts",
+        "prototype-review"
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
@@ -641,7 +642,8 @@
         "pr",
         "yss-deliver-pr-mr",
         "using-git-worktrees",
-        "resolving-merge-conflicts"
+        "resolving-merge-conflicts",
+        "prototype-review"
       ],
       "files": [
         ".template-spec/agents/profile-skills.md",
