@@ -12,6 +12,8 @@
 
 先从当前会话启动信息、已有续办文本等核实工作台数据目录。使用自定义目录时，以下所有命令统一使用 `yss workbench --data-dir <已核实的绝对路径> ...`；只有确认使用默认目录时才省略。已有目录不可改用默认目录重新登记，可查事实自行核实，不要求用户重复提供。
 
+收到明确批准或执行指令时，先按项目根 `.template-spec/agents/workbench-progress.md` 的「当轮记录规格决定」处理。离线记录获准的仓库决定后，仍须区分登记态、个人进度和团队受理。
+
 轻量 CLI 的在线命令只复用 YSS Desktop 服务。`NOT_READY` 时保留本地 Spec 与待同步项，提示启动桌面并核对数据目录，继续不依赖工作台的已授权工作。快速查看可用 `yss workbench local-scan --root <项目绝对路径> --json`，注明未核对登记态和待落盘账本。非阻断 Hook 保留 `--if-running` 兼容旧版。请求结果不明时先核对原请求及实际版本，不换库或重复提交。
 
 ```sh
@@ -23,7 +25,7 @@ yss workbench respond --spec-id <实际ID> --question-id <原问题ID> --questio
 
 刷新已登记主 Spec 的标题与来源索引时优先加 `--refresh-only`（未登记路径返回 `registered: false`，避免改名时误造重复 Spec）；日常查询与单机/团队客观进度推进详见默认技能 `yss-spec-progress` 与 [共用工作台指南](../../../../.template-spec/agents/workbench-progress.md)。
 
-`register` 读取主 Spec 的一个 `<!-- yss-spec {JSON} -->` 元数据块，复用该项目和主文件的登记；附属材料放在 `resources`，不再各登记为独立 Spec。JSON 使用 `schemaVersion: 1`、`scope`、`contentStatus: "draft" | "ready"`、`resources` 和 `questions`。无状态时按草稿处理，不能由登记成功推导确认。资源含 `kind`（`supplement`/`prototype`/`interaction`/`other`）、`label`、`targetType`（`local`/`web`）、`target`（项目内相对路径或 HTTP(S) URL）；只填实际存在且可核对的材料。当前工作台无法锁定 web 资源版本，确认前须将相应资源项替换为已核验的项目内本地快照，使用 `targetType: "local"`；原链接可保留在正文来源中，同时保留 web 资源项仍会阻塞确认。问题含 `id`、`title`、`kind`（`research`/`decision`）、`impact`、`recommendation`、`blocking`、`affectedScope`、`status`（`open`/`resolved`/`deferred`）、`resolution` 和可空的 `appliedDecisionId`。正文中的问题详情与该索引保持一致，未决与延期不得改成 resolved 来获得 ready。
+`register` 读取主 Spec 的一个 `<!-- yss-spec {JSON} -->` 元数据块，复用该项目和主文件的登记；附属材料放在 `resources`，不再各登记为独立 Spec。JSON 使用 `schemaVersion: 1`、`scope`、`contentStatus: "draft" | "ready"`、`resources` 和 `questions`。无状态时按草稿处理，不能由登记成功推导确认。资源含 `kind`（`supplement`/`prototype`/`interaction`/`other`）、`label`、`targetType`（`local`/`web`）、`target`（项目内相对路径或 HTTP(S) URL）；只填实际存在且可核对的材料。当前工作台无法锁定 web 资源版本，确认前须将相应资源项替换为已核验的项目内本地快照，使用 `targetType: "local"`；原链接可保留在正文来源中，仅作参考的链接标为 `usage: "reference"`，不参与确认。问题含 `id`、`title`、`kind`（`research`/`decision`）、`impact`、`recommendation`、`blocking`、`affectedScope`、`status`（`open`/`resolved`/`deferred`）、`resolution` 和可空的 `appliedDecisionId`。正文中的问题详情与该索引保持一致，未决与延期不得改成 resolved 来获得 ready。
 
 正文链接相对所在文档，`resources.target` 相对项目根，两者不混用；只有实际构建后才把原型资源指向 `dist/index.html`。支持新命名识别的 CLI 只将同目录同 key、无自身元数据且被主文档明确本地引用的 `<key>-interaction.md`（kind=interaction）或 `<key>-design.md`（kind=supplement/other）归主；有效自身元数据始终代表独立 Spec，其他参考文件不因被引用而归并。旧 `spec.md + interaction.md` 的无元数据推断保留。新命名归并须核验实际程序行为，不能仅凭相同命令帮助或模板更新推断旧二进制支持；兼容性未核实时只显式登记主路径，说明附件发现/归并尚未验证。
 

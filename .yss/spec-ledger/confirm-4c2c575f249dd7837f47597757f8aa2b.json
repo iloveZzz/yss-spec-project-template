@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "confirm",
+  "id": "4c2c575f249dd7837f47597757f8aa2b",
+  "specPath": "docs/spec/2026-12-17-spec-approval-sync/2026-12-17-spec-approval-sync-spec.md",
+  "scope": "YSS 规格成稿、明确批准与执行时的状态更新，含整稿与局部采用、离线记录、工作台恢复、跨会话续办和按证据修复存量。覆盖 Skills、CLI 与工作台。",
+  "artifactDigest": "978bb28ad9d119d7fe52bde1005f85671bac2e9960b525b3064a630402cd7e34",
+  "normalizedDigest": "978bb28ad9d119d7fe52bde1005f85671bac2e9960b525b3064a630402cd7e34",
+  "files": [
+    {
+      "path": "docs/spec/2026-12-17-spec-approval-sync/2026-12-17-spec-approval-sync-spec.md",
+      "kind": "spec",
+      "size": 34432,
+      "sha256": "26dc9db6b09b8d9c1a57ebf116d05bf21c1c939293ec0d9cfafb92f6653667e6",
+      "normalizedSha256": "26dc9db6b09b8d9c1a57ebf116d05bf21c1c939293ec0d9cfafb92f6653667e6",
+      "isText": true
+    }
+  ],
+  "actor": "zhudaoming <daomingzhu@icloud.com>",
+  "createdAt": "2026-12-17T06:56:22.513Z"
+}
