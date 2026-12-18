@@ -2,6 +2,10 @@
 
 支持 `client` 契约模块的 `yss scaffold ddd` 直接生成 6 模块布局（`*-client`、`*-domain`、`*-application`、`*-infrastructure`、`*-adapter/*-web`、`*-bootstrap`）。已有工程按实际模块与依赖边界增量维护。
 
+### ACL（仅七模块）
+
+`yss scaffold ddd7` 在六模块基础上增加独立的 `*-acl`。Application 可引用其公开契约。ACL 保持可编译的空模块，无反向业务依赖、权限码、用户、角色、策略或默认鉴权行为。Infrastructure 生产代码不直接依赖 ACL。Web 始终是 Adapter 的子模块。
+
 ### Client
 
 - 独立对外业务契约模块（`*-client`），承载公开请求与响应契约（`*Cmd`/`*Query`/`*Page`/`*Response`、`BasePage`）及按需采用的纯声明式线协议元注解（`client.wire`）。
@@ -43,7 +47,7 @@
 ### Application
 
 - 定义并编排 Use Case、事务边界、幂等与跨聚合协作。
-- 新 6 模块 DDD 直接接收 `*-client` 请求契约（`*Cmd`/`*Query`/`*Page`）并返回 `*-client` 响应契约（`*Response` / YSS `Result` 包装），在用例内部完成与 Domain 模型及存储/查询事实之间的转换与字段权限投影，不强制 1:1 复制同名内部 Command/Query/Result；确有跨用例复用或复杂投影时保留包内 `*Projection` 与 `*ApplicationConvertor`。（既有未迁 5 模块 DDD 继续沿用内部 Command/Query/Result。）
+- 新六模块和七模块 DDD 直接接收 `*-client` 请求契约（`*Cmd`/`*Query`/`*Page`）并返回 `*-client` 响应契约（`*Response` / YSS `Result` 包装），在用例内部完成与 Domain 模型及存储/查询事实之间的转换与字段权限投影，不强制 1:1 复制同名内部 Command/Query/Result；确有跨用例复用或复杂投影时保留包内 `*Projection` 与 `*ApplicationConvertor`。（既有未迁 5 模块 DDD 继续沿用内部 Command/Query/Result。）
 - 写用例调用 Domain Model/Domain Gateway，禁止将 `*-client` 契约透传给 Domain。
 - 分页、列表和读模型通过 Application Query Port（使用 Application 内部查询条件与投影模型），不把 `PageQuery`、`PageResult` 或 `client` DTO 放入 Domain，也不让 Infrastructure 依赖 `*-client`。
 - 不依赖 Infrastructure 或 Web。

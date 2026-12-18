@@ -173,7 +173,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/llm-wiki/SKILL.md",
-        "effectiveHash": "2a5bfc02eee1d640203fe32003ca86a99267d1fe5184a987a9671b536677a9ed",
+        "effectiveHash": "1f1c706ff598c24703a43d7270c9e002e12a719647c3b8676fc69756f87ccfd0",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "475471ac255fed181d08c79efb5ec0f8ebcbed9dbad3f09bba93e8e9684fe2a6",
+        "effectiveHash": "88563a2805af38a0b47ed1f219bb64aa4e7a25e57d9a9884c2ab5c2bf86009dd",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -389,7 +389,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-ddd-scaffold-generator/SKILL.md",
-        "effectiveHash": "c7c36ba8bd1fed5f6f82ef8b6610072aa98eb9cafd826d054b3fe3dc00d83f23",
+        "effectiveHash": "f538f4198784ff941b3844adfe19f5e6b3552eeffdce38e2c7a82f68b73bdb51",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -449,7 +449,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-layered-mvc-scaffold-generator/SKILL.md",
-        "effectiveHash": "046c4f6f9258e8bc371fd8e3da9e8d34c4d0eebc849a77f37a0ca35f3662e6bd",
+        "effectiveHash": "b7251d523a41175c729e62ff9d07f62dde3c23bf87b71a9f3ebf83b865327a80",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -652,7 +652,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-home-repo/SKILL.md",
-        "effectiveHash": "1ac1eb4867f134265f4a8c47b067ead7ed20b16073625ba4031ea3ee6b8c069f",
+        "effectiveHash": "45f95870b6ad8ba906fae1d1f1451dc28795f7750f5f9585cd49680be2782d5e",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

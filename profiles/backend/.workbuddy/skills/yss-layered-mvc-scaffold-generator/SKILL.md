@@ -5,6 +5,8 @@ description: 在新目录生成 YSS 分层 MVC Java 空工程。已有工程沿�
 
 # YSS 分层 MVC 工程生成
 
+配套新建产品时核实 CLI 支持 `--product-name` 和 `--home-id`，成对传入实际产品名与 Home 地图标识。复用手工上游入口，禁止写入本机路径。仅在获准自检时按 README 用 `./mvnw -o -Pscaffold-local -DskipTests clean package` 加载内存库，启动时再启用同名 Spring 配置，绑定本机，核对健康后停止本次实例。
+
 ## 先选择操作
 
 - 新建 MVC 工程时，先读取 `yss --version`、`yss scaffold catalog --json` 和 `yss scaffold mvc --help`。现装 CLI 支持目标平台及参数时，使用 `yss scaffold mvc` 生成。
@@ -16,7 +18,7 @@ description: 在新目录生成 YSS 分层 MVC Java 空工程。已有工程沿�
 
 当前 Template 的默认配方需要五项工程参数 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，默认 YSS `4.0.0-SNAPSHOT` / Boot `4.2.0` / Java `17`。显式值优先，仅补齐唯一组合；歧义按提示补参数，未知版本需明确 Parent 等缺项。 参数示例见 [CLI 命令](../yss-ddd-scaffold-generator/references/command-examples.md)，DDD 与 MVC 使用相同参数集合。
 
-目标工程目录必须不存在，包括空目录。核对写入授权、路径、符号链接和 Git 子模块边界，保留 CLI 的输入、版本兼容校验与文件保护。`--dry-run` 仅预览，实际生成使用去掉该参数的命令。
+新目标默认不存在，实际帮助支持 `--into-empty` 时可显式选用已核实的独立空目录。核对写入授权、路径、符号链接和 Git 子模块边界，保留 CLI 的输入、版本兼容校验与文件保护。`--dry-run` 仅预览，实际生成使用去掉该参数的命令。
 
 按 [架构说明](references/architecture.md) 核对 `server/service/repository` 空骨架、POM、机械启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据。项目根 `.agents/skills/yss-ddd-scaffold-generator/assets/reference` 保留为教学资料。业务 API、Service 规则、持久化实现和教学 reference 按后续需求另行实现。
 

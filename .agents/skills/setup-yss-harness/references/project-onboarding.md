@@ -15,7 +15,7 @@
 | 现状与请求 | 操作顺序 |
 | --- | --- |
 | 新的独立空工程，暂不生成应用源码 | 在新/空目录执行适用的 yss init，再 git init，配置已确认 remote 与 tracker |
-| 新独立工程，需要脚手架和项目技能 | 先 scaffold 到不存在的目标，再 attach 对应 Profile 的 skills；然后建立 Git、remote 与 tracker |
+| 新独立工程，需要脚手架和项目技能 | 按选型 scaffold 到新目录（支持时可显式选择空目录），再 attach 对应 Profile 的 skills，建立独立 Git。完整多仓按 SKILL.md 准备产品 Home、Wiki 与绑定。remote、tracker 仅按已知目标及授权处理 |
 | 已有目录或已有 `.git` | 已受管使用 sync，未受管使用 attach；不再调用要求空目录的 init |
 | 已有非空远程、没有本地 checkout | clone/核实远程内容，再 attach 或 sync；已有应用按实际工程增量维护，不用脚手架覆盖 |
 | monorepo、worktree 或 submodule 中的工程 | 复用实际所属仓及 remote，按安装根接入；保持既有边界与子模块保护 |

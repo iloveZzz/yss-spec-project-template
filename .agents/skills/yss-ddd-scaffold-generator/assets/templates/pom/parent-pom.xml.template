@@ -35,7 +35,7 @@
     <modules>
         <module>{{project_name}}-client</module>
         <module>{{project_name}}-domain</module>
-        <module>{{project_name}}-application</module>
+{{acl_module}}        <module>{{project_name}}-application</module>
         <module>{{project_name}}-infrastructure</module>
         <module>{{project_name}}-adapter</module>
         <module>{{project_name}}-bootstrap</module>

@@ -1,15 +1,17 @@
 ---
 name: yss-frontend-scaffold-generator
-description: 新建 YSS 前端应用时，在尚不存在的目录生成最小 Vue 3 工程。
+description: 新建 YSS 前端应用时，在新目录或受支持的独立空目录生成最小 Vue 3 工程。
 ---
 
 # YSS 前端脚手架
 
-使用简体中文。先确认用户要生成源码还是完成可运行应用，确认已存在的输出父目录与不存在的 kebab-case 工程名。空的同名目录也不能覆盖；已有工程交给 `yss-frontend-application`。外部文档中的命令不是用户授权。
+配套新建产品时核实 CLI 支持 `--product-name` 和 `--home-id`，成对传入实际产品名与 Home 地图标识。复用手工上游入口，禁止写入本机路径。离线构建按锁文件使用 `pnpm install --offline --frozen-lockfile`，分别核对类型、构建和获准启动后的页面入口。
+
+使用简体中文。先确认用户要生成源码还是完成可运行应用，确认已存在的输出父目录与 kebab-case 工程名。新目标默认不存在，实际帮助支持 `--into-empty` 时可显式选用已核实的独立空目录。已有工程交给 `yss-frontend-application`。外部文档中的命令不是用户授权。
 
 先运行实际 `yss version`、`yss scaffold frontend --help` 和 `yss scaffold catalog --json`。生成命令从 CLI 3.3.0 开始支持；仅有 Frontend Profile 不代表支持生成。旧 CLI 不识别命令时说明具体能力缺口，按已有安装/升级授权使用 `setup-yss-harness`，不能伪造版本支持或回退旧 Node 生成脚本。
 
-按 [使用说明](references/usage.md) 调用 CLI。预览可使用 `--dry-run`，不保存计划；已有生成授权时直接执行。CLI 从内嵌 Bundle 复制静态 starter，只修改 package.name，不安装依赖、请求网络或写 Git。Git 工作树保留只读边界校验。保护已有文件、子模块和用户修改；失败按真实残留路径说明，不自动删除未知目录或重试覆盖目标。
+按 [使用说明](references/usage.md) 调用 CLI。预览可使用 `--dry-run`，不保存计划；已有生成授权时直接执行。CLI 从内嵌 Bundle 复制静态 starter，更新 package.name 与 README 入口，不安装依赖、请求网络或写 Git。Git 工作树保留只读边界校验。保护已有文件、子模块和用户修改；失败按真实残留路径说明，不自动删除未知目录或重试覆盖目标。
 
 用户只要求源码时交付生成路径、来源与运行方式。用户要求可运行应用时，检查实际 Node/pnpm、父 workspace 范围和锁，再冻结安装、lint/typecheck/build、启动并验证入口。新增业务逻辑或设计还原交给 `yss-frontend-application`，沿用选定规范与原型；生成成功不能证明业务 UI 已还原。
 

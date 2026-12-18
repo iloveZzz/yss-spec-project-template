@@ -10,7 +10,7 @@ yss scaffold frontend --project-name my-frontend --output-dir /absolute/output -
 yss scaffold frontend --project-name my-frontend --output-dir /absolute/output
 ```
 
-父目录在预览和生成时都必须已存在；目标不能存在，即使为空。名称使用小写 kebab-case，拒绝设备名和越界路径。dry-run 完成资源和路径检查，不创建锁、缓存、控制目录或保存计划。生成不需要 Node/pnpm；非 Git 父目录不需 Git，Git 工作树仍执行只读保护检查。
+父目录在预览和生成时都必须已存在；新目标默认不存在，实际帮助支持 `--into-empty` 时可显式选用已核实的独立空目录。名称使用小写 kebab-case，拒绝设备名和越界路径。dry-run 完成资源和路径检查，不创建锁、缓存、控制目录或保存计划。生成不需要 Node/pnpm；非 Git 父目录不需 Git，Git 工作树仍执行只读保护检查。
 
 工程根 `.yss/scaffold.json` 记录 frontend 输入、来源、Bundle 摘要与实际文件模式/摘要，自身不参与哈希。这不是 sync 管理源码的授权。安装技能是独立动作：
 

@@ -13,6 +13,7 @@
     <artifactId>{{project_name}}-application</artifactId>
 
     <dependencies>
+{{acl_dependency}}
         <dependency>
             <groupId>{{group_id}}</groupId>
             <artifactId>{{project_name}}-client</artifactId>

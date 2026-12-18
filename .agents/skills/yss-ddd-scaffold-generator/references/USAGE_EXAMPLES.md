@@ -4,7 +4,7 @@
 
 ## 新建 DDD 空工程
 
-先核对实际 `yss --version`、`yss scaffold catalog --json` 和 `yss scaffold ddd --help`，收集工程、平台、版本与 Maven 坐标，再使用 [默认、3.2 与自定义参数示例](command-examples.md)。输出父目录须存在，目标工程目录须不存在，包括空目录。
+先核对实际 `yss --version`、`yss scaffold catalog --json` 和 `yss scaffold ddd --help`，收集工程、平台、版本与 Maven 坐标，再使用 [默认、3.2 与自定义参数示例](command-examples.md)。输出父目录须存在，新目标默认不存在，实际帮助支持 `--into-empty` 时可显式选用已核实的独立空目录。
 
 新版 CLI 生成 `client`、`domain`、`application`、`infrastructure`、`adapter`、`bootstrap`，其中 Web 位于 Adapter 下。检查生成 POM 和 `.yss/scaffold.json` 的模块清单。
 

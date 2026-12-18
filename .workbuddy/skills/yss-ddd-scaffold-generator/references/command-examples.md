@@ -9,9 +9,19 @@ yss scaffold ddd --help
 yss scaffold mvc --help
 ```
 
-输出父目录须已存在，目标工程目录须不存在。以下命令直接生成，需要预览时追加 `--dry-run`。旧 CLI 先核对实际帮助，尚不支持默认解析时使用其支持的完整显式参数。
+输出父目录须已存在。默认使用不存在的工程目录，只有核实已选目录为空且帮助提供 `--into-empty` 时才用该选项。以下命令直接生成，需要预览时追加 `--dry-run`。旧 CLI 先核对实际帮助，尚不支持默认解析时使用其支持的完整显式参数。
 
-## 五项工程参数
+## 推荐的七模块 DDD
+
+先确认 `yss scaffold --help` 列出 `ddd7`，并核对 `yss scaffold ddd7 --help`。仅当产品名、Home 标识已经核实且版本支持时传入这两项。此命令只生成应用，完整创建另按 `setup-yss-harness` 准备技能、Git、地图和本机绑定。
+
+```bash
+yss scaffold ddd7 --project-name care-backend --base-package com.example.care \
+  --output-dir . --group-id com.example --project-version 1.0.0-SNAPSHOT \
+  --product-name 客户协作平台 --home-id home
+```
+
+## 六模块 DDD 与分层 MVC
 
 ```bash
 yss scaffold ddd \
@@ -73,3 +83,11 @@ yss attach --root <普通已有工程> --profile backend --installation skills
 ```
 
 已有受管安装通过 `setup-yss-harness` 沿用原 Profile 和范围。生成后需要构建时使用工程根 `./mvnw`，沿用工程 Maven settings。
+
+## 推荐七模块
+
+确认目录、上游与命令能力后预览，执行时去掉 `--dry-run`。独立源码省略最后两个上游参数。六模块示例仍使用 `ddd`。
+
+```sh
+yss scaffold ddd7 --project-name care-backend --output-dir /Projects --group-id com.example --base-package com.example.care --project-version 1.0.0-SNAPSHOT --dry-run --product-name 客户协作平台 --home-id spec
+```
