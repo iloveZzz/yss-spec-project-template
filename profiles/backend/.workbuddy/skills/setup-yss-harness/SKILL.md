@@ -99,7 +99,9 @@ yss scaffold frontend --help
 yss scaffold frontend --project-name <小写kebab-case工程名> --output-dir <已存在父目录>
 ```
 
-Vue 目标目录必须尚未存在。生成器复制内嵌 starter 并修改 `package.name`。已有工程按原工程增量改造。只请求源码时交付源码和运行所需条件，若要运行则先核对实际 Node/pnpm 要求。`.yss/scaffold.json` 记录生成来源，应用源码由项目维护。
+默认要求目标目录尚未存在。若对应子命令的帮助列出 `--into-empty`，可在独立空目录中生成 Vue、DDD 或 MVC 工程。仍以父目录作为 `--output-dir`，目录名作为 `--project-name`。先预览目录和 Git 边界，保留已有内容及事务记录。已有源码的工程按原工程增量改造。
+
+Vue 生成器复制内嵌 starter 并修改 `package.name`。只请求源码时交付源码和运行所需条件，若要运行则先核对实际 Node/pnpm 要求。`.yss/scaffold.json` 记录生成来源，应用源码由项目维护。
 
 已授权生成源码和安装技能时，连续执行 scaffold 与 `attach --profile <对应Profile> --installation skills`。DDD/MVC 对应 `backend`，Vue 对应 `frontend`。完整接入按[工程初始化与协作配置](references/project-onboarding.md)核实已有远程内容，再安排生成或复用已有 checkout。若生成成功而接入冲突，保留源码和原有入口，分别报告两项结果及冲突路径。
 
