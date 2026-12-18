@@ -14,6 +14,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.31.0 pairs with CLI 4.4.0. Frontend and test projects now include prototype review by default. Test projects also include bug diagnosis. This release updates guidance on specification approvals, press feedback and scaffolding into empty directories.
+
 Template 5.30.0 pairs with CLI 4.3.0. This release adds the OpenUI prototyping skill, examples of declarative field revisions and shared guidance for desktop and mobile overlays.
 
 Template 5.29.0 pairs with CLI 4.2.0. Desktop packaging guidance now covers local builds, verification of the latest stable CLI and integration checks.
