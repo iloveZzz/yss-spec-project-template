@@ -2,8 +2,8 @@ schema_version: 1
 design_system_sync:
   baseline: yss-spec-project-template
   baseline_version: alpha
-  baseline_commit: 36af9ac3895162cefc5da8889af8141c2dfce2cd
-  baseline_sha256: 5c1a896e34b401a5948be490562dca5329c9a54f213fc91f3b974cac62042776
+  baseline_commit: 971aec1c0c111f46469cd9580c68b9cf12c4a753
+  baseline_sha256: dda6deb57711300c0cb87d7054150762e5560c4356a796beb774d5729ec1dd4f
   baseline_state: worktree
   synchronized_sections:
     - Colors
@@ -11,3 +11,4 @@ design_system_sync:
     - Layout
     - Shapes
     - Components
+    - Motion

@@ -311,7 +311,7 @@ h2 {
   color: var(--yss-color-on-primary);
   background: var(--preview-primary-control);
   border-color: var(--preview-primary-control);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--brand-color-primary-active) 24%, transparent);
+  box-shadow: none;
 }
 
 .button-primary:hover:not(:disabled) {
@@ -320,7 +320,14 @@ h2 {
   border-color: var(--preview-primary-control-hover);
 }
 
+.button:active:not(:disabled), .link-action:active:not(:disabled) {
+  transition-duration: 0s;
+  background-color: var(--yss-colors-primary-bg);
+  color: var(--yss-color-primary-control-active);
+}
+
 .button-primary:active:not(:disabled) {
+  color: var(--yss-color-on-primary);
   background: var(--brand-color-primary-active);
   border-color: var(--brand-color-primary-active);
   box-shadow: none;

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "source": "DESIGN.md",
-  "source_sha256": "179edf3d7db875804a8615ed51f212e679292baf0e1a080c075cfdc1a8bcc987",
+  "source_sha256": "dda6deb57711300c0cb87d7054150762e5560c4356a796beb774d5729ec1dd4f",
   "files": {
     ".template-spec/design/tokens/theme.json": "40e4fad134c5a87ee810287f258b27c532875de185ba6095fda11aa7b2ae6cf6",
     ".template-spec/design/tokens/tokens.default.json": "e1e6507c818bfe48d464bff7c02ab14e6f55ea135031a335634fa0752867eb43",
-    ".template-spec/design/tokens/variables.css": "e959153c4cc08243a634572cefd155b3c64ad7c106d83f17541b8d46dc7ac387"
+    ".template-spec/design/tokens/variables.css": "a4ec1d7db8adecde4d364267a693298de1ab0705211ffbe95cf4baaf4fe966a9"
   }
 }

@@ -48,11 +48,38 @@
 :is([data-slot="range-calendar-prev-button"],[data-slot="range-calendar-next-button"]) svg {width:16px;height:16px}
 [data-slot="range-calendar-header"],[data-slot="range-calendar-heading"] {font-size:inherit;line-height:inherit}
 @media(width < 720px),(pointer:coarse) {[data-slot="range-calendar"] {--calendar-hit-height:var(--yss-control-height-touch)}}
-/* Vue's upstream Button omits data-variant when using its default value.
-   Map that actual DOM, and AlertDialogAction, to the same project interaction tokens. */
-:is([data-slot="button"]:not([data-variant]),[data-slot="alert-dialog-action"]):not(:disabled):not([data-disabled]) {background:var(--yss-color-primary-control);color:var(--yss-color-on-primary)}
-:is([data-slot="button"]:not([data-variant]),[data-slot="alert-dialog-action"]):hover:not(:disabled):not([data-disabled]) {background:var(--yss-color-primary-control-hover)}
-:is([data-slot="button"]:not([data-variant]),[data-slot="alert-dialog-action"]):active:not(:disabled):not([data-disabled]) {background:var(--yss-color-primary-control-active)}
+/* Give only the control surface press feedback. Preserve icon, label and hit geometry. */
+:is([data-slot="button"],[data-slot="alert-dialog-action"],[data-slot="alert-dialog-cancel"],
+    [data-slot="tabs-trigger"],[data-slot="dropdown-menu-item"],[data-slot="combobox-item"],[data-slot="select-item"],
+    [data-slot="select-trigger"],[data-slot="checkbox"],[data-slot="combobox-trigger"],
+    [data-slot="dropdown-menu-trigger"],[data-slot="popover-trigger"],[data-slot="collapsible-trigger"],a[href]) {
+  transition-property:color,background-color,border-color;
+  transition-duration:var(--brand-motion-duration-fast);
+  transition-timing-function:var(--brand-motion-ease-out);
+  &:active:not(:disabled,[data-disabled],[aria-disabled="true"]) {
+    transition-duration:0s;
+    @media(forced-colors:active) {outline:2px solid Highlight;outline-offset:-3px}
+  }
+}
+:is([data-slot="button"]:is(:not([data-variant]),[data-variant="default"]),[data-slot="alert-dialog-action"]):not(:disabled,[data-disabled],[aria-disabled="true"]) {
+  background:var(--yss-color-primary-control);color:var(--yss-color-on-primary);
+  &:hover {background-color:var(--yss-color-primary-control-hover)}
+  &:active {background-color:var(--yss-color-primary-control-active)}
+}
+:is([data-slot="button"]:is([data-variant="outline"],[data-variant="ghost"],[data-variant="secondary"]),
+    [data-slot="alert-dialog-cancel"],[data-slot="select-trigger"],[data-slot="tabs-trigger"],
+    [data-slot="combobox-trigger"],[data-slot="dropdown-menu-trigger"],[data-slot="popover-trigger"],[data-slot="collapsible-trigger"],
+    [data-slot="dropdown-menu-item"],[data-slot="combobox-item"],[data-slot="select-item"]):active:not(:disabled,[aria-disabled="true"],[data-disabled]) {
+  background-color:color-mix(in srgb,var(--yss-color-primary-control) 22%,var(--yss-colors-surface));
+}
+:is(a[href]:not([data-slot]),[data-slot="button"][data-variant="link"]):active:not(:disabled,[aria-disabled="true"],[data-disabled]) {
+  color:var(--yss-color-primary-control-active);text-decoration:underline;
+}
+[data-slot="button"][data-variant="destructive"]:active:not(:disabled,[aria-disabled="true"],[data-disabled]) {
+  background-color:color-mix(in srgb,var(--brand-color-error-active) 86%,black);
+}
+[data-slot="checkbox"]:active:not(:disabled,[aria-disabled="true"],[data-disabled]) {border-color:var(--yss-color-primary-control-active)}
+
 [data-slot="select-trigger"] {width:100%}
 [data-slot="select-trigger"][data-state="open"] {border-color:var(--yss-color-primary-control)}
 [data-slot="select-content"] {background:var(--brand-color-bg-elevated);color:var(--brand-color-text);box-shadow:var(--yss-shadow-popup)}
