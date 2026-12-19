@@ -11,7 +11,7 @@ CLI 负责方法安装、项目同步、源码骨架、个人 Spec 工作台和�
 | 建立 Home、编写与续办 Spec | [Spec / Home 教程](cli/tutorial-spec.md) |
 | 生成 Java 工程、接入后端技能 | [Backend 教程](cli/tutorial-backend.md) |
 | 生成 Vue 工程、接入前端技能与设计还原 | [Frontend 教程](cli/tutorial-frontend.md) |
-| 续办目标、查看个人进度 | [日常工作](cli/daily-and-targets.md) |
+| 续办工作、查看原文与依据 | [日常工作](cli/daily-and-targets.md) |
 | 更新模板、处理冲突、备份与恢复 | [维护与恢复](cli/tutorial-maintenance.md) |
 | 按错误码定位下一步 | [错误处理](cli/error-index.md) |
 | 团队培训、演示与练习 | [培训材料](培训材料.md) |

@@ -299,7 +299,7 @@ customer-followup-home/
   CONTEXT.md
 ```
 
-Spec 主文件保存目标、范围、FR/AC、未决问题和关联产物。稳定业务语言按实际约定进入 CONTEXT。交互已写在 Spec 时可以共用文件。
+Spec 主文件保存目标、范围、FR/AC 和关联产物。稳定业务语言按实际约定进入 CONTEXT。交互已写在 Spec 时可以共用文件。
 
 ### 本例页面和状态
 
@@ -325,10 +325,10 @@ Spec 主文件保存目标、范围、FR/AC、未决问题和关联产物。稳�
 
 ```text
 请将主 Spec 登记到本次指定的工作台数据目录，关联交互说明与原型。
-已有答复先读取复用，回写 FR、AC 与关联产物后再更新原问题状态。
+已有决定先查证适用范围，获准后修订 FR、AC 与关联产物，复验同一场景。
 ```
 
-`workbench register` 保存来源登记，`request` 提供续办文本，`respond` 保存真实答复。JSON 信封中的续办文本位于 `result.text`，保存答复返回 `result.responseId`。回写原问题时关联实际答复 ID。需要内容确认时展示范围和版本，由业务负责人明确回复，已授权工作按其范围继续。具体示例见[Spec / Home 教程](cli/tutorial-spec.md)。
+`workbench register` 保存来源登记，`spec-reader` 只读查看原文、条款与证据。需要认可时沿原会话展示范围和版本，业务负责人明确回复后按授权修订。具体示例见[命令参考](cli/command-reference.md)。
 
 ## 第四步 让研发能够接住这份成果
 

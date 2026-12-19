@@ -2,9 +2,9 @@
 /**
  * YSS Code Review 多宿主非阻断 Review Hooks 增量配置工具（Claude Code / Codex / Antigravity / Pi）
  *
- * 与 yss-spec-progress Hooks 完全隔离（独立受管标识、独立环境变量 YSS_REVIEW_HOOK）：
+ * 与来源同步 Hooks 完全隔离（独立受管标识、独立环境变量 YSS_REVIEW_HOOK）：
  * 1. 目标配置文件语法损坏时，严禁覆写并原样保留文件，明确报告解析位置。
- * 2. 增量合并完整保留用户既有权限、环境变量、yss-spec-progress 与其他自定义 Hooks。
+ * 2. 增量合并完整保留用户既有权限、环境变量、来源同步与其他自定义 Hooks。
  * 3. 重复启用幂等，绝不叠加重复条目。
  * 4. 卸载（--uninstall）仅移除 Review Hooks 受管条目，不破坏其他 Hooks 或用户配置。
  */

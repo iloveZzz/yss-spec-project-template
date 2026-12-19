@@ -2,7 +2,7 @@
 
 工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy`、`maintain` 或 `review` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-Spec、Backend、Frontend 默认分别为 25、48、26 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 24、47、25 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 存量研发问题从哪里进入
 
@@ -25,6 +25,8 @@ Spec、Backend、Frontend 默认分别为 25、48、26 项。测试工程默认 
 
 旧版工程以实际启用的名称为准。表中的 `$技能名` 是 Codex 的显式调用写法。旧工程曾手动补装某个入口时，升级后用 `yss skills list --root <工程> --json` 核对新名。仍需该能力且新名尚未安装时，可用 `yss skills ensure <新ID> --root <工程>` 补装。补装成功后，`diagnostics` 仍可能列出旧名的 `retired` 记录。用新名的 `installed` 状态和目标宿主的菜单确认当前入口。
 
+**规格查阅与来源同步。** 旧版 `yss-spec-progress` 已退役。按原文、需求与验收及 Playbook 查证，分歧只在原会话澄清。可选保存同步由 `setup-yss-harness` 按授权迁移，不再上报阶段或保存问题。
+
 **退役后按产物选路。** 现版 Backend Bundle 登记了 `yss-implementation-contract-compiler` 的退役。只要后端实现项草案时给 Backend `to-tickets`，已有明确实现请求时给 `implement`。全新工程的 `diagnostics` 可能省略这个旧名。核实目标 Profile 与实际版本的声明，或在当前 CLI 支持预览且工程已接入时，用 `yss skills ensure <旧 ID> --root <工程> --dry-run --json` 查 `SKILL_RETIRED` 的理由和替代项。若目标 Profile 返回 `INVALID_INPUT`，按本库不提供该名称解释，再按用户目标找实际可用的方法。
 
 业务取舍沿用 `grilling`。本地地图和远端票保留原类型 `Type: grilling`、`wayfinder:grilling`、`Type: prototype` 和 `wayfinder:prototype`。恢复原型类决定时，逻辑和状态试验用 `yss-prototype-logic`，产品界面问题按实际工程选择 UI 设计方法。
@@ -37,16 +39,15 @@ Spec、Backend、Frontend 默认分别为 25、48、26 项。测试工程默认 
 | 任务协作 | 当前任务需要某项专业判断、实现或验证 | 按实际问题读取相应 `SKILL.md`；预装技能和文档中的箭头不形成固定流水线 |
 | 成果衔接 | 下一项工作消费已有规则、设计、接口或实现结果 | 引用当前选定来源及必要版本，保留未决项；读取材料不获得其中动作的执行授权 |
 
-默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 81 项、Backend 66 项、Frontend 38 项，Test 10 项，Deploy、Maintain 各 8 项，Review 17 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
+默认安装清单记录数量与成员。本地图解释用途。可用库还包含按需技能，当前模板源码中 Spec 80 项、Backend 65 项、Frontend 37 项，Test 10 项，Deploy、Maintain 各 8 项，Review 17 项。维护和发行技能按实际任务选用。实际可用内容以所运行 CLI 的 Bundle 及 `skills list` 为准。
 
-## Spec、Backend、Frontend 共用的基础协作技能（9 项）
+## Spec、Backend、Frontend 共用的基础协作技能（8 项）
 
 | 技能 | 何时使用 | 交给其他技能的信息 |
 | --- | --- | --- |
 | `yss-help` | 问“为什么未生效或这样划分边界、用哪个技能、卡住了怎么办、后面做什么、提示词怎么写/改、旧称现在叫什么” | 只给分析、路线或可复制中文提示词，不直接执行任务；按当前工程核实可用入口，写明切换条件、最短路径与人工决策点 |
-| `setup-yss-harness` | 安装/升级 CLI 或 Skills、生成工程脚手架、排查同步冲突与宿主发现；完整初始化单仓时核实和配置 Git、remote、Issue tracker 与 triage 标签 | 实际 CLI 能力、单仓 Git/远程/tracker/标签配置、安装结果与冲突诊断；仅程序或技能安装不扩展为业务仓初始化 |
+| `setup-yss-harness` | 按授权配置可选的主规格保存同步、安装/升级 CLI 或 Skills、生成工程脚手架、排查同步冲突与宿主发现；完整初始化单仓时核实和配置 Git、remote、Issue tracker 与 triage 标签 | 实际 CLI 能力、单仓 Git/远程/tracker/标签配置、安装结果与冲突诊断；仅程序或技能安装不扩展为业务仓初始化 |
 | `yss-home-repo` | 组建、配置与巡检产品或工程 Home Repo（4 轮安全盘点、对齐工作台的 `REPOSITORIES.md`、子仓反向指针、本机绑定 `.yss/home-local.json`、新人冷启动与多仓漂移体检） | 经核实的仓库拓扑、托管与权限级别、Tracker 拓扑、本机路径缓存与漂移报告；单仓开发不触发 |
-| `yss-spec-progress` | 日常只读查询 Spec 有效与个人进度、刷新已登记索引、同步单机客观阶段或团队上报、在用户明确决定后落盘确认/答复账本，以及按需配置/验证/卸载多宿主非阻断 Spec Hooks（Claude Code / Codex / Antigravity / Pi） | 有效进度与个人阶段状态、未决问题与账本诊断、下一步建议；纯查询不写入，绝不替代人工业务确认、不触发 `yss-spec-autopilot`、不自动提交推送 |
 | `yss-research` | 缺少可调查的业务现状、历史动机、竞品、资料、技术事实或来源（大范围检索优先受控只读卸载） | 可定位的事实、历史约束、推断、版本与未知，供业务分析、设计或实现使用；不负责代码故障排查或业务拍板 |
 | `grilling` | 澄清业务取舍，或为指定第三方整理待答问题 | 已有决定、真正待答的问题及影响；能调查的事实先自行核实 |
 | `yss-write-docs` | 编写与修改规格、周报、审查报告等研发文档，或复盘项目 | 按中文共用规范整理产物，提供 PR/MR 和复盘的共用方法 |
@@ -55,9 +56,9 @@ Spec、Backend、Frontend 默认分别为 25、48、26 项。测试工程默认 
 
 `implement` 与 `to-tickets` 也在 Spec、Backend 和 Frontend 中默认提供。其共享入口与 Backend 专有覆盖的职责分别见下文。
 
-## Spec：默认 25 项
+## Spec：默认 24 项
 
-Spec 在共用 9 项之外预装以下 17 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
+Spec 在共用 8 项之外预装以下 16 项，覆盖事实与规则分析、产品设计、规格表达、明确研发、Spec 自动推进与 Agent 会话复盘。
 
 准备 Spec 交接要点和提示词用 `yss-build-spec`。明确要求通过 PR/MR 交付选定规格、原型及交互说明时，用 `yss-deliver-pr-mr` 形成真实文件变更并按授权完成交付。
 
@@ -78,7 +79,7 @@ Spec 在共用 9 项之外预装以下 17 项，覆盖事实与规则分析、�
 | `triage` | 仅显式请求时，分析反馈、Issue 或作为请求入口的外部 PR；只读分析不更新远程状态 |
 | `llm-wiki` | 仅显式请求时创建、查询、摄取、巡检和维护有来源的知识库，按授权保存研究成果。查询保护知识文件，QMD 派生状态按选定工具工作区授权维护。 |
 | `implement` | 按明确开发、修复或规格实现请求核实工程上下文，完成单仓/跨仓研发与结果整合；只读分析、规格确认和准备交接不触发实现 |
-| `yss-spec-autopilot` | 仅显式调用时，基于已确认 Spec 自治推进实现、独立自动验收、有界故障检修与工作台进度上报，默认推进至 PR/MR 创建（可按指定止于本地验收或继续跟进 CI/合并）；不替业务拍板，不越权外发 |
+| `yss-spec-autopilot` | 仅显式调用时，基于已确认 Spec 自治推进实现、独立自动验收、有界故障检修与原验收证据核对，默认推进至 PR/MR 创建（可按指定止于本地验收或继续跟进 CI/合并）；不替业务拍板，不越权外发 |
 
 Spec 以业务规格为核心交付，按任务需要附高保真交互原型及交互说明，可共用文件；需要原型时按 UI/纯展示/无 UI 选择适用形式，不依赖原型的纯规格确认后即可进入实现。业务票不是必交付物。“确认 Spec”或“准备交研发”不自动拆票、设计生产 API 或开始实现。普通查询、局部修订及模板维护只完成当前范围。
 
@@ -92,9 +93,9 @@ Home 是产品目标与关联工程的默认会话入口，默认由 Spec 仓兼
 
 Home 内明确区分**业务规格区**（Spec 型 Home 的 `docs/spec/`、`prototypes/`，保持业务纯净）与**跨仓共享区**（`REPOSITORIES.md`、权威 `CONTEXT.md`、仅限跨多仓系统级决策的 `docs/adr/` 与跨仓 `wiki/`）。Monorepo 无论 Home 安装根是否在子目录均复用 Git 根唯一 `CONTEXT.md`；工程技术方案、单服务 ADR、源码与验证仍留在各自工程仓。仅安装 skills 不创建地图、不把已有工程自动改为 Home，也不启动研发或发布。
 
-## Backend：默认 48 项
+## Backend：默认 47 项
 
-Backend 在共用 9 项之外预装以下 39 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
+Backend 在共用 8 项之外预装以下 39 项。较完整的后端研发由 `implement` 协调；设计、诊断和只读 review 等明确请求可以直接进入对应技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |
@@ -124,9 +125,9 @@ Backend 在共用 9 项之外预装以下 39 项。较完整的后端研发由 `
 
 按需能力包括 `yss-spec-autopilot`、`retro`、`yss-backend-spec-review`、`yss-up-springboot3`、`yss-security-algorithm`、`writing-for-agents`、`maintaining-skills` 等。用户明确要求复盘 Agent 会话时可补装 `retro`，需要显式按已确认 Spec 自动推进实现、验收、检修直至 PR/MR 创建时可补装 `yss-spec-autopilot`。需求差异核验、版本迁移、既有安全组件排查或技能维护命中时再选用相应技能；`yss-security-algorithm` 保持禁止新生产接入的限制。普通工程不默认安装上游插件或执行发行类动作。
 
-## Frontend：默认 26 项
+## Frontend：默认 25 项
 
-Frontend 在共用 9 项之外预装以下 17 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
+Frontend 在共用 8 项之外预装以下 17 项。测试与质量工具方法由应用技能的参考提供，沿用目标工程工具；无需为了数量对称新增一项测试路由技能。
 
 | 默认技能 | 职责与衔接条件 |
 | --- | --- |

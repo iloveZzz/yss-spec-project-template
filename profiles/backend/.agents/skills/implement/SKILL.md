@@ -5,7 +5,9 @@ description: 按用户明确的开发或修复请求，将需求、规格或工�
 
 # Backend 研发实现
 
-用户审阅后直接执行当前 Spec（含明确的 `$implement`、“批准执行”或“执行这个 Spec”）即认可所指版本和执行范围。先按项目根 `.template-spec/agents/workbench-progress.md` 的「当轮记录规格决定」核对已有记录，补齐有权办理的答复关联、内容状态和采用依据。不能因旧 `draft` 标记重问。只做列表不带上导出，已批准整稿不降级。单独批准只记决定。技能自动加载、示例、查询和审查修稿不构成执行指令。
+用户审阅后明确要求执行当前 Spec（含 `$implement`、“批准执行”或“执行这个 Spec”）即认可所指版本和范围。核对原条款、验收、既有决定及实际授权，只做列表不带上导出。单独认可、技能自动加载、查询、示例及审查修稿不启动研发。
+
+事实用代码、样本和实测查明，技术选型由研发处理。实现违反已定规则时按授权修复并重放原场景。若变更会新增下载资格等业务结果，带原条款、复现条件、受影响角色和后果回到原会话，只暂停依赖裁决的部分。不得倒改验收迎合实现。实测随受测版本留在原工程，跨会话只复用有权查证的出处。
 
 首次研发写入及委派写入前，按[写入前核对](references/repository-scope.md#写入前核对)读取本次可执行的已采用内容、未决依赖和目标 Git 信息。单列未纳入的变化。续办只复查受影响的条目、共用输入及实际受测版本。沿用明确决定和仍有效的授权，只读调查不授权写入。
 
@@ -42,12 +44,12 @@ description: 按用户明确的开发或修复请求，将需求、规格或工�
 | 命中以下场景时必读 | 读取路径 |
 | --- | --- |
 | 接手或续办真实 Issue/Ticket、复杂研发组织或跨仓环境交付 | 项目根 `.template-spec/agents/issue-tracker-operations.md` |
-| 接续已登记 Spec、日常终端任务、工作台作业、PR/MR/CI 进展或改动共用输入收尾 | 项目根 `.template-spec/agents/workbench-progress.md` |
+| 从已登记规格查阅当前正文、决定或证据 | 项目根 `.template-spec/agents/spec-reader.md` |
 | 多仓、子模块或项目根不明确 | 先读项目根 `.template-spec/agents/home-repo-navigation.md`，再读 [仓库定位与读写保护](references/repository-scope.md) |
 | 复杂研发拆分（后端实现切片另沿 `to-tickets` 专有方法细化） | 项目根 `.agents/skills/to-tickets/references/engineering-tickets.md` |
 | 复杂拆分、跨仓集成、跨会话续办或执行已有计划 | [实现计划与执行](references/implementation-plan.md) |
 | 完整交付或构建部署说明任务（仅写有依据步骤，不执行部署） | [构建部署手册方法](references/build-deploy-guide.md) |
-| 完整 Spec 范围、跨仓联调、环境验收、兼容迁移、持久交接、指定报告、审计归档或上报工作台验证（局部改动用短摘要） | `.agents/skills/implement/references/delivery-results.md`（独立技能包沿用安装来源路径） |
+| 完整 Spec 范围、跨仓联调、环境验收、兼容迁移、持久交接、指定报告或审计归档（局部改动用短摘要） | `.agents/skills/implement/references/delivery-results.md`（独立技能包沿用安装来源路径） |
 | 明确要求 PR/MR 修复、持续跟进、处理反馈/CI 或合并（普通研发与只读审查不自动转入） | [PR/MR 持续跟进](references/pr-mr-followup.md) |
 
 ## 授权与策略 A 并行

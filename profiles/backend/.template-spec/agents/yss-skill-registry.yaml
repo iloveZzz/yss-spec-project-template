@@ -822,6 +822,15 @@ invocation_contract:
       invocation_mode: user
     llm-wiki:
       invocation_mode: user
+    setup-yss-harness:
+      invocation_mode: both
+      trigger_conditions:
+      - cli-install-or-sync-recovery-request
+      - project-onboarding-or-host-discovery-request
+      - authorized-spec-source-refresh-setup-or-removal
+      exclusion_conditions:
+      - business-decision-or-content-signoff
+      primary_output: verified-installation-or-authorized-project-configuration
     yss-home-repo:
       invocation_mode: both
       trigger_conditions:
@@ -831,15 +840,6 @@ invocation_contract:
       - single-repo-coding-or-spec-drafting
       - cli-install-or-sync-recovery-only
       primary_output: verified-home-repo-topology-or-audit-report
-    yss-spec-progress:
-      invocation_mode: both
-      trigger_conditions:
-      - spec-progress-query-or-objective-status-sync-request
-      - spec-hooks-setup-verify-or-uninstall-request
-      exclusion_conditions:
-      - confirmed-spec-autonomous-implementation-loop
-      - business-decision-or-content-signoff-without-user
-      primary_output: spec-status-summary-or-synced-progress-receipt
     yss-spec-autopilot:
       invocation_mode: user
       trigger_conditions:
@@ -1349,14 +1349,6 @@ skills:
   impacts:
   - lifecycle
   - discovery
-- id: yss-spec-progress
-  layer: core
-  maturity: supported
-  instance_default_discoverable: true
-  aliases: []
-  impacts:
-  - lifecycle
-  - discovery
 - id: yss-spec-autopilot
   layer: core
   maturity: supported
@@ -1600,6 +1592,7 @@ retirement_contract:
   - yss-quality
   - yss-router
   - yss-source-index
+  - yss-spec-progress
   - yss-sql-condition
   - yss-sql-tpl
   - yss-taskflow

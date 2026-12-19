@@ -1,7 +1,0 @@
-interface:
-  display_name: "Spec 进度查询与同步"
-  short_description: "查询 Spec 进度，按明确批准或执行指令记录对应版本与范围，按需配置 Hooks"
-  default_prompt: "请使用 $yss-spec-progress 查询当前工程相关 Spec 的有效与个人进度，核对未决问题与账本状态，并在不替我做业务确认的前提下说明下一步。"
-
-policy:
-  allow_implicit_invocation: true

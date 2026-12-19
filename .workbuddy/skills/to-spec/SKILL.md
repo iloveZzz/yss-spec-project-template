@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # 规格综合
 
-交付或实质修订主 Spec 时，当轮按声明的完整范围核对正文、验收、真实取舍和约定材料。审查通过且齐备就写 `contentStatus: "ready"` 并回读，实际出现新缺口才退回 `draft`。纯文字规格不补造原型。已决定的事项落实到条款与验收，不再新建开放问题。就绪只表示内容齐备。
+交付或实质修订主 Spec 时，按授权将已明确的决定落实到对应需求和验收，核对原文、适用交互与决定的出处和范围。尚未明确的部分在原会话澄清，不推定其他分支获认可。
 
-用户在看过当前稿后明确批准、授权执行或要求实现时，按项目根 `.template-spec/agents/workbench-progress.md` 的「当轮记录规格决定」当轮回写并复核，交接前办完可写部分。仅要求审查修稿不新增批准。
+用户明确批准或授权执行所审版本时，只认可其指明的范围。仅要求审查修稿不新增批准。
 
 仅用户显式调用。专注将已谈妥的讨论、决策摘要与设计直接综合为主 Spec 业务规格正文，不重新访谈已决范围；模板维护不创建虚构产品资产，查询或局部修订不扩大为完整需求工作。
 
@@ -19,11 +19,11 @@ disable-model-invocation: true
 3. **综合正文、验收与原型状态**：按 `.agents/skills/yss-build-spec/references/spec-workflow.md` 共享方法起草或修订主 Spec 正文与验收（没有第二套模板或批准体系）：
    - 前序讨论若经历多轮翻案，以最终决策摘要与最新有效答复为准，并在回复或草稿摘要中列出「本次已淘汰的早期方案（1 行/条）」，防止旧草稿污染终稿。
    - 正文保留业务概念、唯一性及既有技术事实的来源与含义，不硬编码易过期的源码路径、物理表/DDL、生产 API 契约或实现切片；**若 `yss-prototype-logic` 或原型验证产出了比散文更精确的业务规则片段（状态转移表、权限/校验判定矩阵、边界案例表），允许精简内联并统一标注 `[来自原型验证，仅表达已定业务规则，非生产实现契约]`**。
-   - 原型与交互说明为按需产物（已有原型或交互设计时一并关联收口）：若当前范围不依赖待补原型且正文审查通过、范围内无未决项，当轮写入 `contentStatus: "ready"`，用户确认「业务规格与验收」后可直接进入 `implement`；仅当本次范围约定或依赖原型对齐且尚未产出时，保持 `contentStatus: "draft"`、不凭讨论虚构原型，并在结果中明示欠项及补齐入口（`yss-design-ui`、`yss-prototype-logic` 或 `yss-build-spec`）。
-4. **成稿正文审查**：主 Spec 正文与验收成稿后、提交确认或标记就绪前，必读并执行 `.agents/skills/yss-build-spec/references/spec-workflow.md#spec-正文审查`（实质修订核对受影响条款与验收）。
+   - 交互说明和原型按需关联。仅在本次约定依赖它们时核对版本和认可范围。尚有缺口时说明影响，独立工作继续。
+4. **成稿正文审查**：主 Spec 正文与验收成稿后、提交确认前，必读并执行 `.agents/skills/yss-build-spec/references/spec-workflow.md#spec-正文审查`（实质修订核对受影响条款与验收）。
 5. **按授权保存、登记与交接**：
    - 保存或发布到 tracker：读 `.agents/skills/yss-build-spec/references/spec-tracker.md`（无 tracker 仍可完成授权草稿）。
-   - 工作台登记、确认或答复回写：读 `.agents/skills/yss-build-spec/references/spec-workbench.md`。
+   - 使用工作台查阅或刷新已登记的来源：读 `.agents/skills/yss-build-spec/references/spec-workbench.md`。
    - 交接提示与续办核对：读 `.agents/skills/yss-build-spec/references/spec-handoff.md`。
 
 ## 职责边界与交付

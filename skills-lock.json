@@ -852,16 +852,6 @@
           ".workbuddy/skills"
         ]
       },
-      "yss-spec-progress": {
-        "source": "project",
-        "sourceType": "local",
-        "skillPath": ".agents/skills/yss-spec-progress/SKILL.md",
-        "targets": [
-          ".agents/skills",
-          ".claude/skills",
-          ".workbuddy/skills"
-        ]
-      },
       "yss-integration-testing": {
         "source": "project",
         "sourceType": "local",

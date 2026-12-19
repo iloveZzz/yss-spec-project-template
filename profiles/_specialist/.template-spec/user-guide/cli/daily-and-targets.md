@@ -1,4 +1,4 @@
-# 日常工作与个人进度
+# 日常工作与规格查阅
 
 向 Agent 提供当前目标、现有材料、业务词汇与允许修改的工程。Agent 先读取实际代码和资料，再开展授权工作。需求、设计、实现和审查按任务需要组织，提交、推送、部署及发行使用对应动作的真实授权。
 
@@ -7,26 +7,18 @@
 保留原 Spec 或协调事项作为续办入口。用该入口找回目标、采用的规则和版本、各工程的结果与验证、待验事项及下一步。Home 地图指向相关工程和权威资料。进入目标工程后重新核对 Git 身份、检出、局部规则及运行资源。
 
 - **普通 Codex 新会话**。从产品 Home 打开会话，提供原 Spec 或协调事项的可读入口并发送本轮要求。核对实际版本和已有证据后继续剩余工作。位置明确的单仓小改可直接进入目标工程。
-- **Workbench Pi 新会话**。从 Spec 详情「运行 Pi Agent」或主导航「AI Agent」打开同一 Spec 的历史。在符合条件的已结束轮次上选择「带历史摘要新建」。需要时将摘要填入本轮要求，在「运行设置」核对检出、工程权限及命令模式，按默认只读或本轮明确授权实际发送。缺少可用轮次时，可从共享事项走普通 Codex 续办。[命令参考](command-reference.md#浏览器操作顺序)
+- **工作台独立作业**。在原作业核对授权、检出及实际变化，再按本轮委托继续。避免将私有会话或凭据带入可共享的材料。
 
 获授权的接手人沿用团队可读的原事项及其链接。采用未提交输入时，引用经授权共享、足以辨认实际内容的差异或快照。关键证据不可读时，记录缺项、已知版本、受影响验收与恢复动作，暂停依赖该证据的写入和验收判断。独立且已获授权的工作可继续。普通本地续办使用原事项和摘要，明确经 PR/MR 交付时按所请求的交付方式和已有动作授权执行。
 
-使用工作台的续办要求时，沿用原个人数据目录。
+## 查阅规格和依据
 
-```text
-yss workbench request --spec-id <SpecID> --json
+沿原数据目录确认所指工程和主规格。查看正文、原验收或 Playbook 依据，命令参数见[命令参考](command-reference.md)。
+
+```sh
+yss workbench query --entity spec --root . --json
+yss workbench spec-reader --spec-id "$spec_id" --json
+yss workbench clauses --spec-id "$spec_id" --json
 ```
 
-Agent 据已有材料和已保存答复继续工作。已明确的答复直接复用，语义变化或延期到期时核对受影响范围。工作成果保存后刷新原 Spec 登记。
-
-## 查看有效进度
-
-```text
-yss workbench snapshot --json
-yss workbench query --entity spec --progress-basis effective --status doing --status blocked --json
-yss workbench lifecycle --spec <SpecID> --json
-```
-
-浏览器工作台按本轮目标和有效证据展示进度。八阶段为调研、分析、规格、原型、交接、实施、验证、交付。受阻、缺证和需复核分别展示。项目实际构建、联调、部署和发行结果写入对应成果与交付记录。
-
-查询默认只看启用记录并隐藏终态。查找已完成、已取消或停用对象时使用 `query --entity spec --progress-basis effective --activity all --include-closed --json`。已登记但未设置目标时，仍可查到内容和材料。业务词汇沿用根 CONTEXT.md，命令参数见 [命令参考](command-reference.md)。
+核对原会话中的已有决定和适用范围。只在关键分歧尚未决定时举原例说明影响和建议，等待期间继续独立工作。获准修订后更新相关条款、验收和交互并回读。构建、联调、体验和签收分别说明出处、版本和覆盖范围。

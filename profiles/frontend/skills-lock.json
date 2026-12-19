@@ -139,7 +139,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "0f1e40657882e68fcf06f7104aafb680eda52db0cafd63140320a2d4ce4bcec9"
+        "effectiveHash": "49d1c3a9273773d9997bfed70f73fb1cad695c2f236b8dd7f87ae96cb0ee6a11"
       },
       "codebase-design": {
         "source": "mattpocock/skills",
@@ -368,15 +368,6 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-spec-autopilot/SKILL.md",
-        "targets": [
-          ".agents/skills",
-          ".workbuddy/skills"
-        ]
-      },
-      "yss-spec-progress": {
-        "source": "project",
-        "sourceType": "local",
-        "skillPath": ".agents/skills/yss-spec-progress/SKILL.md",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

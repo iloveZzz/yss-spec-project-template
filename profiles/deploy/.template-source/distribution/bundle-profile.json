@@ -28,7 +28,7 @@
       ".template-spec/agents/issue-tracker.md",
       ".template-spec/agents/profile-skills.md",
       ".template-spec/agents/triage-labels.md",
-      ".template-spec/agents/workbench-progress.md",
+      ".template-spec/agents/spec-reader.md",
       ".workbuddy/skills/code-review",
       ".workbuddy/skills/open-code-review",
       ".workbuddy/skills/open-code-review-delegate",
@@ -86,7 +86,7 @@
         "open-code-review": [],
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ]
@@ -130,7 +130,7 @@
         "open-code-review": [],
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ]

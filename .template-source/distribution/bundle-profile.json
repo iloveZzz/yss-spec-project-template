@@ -320,6 +320,10 @@
         "setup-yss-harness"
       ],
       "reason": "单仓 tracker、triage 标签与业务文档导航配置已并入 setup-yss-harness，多仓 Home 关系交由 yss-home-repo 管理。"
+    },
+    "yss-spec-progress": {
+      "replacements": [],
+      "reason": "规格进度与问题管理已停用。请查阅原文、需求与验收及 Playbook，在原会话澄清。可选保存同步由 setup-yss-harness 提供。"
     }
   },
   "installations": {
@@ -327,7 +331,6 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
-        "yss-spec-progress",
         "yss-help",
         "yss-build-spec",
         "yss-research",
@@ -422,7 +425,7 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
@@ -442,7 +445,7 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "pr": [
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
@@ -466,7 +469,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "java-backend-commit": [],
@@ -487,7 +490,7 @@
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "prototype-review": [
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "publish-skills-sh": [],
         "build-dsh": [],
@@ -509,7 +512,7 @@
         ],
         "to-spec": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".template-spec/templates/spec-template.md",
@@ -587,7 +590,7 @@
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-analyze-business/references/business-analysis.md",
           ".template-spec/agents/issue-tracker-operations.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-repository": [
@@ -597,7 +600,7 @@
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
@@ -610,7 +613,7 @@
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "yss-tactical-design": [
           ".template-spec/agents/backend-architecture-profiles.md",
@@ -643,7 +646,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
@@ -683,16 +686,12 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
         ],
         "yss-spec-autopilot": [
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/implement/references/repository-scope.md",
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
-        ],
-        "yss-spec-progress": [
-          ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
@@ -711,7 +710,6 @@
       "skills": [
         "setup-yss-harness",
         "yss-home-repo",
-        "yss-spec-progress",
         "yss-help",
         "yss-build-spec",
         "yss-research",
@@ -772,7 +770,7 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/operation-contract.md"
         ],
         "codebase-design": [
@@ -792,7 +790,7 @@
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "pr": [
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
@@ -816,7 +814,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "java-backend-commit": [],
@@ -837,7 +835,7 @@
           ".template-spec/agents/matt-skills-adaptation.md"
         ],
         "prototype-review": [
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "publish-skills-sh": [],
         "build-dsh": [],
@@ -859,7 +857,7 @@
         ],
         "to-spec": [
           ".template-spec/agents/matt-skills-adaptation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".template-spec/templates/spec-template.md",
@@ -937,7 +935,7 @@
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-analyze-business/references/business-analysis.md",
           ".template-spec/agents/issue-tracker-operations.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-repository": [
@@ -947,7 +945,7 @@
         "yss-research": [
           ".template-spec/agents/matt-skills-adaptation.md",
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "yss-help": [
           ".template-spec/agents/profile-skills.md",
@@ -960,7 +958,7 @@
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
-          ".template-spec/agents/workbench-progress.md"
+          ".template-spec/agents/spec-reader.md"
         ],
         "yss-tactical-design": [
           ".template-spec/agents/backend-architecture-profiles.md",
@@ -993,7 +991,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".agents/skills/to-tickets/references/engineering-tickets.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/operation-contract.md"
         ],
         "yss-frontend-loading": [
@@ -1033,16 +1031,12 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md"
         ],
         "yss-spec-autopilot": [
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/home-repo-navigation.md",
           ".agents/skills/implement/references/repository-scope.md",
           ".agents/skills/implement/references/spec-feedback.md",
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
-        ],
-        "yss-spec-progress": [
-          ".template-spec/agents/workbench-progress.md",
-          ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],

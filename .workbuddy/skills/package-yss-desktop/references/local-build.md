@@ -6,7 +6,7 @@
 
 独立桌面打包输入为 `ui/dist`、`workbench-node/dist`、生产依赖、`build/Release/workbench_lock.node`、目标平台 Node.js 运行时及配置内的桌面资源。在目标平台用匹配的 Node.js 执行 `workbench-node` 的 `build`，由 `node-gyp` 生成原生锁模块。当前打包配置直接使用这个模块（`npmRebuild: false`）。按宿主准备 Python 和 C++ 工具链。 [node-gyp 构建要求](https://github.com/nodejs/node-gyp#installation) · [electron-builder 跨平台构建](https://www.electron.build/v26/docs/features/multi-platform-build/)
 
-按仓库指定版本从官方发行包取得对应架构的 Node.js。对照该版本的官方 SHA-256 清单校验下载包，再把二进制和许可证放到 `workbench-node/runtime/node`（macOS）或 `workbench-node/runtime/node.exe`（Windows）及 `workbench-node/runtime/LICENSE`。记录下载包和运行时二进制的摘要。
+桌面发行跟随当前构建环境的 Node.js，兼容范围见项目 package.json。使用同一环境安装依赖、编译原生模块和打包，切换 Node.js 后重新构建。打包脚本从运行 electron-builder 的 process.execPath 复制二进制和许可证到 `workbench-node/runtime/desktop-node/`。缺少许可证时用 `YSS_NODE_LICENSE` 指向对应版本的许可证文件。核对包内 Node.js 版本与构建环境一致。
 
 在本次源码快照中构建。已有 `ui/dist`、`workbench-node/dist`、`build` 或 `release` 属于其他任务时，用独立检出保留它们。`electron-builder` 的默认输出为 `workbench-node/release/`。可用 `--config.directories.output` 指定本次输出目录。
 

@@ -1,6 +1,6 @@
 ---
 name: setup-yss-harness
-description: 安装或升级 YSS CLI 和技能，生成工程脚手架，诊断同步冲突与宿主发现问题，并配置单仓的 Git、远程、Issue tracker 与 triage 标签。
+description: 安装升级 YSS CLI 与技能，生成脚手架，诊断同步与宿主发现问题，配置单仓 Git、工单及可选的规格保存同步。
 ---
 
 # 安装与接入 YSS
@@ -57,6 +57,10 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 ```
 
 以上操作按需单独执行。仅当已明确决定原样带入历史待恢复作业时，接管可加 `--carry-recovery-required`。保留备份、目录锁和恢复检查。恢复后在桌面设置选择目标目录。
+
+## 可选的规格来源同步
+
+仅按用户对目标工程和宿主的授权设置、迁移或移除来源刷新，见[来源同步](references/spec-hooks.md)。常规安装和技能同步保留宿主配置。
 
 ## 项目中的受管技能
 

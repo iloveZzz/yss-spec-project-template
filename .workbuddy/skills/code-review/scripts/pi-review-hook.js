@@ -1,7 +1,7 @@
 /**
  * YSS Code Review 非阻断生命周期扩展（Pi 1.8+ 原生 Extension）
  *
- * 与 yss-spec-progress 的 pi-spec-hook.js 完全隔离：
+ * 与来源同步的 pi-spec-hook.js 完全隔离：
  * - 环境变量 YSS_REVIEW_HOOK=off|0|false|disabled 独立控制开关；
  * - 仅在 agent_settled 时调用同目录确定性脚本 `review-hook.mjs --host pi --event stop`（零 LLM 成本、纯只读）；
  * - 严格 fail-open：任何错误、超时或缺失 ocr/git 均静默放行，不阻塞 Pi 交互或工具执行。

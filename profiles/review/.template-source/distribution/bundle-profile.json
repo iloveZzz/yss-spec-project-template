@@ -46,7 +46,7 @@
       ".template-spec/agents/issue-tracker.md",
       ".template-spec/agents/profile-skills.md",
       ".template-spec/agents/triage-labels.md",
-      ".template-spec/agents/workbench-progress.md",
+      ".template-spec/agents/spec-reader.md",
       ".workbuddy/skills/alibaba-java-code-style",
       ".workbuddy/skills/code-review",
       ".workbuddy/skills/modern-web-guidance",
@@ -100,14 +100,14 @@
         ".gitignore",
         ".template-spec/agents/profile-skills.md",
         ".template-spec/agents/home-repo-navigation.md",
-        ".template-spec/agents/workbench-progress.md",
+        ".template-spec/agents/spec-reader.md",
         ".template-spec/agents/backend-architecture-profiles.md"
       ],
       "skillDependencies": {},
       "skillReferences": {
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ],
@@ -166,14 +166,14 @@
         ".gitignore",
         ".template-spec/agents/profile-skills.md",
         ".template-spec/agents/home-repo-navigation.md",
-        ".template-spec/agents/workbench-progress.md",
+        ".template-spec/agents/spec-reader.md",
         ".template-spec/agents/backend-architecture-profiles.md"
       ],
       "skillDependencies": {},
       "skillReferences": {
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
-          ".template-spec/agents/workbench-progress.md",
+          ".template-spec/agents/spec-reader.md",
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ],
