@@ -609,6 +609,7 @@
         "open-code-review": []
       },
       "entries": {
+        ".template-spec/YSS-TEMPLATE-LICENSE.txt": ".template-source/distribution/entries/YSS-TEMPLATE-LICENSE.txt",
         "AGENTS.md": ".template-source/distribution/entries/frontend-project-AGENTS.md",
         "CONTEXT.md": ".template-source/distribution/entries/project-CONTEXT.md",
         "README.md": ".template-source/distribution/entries/frontend-project-README.md",
@@ -827,6 +828,7 @@
         "open-code-review": []
       },
       "entries": {
+        ".template-spec/YSS-TEMPLATE-LICENSE.txt": ".template-source/distribution/entries/YSS-TEMPLATE-LICENSE.txt",
         "AGENTS.md": ".template-source/distribution/entries/frontend-skills-AGENTS.md",
         "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md"
       }

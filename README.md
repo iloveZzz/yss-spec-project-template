@@ -2,6 +2,8 @@
 
 面向中文研发团队的业务分析、规格、产品设计、Java 后端和 Vue 前端技能集合。按当前任务选择必要技能与技术参考，由 Agent 直接完成实现和资料整理。
 
+除另有许可声明外，本仓库的原创内容采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。协议第 2 条将 Anthropic 及条款定义的其他主体排除在授权范围之外。第三方内容和单独授权的组件（如 [yss-design-ui](.agents/skills/yss-design-ui/LICENSE)）沿用各自的许可。
+
 源码、Issue 和 PR 默认在 [GitHub](https://github.com/iloveZzz/yss-spec-project-template) 管理；`origin` 为主远端，GitLab 保留为显式选择的次级协作入口。不自动双向同步或双发。完整新工程没有已确认 tracker 且已核实唯一 GitHub/GitLab 代码项目时，默认关联该项目的 Issues 并报告；已有项目沿用已确认配置。不能把模板源码仓当成业务项目仓。
 
 ## 使用

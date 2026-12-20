@@ -108,6 +108,7 @@
         ]
       },
       "entries": {
+        ".template-spec/YSS-TEMPLATE-LICENSE.txt": ".template-source/distribution/entries/YSS-TEMPLATE-LICENSE.txt",
         "AGENTS.md": ".template-source/distribution/entries/test-AGENTS.md",
         "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md",
         "README.md": ".template-source/distribution/entries/delivery-project-README.md",
@@ -161,6 +162,7 @@
         ]
       },
       "entries": {
+        ".template-spec/YSS-TEMPLATE-LICENSE.txt": ".template-source/distribution/entries/YSS-TEMPLATE-LICENSE.txt",
         "AGENTS.md": ".template-source/distribution/entries/test-AGENTS.md",
         "CLAUDE.md": ".template-source/distribution/entries/skills-CLAUDE.md"
       }
