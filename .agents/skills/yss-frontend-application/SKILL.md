@@ -95,3 +95,7 @@ Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` �
 参考工程的采纳与舍弃理由、官方资料入口见 [来源与适配](references/source-adaptation.md)，只在追溯依据或更新技能时读取。
 
 维护技能时按实际变化核对触发、引用与授权边界；文档结构核对不证明应用运行、浏览器还原或宿主发现已通过。
+
+## 桌面外观与交互
+
+新工程从自身 DESIGN.md、`src/styles` 和 `src/appearance` 接入，按[设计交接](references/design-handoff.md#桌面主题与交互)核对实际样式及状态。独立安装前端技能无需安装设计技能。已有项目按现行设计基线实施，保留定制和业务校验。

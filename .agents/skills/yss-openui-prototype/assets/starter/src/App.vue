@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemePicker from '@/appearance/ThemePicker.vue'
 import { h, ref } from 'vue'
 import { block } from './kit/scene'
 import { createRevision } from './kit/revision'
@@ -34,12 +35,14 @@ const scene = createRevision(
     },
   },
 )
+const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 <template>
   <main>
     <section class="surface">
       <div class="heading">
         <h1>任务列表</h1>
+        <ThemePicker v-if="showAppearance" compact />
         <Button variant="outline" @click="scene.edit">修改组合</Button>
       </div>
       <Surface :scene="scene" />

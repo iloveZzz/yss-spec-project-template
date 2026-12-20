@@ -6,7 +6,7 @@
 @source './kit';
 
 :root {
-  font-size: 14px;
+  font-size: var(--brand-font-size);
   color: var(--yss-colors-text);
   background: var(--yss-colors-canvas-layout);
   line-height: 1.55;
@@ -61,7 +61,7 @@ button:disabled {
   height: var(--prototype-control-height);
   padding: var(--yss-components-button-default-padding);
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--brand-font-size);
   box-shadow: none;
 }
 [data-slot='button'][data-variant='link'] {
@@ -83,18 +83,18 @@ button[data-slot='button']:is(
 }
 [data-slot='input'],
 [data-slot='textarea'] {
-  font-size: 14px;
+  font-size: var(--brand-font-size);
   min-width: 0;
 }
 [data-slot='table'] {
   width: 100%;
-  font-size: 14px;
+  font-size: var(--brand-font-size);
   line-height: 1.45;
 }
 [data-slot='table-head'] {
   text-align: left;
-  background: #f4f6fa;
-  color: #555f70;
+  background: var(--yss-colors-surface-subtle);
+  color: var(--yss-colors-text-secondary);
   height: 40px;
   font-weight: 500;
 }
@@ -107,7 +107,7 @@ button[data-slot='button']:is(
   height: 40px;
 }
 [data-slot='table-row'] {
-  border-color: #e9ecf1;
+  border-color: var(--yss-colors-border);
 }
 [data-slot='table-cell'].check,
 [data-slot='table-head'].check {
@@ -117,23 +117,23 @@ button[data-slot='button']:is(
 .empty {
   padding: 54px 12px;
   text-align: center;
-  color: #677489;
+  color: var(--yss-colors-text-secondary);
 }
 .alert,
 .feedback {
   padding: 10px 14px;
   border-radius: 7px;
-  background: #fff4e4;
-  color: #974415;
+  background: var(--yss-colors-warning-bg);
+  color: var(--yss-colors-warning-text);
   overflow-wrap: anywhere;
 }
 .feedback {
-  background: #eef5ff;
-  color: #2452b8;
+  background: var(--yss-colors-primary-bg);
+  color: var(--yss-colors-primary);
 }
 .record,
 .editor {
-  background: white;
+  background: var(--yss-colors-surface);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -190,16 +190,16 @@ button[data-slot='button']:is(
   font-size: 12px;
   border-radius: 5px;
   padding: 2px 8px;
-  color: #2855be;
-  background: #e8efff;
+  color: var(--yss-colors-primary);
+  background: var(--yss-colors-primary-bg);
 }
 .tag.green {
-  background: #e5f6ed;
-  color: #127b50;
+  background: var(--yss-colors-success-bg);
+  color: var(--yss-colors-success-text);
 }
 .tag.amber {
-  background: #fff2d9;
-  color: #955315;
+  background: var(--yss-colors-warning-bg);
+  color: var(--yss-colors-warning-text);
 }
 .frame {
   max-width: 1350px;
@@ -207,8 +207,8 @@ button[data-slot='button']:is(
   padding: 26px 36px;
 }
 .appbar {
-  background: white;
-  border-bottom: 1px solid #e2e7ef;
+  background: var(--yss-colors-surface);
+  border-bottom: 1px solid var(--yss-colors-border);
   padding: 12px max(24px, calc((100vw - 1280px) / 2));
   gap: 14px;
 }
@@ -218,17 +218,17 @@ button[data-slot='button']:is(
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: #365bd8;
-  color: white;
+  background: var(--yss-colors-primary);
+  color: var(--yss-colors-on-primary);
 }
 .appbar strong {
   font-size: 16px;
 }
 .frame .surface {
-  border: 1px solid #dee4ed;
+  border: 1px solid var(--yss-colors-border);
   padding: 20px 24px;
   border-radius: 12px;
-  background: white;
+  background: var(--yss-colors-surface);
   margin: 18px 0;
 }
 .heading h1 {
@@ -247,6 +247,8 @@ button[data-slot='button']:is(
   outline-offset: 2px;
 }
 @media (width < 720px) {
+  .heading:has(.yss-appearance) { flex-wrap: wrap; gap: 8px; }
+  .heading:has(.yss-appearance) h1 { margin-right: auto; }
   .frame {
     padding: 16px 12px;
   }
@@ -337,8 +339,8 @@ button[data-slot='button']:focus-visible,
   outline-offset: 2px;
 }
 button[data-slot='button'][aria-busy='true']:disabled {
-  background: #e7efff;
-  color: #254d98;
+  background: var(--yss-colors-primary-bg);
+  color: var(--yss-colors-primary);
   cursor: progress;
 }
 [data-slot='input'][aria-invalid='true'] {
@@ -351,16 +353,16 @@ button[data-slot='button'][aria-busy='true']:disabled {
   }
 }
 .ledger {
-  border-top: 1px solid #e5eaf0;
+  border-top: 1px solid var(--yss-colors-border);
   padding-top: 16px;
 }
 .ledger p {
   margin-top: 10px;
-  color: #55627a;
+  color: var(--yss-colors-text-secondary);
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
 .ledger b {
-  color: #253755;
+  color: var(--yss-colors-text);
   font-weight: 500;
 }

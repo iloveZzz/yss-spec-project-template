@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
 import { onErrorCaptured, computed, ref, watch } from 'vue'
 import { Renderer } from '@openuidev/vue-lang'
 import { Button } from '@/components/ui/button'
@@ -98,7 +99,7 @@ onErrorCaptured((e) => {
         }
       "
     >
-      <DialogContent class="editor revision" @interact-outside.prevent>
+      <DialogContent @close-auto-focus="preserveOutsideFocus" class="editor revision" @interact-outside.prevent>
         <DialogHeader
           ><DialogTitle>修改页面组合</DialogTitle
           ><DialogDescription
@@ -225,14 +226,14 @@ onErrorCaptured((e) => {
   box-shadow: 0 16px 0 0 var(--brand-color-bg-elevated, white);
 }
 .revision .impact {
-  color: #884909;
+  color: var(--yss-colors-warning-text);
   margin-top: 8px;
-  border-top: 1px solid #d9dfe8;
+  border-top: 1px solid var(--yss-colors-border);
   padding-top: 8px;
 }
 .revision .review {
   font-size: 13px;
-  background: #f5f7fb;
+  background: var(--yss-colors-surface-subtle);
   border-radius: 6px;
   padding: 12px 16px;
   line-height: 1.7;

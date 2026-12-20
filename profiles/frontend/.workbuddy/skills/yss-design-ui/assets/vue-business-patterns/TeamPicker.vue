@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
 import {computed,ref,watch} from 'vue'
 import {ChevronDown,ChevronRight,Folder,Search,UsersRound,X,Minus,Check} from '@lucide/vue'
 import {Popover,PopoverTrigger,PopoverContent} from '@/components/ui/popover'
@@ -29,7 +30,7 @@ function apply(){if(props.disabled)return;if(draft.value.some(id=>!employees.val
 </script>
 <template>
  <Popover :open="open" @update:open="changeOpen"><PopoverTrigger as-child><Button :id="id" variant="outline" class="team-picker-trigger" :class="{'has-value':modelValue.length}" :disabled="disabled" :aria-label="`${label}：${summary}`"><span>{{summary}}</span><ChevronDown aria-hidden="true"/></Button></PopoverTrigger>
-  <PopoverContent class="team-picker-popover" align="start" :collision-padding="8" :aria-label="`选择${label}`" @close-auto-focus="restoreControlFocus(id,$event)">
+  <PopoverContent class="team-picker-popover" align="start" :collision-padding="8" :aria-label="`选择${label}`" @close-auto-focus="!preserveOutsideFocus($event) && restoreControlFocus(id,$event)">
    <div class="team-picker-main">
     <section class="team-picker-browser" aria-label="部门和员工"><header class="team-picker-heading"><h3>员工</h3></header><InputGroup><InputGroupAddon><Search aria-hidden="true"/></InputGroupAddon><InputGroupInput :id="`${id}-search`" v-model="query" :aria-label="`搜索${label}员工或部门`" placeholder="搜索员工/部门"/></InputGroup>
      <div class="team-tree"><p v-if="!visible.length" role="status" class="field-hint">没有匹配的员工或部门</p><Collapsible v-for="department in visible" :key="department.id" :open="Boolean(query.trim())||expanded.includes(department.id)" @update:open="toggleExpanded(department.id,$event)">

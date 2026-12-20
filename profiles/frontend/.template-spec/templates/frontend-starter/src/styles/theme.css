@@ -1,3 +1,5 @@
+@custom-variant dark (&:where([data-scheme="dark"], [data-scheme="dark"] *));
+
 :root {
   --background: var(--brand-color-bg-container);
   --foreground: var(--brand-color-text);

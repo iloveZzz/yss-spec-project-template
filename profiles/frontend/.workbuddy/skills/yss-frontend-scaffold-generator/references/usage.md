@@ -24,7 +24,7 @@ yss attach --root /absolute/output/my-frontend --profile frontend --installation
 
 scaffold 成功而 attach 失败属于部分成功：保留源码、`.yss/scaffold.json` 和自定义入口，说明具体冲突路径与尚未安装的技能，不重新生成、不回退默认 project。若有已核实的上游 Home/规格，在已有 README 规格来源区增量维护入口，再让 AGENTS 引用该位置；已有等价导航直接复用，无上游或无目标仓写入授权时不补写。
 
-需要运行时，先看父目录 package.json / pnpm-workspace.yaml 的实际范围，防止安装落入其他 workspace。使用声明的环境执行 `pnpm install --frozen-lockfile`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm dev`；验证页面与键盘焦点。只执行本次所需检查，不要求新增脚本/套件。页面用 `views/<Page>/{index.vue,components,hooks,schemas}`，通用 hooks 在 `src/hooks`。
+需要运行时，先看父目录 package.json / pnpm-workspace.yaml 的实际范围，防止安装落入其他 workspace。使用声明的环境执行 `pnpm install --frozen-lockfile`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm dev`；验证页面与键盘焦点。工程包含 `src/appearance/ThemePicker.vue` 时，可用 `VITE_YSS_APPEARANCE=true pnpm dev` 单独核对选择器。预览构建需在 `pnpm build` 时传入该变量。识别模板以 `.yss/scaffold.json` 的包摘要与实际文件为准，避免仅凭 CLI 版本号判断。只执行本次所需检查，不要求新增脚本/套件。页面用 `views/<Page>/{index.vue,components,hooks,schemas}`，通用 hooks 在 `src/hooks`。
 
 JSON 输出使用现有 yss.output 信封。失败的 phase/stagingPath/targetPath/cleanup 表示实际阶段和残留；renameApplied=true、phase=published 表示目标已发布但后续检查失败。保留目标并说明状态，不把非事务暂存目录交给 recover，也不声称已安全回滚。
 

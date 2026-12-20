@@ -57,7 +57,7 @@ function toggle(id: string, checked: boolean) {
   overflow-wrap: anywhere;
 }
 .choices .retired {
-  color: #936320;
+  color: var(--yss-colors-warning-text);
 }
 @media (pointer: coarse), (width < 720px) {
   .choices label {

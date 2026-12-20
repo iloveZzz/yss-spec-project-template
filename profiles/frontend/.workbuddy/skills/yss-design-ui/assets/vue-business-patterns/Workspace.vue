@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
+import ThemePicker from '@/appearance/ThemePicker.vue'
 import { ref, shallowRef, computed, reactive, markRaw, defineComponent, h, provide, onMounted, onUnmounted, nextTick } from 'vue'
 import { Layers3, PanelLeftClose, PanelLeftOpen, Menu, X, ChevronDown, Files, ShieldCheck } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
@@ -82,7 +84,7 @@ function selectModule(id: string) {
   const last = [...state.opened].reverse().find(pageId => definition.pages.some(p => p.id === pageId && p.moduleId === id))
   selectPage(last || definition.pages.find(p => p.moduleId === id)!.id)
 }
-function navigationFocus(event: Event) { event.preventDefault(); nextTick(() => { if (navigationSelected) scroller.value?.focus({ preventScroll: true }); else document.getElementById('mobile-navigation')?.focus({ preventScroll: true }); navigationSelected = false }) }
+function navigationFocus(event: Event) { if (preserveOutsideFocus(event)) return; event.preventDefault(); nextTick(() => { if (navigationSelected) scroller.value?.focus({ preventScroll: true }); else document.getElementById('mobile-navigation')?.focus({ preventScroll: true }); navigationSelected = false }) }
 function toggleGroup(id: string) { closedGroups.value = closedGroups.value.includes(id) ? closedGroups.value.filter(x => x !== id) : [...closedGroups.value, id] }
 async function requestClose(id: string, discard = false, trigger?: HTMLElement) {
   if (scroller.value) state.scroll[state.activeId] = scroller.value.scrollTop
@@ -97,6 +99,7 @@ async function requestClose(id: string, discard = false, trigger?: HTMLElement) 
   revealPageTag(state.activeId)
 }
 function confirmFocus(event: Event) {
+  if (preserveOutsideFocus(event)) return
   event.preventDefault()
   nextTick(() => { const target = closeOrigin?.isConnected && closeOrigin.getClientRects().length ? closeOrigin : document.querySelector<HTMLElement>(`[data-workspace-page="${state.activeId}"]`); target?.focus({ preventScroll: true }) })
 }
@@ -140,6 +143,7 @@ onMounted(() => {
   addEventListener('hashchange', reset); addEventListener('popstate', popstate); reset()
 })
 onUnmounted(() => { small?.removeEventListener('change', viewport); wide?.removeEventListener('change', viewport); removeEventListener('hashchange', reset); removeEventListener('popstate', popstate) })
+const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 
 <template>
@@ -150,7 +154,7 @@ onUnmounted(() => { small?.removeEventListener('change', viewport); wide?.remove
     <Button v-if="narrow" id="mobile-navigation" variant="ghost" aria-label="打开导航" @click="mobileNav=true"><Menu aria-hidden="true"/></Button>
     <div class="enterprise-brand"><Layers3 aria-hidden="true"/><strong>{{definition.brand}}</strong></div>
     <nav v-if="!narrow" class="module-navigation" aria-label="模块导航"><Button v-for="module in definition.modules" :key="module.id" variant="ghost" :aria-current="activePage.moduleId===module.id?'true':undefined" @click="selectModule(module.id)">{{module.label}}</Button></nav>
-    <DropdownMenu v-else v-model:open="moduleMenu"><DropdownMenuTrigger as-child><Button variant="ghost" aria-label="切换模块">模块<ChevronDown aria-hidden="true"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem v-for="module in definition.modules" :key="module.id" @select="selectModule(module.id)">{{module.label}}</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+    <DropdownMenu v-else v-model:open="moduleMenu"><DropdownMenuTrigger as-child><Button variant="ghost" aria-label="切换模块">模块<ChevronDown aria-hidden="true"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" @close-auto-focus="preserveOutsideFocus"><DropdownMenuItem v-for="module in definition.modules" :key="module.id" @select="selectModule(module.id)">{{module.label}}</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
     <span class="workspace-environment"><ShieldCheck aria-hidden="true"/>演示空间</span>
    </header>
    <aside v-if="!narrow" class="enterprise-sidebar" aria-label="页面导航">
@@ -171,7 +175,7 @@ onUnmounted(() => { small?.removeEventListener('change', viewport); wide?.remove
       </Badge>
      </nav>
      <span id="page-tag-help" class="sr-only">方向键及 Home、End 移动焦点，Enter 或空格切换页面，Delete 关闭页面。窄屏可通过已打开页面菜单切换。</span>
-     <DropdownMenu v-model:open="tabMenu"><DropdownMenuTrigger as-child><Button variant="ghost" aria-label="已打开页面菜单"><ChevronDown aria-hidden="true"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem v-for="id in state.opened" :key="id" @select="selectPage(id)">{{definition.pages.find(p=>p.id===id)?.title}}{{state.dirty[id]?' · 有未提交修改':''}}</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+     <DropdownMenu v-model:open="tabMenu"><DropdownMenuTrigger as-child><Button variant="ghost" aria-label="已打开页面菜单"><ChevronDown aria-hidden="true"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" @close-auto-focus="preserveOutsideFocus"><DropdownMenuItem v-for="id in state.opened" :key="id" @select="selectPage(id)">{{definition.pages.find(p=>p.id===id)?.title}}{{state.dirty[id]?' · 有未提交修改':''}}</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
     </div>
     <div class="workspace-page-heading"><h1 :id="`page-title-${state.activeId}`">{{activePage.title}}</h1><span class="muted">{{definition.modules.find(m=>m.id===activePage.moduleId)?.label}} / {{definition.groups.find(g=>g.id===activePage.groupId)?.label}}</span></div>
     <div class="workspace-active-panel"><main id="workspace" ref="scroller" class="workspace-scroll" tabindex="-1" :aria-labelledby="`page-title-${state.activeId}`"><KeepAlive :key="scene.ticket" :include="cacheNames"><component :is="wrappers[state.activeId]" :key="state.activeId"/></KeepAlive><footer class="workspace-footer"><span>虚构资料 · 本地模拟</span><span>刷新或重置会清除本地输入</span></footer></main></div>
@@ -185,15 +189,16 @@ onUnmounted(() => { small?.removeEventListener('change', viewport); wide?.remove
      <Label for="scenario">场景</Label>
      <Select v-model:open="scenarioOpen" :model-value="scene?.id" @update:model-value="value => { if (typeof value === 'string') changeScenario(value) }">
       <SelectTrigger id="scenario"><SelectValue placeholder="选择场景"/></SelectTrigger>
-      <SelectContent><SelectItem v-for="item in scenes" :key="item.id" :value="item.id">{{item.label}}</SelectItem></SelectContent>
+      <SelectContent @close-auto-focus="preserveOutsideFocus"><SelectItem v-for="item in scenes" :key="item.id" :value="item.id">{{item.label}}</SelectItem></SelectContent>
      </Select>
      <Button id="reset" type="button" variant="outline" @click="reset">重置场景</Button>
+     <ThemePicker v-if="showAppearance" />
      <div class="transparency-option"><Checkbox id="solid-surfaces" :model-value="reduced" @update:model-value="value => transparency(value === true)"/><Label for="solid-surfaces">减少透明效果</Label></div>
      <span>切换或重置场景将清除所有页签草稿。</span>
     </div></CollapsibleContent>
    </Collapsible>
   </section>
-  <Sheet v-model:open="mobileNav"><SheetContent side="left" class="workspace-mobile-navigation" @close-auto-focus="navigationFocus"><SheetHeader><SheetTitle>页面导航</SheetTitle><SheetDescription>选择页面后关闭导航，已有草稿保留在页签中。</SheetDescription></SheetHeader><nav aria-label="窄屏页面导航"><section v-for="group in groups" :key="group.id"><h2>{{group.label}}</h2><Button v-for="page in definition.pages.filter(p=>p.groupId===group.id)" :key="page.id" variant="ghost" class="navigation-item" :aria-current="state.activeId===page.id?'page':undefined" @click="selectPage(page.id)">{{page.title}}</Button></section></nav></SheetContent></Sheet>
+  <Sheet v-model:open="mobileNav"><SheetContent data-side="left" side="left" class="workspace-mobile-navigation" @close-auto-focus="navigationFocus"><SheetHeader><SheetTitle>页面导航</SheetTitle><SheetDescription>选择页面后关闭导航，已有草稿保留在页签中。</SheetDescription></SheetHeader><nav aria-label="窄屏页面导航"><section v-for="group in groups" :key="group.id"><h2>{{group.label}}</h2><Button v-for="page in definition.pages.filter(p=>p.groupId===group.id)" :key="page.id" variant="ghost" class="navigation-item" :aria-current="state.activeId===page.id?'page':undefined" @click="selectPage(page.id)">{{page.title}}</Button></section></nav></SheetContent></Sheet>
   <AlertDialog v-model:open="confirmOpen"><AlertDialogContent @close-auto-focus="confirmFocus"><AlertDialogHeader><AlertDialogTitle>放弃修改并关闭页面？</AlertDialogTitle><AlertDialogDescription>{{definition.pages.find(p=>p.id===confirmId)?.title}}包含尚未提交的修改。保留页面可继续编辑，关闭后草稿会被清除。</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>保留页面</AlertDialogCancel><AlertDialogAction @click="requestClose(confirmId,true)">放弃修改并关闭</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
  </div></TooltipProvider>
 </template>

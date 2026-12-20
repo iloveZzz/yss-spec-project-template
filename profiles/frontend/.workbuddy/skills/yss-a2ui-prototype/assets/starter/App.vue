@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemePicker from '@/appearance/ThemePicker.vue'
 import { nextTick, ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import SurfaceNode from './SurfaceNode.vue'
@@ -33,12 +34,14 @@ function testInvalidRecovery() {
 }
 
 show(summary)
+const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 
 <template>
   <main class="text-foreground">
     <div class="mx-auto grid w-full max-w-xl gap-6 py-8">
       <header class="grid gap-2">
+        <ThemePicker v-if="showAppearance" />
         <p class="text-sm text-muted-foreground">我的活动 / 产品设计分享会</p>
         <h1 ref="heading" tabindex="-1" class="text-3xl font-semibold tracking-tight">
           {{ page === 'summary' ? '报名摘要' : '入场指引' }}

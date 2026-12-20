@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemePicker from '@/appearance/ThemePicker.vue'
 import { computed, h, nextTick, ref } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import { Button } from '@/components/ui/button'
@@ -138,12 +139,14 @@ function save() {
   active.value = row
   close()
 }
+const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 <template>
   <main class="frame">
     <div class="heading row">
       <h1>任务列表</h1>
       <span class="push" />
+      <ThemePicker v-if="showAppearance" compact />
       <Button variant="outline" @click="scene.edit">修改组合</Button>
       <Button :disabled="!scene.live.value || !access()" @click="edit">新增任务</Button>
     </div>

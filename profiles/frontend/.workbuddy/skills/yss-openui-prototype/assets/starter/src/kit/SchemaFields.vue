@@ -94,7 +94,7 @@ defineEmits<{ change: [key: string, value: string] }>()
   margin: 0 0 var(--oui-label-gap, 8px);
 }
 .required {
-  color: #b02028;
+  color: var(--yss-colors-error-text);
 }
 .span {
   grid-column: 1/-1;

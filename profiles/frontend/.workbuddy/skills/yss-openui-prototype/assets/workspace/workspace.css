@@ -15,7 +15,7 @@
   height: 30px;
   background: var(--yss-color-primary-control);
   border-radius: 9px;
-  color: white;
+  color: var(--yss-color-on-primary);
 }
 .studio .logo {
   width: 22px;
@@ -93,16 +93,35 @@
   gap: 7px;
   align-items: center;
   border: 0;
-  padding: 0 2px 9px;
-  min-height: 36px;
-  border-radius: 0;
   color: var(--brand-color-text-secondary);
-  border-bottom: 2px solid transparent;
   font-weight: 400;
+}
+.studio:not(.mobile) .overview button[data-slot] {
+  position: relative;
+  min-height: max(28px, var(--prototype-control-height));
+  height: auto;
+  padding: 0 2px 4px;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 20px;
 }
 .overview button[aria-pressed='true'] {
   color: var(--yss-color-primary-control);
-  border-color: currentColor;
+}
+/* A separate indicator keeps the button's corner radius out of the underline. */
+.studio:not(.mobile) .overview button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .studio:not(.mobile) .overview button[aria-pressed='true']::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }
 .overview button:focus-visible {
   outline-offset: -2px;
@@ -399,14 +418,16 @@
   padding: 0 3px;
   scrollbar-width: none;
 }
+.studio.mobile .overview button[data-slot] {
+  height: 44px;
+  padding: 0 3px;
+}
 .mobile .overview button[data-slot] {
   position: relative;
   min-width: 48px;
   justify-content: center;
   flex: 1 0 auto;
   gap: 0;
-  height: 44px;
-  padding: 0 3px;
   border: 0;
   border-radius: inherit;
   font-size: 14px;
@@ -460,9 +481,6 @@
   inset: 0 0 auto 64px;
   height: 1px;
   background: var(--yss-colors-border-secondary);
-}
-.phone-card:has(.subject:active) {
-  background: var(--yss-colors-primary-bg);
 }
 .phone-copy {
   min-width: 0;
@@ -561,7 +579,7 @@
   margin-top: 12px;
   z-index: 3;
   background: var(--yss-colors-surface);
-  box-shadow: 0 8px 0 white;
+  box-shadow: 0 8px 0 var(--yss-colors-surface);
 }
 .mobile .form-actions button {
   flex: 1;
@@ -574,12 +592,6 @@
   .studio.mobile .single-trigger:focus-visible {
     outline: 2px solid Highlight;
   }
-}
-.studio.mobile .rail nav button:active {
-  background: var(--yss-colors-primary-bg);
-}
-.studio.mobile .top button:active {
-  background: var(--yss-colors-primary-bg);
 }
 .studio.mobile .top button:focus-visible {
   outline-offset: -2px;

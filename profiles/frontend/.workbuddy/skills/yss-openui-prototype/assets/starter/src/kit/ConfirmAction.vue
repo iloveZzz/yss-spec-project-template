@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
 import { ref, watch } from 'vue'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -27,7 +28,7 @@ function confirm() {
       :show-close-button="false"
       class="decision"
       :class="{ touch: mobile }"
-      @close-auto-focus.prevent="previous?.focus({ preventScroll: true })"
+      @close-auto-focus.prevent="!preserveOutsideFocus($event) && previous?.focus({ preventScroll: true })"
     >
       <DialogTitle>{{ title }}</DialogTitle>
       <DialogDescription>{{ description }}</DialogDescription>

@@ -15,10 +15,13 @@ example.add_argument('--fields', action='store_true', help='使用带开放字�
 parser.add_argument('--tokens', type=Path, default=Path('.template-spec/design/tokens/variables.css'))
 args = parser.parse_args()
 target = args.output
+if not args.tokens.is_file():
+    parser.error(f'主题参数应指向已有的 CSS 文件 {args.tokens}')
 sources = {
     args.tokens: 'src/tokens.css',
     design.parent / 'LICENSE': 'YSS-DESIGN-LICENSE.txt',
     skill / 'references' / 'sources.md': 'COMPONENT-SOURCES.md',
+    design / 'appearance': 'src/appearance',
     design / 'prototype-theme.css': 'src/prototype-theme.css',
     vendor / 'theme.css': 'src/theme.css',
     vendor / 'utils.ts': 'src/lib/utils.ts',

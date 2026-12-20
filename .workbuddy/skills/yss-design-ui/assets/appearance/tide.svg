@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x1="0" x2="1" y1="0" y2=".7"><stop stop-color="#b4d4ff"/><stop offset=".44" stop-color="#e2f2ff"/><stop offset="1" stop-color="#d1dffe"/></linearGradient>
+  <linearGradient id="ray" x1=".8" y1=".35" x2=".5" y2=".87">
+   <stop stop-color="#e1fcff"/><stop offset=".72" stop-color="#93bdff"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <linearGradient id="a" x1=".2" x2=".5" y1=".3" y2="1">
+   <stop stop-color="#ffffff" stop-opacity=".3"/><stop offset=".32" stop-color="#effaff"/><stop offset=".67" stop-color="#b7e4ff"/><stop offset="1" stop-color="#8eb4fc"/>
+  </linearGradient>
+  <linearGradient id="b" x1=".4" x2=".8" y1=".45" y2=".9">
+   <stop stop-color="#a1d3ff" stop-opacity=".26"/><stop offset=".49" stop-color="#f7fbff"/><stop offset=".68" stop-color="#e0eaff"/><stop offset="1" stop-color="#b8cafe"/>
+  </linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
+ </defs>
+ <path d="M0 0H1600V1100H0Z" fill="url(#sky)"/>
+ <path d="M-100 593C389 85 469 153 954 -72H-100Z" fill="url(#ray)" opacity=".52"/>
+ <path d="M-100 232C324 538 722 486 1499 -55H-100Z" fill="#eafbff" opacity=".63" filter="url(#blur)"/>
+ <path d="M-32 1100L-32 374C515 1120 1429 558 1753 42V1100Z" fill="url(#a)" stroke="#fff" stroke-opacity=".58"/>
+ <path d="M-38 1344L-38 515C521 1248 1520 447 1712 -12V1344Z" fill="url(#b)" stroke="#fff" stroke-opacity=".61"/>
+ <path d="M-38 1321L-38 980C456 1188 1311 647 1710 384V1321Z" fill="url(#ray)" opacity=".4"/>
+</svg>

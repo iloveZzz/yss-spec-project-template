@@ -1,10 +1,11 @@
 @import 'tailwindcss' source('../');
 @import './tokens.css';
 @import './theme.css';
+@import '../appearance/desktop.css';
 
-:root { font-family: var(--brand-font-family); font-size: var(--yss-typography-body-font-size); line-height: var(--yss-typography-body-line-height); color: var(--brand-color-text); background: var(--brand-color-bg-layout); }
+:root { font-family: var(--brand-font-family); font-size: var(--yss-typography-body-font-size); line-height: var(--yss-typography-body-line-height); color: var(--brand-color-text); background-color: var(--brand-color-bg-layout); }
 body { margin: 0; }
-h1 { font-size: 20px; line-height: 1.5; font-weight: 600; color: var(--yss-colors-text-title); }
+h1 { font-size: var(--yss-typography-heading-lg-font-size); line-height: 1.5; font-weight: 600; color: var(--yss-colors-text-title); }
 h1, p { margin: 0; }
 /* Minimal Button/Input density projection from DESIGN.md and prototype-theme.css. */
 [data-slot='input'], [data-slot='button'] { height: var(--yss-control-height); min-height: var(--yss-control-height); border-radius: var(--brand-border-radius); font: inherit; box-shadow: none; }
@@ -21,30 +22,4 @@ h1, p { margin: 0; }
 }
 @media (forced-colors: active) {
   [data-slot='input']:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
-}
-
-/* Keep keyboard focus independent of the button's immediate press feedback. */
-[data-slot="button"], a[href] {
-  transition: background-color var(--brand-motion-duration-fast) ease-out,
-    border-color var(--brand-motion-duration-fast) ease-out, color var(--brand-motion-duration-fast) ease-out;
-  &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-    transition-duration: 0s;
-    @media (forced-colors: active) { outline: 2px solid Highlight; outline-offset: -3px; }
-  }
-}
-[data-slot="button"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-  &:is(:not([data-variant]), [data-variant="default"]):hover { background-color: var(--yss-color-primary-control-hover); }
-  &:is(:not([data-variant]), [data-variant="default"]):active { background-color: var(--yss-color-primary-control-active); }
-  &:is([data-variant="ghost"], [data-variant="secondary"], [data-variant="outline"]):active {
-    background-color: color-mix(in srgb, var(--yss-color-primary-control) 22%, var(--yss-colors-surface));
-  }
-  &[data-variant="destructive"]:active { background-color: color-mix(in srgb, var(--brand-color-error-active) 86%, black); }
-}
-:is(a[href]:not([data-slot]), [data-slot="button"][data-variant="link"]):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-  color: var(--yss-color-primary-control-active);
-  text-decoration: underline;
-}
-:root[data-reduced] :is([data-slot="button"], a[href]) { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="button"], a[href] { transition: none; }
 }

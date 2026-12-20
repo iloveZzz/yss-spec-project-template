@@ -61,7 +61,7 @@ header {
   color: var(--brand-color-text-secondary);
 }
 .switch button[aria-pressed='true'] {
-  background: white;
+  background: var(--yss-colors-surface);
   color: var(--yss-color-primary-control);
   box-shadow: 0 1px 3px #2037601a;
 }
@@ -72,7 +72,7 @@ header {
 }
 .phone-list {
   display: grid;
-  background: white;
+  background: var(--yss-colors-surface);
   border-radius: var(--oui-panel-radius);
   box-shadow: var(--oui-shadow);
   grid-template-columns: minmax(0, 1fr);

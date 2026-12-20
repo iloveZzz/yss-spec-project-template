@@ -28,3 +28,7 @@ description: 指定 OpenUI 或要求组合可复用业务组件时，制作可�
 
 - 需要导航、卡片和表格切换、跨页草稿或独立移动界面时，用 `--workspace` 生成[项目工作区](references/workspace.md)，与 `--fields` 二选一。按[桌面与 iOS 交互约定](references/workspace.md#两端的交互约定)分别核对选择、返回、草稿、保存回读和减少动效。
 - 需要把已应用的设计作为新工程起点时，按[固化工程](references/project.md)从可信本地源码生成独立副本。核对重启后的默认设计、许可和数据范围。
+
+## 外观
+
+新工程自动带入设计技能的 `assets/appearance`。经典浅色默认启用，按需使用 `VITE_YSS_APPEARANCE=true pnpm dev` 展示选择器。通过 Vue 宿主切换配色与明暗，不在组合文档内重复存储主题。核对默认、字段及工作区入口，切换主题保留修订、选择和草稿。

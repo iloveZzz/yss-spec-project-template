@@ -34,5 +34,35 @@
     "destination": "provenance/SHADCN-LICENSE.txt",
     "sha256": "69f84f4ad77be299dbf42d03d7fd862ab3ab05546c6e573c6c7c875b0168a94d",
     "adaptation": "none"
+  },
+  {
+    "source": "yss-design-ui/assets/shadcn-vue-authoring/ui/popover/Popover.vue",
+    "destination": "src/components/ui/popover/Popover.vue",
+    "sha256": "2acd4ebc20f75b11155573f6af9badca316606c5cc2695efbff75923883caa60",
+    "adaptation": "none"
+  },
+  {
+    "source": "yss-design-ui/assets/shadcn-vue-authoring/ui/popover/PopoverAnchor.vue",
+    "destination": "src/components/ui/popover/PopoverAnchor.vue",
+    "sha256": "8e6f46b87044cee29c0f1eb1299510f28b683eea4934ee0f715f764d3422b650",
+    "adaptation": "none"
+  },
+  {
+    "source": "yss-design-ui/assets/shadcn-vue-authoring/ui/popover/PopoverContent.vue",
+    "destination": "src/components/ui/popover/PopoverContent.vue",
+    "sha256": "0b49d48214469588bc18db1e30809f9d3498ae5df5b3b82f73405df0e0d1a310",
+    "adaptation": "none"
+  },
+  {
+    "source": "yss-design-ui/assets/shadcn-vue-authoring/ui/popover/PopoverTrigger.vue",
+    "destination": "src/components/ui/popover/PopoverTrigger.vue",
+    "sha256": "3ce37a26b38d46d97c624a5952c9159e931cb4166ecf9d094441fbc06edc49fd",
+    "adaptation": "none"
+  },
+  {
+    "source": "yss-design-ui/assets/shadcn-vue-authoring/ui/popover/index.ts",
+    "destination": "src/components/ui/popover/index.ts",
+    "sha256": "3fe227faf42fdc1d0da9b9511d28d0870479684d2f6ff49ab765fbe32ce76eab",
+    "adaptation": "none"
   }
 ]

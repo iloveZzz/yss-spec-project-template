@@ -1,0 +1,56 @@
+/* Closing layers stop receiving input immediately. Reka waits for animationend before unmount. */
+@keyframes yss-dismiss { to { visibility: hidden; } }
+@keyframes yss-expand { from { height: 0; opacity: .35; } to { height: var(--reka-collapsible-content-height); } }
+@keyframes yss-collapse { from { height: var(--reka-collapsible-content-height); } to { height: 0; opacity: 0; } }
+@keyframes yss-wait { 50% { opacity: .6; } }
+:root :is(button, a[href], input, textarea, select, [role="option"], [role="menuitem"], [data-clickable]) {
+  transition: background-color var(--yss-motion-feedback) ease-out, border-color var(--yss-motion-feedback) ease-out,
+    color var(--yss-motion-feedback) ease-out;
+}
+[data-clickable] button:disabled { pointer-events: auto; }
+:root :is([data-slot="dialog-content"],[data-slot="dialog-overlay"],[data-slot="alert-dialog-content"],
+    [data-slot="alert-dialog-overlay"],[data-slot="sheet-content"],[data-slot="sheet-overlay"],
+    [data-slot="popover-content"],[data-slot="select-content"],[data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],[data-slot="context-menu-content"],[data-slot="tooltip-content"])[data-state] {
+  animation: none !important;
+  transition: opacity var(--yss-motion-enter) ease-out;
+  @starting-style { opacity: 0; }
+  &[data-state="closed"] {
+    opacity: 0;
+    transition-duration: var(--yss-motion-exit);
+    transition-timing-function: ease-in;
+    pointer-events: none !important;
+    interactivity: inert;
+    animation: yss-dismiss var(--yss-dismiss-time, var(--yss-motion-exit)) both !important;
+  }
+}
+:root [data-slot="sheet-content"] {
+  &[data-side="right"], &.right-0.inset-y-0 { --x: calc(100% + 44px); }
+  &[data-side="left"], &.left-0.inset-y-0 { --x: calc(-100% - 44px); }
+  &[data-side="top"], &.top-0.inset-x-0 { --y: calc(-100% - 44px); }
+  &[data-side="bottom"], &.bottom-0.inset-x-0 { --y: calc(100% + 44px); }
+  &[data-state] { transition-property: opacity, transform; }
+  &[data-state="open"] {
+    transition-timing-function: ease-out, var(--yss-ease-drawer);
+    @starting-style { transform: translate(var(--x, 0), var(--y, 0)); }
+  }
+  &[data-state="closed"] { transform: translate(var(--x, 0), var(--y, 0)); }
+}
+:root [data-slot="collapsible-content"][data-state] {
+  overflow: clip;
+  &[data-state="open"] { animation: yss-expand var(--yss-motion-expand) var(--brand-motion-ease-out); }
+  &[data-state="closed"]:not([hidden]) { animation: yss-collapse var(--yss-motion-collapse) ease-in both; pointer-events: none; }
+}
+:root [data-slot="tabs-content"][data-state="active"]:not([hidden]) {
+  transition: opacity var(--yss-motion-switch) ease-out;
+  @starting-style { opacity: .76; }
+}
+:root [data-slot="tabs-indicator"] { transition: translate var(--yss-motion-switch) ease-out, width var(--yss-motion-switch) ease-out; }
+:root [data-slot="progress-indicator"] { transition: transform 420ms var(--brand-motion-ease-out); }
+:root [data-yss-wait] { animation: yss-wait 1.1s ease-in-out 4; }
+:root[data-reduced] { --yss-dismiss-time: 32ms; }
+:root[data-reduced] *, :root[data-reduced] *::before, :root[data-reduced] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --yss-dismiss-time: 32ms; }
+  :root *, :root *::before, :root *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

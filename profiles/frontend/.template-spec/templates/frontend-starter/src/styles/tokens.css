@@ -1,76 +1,76 @@
-/* YSS Standard Light: DESIGN.md roles; legacy aliases below are compatibility mappings. */
+/* YSS 经典浅色: DESIGN.md roles; legacy aliases below are compatibility mappings. */
 :root {
-  --yss-colors-primary: #0d6be9;
-  --yss-colors-primary-control: #0d6be9;
-  --yss-colors-primary-control-hover: #0b60d2;
-  --yss-colors-primary-control-active: #0955bb;
-  --yss-colors-primary-hover: #0b60d2;
-  --yss-colors-primary-active: #0955bb;
-  --yss-colors-primary-disabled: #9ec4f6;
-  --yss-colors-primary-bg: #e7f0fd;
+  --yss-colors-primary: #365fd5;
+  --yss-colors-primary-control: #365fd5;
+  --yss-colors-primary-control-hover: #2a50bd;
+  --yss-colors-primary-control-active: #2a50bd;
+  --yss-colors-primary-hover: #2a50bd;
+  --yss-colors-primary-active: #2a50bd;
+  --yss-colors-primary-disabled: #b9c9ef;
+  --yss-colors-primary-bg: #edf3ff;
   --yss-colors-on-primary: #ffffff;
-  --yss-colors-text-title: #001949;
-  --yss-colors-text: #2c4068;
-  --yss-colors-text-secondary: #62728c;
-  --yss-colors-text-tertiary: #62728c;
-  --yss-colors-decorative-muted: #707e98;
-  --yss-colors-text-disabled: #c7ccd7;
-  --yss-colors-canvas-layout: #eeeff3;
+  --yss-colors-text-title: #19263e;
+  --yss-colors-text: #1c273c;
+  --yss-colors-text-secondary: #556279;
+  --yss-colors-text-tertiary: #556279;
+  --yss-colors-decorative-muted: #72757b;
+  --yss-colors-text-disabled: #8895a8;
+  --yss-colors-canvas-layout: #e6eef8;
   --yss-colors-surface: #ffffff;
   --yss-colors-surface-elevated: #ffffff;
-  --yss-colors-surface-subtle: #f8f8f9;
-  --yss-colors-surface-nav: #f6f9fe;
-  --yss-colors-surface-hover: #f4f6fa;
-  --yss-colors-surface-editing: #e6f5ff;
-  --yss-colors-stage-new: #0d6be9;
+  --yss-colors-surface-subtle: #f6f8fc;
+  --yss-colors-surface-nav: #eef0f4;
+  --yss-colors-surface-hover: #f1f4f8;
+  --yss-colors-surface-editing: #edf3ff;
+  --yss-colors-stage-new: #365fd5;
   --yss-colors-stage-won: #00ae83;
   --yss-colors-stage-lost: #ff6b6b;
-  --yss-colors-overlay: rgba(0, 0, 0, 0.45);
-  --yss-colors-border: #d9dde4;
-  --yss-colors-border-control: #7d8aa0;
-  --yss-colors-border-secondary: #eaecf0;
-  --yss-colors-success: #51cc14;
+  --yss-colors-overlay: rgba(25, 34, 55, 0.24);
+  --yss-colors-border: #dfe5ef;
+  --yss-colors-border-control: #ccd7e8;
+  --yss-colors-border-secondary: #dfe5ef;
+  --yss-colors-success: #11654f;
   --yss-colors-success-hover: #85db5b;
   --yss-colors-success-active: #40a110;
   --yss-colors-success-disabled: #b9eba1;
-  --yss-colors-success-bg: #eefae7;
-  --yss-colors-success-text: #2d7a10;
-  --yss-colors-warning: #ffb319;
+  --yss-colors-success-bg: #e5f6ef;
+  --yss-colors-success-text: #11654f;
+  --yss-colors-warning: #85531b;
   --yss-colors-warning-hover: #ffb319;
   --yss-colors-warning-active: #c98d14;
   --yss-colors-warning-disabled: #ffe1a3;
-  --yss-colors-warning-bg: #fff7e8;
-  --yss-colors-warning-text: #805500;
-  --yss-colors-error: #f23030;
+  --yss-colors-warning-bg: #fff5e4;
+  --yss-colors-warning-text: #85531b;
+  --yss-colors-error: #a12830;
   --yss-colors-error-hover: #f66e6e;
-  --yss-colors-error-active: #bf2626;
+  --yss-colors-error-active: #a12830;
   --yss-colors-error-disabled: #faacac;
-  --yss-colors-error-bg: #feeaea;
-  --yss-colors-error-text: #bf2626;
-  --yss-colors-info-bg: #e7f0fd;
-  --yss-colors-chart-primary-1: #e7f0fd;
-  --yss-colors-chart-primary-2: #c3dafa;
-  --yss-colors-chart-primary-3: #9ec4f6;
-  --yss-colors-chart-primary-4: #7aaef3;
-  --yss-colors-chart-primary-5: #5697f0;
-  --yss-colors-chart-primary-6: #3181ec;
-  --yss-colors-chart-primary-7: #0d6be9;
-  --yss-colors-chart-primary-8: #0c60d2;
-  --yss-colors-chart-primary-9: #0a55b8;
-  --yss-colors-chart-primary-10: #09489c;
-  --yss-colors-chart-primary-11: #073a7e;
-  --yss-colors-chart-primary-12: #052b5d;
-  --yss-colors-chart-primary-13: #031b3a;
+  --yss-colors-error-bg: #fff0f1;
+  --yss-colors-error-text: #a12830;
+  --yss-colors-info-bg: #edf3ff;
+  --yss-colors-chart-primary-1: #e7ecfa;
+  --yss-colors-chart-primary-2: #d7dff7;
+  --yss-colors-chart-primary-3: #bbc9f1;
+  --yss-colors-chart-primary-4: #a5b7ec;
+  --yss-colors-chart-primary-5: #869fe6;
+  --yss-colors-chart-primary-6: #5e7fdd;
+  --yss-colors-chart-primary-7: #365fd5;
+  --yss-colors-chart-primary-8: #3156c0;
+  --yss-colors-chart-primary-9: #2b4caa;
+  --yss-colors-chart-primary-10: #264295;
+  --yss-colors-chart-primary-11: #203980;
+  --yss-colors-chart-primary-12: #1b306a;
+  --yss-colors-chart-primary-13: #162655;
   --yss-typography-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-body-font-size: 14px;
+  --yss-typography-body-font-size: 13px;
   --yss-typography-body-font-weight: 400;
-  --yss-typography-body-line-height: 1.4285714285714286;
+  --yss-typography-body-line-height: 1.5;
   --yss-typography-body-strong-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-body-strong-font-size: 14px;
+  --yss-typography-body-strong-font-size: 13px;
   --yss-typography-body-strong-font-weight: 500;
-  --yss-typography-body-strong-line-height: 1.4285714285714286;
+  --yss-typography-body-strong-line-height: 1.5;
   --yss-typography-heading-lg-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-heading-lg-font-size: 20px;
+  --yss-typography-heading-lg-font-size: 24px;
   --yss-typography-heading-lg-font-weight: 600;
   --yss-typography-heading-lg-line-height: 1.5;
   --yss-typography-heading-md-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -82,33 +82,33 @@
   --yss-typography-caption-font-weight: 400;
   --yss-typography-caption-line-height: 1.5;
   --yss-typography-button-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-button-font-size: 14px;
+  --yss-typography-button-font-size: 12px;
   --yss-typography-button-font-weight: 400;
-  --yss-typography-button-line-height: 1.4285714285714286;
+  --yss-typography-button-line-height: 1.5;
   --yss-typography-code-font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --yss-typography-code-font-size: 12px;
   --yss-typography-code-font-weight: 400;
   --yss-typography-code-line-height: 1.5;
   --yss-typography-table-heading-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-table-heading-font-size: 14px;
+  --yss-typography-table-heading-font-size: 13px;
   --yss-typography-table-heading-font-weight: 400;
-  --yss-typography-table-heading-line-height: 1.5714285714285714;
+  --yss-typography-table-heading-line-height: 1.5;
   --yss-typography-table-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-table-body-font-size: 14px;
+  --yss-typography-table-body-font-size: 13px;
   --yss-typography-table-body-font-weight: 400;
-  --yss-typography-table-body-line-height: 1.5714285714285714;
+  --yss-typography-table-body-line-height: 1.5;
   --yss-typography-toolbar-heading-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --yss-typography-toolbar-heading-font-size: 14px;
+  --yss-typography-toolbar-heading-font-size: 13px;
   --yss-typography-toolbar-heading-font-weight: 600;
-  --yss-typography-toolbar-heading-line-height: 1.4285714285714286;
+  --yss-typography-toolbar-heading-line-height: 1.5;
   --yss-typography-overlay-title-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --yss-typography-overlay-title-font-size: 16px;
   --yss-typography-overlay-title-font-weight: 500;
   --yss-typography-overlay-title-line-height: 1.375;
   --yss-rounded-none: 0px;
-  --yss-rounded-sm: 4px;
-  --yss-rounded-md: 4px;
-  --yss-rounded-lg: 4px;
+  --yss-rounded-sm: 6px;
+  --yss-rounded-md: 6px;
+  --yss-rounded-lg: 12px;
   --yss-rounded-pill: 9999px;
   --yss-spacing-xxs: 4px;
   --yss-spacing-xs: 8px;
@@ -118,152 +118,153 @@
   --yss-spacing-lg: 24px;
   --yss-spacing-xl: 32px;
   --yss-spacing-xxl: 48px;
-  --yss-components-workspace-header-height: 52px;
-  --yss-components-workspace-header-background-color: #ffffff;
-  --yss-components-workspace-sidebar-width: 240px;
-  --yss-components-workspace-sidebar-background-color: #f6f9fe;
-  --yss-components-workspace-sidebar-collapsed-width: 64px;
-  --yss-components-workspace-tabs-height: 32px;
-  --yss-components-workspace-tabs-background-color: #ffffff;
+  --yss-components-workspace-header-height: 40px;
+  --yss-components-workspace-header-background-color: var(--yss-colors-surface);
+  --yss-components-workspace-sidebar-width: 168px;
+  --yss-components-workspace-sidebar-background-color: var(--yss-colors-surface-nav);
+  --yss-components-workspace-sidebar-collapsed-width: 62px;
+  --yss-components-workspace-tabs-height: 40px;
+  --yss-components-workspace-tabs-background-color: var(--yss-colors-surface);
   --yss-components-workspace-detail-width: 384px;
-  --yss-components-workspace-detail-background-color: #ffffff;
-  --yss-components-separator-background-color: #d9dde4;
+  --yss-components-workspace-detail-background-color: var(--yss-colors-surface);
+  --yss-components-separator-background-color: var(--yss-colors-border);
   --yss-components-separator-height: 1px;
-  --yss-components-button-primary-background-color: #0d6be9;
-  --yss-components-button-primary-text-color: #ffffff;
-  --yss-components-button-primary-rounded: 4px;
-  --yss-components-button-primary-padding: 5px 15px;
-  --yss-components-button-primary-height: 32px;
-  --yss-components-button-primary-hover-background-color: #0b60d2;
-  --yss-components-button-primary-hover-text-color: #ffffff;
-  --yss-components-button-primary-hover-rounded: 4px;
-  --yss-components-button-primary-hover-padding: 5px 15px;
-  --yss-components-button-primary-hover-height: 32px;
-  --yss-components-button-primary-disabled-background-color: #9ec4f6;
-  --yss-components-button-primary-disabled-text-color: #2c4068;
-  --yss-components-button-primary-disabled-rounded: 4px;
-  --yss-components-button-primary-disabled-padding: 5px 15px;
-  --yss-components-button-primary-disabled-height: 32px;
-  --yss-components-button-default-background-color: #ffffff;
-  --yss-components-button-default-text-color: #2c4068;
-  --yss-components-button-default-rounded: 4px;
-  --yss-components-button-default-padding: 5px 15px;
-  --yss-components-button-default-height: 32px;
-  --yss-components-input-default-background-color: #ffffff;
-  --yss-components-input-default-text-color: #2c4068;
-  --yss-components-input-default-rounded: 4px;
-  --yss-components-input-default-padding: 5px 10px;
-  --yss-components-input-default-height: 32px;
-  --yss-components-input-error-background-color: #ffffff;
-  --yss-components-input-error-text-color: #2c4068;
-  --yss-components-input-error-rounded: 4px;
-  --yss-components-input-error-padding: 5px 10px;
-  --yss-components-input-error-height: 32px;
-  --yss-components-table-header-background-color: #f8f8f9;
-  --yss-components-table-header-text-color: #62728c;
-  --yss-components-table-header-padding: 12px 10px;
-  --yss-components-table-header-height: 48px;
-  --yss-components-table-row-text-color: #62728c;
-  --yss-components-table-row-padding: 7px 10px;
-  --yss-components-table-row-height: 48px;
-  --yss-components-table-row-selected-background-color: #e7f0fd;
-  --yss-components-table-row-selected-text-color: #2c4068;
-  --yss-components-table-row-selected-padding: 7px 10px;
-  --yss-components-modal-default-background-color: #ffffff;
-  --yss-components-modal-default-text-color: #2c4068;
-  --yss-components-modal-default-rounded: 4px;
-  --yss-components-modal-default-padding: 24px;
-  --yss-components-button-primary-active-background-color: #0955bb;
-  --yss-components-button-primary-active-text-color: #ffffff;
-  --yss-components-button-primary-active-rounded: 4px;
-  --yss-components-button-primary-active-padding: 5px 15px;
-  --yss-components-button-primary-active-height: 32px;
-  --yss-components-page-shell-background-color: #eeeff3;
-  --yss-components-page-shell-text-color: #2c4068;
-  --yss-components-page-shell-padding: 16px;
-  --yss-components-alert-success-background-color: #eefae7;
-  --yss-components-alert-success-text-color: #2c4068;
-  --yss-components-alert-success-rounded: 4px;
-  --yss-components-alert-success-padding: 8px 12px;
-  --yss-components-alert-warning-background-color: #fff7e8;
-  --yss-components-alert-warning-text-color: #2c4068;
-  --yss-components-alert-warning-rounded: 4px;
-  --yss-components-alert-warning-padding: 8px 12px;
-  --yss-components-alert-error-background-color: #feeaea;
-  --yss-components-alert-error-text-color: #2c4068;
-  --yss-components-alert-error-rounded: 4px;
-  --yss-components-alert-error-padding: 8px 12px;
-  --yss-components-alert-info-background-color: #e7f0fd;
-  --yss-components-alert-info-text-color: #2c4068;
-  --yss-components-alert-info-rounded: 4px;
-  --yss-components-alert-info-padding: 8px 12px;
-  --yss-components-badge-processing-solid-background-color: #0d6be9;
-  --yss-components-badge-processing-solid-text-color: #ffffff;
-  --yss-components-badge-processing-solid-rounded: 4px;
-  --yss-components-badge-processing-solid-padding: 4px 8px;
-  --yss-components-badge-success-solid-background-color: #51cc14;
-  --yss-components-badge-success-solid-text-color: #000000;
-  --yss-components-badge-success-solid-rounded: 4px;
-  --yss-components-badge-success-solid-padding: 4px 8px;
-  --yss-components-badge-warning-solid-background-color: #ffb319;
-  --yss-components-badge-warning-solid-text-color: #000000;
-  --yss-components-badge-warning-solid-rounded: 4px;
-  --yss-components-badge-warning-solid-padding: 4px 8px;
-  --yss-components-badge-error-solid-background-color: #f23030;
-  --yss-components-badge-error-solid-text-color: #000000;
-  --yss-components-badge-error-solid-rounded: 4px;
-  --yss-components-badge-error-solid-padding: 4px 8px;
-  --yss-components-secondary-copy-text-color: #62728c;
-  --yss-components-card-default-background-color: #ffffff;
-  --yss-components-card-default-text-color: #2c4068;
-  --yss-components-card-default-rounded: 4px;
-  --yss-components-card-default-padding: 20px;
-  --yss-components-button-compact-height: 28px;
+  --yss-components-button-primary-background-color: var(--yss-colors-primary-control);
+  --yss-components-button-primary-text-color: var(--yss-colors-on-primary);
+  --yss-components-button-primary-rounded: var(--yss-rounded-md);
+  --yss-components-button-primary-padding: 2px 8px;
+  --yss-components-button-primary-height: 24px;
+  --yss-components-button-primary-hover-background-color: var(--yss-colors-primary-control-hover);
+  --yss-components-button-primary-hover-text-color: var(--yss-colors-on-primary);
+  --yss-components-button-primary-hover-rounded: var(--yss-rounded-md);
+  --yss-components-button-primary-hover-padding: 2px 8px;
+  --yss-components-button-primary-hover-height: 24px;
+  --yss-components-button-primary-disabled-background-color: var(--yss-colors-primary-disabled);
+  --yss-components-button-primary-disabled-text-color: var(--yss-colors-text);
+  --yss-components-button-primary-disabled-rounded: var(--yss-rounded-md);
+  --yss-components-button-primary-disabled-padding: 2px 8px;
+  --yss-components-button-primary-disabled-height: 24px;
+  --yss-components-button-default-background-color: var(--yss-colors-surface);
+  --yss-components-button-default-text-color: var(--yss-colors-text);
+  --yss-components-button-default-rounded: var(--yss-rounded-md);
+  --yss-components-button-default-padding: 2px 8px;
+  --yss-components-button-default-height: 24px;
+  --yss-components-input-default-background-color: var(--yss-colors-surface);
+  --yss-components-input-default-text-color: var(--yss-colors-text);
+  --yss-components-input-default-rounded: var(--yss-rounded-md);
+  --yss-components-input-default-padding: 2px 8px;
+  --yss-components-input-default-height: 24px;
+  --yss-components-input-error-background-color: var(--yss-colors-surface);
+  --yss-components-input-error-text-color: var(--yss-colors-text);
+  --yss-components-input-error-rounded: var(--yss-rounded-md);
+  --yss-components-input-error-padding: 2px 8px;
+  --yss-components-input-error-height: 24px;
+  --yss-components-table-header-background-color: var(--yss-colors-surface-subtle);
+  --yss-components-table-header-text-color: var(--yss-colors-text-secondary);
+  --yss-components-table-header-padding: 4px 10px;
+  --yss-components-table-header-height: 40px;
+  --yss-components-table-row-text-color: var(--yss-colors-text);
+  --yss-components-table-row-padding: 4px 10px;
+  --yss-components-table-row-height: 40px;
+  --yss-components-table-row-selected-background-color: var(--yss-colors-primary-bg);
+  --yss-components-table-row-selected-text-color: var(--yss-colors-text);
+  --yss-components-table-row-selected-padding: 4px 10px;
+  --yss-components-modal-default-background-color: var(--yss-colors-surface-elevated);
+  --yss-components-modal-default-text-color: var(--yss-colors-text);
+  --yss-components-modal-default-rounded: var(--yss-rounded-lg);
+  --yss-components-modal-default-padding: var(--yss-spacing-lg);
+  --yss-components-button-primary-active-background-color: var(--yss-colors-primary-control-active);
+  --yss-components-button-primary-active-text-color: var(--yss-colors-on-primary);
+  --yss-components-button-primary-active-rounded: var(--yss-rounded-md);
+  --yss-components-button-primary-active-padding: 2px 8px;
+  --yss-components-button-primary-active-height: 24px;
+  --yss-components-page-shell-background-color: var(--yss-colors-canvas-layout);
+  --yss-components-page-shell-text-color: var(--yss-colors-text);
+  --yss-components-page-shell-padding: var(--yss-spacing-md);
+  --yss-components-alert-success-background-color: var(--yss-colors-success-bg);
+  --yss-components-alert-success-text-color: var(--yss-colors-text);
+  --yss-components-alert-success-rounded: var(--yss-rounded-sm);
+  --yss-components-alert-success-padding: var(--yss-spacing-xs) var(--yss-spacing-sm);
+  --yss-components-alert-warning-background-color: var(--yss-colors-warning-bg);
+  --yss-components-alert-warning-text-color: var(--yss-colors-text);
+  --yss-components-alert-warning-rounded: var(--yss-rounded-sm);
+  --yss-components-alert-warning-padding: var(--yss-spacing-xs) var(--yss-spacing-sm);
+  --yss-components-alert-error-background-color: var(--yss-colors-error-bg);
+  --yss-components-alert-error-text-color: var(--yss-colors-text);
+  --yss-components-alert-error-rounded: var(--yss-rounded-sm);
+  --yss-components-alert-error-padding: var(--yss-spacing-xs) var(--yss-spacing-sm);
+  --yss-components-alert-info-background-color: var(--yss-colors-info-bg);
+  --yss-components-alert-info-text-color: var(--yss-colors-text);
+  --yss-components-alert-info-rounded: var(--yss-rounded-sm);
+  --yss-components-alert-info-padding: var(--yss-spacing-xs) var(--yss-spacing-sm);
+  --yss-components-badge-processing-solid-background-color: var(--yss-colors-primary);
+  --yss-components-badge-processing-solid-text-color: var(--yss-colors-on-primary);
+  --yss-components-badge-processing-solid-rounded: var(--yss-rounded-sm);
+  --yss-components-badge-processing-solid-padding: var(--yss-spacing-xxs) var(--yss-spacing-xs);
+  --yss-components-badge-success-solid-background-color: var(--yss-colors-success);
+  --yss-components-badge-success-solid-text-color: var(--yss-colors-on-primary);
+  --yss-components-badge-success-solid-rounded: var(--yss-rounded-sm);
+  --yss-components-badge-success-solid-padding: var(--yss-spacing-xxs) var(--yss-spacing-xs);
+  --yss-components-badge-warning-solid-background-color: var(--yss-colors-warning);
+  --yss-components-badge-warning-solid-text-color: var(--yss-colors-on-primary);
+  --yss-components-badge-warning-solid-rounded: var(--yss-rounded-sm);
+  --yss-components-badge-warning-solid-padding: var(--yss-spacing-xxs) var(--yss-spacing-xs);
+  --yss-components-badge-error-solid-background-color: var(--yss-colors-error);
+  --yss-components-badge-error-solid-text-color: var(--yss-colors-on-primary);
+  --yss-components-badge-error-solid-rounded: var(--yss-rounded-sm);
+  --yss-components-badge-error-solid-padding: var(--yss-spacing-xxs) var(--yss-spacing-xs);
+  --yss-components-secondary-copy-text-color: var(--yss-colors-text-secondary);
+  --yss-components-card-default-background-color: var(--yss-colors-surface);
+  --yss-components-card-default-text-color: var(--yss-colors-text);
+  --yss-components-card-default-rounded: var(--yss-rounded-lg);
+  --yss-components-card-default-padding: var(--yss-spacing-card);
+  --yss-components-button-compact-height: 24px;
   --yss-components-button-small-height: 24px;
   --yss-components-button-large-height: 40px;
   --yss-components-button-touch-height: 44px;
-  --yss-components-card-compact-background-color: #ffffff;
-  --yss-components-card-compact-text-color: #2c4068;
-  --yss-components-card-compact-rounded: 4px;
-  --yss-components-card-compact-padding: 16px;
-  --yss-components-application-rail-width: 60px;
-  --yss-components-application-rail-background-color: #0d6be9;
-  --yss-components-application-rail-text-color: #ffffff;
-  --yss-components-module-navigation-width: 104px;
-  --yss-components-module-navigation-background-color: #f6f9fe;
+  --yss-components-card-compact-background-color: var(--yss-colors-surface);
+  --yss-components-card-compact-text-color: var(--yss-colors-text);
+  --yss-components-card-compact-rounded: var(--yss-rounded-lg);
+  --yss-components-card-compact-padding: var(--yss-spacing-md);
+  --yss-components-project-rail-width: 64px;
+  --yss-components-application-rail-width: 62px;
+  --yss-components-application-rail-background-color: var(--yss-colors-surface);
+  --yss-components-application-rail-text-color: var(--yss-colors-text);
+  --yss-components-module-navigation-width: 168px;
+  --yss-components-module-navigation-background-color: var(--yss-colors-surface-nav);
   --yss-components-saved-view-sidebar-width: 130px;
-  --yss-components-saved-view-sidebar-background-color: #ffffff;
-  --yss-components-list-surface-background-color: #ffffff;
+  --yss-components-saved-view-sidebar-background-color: var(--yss-colors-surface);
+  --yss-components-list-surface-background-color: var(--yss-colors-surface);
   --yss-components-list-surface-padding: 12px 20px;
-  --yss-components-list-surface-rounded: 4px;
+  --yss-components-list-surface-rounded: var(--yss-rounded-lg);
   --yss-components-list-toolbar-height: 46px;
   --yss-components-list-filter-label-width: 70px;
-  --yss-components-page-tab-height: 32px;
-  --yss-components-page-tab-text-color: #2c4068;
-  --yss-components-page-tab-active-text-color: #0d6be9;
-  --yss-components-select-option-height: 32px;
-  --yss-components-select-option-padding: 5px 10px;
-  --yss-components-select-option-selected-text-color: #0d6be9;
-  --yss-components-select-option-highlighted-background-color: #f4f6fa;
-  --yss-components-view-switch-height: 32px;
-  --yss-components-view-switch-rounded: 4px;
+  --yss-components-page-tab-height: 40px;
+  --yss-components-page-tab-text-color: var(--yss-colors-text);
+  --yss-components-page-tab-active-text-color: var(--yss-colors-primary-control);
+  --yss-components-select-option-height: 28px;
+  --yss-components-select-option-padding: 2px 8px;
+  --yss-components-select-option-selected-text-color: var(--yss-colors-primary-control);
+  --yss-components-select-option-highlighted-background-color: var(--yss-colors-surface-hover);
+  --yss-components-view-switch-height: 24px;
+  --yss-components-view-switch-rounded: var(--yss-rounded-sm);
   --yss-components-drawer-default-width: 520px;
   --yss-components-drawer-default-padding: 16px 20px;
-  --yss-components-drawer-default-background-color: #ffffff;
-  --yss-components-drawer-default-rounded: 0px;
+  --yss-components-drawer-default-background-color: var(--yss-colors-surface-elevated);
+  --yss-components-drawer-default-rounded: var(--yss-rounded-none);
   --yss-components-date-range-popup-width: 662px;
-  --yss-components-date-range-popup-rounded: 4px;
-  --yss-components-date-range-popup-background-color: #ffffff;
+  --yss-components-date-range-popup-rounded: var(--yss-rounded-lg);
+  --yss-components-date-range-popup-background-color: var(--yss-colors-surface-elevated);
   --yss-components-team-picker-popup-width: 680px;
-  --yss-components-team-picker-popup-rounded: 4px;
-  --yss-components-team-picker-popup-background-color: #ffffff;
+  --yss-components-team-picker-popup-rounded: var(--yss-rounded-lg);
+  --yss-components-team-picker-popup-background-color: var(--yss-colors-surface-elevated);
   --yss-components-team-picker-body-height: 320px;
-  --yss-components-calendar-cell-size: 36px;
+  --yss-components-calendar-cell-size: 28px;
   --yss-components-calendar-date-size: 24px;
-  --yss-components-calendar-date-rounded: 9999px;
+  --yss-components-calendar-date-rounded: var(--yss-rounded-pill);
   --yss-components-stage-column-width: 290px;
-  --yss-components-stage-column-rounded: 0px;
-  --yss-components-stage-column-background-color: #ffffff;
+  --yss-components-stage-column-rounded: var(--yss-rounded-none);
+  --yss-components-stage-column-background-color: var(--yss-colors-surface);
   --yss-components-stage-heading-height: 40px;
   --yss-components-stage-heading-padding: 0 8px;
   --yss-components-stage-marker-height: 3px;
@@ -279,8 +280,8 @@
   --yss-card-compact-padding: var(--yss-components-card-compact-padding);
   --yss-shadow-popup: 0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05);
   --yss-shadow-drawer: -6px 0 16px -8px rgba(0,0,0,.08), -9px 0 28px 0 rgba(0,0,0,.05), -12px 0 48px 16px rgba(0,0,0,.03);
-  --yss-shadow-card: none;
-  --yss-focus-ring: none;
+  --yss-shadow-card: inset 0 1px 0 #ffffff52, 0 2px 3px #19325a05, 0 8px 26px -18px #18315345;
+  --yss-focus-ring: 0 0 0 2px var(--yss-colors-primary);
   --brand-color-primary: var(--yss-colors-primary);
   --brand-color-primary-bg: var(--yss-colors-primary-bg);
   --brand-color-primary-bg-hover: var(--yss-colors-primary-bg);
@@ -351,24 +352,24 @@
   --brand-border-radius-lg: var(--yss-rounded-lg);
   --brand-line-width: 1px;
   --brand-control-height-xs: 16px;
-  --brand-control-height-sm: 24px;
-  --brand-control-height: 32px;
+  --brand-control-height-sm: var(--yss-components-button-small-height);
+  --brand-control-height: var(--yss-components-button-default-height);
   --brand-control-height-lg: 40px;
-  --brand-motion-duration-fast: 0.1s;
-  --brand-motion-duration-mid: 0.2s;
-  --brand-motion-duration-slow: 0.3s;
+  --brand-motion-duration-fast: 100ms;
+  --brand-motion-duration-mid: 140ms;
+  --brand-motion-duration-slow: 210ms;
   --brand-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
-  --brand-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
-  --brand-primary-palette-1: color-mix(in srgb, var(--brand-color-primary) 10%, transparent);
-  --brand-primary-palette-2: #d6e4ff;
-  --brand-primary-palette-3: #adc6ff;
-  --brand-primary-palette-4: #85a5ff;
-  --brand-primary-palette-5: #597ef7;
-  --brand-primary-palette-6: #3371ff;
-  --brand-primary-palette-7: #0958d9;
-  --brand-primary-palette-8: #003eb3;
-  --brand-primary-palette-9: #002c8c;
-  --brand-primary-palette-10: #001d66;
+  --brand-motion-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --brand-primary-palette-1: var(--yss-colors-chart-primary-2);
+  --brand-primary-palette-2: var(--yss-colors-chart-primary-3);
+  --brand-primary-palette-3: var(--yss-colors-chart-primary-4);
+  --brand-primary-palette-4: var(--yss-colors-chart-primary-5);
+  --brand-primary-palette-5: var(--yss-colors-chart-primary-6);
+  --brand-primary-palette-6: var(--yss-colors-chart-primary-7);
+  --brand-primary-palette-7: var(--yss-colors-chart-primary-8);
+  --brand-primary-palette-8: var(--yss-colors-chart-primary-9);
+  --brand-primary-palette-9: var(--yss-colors-chart-primary-10);
+  --brand-primary-palette-10: var(--yss-colors-chart-primary-11);
   --brand-presets-red-1: #fff1f0;
   --brand-presets-red-2: #ffcbc7;
   --brand-presets-red-3: #ffa39e;
@@ -529,4 +530,175 @@
   --brand-color-success-text: var(--yss-colors-success-text);
   --brand-color-warning-text: var(--yss-colors-warning-text);
   --brand-color-error-text: var(--yss-colors-error-text);
+}
+
+/* Desktop palettes. Swatches preview each local palette without changing the host. */
+:root[data-theme="classic"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="classic"] {
+  --palette-surface: #FFFFFF; --palette-ink: #1C273C;
+  --palette-accent: #365FD5; --palette-canvas: #E5EFFD;
+}
+:root[data-theme="classic"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="classic"] {
+  --palette-surface: #182132; --palette-ink: #E8EEFA;
+  --palette-accent: #91B4FF; --palette-canvas: #101727;
+}
+:root[data-theme="graphite"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="graphite"] {
+  --palette-surface: #F6F7F8; --palette-ink: #20242A;
+  --palette-accent: #445267; --palette-canvas: #E8EBEE;
+}
+:root[data-theme="graphite"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="graphite"] {
+  --palette-surface: #202226; --palette-ink: #ECEEF1;
+  --palette-accent: #B6C5D9; --palette-canvas: #15171B;
+}
+:root[data-theme="ocean"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="ocean"] {
+  --palette-surface: #F1F8FD; --palette-ink: #132C41;
+  --palette-accent: #006198; --palette-canvas: #D5EAF7;
+}
+:root[data-theme="ocean"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="ocean"] {
+  --palette-surface: #102838; --palette-ink: #DCF3FF;
+  --palette-accent: #6AC8FF; --palette-canvas: #091D2B;
+}
+:root[data-theme="vercel"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="vercel"] {
+  --palette-surface: #FFFFFF; --palette-ink: #171717;
+  --palette-accent: #0070F3; --palette-canvas: #FAFAFA;
+}
+:root[data-theme="vercel"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="vercel"] {
+  --palette-surface: #000000; --palette-ink: #EDEDED;
+  --palette-accent: #52A8FF; --palette-canvas: #0A0A0A;
+}
+:root[data-theme="sand"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="sand"] {
+  --palette-surface: #FCF6EA; --palette-ink: #402E20;
+  --palette-accent: #904611; --palette-canvas: #F1E5D1;
+}
+:root[data-theme="sand"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="sand"] {
+  --palette-surface: #30251B; --palette-ink: #F8EAD6;
+  --palette-accent: #F5B47A; --palette-canvas: #211A14;
+}
+:root[data-theme="violet"][data-scheme="light"],
+:root[data-scheme="light"] [data-palette="violet"] {
+  --palette-surface: #F8F5FE; --palette-ink: #332446;
+  --palette-accent: #6940AA; --palette-canvas: #EAE2F8;
+}
+:root[data-theme="violet"][data-scheme="dark"],
+:root[data-scheme="dark"] [data-palette="violet"] {
+  --palette-surface: #281F39; --palette-ink: #F1E9FF;
+  --palette-accent: #C8ACFF; --palette-canvas: #1A1428;
+}
+
+:root {
+  color-scheme: light;
+  --yss-motion-feedback: 100ms;
+  --yss-motion-switch: 140ms;
+  --yss-motion-enter: 170ms;
+  --yss-motion-exit: 130ms;
+  --yss-motion-expand: 210ms;
+  --yss-motion-collapse: 135ms;
+  --yss-ease-drawer: cubic-bezier(.22, 1, .36, 1);
+  --yss-form-gap: 10px;
+  --yss-label-gap: 4px;
+  --yss-glass: var(--yss-colors-surface);
+  --yss-blur: none;
+  --yss-canvas-image:
+    linear-gradient(#f6f9fe52, #f6f9fe9c),
+    radial-gradient(ellipse 55% 69% at 0% 0%, #ffe5be, #feeddd9e 38%, transparent 90%),
+    radial-gradient(ellipse 51% 70% at 94% 104%, #dfd6fd91, transparent 90%),
+    linear-gradient(180deg, #f5faff4d, #f4f6fb99 65%, #ebeffc55);
+}
+/* Keep the common palette below theme-specific and accessibility overrides. */
+:root:where([data-theme][data-scheme]:not([data-theme="classic"][data-scheme="light"])) {
+  --yss-colors-primary: var(--palette-accent);
+  --yss-colors-primary-control: var(--palette-accent);
+  --yss-colors-primary-control-hover: color-mix(in srgb, var(--palette-accent) 85%, var(--palette-ink));
+  --yss-colors-primary-control-active: var(--yss-colors-primary-control-hover);
+  --yss-colors-primary-hover: var(--yss-colors-primary-control-hover);
+  --yss-colors-primary-active: var(--yss-colors-primary-hover);
+  --yss-colors-primary-disabled: color-mix(in srgb, var(--palette-accent) 32%, var(--palette-surface));
+  --yss-colors-primary-bg: color-mix(in srgb, var(--palette-accent) 10%, var(--palette-surface));
+  --yss-colors-info-bg: var(--yss-colors-primary-bg);
+  --yss-colors-text-title: var(--palette-ink);
+  --yss-colors-text: var(--palette-ink);
+  --yss-colors-text-secondary: color-mix(in srgb, var(--palette-ink) 75%, var(--palette-surface));
+  --yss-colors-text-tertiary: var(--yss-colors-text-secondary);
+  --yss-colors-text-disabled: color-mix(in srgb, var(--palette-ink) 55%, var(--palette-surface));
+  --yss-colors-canvas-layout: var(--palette-canvas);
+  --yss-colors-surface: var(--palette-surface);
+  --yss-colors-surface-elevated: var(--palette-surface);
+  --yss-colors-surface-subtle: color-mix(in srgb, var(--palette-ink) 5%, var(--palette-surface));
+  --yss-colors-surface-nav: var(--yss-colors-surface-subtle);
+  --yss-colors-surface-hover: var(--yss-colors-surface-subtle);
+  --yss-colors-surface-editing: var(--yss-colors-primary-bg);
+  --yss-colors-border: color-mix(in srgb, var(--palette-ink) 14%, var(--palette-surface));
+  --yss-colors-border-secondary: var(--yss-colors-border);
+  --yss-colors-border-control: color-mix(in srgb, var(--palette-ink) 26%, var(--palette-surface));
+  --yss-colors-error: var(--yss-colors-error-text);
+  --yss-colors-error-active: var(--yss-colors-error-text);
+  --yss-colors-warning: var(--yss-colors-warning-text);
+  --yss-colors-success: var(--yss-colors-success-text);
+  --yss-colors-error-bg: color-mix(in srgb, var(--yss-colors-error) 9%, var(--palette-surface));
+  --yss-colors-warning-bg: color-mix(in srgb, var(--yss-colors-warning) 9%, var(--palette-surface));
+  --yss-colors-success-bg: color-mix(in srgb, var(--yss-colors-success) 9%, var(--palette-surface));
+  --yss-canvas-image: radial-gradient(ellipse 75% 90% at 100% 100%, color-mix(in srgb, var(--palette-accent) 12%, transparent), transparent);
+}
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --yss-colors-on-primary: #101820;
+  --yss-colors-overlay: rgb(0 0 0 / 55%);
+  --yss-colors-success-text: #80dfb7;
+  --yss-colors-warning-text: #ffca81;
+  --yss-colors-error-text: #ffaeab;
+  --yss-shadow-card: inset 0 1px #ffffff0a, 0 6px 20px -10px #0005;
+  --yss-shadow-popup: 0 10px 30px -6px #0008;
+}
+@supports (backdrop-filter: blur(8px)) {
+  :root:not([data-theme="graphite"], [data-theme="vercel"]) {
+    --yss-glass: color-mix(in srgb, var(--yss-colors-surface) 87%, transparent);
+    --yss-blur: blur(17px) saturate(1.35);
+  }
+}
+:root:is([data-theme="graphite"], [data-theme="vercel"]) {
+  --yss-canvas-image: none;
+  --yss-shadow-card: none;
+}
+:root[data-theme="vercel"][data-scheme="light"] {
+  --yss-colors-text-secondary: #666;
+  --yss-colors-border: #e5e5e5;
+  --yss-colors-border-control: #d4d4d4;
+  --yss-colors-surface-subtle: #f5f5f5;
+  --yss-colors-primary-bg: #ebebeb;
+}
+:root[data-theme="vercel"][data-scheme="dark"] {
+  --yss-colors-text-secondary: #a1a1a1;
+  --yss-colors-border: #292929;
+  --yss-colors-border-control: #404040;
+  --yss-colors-surface-subtle: #1a1a1a;
+  --yss-colors-primary-bg: #232323;
+  --yss-colors-on-primary: #000;
+}
+:root[data-transparency="reduced"] {
+  --yss-glass: var(--yss-colors-surface);
+  --yss-blur: none;
+  --yss-canvas-image: none;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root[data-theme][data-scheme], :root {
+    --yss-glass: var(--yss-colors-surface);
+    --yss-blur: none;
+    --yss-canvas-image: none;
+    --yss-colors-border-control: var(--yss-colors-text-secondary);
+  }
+}
+@media (width < 720px), (pointer: coarse) {
+  :root {
+    --yss-control-height: var(--yss-control-height-touch);
+    --yss-rounded-md: 8px;
+  }
 }

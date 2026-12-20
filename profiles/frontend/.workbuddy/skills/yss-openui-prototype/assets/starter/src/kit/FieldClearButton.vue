@@ -42,7 +42,7 @@ button[data-slot='field-clear']:disabled {
   display: none;
 }
 
-button[data-slot='field-clear']:is(:hover, :active) {
+button[data-slot='field-clear']:hover {
   color: var(--yss-colors-text);
 }
 

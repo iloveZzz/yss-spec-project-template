@@ -11,13 +11,14 @@
 | `assets/prototype/{package.json,pnpm-lock.yaml,vite.config.ts,SHADCN-LICENSE.txt}` | 根目录同名文件 | 既有固定依赖、构建配置与许可 |
 | `assets/spec-delivery-example/` | `src/spec-delivery-example/` | 本例文档、业务校验、SFC、入口与七场景 |
 | `assets/vue-business-patterns/{mount.ts,workspace.ts,Workspace.vue,workspace-model.js,workspace-page.ts,patterns.css,refinement.css,workspace.css,business-controls.css}` | `src/vue-business-patterns/` | 当前单页壳、场景选择/重置、草稿生命周期及样式 |
-| `assets/shadcn-vue-authoring/ui/` 中下列 15 组 | `src/components/ui/` | 固定组件及组内文件闭包 |
+| `assets/shadcn-vue-authoring/ui/` 中下列 16 组 | `src/components/ui/` | 固定组件及组内文件闭包 |
+| `assets/appearance/` | `src/appearance/` | 桌面外观与动效 |
 | `assets/prototype-theme.css`、`assets/shadcn-vue-authoring/theme.css` | `src/prototype-theme.css`、`src/shadcn-theme.css` | 布局及语义映射 |
 | 项目根 `.template-spec/design/tokens/variables.css` | `src/tokens.css` | 当前共享全局 Token，覆盖 Teleport |
 | `assets/scenario-runtime.js` | `public/scenario-runtime.js` | 初始化、错误和 ticket 保护 |
 | 下文内联内容 | `src/lib/utils.ts`、`src/style.css`、`src/main.ts`、`index.html`、`public/scenarios.js` | 工具函数及装配入口；不新增构建器 |
 
-组件组为 button、select、checkbox、label、collapsible、badge、dropdown-menu、tooltip、sheet、alert-dialog、input、textarea、field、table、separator；既有壳也使用其中部分组件。复制组内全部文件，保留相对导入。
+组件组为 button、popover、select、checkbox、label、collapsible、badge、dropdown-menu、tooltip、sheet、alert-dialog、input、textarea、field、table、separator；既有壳也使用其中部分组件。复制组内全部文件，保留相对导入。
 
 组件 revision 固定为 `67c9a3926dc0a854507b325c6337ff2210d16379`；复制前按 `assets/shadcn-vue-authoring/registry-manifest.json` 核对快照摘要，保留上表许可证。依赖与 Node/pnpm 约束按 `assets/prototype/` 的实际文件和 [Vue 准备方法](../../references/shadcn-vue-prototype.md) 读取，不使用 @latest 或升级 vendor。
 
@@ -35,7 +36,8 @@ cp -R "$spec_skill_root/assets/spec-delivery-example" "$spec_example_root/src/"
 for spec_file in mount.ts workspace.ts Workspace.vue workspace-model.js workspace-page.ts patterns.css refinement.css workspace.css business-controls.css; do
   cp "$spec_skill_root/assets/vue-business-patterns/$spec_file" "$spec_example_root/src/vue-business-patterns/"
 done
-for spec_group in button select checkbox label collapsible badge dropdown-menu tooltip sheet alert-dialog input textarea field table separator; do
+cp -R "$spec_skill_root/assets/appearance" "$spec_example_root/src/"
+for spec_group in button popover select checkbox label collapsible badge dropdown-menu tooltip sheet alert-dialog input textarea field table separator; do
   cp -R "$spec_skill_root/assets/shadcn-vue-authoring/ui/$spec_group" "$spec_example_root/src/components/ui/"
 done
 cp "$spec_skill_root/assets/prototype-theme.css" "$spec_example_root/src/"
@@ -58,6 +60,7 @@ cat > "$spec_example_root/src/style.css" <<'CSS'
 @import "./tokens.css";
 @import "./prototype-theme.css";
 @import "./shadcn-theme.css";
+@import "./appearance/desktop.css";
 CSS
 cat > "$spec_example_root/src/main.ts" <<'TS'
 import './style.css'
@@ -95,10 +98,10 @@ cd "$spec_example_root"
 pnpm --version
 pnpm install --frozen-lockfile
 pnpm exec vite build
-pnpm exec vite --host 127.0.0.1
+VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1
 ```
 
-打开终端给出的本机地址。首页默认 primary；七个相对入口为：
+打开终端给出的本机地址，展开「评审工具」即可切换主题。省略环境变量可隐藏选择器。首页默认 primary；七个相对入口为：
 
 - `/#scenario=primary`
 - `/#scenario=missing-attachments`

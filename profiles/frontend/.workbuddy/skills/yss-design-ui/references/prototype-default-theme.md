@@ -4,11 +4,11 @@
 
 ## 密度与视觉角色
 
-新页面默认 YSS Tesla Light：small 紧凑控件采用 `components.button-default.height`（28px），容器采用 `components.card-compact.padding`（16px）。`data-density="compact"` 与默认 small 均使用 28px 控件，显式 medium / `comfortable` 使用 36px 控件和 20px Card 内边距。小于 720px 或粗指针时常用控件优先 44px，并让筛选、动作换行。表格按任务选择局部滚动或显式 `.responsive-list` 摘要，不能给所有表格强制转卡片。密度不压缩正文、焦点或错误说明，不把生产 compact algorithm 的排版结果直接套给原型，也不再次运行算法。
+新页面默认 YSS 经典浅色：small 紧凑控件采用 `components.button-default.height`（24px），容器采用 `components.card-compact.padding`（16px）。`data-density="compact"` 与默认 small 均使用 24px 控件，显式 medium / `comfortable` 使用 36px 控件和 20px Card 内边距。小于 720px 或粗指针时常用控件优先 44px，并让筛选、动作换行。表格按任务选择局部滚动或显式 `.responsive-list` 摘要，不能给所有表格强制转卡片。密度不压缩正文、焦点或错误说明，不把生产 compact algorithm 的排版结果直接套给原型，也不再次运行算法。
 
 正文使用 `typography.body`，页面标题和分区标题分别使用 `heading-lg`、`heading-md`，辅助信息才用 `caption`。页面、内容、浮层分别使用对应表面角色；主操作使用 button-primary 系列，不能回退到品牌 seed。筛选、列表、表单和审批优先用边界与分组表达层次。
 
-`variables.css` 中 `--yss-colors-*`、`--yss-typography-*`、`--yss-components-*` 是规范角色投影；既有 `--brand-*` 保留运行时桥接。兼容别名引用规范角色，不手工维护第二套值。修改 DESIGN 或 Token 后，同步本次采用的直接映射；只有项目工具真实支持时才调用派生。当前亮色摘要只登记已同步文件，不将旧暗色/compact 算法结果冒充当前基线。新主题的计算样式须与当前根规范比对，历史缺少角色别名的快照不作为当前规范一致性的证据。
+`variables.css` 中 `--yss-colors-*`、`--yss-typography-*`、`--yss-components-*` 是规范角色投影；既有 `--brand-*` 保留运行时桥接。兼容别名引用规范角色，不手工维护第二套值。修改 DESIGN 或 Token 后，同步本次采用的直接映射；只有项目工具真实支持时才调用派生。摘要登记已同步的经典浅色基线。六套主题及深浅色使用 appearance 运行时，历史暗色和 compact 快照仅供旧项目兼容。新主题的计算样式须与当前根规范比对，历史缺少角色别名的快照不作为当前规范一致性的证据。
 
 ## 默认页面结构
 
@@ -19,14 +19,24 @@
 - 审批：身份、状态、责任人与操作沿行组织；不可操作原因保留可读文本，失败项保持可重试。
 - 分析：指标主次与明细共用筛选；横向滚动限定在数据区域，提供提示、固定关键列与键盘访问。
 
-页签、组合筛选、日期、视图切换和看板的具体组合见 [标准页面模式](standard-theme-patterns.md)。表头与新标准数据行的基础高度均为 40px，仍分开映射；表格正文使用 table-body 的 14/22，数据行可自然增高。已有项目保持实际密度。平面列表仅在 .list-surface 内去除整行 hover 底色，保留选中态和操作/焦点反馈。
+页签、组合筛选、日期、视图切换和看板的具体组合见 [标准页面模式](standard-theme-patterns.md)。表头与新标准数据行的基础高度均为 40px，仍分开映射；表格正文使用 table-body 的 13px、1.5 倍行高，数据行可自然增高。已有项目保持实际密度。平面列表仅在 .list-surface 内去除整行 hover 底色，保留选中态和操作/焦点反馈。
 
 ## 交互与检查
 
-统一 hover、active、focus-visible、disabled、selected、invalid；反馈采用语义表面和文字。输入类控件聚焦仅使用 1px 主色边框，`--yss-focus-ring` 保留为 `none` 兼容别名，不叠加光晕或粗外轮廓；InputGroup 仅在外容器显示一次，错误边框仍保留。强制颜色模式恢复系统色焦点轮廓。动效只用于反馈且使用项目动效 Token，减少动效时取消。完整行为仍消费交互说明与状态矩阵，不由主题定义。
+键盘焦点、禁用、选中与校验状态均须可辨。输入组仅在外层保留一处清晰焦点，错误不被焦点覆盖。按下、按住和取消保持悬停或焦点的原外观。强制颜色下使用系统轮廓。
 
 弹出选项不使用通用控件粗外框：Select 的选中态使用蓝字、500 字重与勾选，Hover / 当前项使用灰底，Select / Combobox / DropdownMenu 的键盘当前项使用左侧细指示线；强制颜色模式保留系统色内轮廓。核对焦点移动与选中值分别表达，Enter 确认、Escape 关闭和焦点返回仍可用。
 
-按[原位点击反馈](../assets/DESIGN.md#原位点击反馈)检查共用控件与页面覆盖样式。复用语义色，给行内操作和选中标记留位。组件自带的全属性过渡应收窄到颜色等必要属性，避免动画改变位置、尺寸或字形。自定义行只高亮实际触发目标，防止操作按钮和父行同时响应。
+按[原位点击反馈](../assets/DESIGN.md#原位点击反馈)检查组件和页面覆盖。逐帧检查按钮和行内操作不改尺寸或位置，禁用动作不误触父行，弹层退场即时停止交互。
 
 用实际 shadcn-vue 组件、Lucide SVG 与完整基础样式核验主题；原生控件替身不能证明组件边框、图标和焦点一致。按钮明确重置原生 appearance / outset 边框，轮廓按钮保留实线边框；输入与下拉图标核对实际尺寸、颜色和对齐。按当前风险检查当前计算样式、文字对比度、选中/错误状态、桌面和窄屏、键盘与焦点返回、200% 缩放、减少动效及 console。密度变小不能作为质量提升的证据；同时检查每屏信息量、主操作可发现性与恢复任务可完成性。前后对照必须采用相同内容、状态和视口，视觉取舍复用用户已有决定。
+
+## 主题、选择器与动效的装配
+
+复制 `assets/appearance/` 到 `src/appearance/`，保留同目录的 CSS、SVG 和 TypeScript。按顺序引入项目主题变量、`prototype-theme.css`、shadcn 语义映射和 `appearance/desktop.css`。Tailwind 的入口 CSS 应一起导入提供 `@custom-variant dark` 的 `shadcn-vue-authoring/theme.css`，确保手选模式优先于系统。使用新的工作区或选择器时，同时复制固定版 button、input、popover 组件组及 `utils.ts`。不改动上游组件。以实际 DOM 的 `data-slot` 为准，带方向的 SheetContent 同步传递 `side` 与 `data-side`。
+
+在挂载前执行 `app.use(createAppearance('稳定的应用标识'))`。使用现有的 `mountWorkspace` 时已经初始化。单页和工作区入口保持相同，业务按需放置 `ThemePicker.vue`。示例通过 `VITE_YSS_APPEARANCE=true` 展示。使用应用自己的存储时传入第二个参数，提供同步的 `read()` 与 `write(value)`。缺省使用按应用隔离的浏览器存储。预览只影响当前页面，取消或关闭即恢复。保存失败要提示用户，仍允许本次使用。
+
+从 `@/appearance` 引入 `useAppearance`。组件内用 `preview('ocean')` 预览、`preview(null)` 取消、`apply({ theme: 'ocean', mode: 'system' })` 确认。读取 `saved` 获取已确认偏好，`current` 包含临时主题。文档根的 `data-theme`、`data-scheme` 和 `data-reduced` 同时控制正文与 Teleport。系统或应用任一选择减弱动效都应生效。不要用主题作为业务组件 key。
+
+页面开合沿用 `appearance/motion.css`。用 `useWaiting(busy, 'table')` 延迟显示等待提示，给装饰指示器添加 `data-yss-wait`，保留独立的状态文字与正在处理的语义。禁止把动画结束作为业务成功。

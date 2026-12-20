@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
 import { nextTick, ref, onErrorCaptured } from 'vue'
 import { Renderer } from '@openuidev/vue-lang'
 import { Button } from '@/components/ui/button'
@@ -40,7 +41,7 @@ function reported(errors: { severity?: string; message: string }[]) {
       }
     "
   >
-    <DialogContent class="editor">
+    <DialogContent @close-auto-focus="preserveOutsideFocus" class="editor">
       <DialogHeader
         ><DialogTitle>修改页面组合</DialogTitle
         ><DialogDescription

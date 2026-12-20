@@ -2,24 +2,29 @@
 
 ## 在原型中使用
 
-已有 Vue 原型沿用当前目录、锁文件、组件导出和样式入口，只引入本场景所需的适配。新建时选择空目录。以下路径中的 `design` 指项目根的 `.agents/skills/yss-design-ui`，`starter` 指本技能的 `assets/starter`。
+已有 Vue 原型沿用当前目录、锁文件、组件导出和样式入口，只引入本场景所需的适配。新建时选择未占用的路径。以下路径中的 `design` 指项目根的 `.agents/skills/yss-design-ui`，`starter` 指本技能的 `assets/starter`。
 
 | 来源 | 新原型中的位置 |
 | --- | --- |
 | `design/assets/prototype/` 下的 `package.json`、`pnpm-lock.yaml`、`vite.config.ts`、`SHADCN-LICENSE.txt` | 原型根目录 |
 | `starter/index.html` | `index.html` |
 | `starter/` 下的两个 `.vue`、三个 `.ts` 和 `style.css` | `src/` |
-| `design/assets/shadcn-vue-authoring/ui/button/`、`ui/card/` | `src/components/ui/button/`、`src/components/ui/card/` |
+| `design/assets/shadcn-vue-authoring/ui/button/`、`ui/card/`、`ui/input/`、`ui/popover/` | `src/components/ui/button/`、`src/components/ui/card/`、`src/components/ui/input/`、`src/components/ui/popover/` |
 | `design/assets/shadcn-vue-authoring/utils.ts` | `src/lib/utils.ts` |
+| `design/assets/appearance/` | `src/appearance/` |
 | 项目主题变量（模板为 `.template-spec/design/tokens/variables.css`）、`design/assets/prototype-theme.css`、`design/assets/shadcn-vue-authoring/theme.css` | `src/tokens.css`、`src/prototype-theme.css`、`src/theme.css` |
 
-按设计技能的组件清单核对来源和摘要。在空目录组装起步原型时，可从项目根目录运行以下命令（将 `prototypes/demo-a2ui` 换成目标空目录）：
+按设计技能的组件清单核对来源和摘要。在空目录组装起步原型时，可从项目根目录运行以下命令（将 `prototypes/demo-a2ui` 换成待创建的目录）：
 
 ```sh
+(
+set -e
 DIR=prototypes/demo-a2ui
 DESIGN=.agents/skills/yss-design-ui
 STARTER=.agents/skills/yss-a2ui-prototype/assets/starter
 TOKENS=.template-spec/design/tokens/variables.css # 非模板项目替换为本项目主题变量文件
+mkdir -p "$(dirname "$DIR")"
+mkdir "$DIR"
 mkdir -p "$DIR/src/components/ui" "$DIR/src/lib"
 for f in package.json pnpm-lock.yaml vite.config.ts SHADCN-LICENSE.txt; do
   cp "$DESIGN/assets/prototype/$f" "$DIR/"
@@ -28,20 +33,22 @@ cp "$STARTER/index.html" "$DIR/"
 for f in App.vue SurfaceNode.vue main.ts scenes.ts surface.ts style.css; do
   cp "$STARTER/$f" "$DIR/src/"
 done
-cp -R "$DESIGN/assets/shadcn-vue-authoring/ui/button" "$DESIGN/assets/shadcn-vue-authoring/ui/card" "$DIR/src/components/ui/"
+cp -R "$DESIGN/assets/appearance" "$DIR/src/"
+cp -R "$DESIGN/assets/shadcn-vue-authoring/ui/input" "$DESIGN/assets/shadcn-vue-authoring/ui/popover" "$DESIGN/assets/shadcn-vue-authoring/ui/button" "$DESIGN/assets/shadcn-vue-authoring/ui/card" "$DIR/src/components/ui/"
 cp "$DESIGN/assets/shadcn-vue-authoring/utils.ts" "$DIR/src/lib/utils.ts"
 cp "$TOKENS" "$DIR/src/tokens.css"
 cp "$DESIGN/assets/prototype-theme.css" "$DIR/src/prototype-theme.css"
 cp "$DESIGN/assets/shadcn-vue-authoring/theme.css" "$DIR/src/theme.css"
+)
 ```
 
-使用原型 package 声明的 Node 与 pnpm，在新原型目录执行以下命令；首次添加 A2UI 会更新该原型的锁文件。此后按锁文件重装。
+使用项目支持的 Node 和原型 package 声明的 pnpm，在新原型目录执行以下命令；首次添加 A2UI 会更新该原型的锁文件。此后按锁文件重装。以下命令启用主题选择器。省略环境变量时只显示业务页面。
 
 ```sh
-cd "$DIR"
+cd prototypes/demo-a2ui  # 与上一步的目标目录一致
 pnpm add --save-exact @a2ui/web_core@0.16.1
 pnpm exec vite build
-pnpm exec vite --host 127.0.0.1
+VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1
 ```
 
 打开 Vite 输出的地址，操作“查看入场指引”“返回报名摘要”和底部的“测试未映射组件”。观察绑定的入场时间、记录身份、焦点移回标题，以及未映射组件报错后原画面仍可继续操作。改成实际业务时，同步替换 `index.html` 标题、宿主页面标题、`scenes.ts` 和事件处理，业务评审版可按需移除或折叠异常演练入口。需要增量改稿时保留现有原型约定的场景入口和可复现输入。

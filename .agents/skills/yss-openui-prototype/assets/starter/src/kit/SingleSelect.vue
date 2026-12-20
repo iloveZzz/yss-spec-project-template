@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog'
+import { preserveOutsideFocus } from '@/appearance/focus'
 import { useHandheld } from './interaction'
 import ClearField from './ClearField.vue'
 interface SingleSelectOption {
@@ -179,6 +180,7 @@ function move(event: KeyboardEvent) {
           { 'at-rest': mobile && !pull },
         ]"
         :style="mobile ? { ...sheetBounds, '--pull': pull + 'px' } : undefined"
+        @close-auto-focus="preserveOutsideFocus"
         @keydown="move"
       >
         <div

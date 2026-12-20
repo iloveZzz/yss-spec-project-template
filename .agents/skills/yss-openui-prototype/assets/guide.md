@@ -6,7 +6,7 @@
 
 ## 核对桌面和 iOS 触控交互
 
-样式基于 YSS CLI 的 ui 普通工作台和 mobile-app iOS 亮色界面。src/platform.css 统一控件与浮层。桌面常规字段高 24px，窄屏输入高 46px，触控目标至少 44px。来源见 COMPONENT-SOURCES.md。
+默认使用 YSS 经典浅色。运行 `VITE_YSS_APPEARANCE=true pnpm dev` 可试用六套主题与明暗模式。构建时使用相同环境变量即可在预览包启用选择器。共享外观、偏好和动效位于 `src/appearance/`，设备尺寸与手势适配见 `src/platform.css`。桌面常规字段高 24px，窄屏输入高 46px，触控目标至少 44px。来源见 COMPONENT-SOURCES.md。
 
 - 桌面单选可搜索，用上下键定位、回车选定、Esc 收起。窄于 720px 时从底部选择，点「完成」写入，取消保留原值。超过六项可搜索。清空后焦点回到输入控件。
 - 有编辑内容时，分别检查返回、取消和明确放弃。放弃确认默认聚焦「取消」。在「修改组合」里取消候选时，原表单输入应保留。

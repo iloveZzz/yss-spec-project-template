@@ -45,13 +45,10 @@ select {width:auto}
 .actions #keyword {max-width:320px;flex:1 1 200px}
 button,[data-slot="button"] {appearance:none;border:1px solid transparent;height:var(--prototype-control-height);min-height:var(--prototype-control-height);max-width:100%;padding:var(--yss-components-button-default-padding);border-radius:var(--brand-border-radius);font-size:inherit;font-weight:var(--yss-typography-button-font-weight);line-height:inherit;cursor:pointer;box-shadow:none;transition-property:color,background-color,border-color;transition-duration:var(--brand-motion-duration-fast);transition-timing-function:var(--brand-motion-ease-out)}
 button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"] {cursor:not-allowed}
-button:not([data-slot]):not(#save),:is(button,a)[data-variant="outline"] {color:var(--brand-color-text);background:var(--brand-color-bg-container);border:1px solid var(--brand-color-border)}
-button:not([data-slot]):not(#save):hover:not(:disabled,[aria-disabled="true"],[data-disabled]),:is(button,a)[data-variant="outline"]:hover:not(:disabled,[aria-disabled="true"],[data-disabled]) {background:var(--yss-colors-surface-subtle, var(--brand-color-bg-layout));border-color:var(--yss-color-primary-control)}
-button#save,:is(button,a)[data-variant="default"] {background:var(--yss-color-primary-control);color:var(--yss-color-on-primary)}
-button#save:hover:not(:disabled,[aria-disabled="true"],[data-disabled]),:is(button,a)[data-variant="default"]:hover:not(:disabled,[aria-disabled="true"],[data-disabled]) {background:var(--yss-color-primary-control-hover)}
-button#save:active:not(:disabled,[aria-disabled="true"],[data-disabled]),:is(button,a)[data-variant="default"]:active:not(:disabled,[aria-disabled="true"],[data-disabled]) {background:var(--yss-color-primary-control-active)}
-button:active:not(:disabled,[aria-disabled="true"],[data-disabled]) {transition-duration:0s}
-button:not([data-slot],#save):active:not(:disabled,[aria-disabled="true"],[data-disabled]) {background-color:var(--yss-colors-primary-bg);border-color:var(--yss-color-primary-control)}
+button:not([data-slot]):where(:not(#save)),:is(button,a)[data-variant="outline"] {color:var(--brand-color-text);background:var(--brand-color-bg-container);border:1px solid var(--brand-color-border)}
+button:not([data-slot]):where(:not(#save)):hover:not(:disabled,[aria-disabled="true"],[data-disabled]),:is(button,a)[data-variant="outline"]:hover:not(:disabled,[aria-disabled="true"],[data-disabled]) {background:var(--yss-colors-surface-subtle, var(--brand-color-bg-layout));border-color:var(--yss-color-primary-control)}
+button:where(#save):not([data-slot],[data-variant]),:is(button,a)[data-variant="default"] {background:var(--yss-color-primary-control);color:var(--yss-color-on-primary)}
+button:where(#save):not([data-slot],[data-variant]):hover:not(:disabled,[aria-disabled="true"],[data-disabled]),:is(button,a)[data-variant="default"]:hover:not(:disabled,[aria-disabled="true"],[data-disabled]) {background:var(--yss-color-primary-control-hover)}
 button:disabled,[data-slot="button"]:disabled {background:var(--yss-colors-surface-subtle);color:var(--yss-colors-text-disabled);opacity:1}
 :is([data-slot="button"]:not([data-variant]),:is(button,a)[data-variant="default"],[data-slot="alert-dialog-action"]):disabled {background:var(--yss-colors-primary-disabled);color:var(--brand-color-text)}
 input:hover:not(:disabled,[aria-disabled="true"],[data-disabled]),select:hover:not(:disabled,[aria-disabled="true"],[data-disabled]),textarea:hover:not(:disabled,[aria-disabled="true"],[data-disabled]),[data-slot="select-trigger"]:hover:not(:disabled,[aria-disabled="true"],[data-disabled]) {border-color:var(--yss-color-primary-control)}
@@ -109,25 +106,4 @@ input:disabled,textarea:disabled,[data-slot="select-trigger"]:disabled {color:va
   :root,:root[data-density] {--prototype-control-height:var(--yss-control-height-touch)}
   button,[data-slot="button"] {min-width:var(--yss-control-height-touch)}
   input,select,textarea,[data-slot="input"],[data-slot="textarea"],[data-slot="select-trigger"] {font-size:16px}
-}
-:root[data-reduced] :is(button,a,[role="button"],[role="menuitem"],[role="option"],[role="tab"]),:root[data-reduced] [role="tab"]::after {transition:none!important}
-@media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Teleport surfaces keep their final geometry. Override vendor animation utilities
-   even when the prototype theme is loaded in Tailwind's base layer. */
-:is([data-slot="dialog-content"],[data-slot="dialog-overlay"],
-    [data-slot="alert-dialog-content"],[data-slot="alert-dialog-overlay"],
-    [data-slot="sheet-content"],[data-slot="sheet-overlay"],
-    [data-slot="popover-content"],[data-slot="dropdown-menu-content"],
-    [data-slot="dropdown-menu-sub-content"],[data-slot="select-content"],
-    [data-slot="tooltip-content"])[data-state] {
-  animation:none!important;
-  transition:none!important;
-}
-@keyframes yss-surface-in {from {opacity:0} to {opacity:1}}
-@media(prefers-reduced-motion:no-preference) {
-  :is([data-slot="dialog-content"],[data-slot="dialog-overlay"],
-      [data-slot="alert-dialog-content"],[data-slot="alert-dialog-overlay"],
-      [data-slot="sheet-content"],[data-slot="sheet-overlay"])[data-state="open"] {
-    animation:yss-surface-in var(--brand-motion-duration-fast,100ms) ease-out backwards!important;
-  }
 }

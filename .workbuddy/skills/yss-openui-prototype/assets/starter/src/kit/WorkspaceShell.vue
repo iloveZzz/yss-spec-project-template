@@ -96,7 +96,7 @@ provide(handheldKey, mobile)
   overflow-x: clip;
   min-width: 0;
   background: var(--oui-sidebar);
-  border-right: 1px solid #bdcce372;
+  border-right: 1px solid var(--yss-colors-border);
   display: flex;
   flex-direction: column;
   padding: 10px 7px;
@@ -114,7 +114,7 @@ provide(handheldKey, mobile)
   gap: 10px;
   height: var(--bar);
   background: var(--oui-top);
-  border-bottom: 1px solid #bdcce380;
+  border-bottom: 1px solid var(--yss-colors-border);
   padding-inline: 14px;
   backdrop-filter: var(--oui-blur);
   font-size: 12px;
@@ -158,10 +158,10 @@ nav {
   height: 24px;
 }
 .rail button:hover {
-  background: #ffffff70;
+  background: var(--yss-colors-surface-hover);
 }
 .rail button[aria-current] {
-  background: #19263e0a;
+  background: var(--yss-colors-surface-hover);
   color: var(--yss-colors-text-title);
   font-weight: 600;
 }

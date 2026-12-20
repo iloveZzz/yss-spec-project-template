@@ -6,8 +6,7 @@
 .enterprise-brand>svg {color:var(--yss-color-primary-control);width:var(--brand-size-lg);height:var(--brand-size-lg);flex:none}
 .enterprise-brand strong {overflow:hidden;text-overflow:ellipsis}
 .module-navigation {display:flex;align-items:center;justify-content:center;gap:var(--brand-size-xs);min-width:0;flex:1}
-.module-navigation [aria-current="true"] {position:relative;color:var(--yss-color-primary-control-active);background:transparent}
-.module-navigation [aria-current="true"]::after {content:"";position:absolute;inset-inline:var(--brand-size-sm);inset-block-end:0;height:2px;border-radius:var(--brand-border-radius);background:currentColor}
+.module-navigation [aria-current="true"] {position:relative;color:var(--brand-color-text);background:var(--yss-colors-surface-hover)}
 .workspace-environment {display:flex;align-items:center;gap:var(--brand-size-xxs);margin-left:auto;color:var(--brand-color-text-secondary);white-space:nowrap;font-size:var(--brand-font-size-sm)}
 .workspace-environment svg {width:var(--brand-size);height:var(--brand-size)}
 .enterprise-sidebar {display:flex;flex-direction:column;min-height:0;background:var(--yss-components-workspace-sidebar-background-color);border-right:1px solid var(--brand-color-border-secondary);padding:var(--brand-size-xs)}
@@ -17,7 +16,7 @@
 .group-toggle[aria-expanded="false"]>svg {transform:rotate(-90deg)}
 .enterprise-shell .navigation-item,.workspace-mobile-navigation .navigation-item {width:100%;min-height:var(--prototype-control-height);height:auto;justify-content:flex-start;gap:var(--brand-size-xs);padding-block:2px;margin-bottom:var(--brand-size-xxs);white-space:normal;text-align:left;font-weight:var(--yss-typography-body-font-weight)}
 .navigation-item svg {flex:none}
-.navigation-item[aria-current="page"] {color:var(--yss-color-primary-control-active);background:var(--yss-colors-primary-bg);font-weight:var(--brand-font-weight-strong)}
+.navigation-item[aria-current="page"] {color:var(--brand-color-text);background:var(--yss-colors-surface-hover);font-weight:var(--brand-font-weight-strong)}
 .enterprise-shell.sidebar-collapsed .navigation-item {justify-content:center;position:relative;width:100%;height:calc(var(--yss-components-workspace-sidebar-collapsed-width) - var(--brand-size-xs) * 2);padding:0;border-radius:var(--brand-border-radius);white-space:nowrap}
 .enterprise-shell.sidebar-collapsed .sidebar-toggle {padding:0;justify-content:center}
 .enterprise-shell.sidebar-collapsed .navigation-group+.navigation-group {border-top:1px solid var(--brand-color-border-secondary);padding-top:var(--brand-size-xs);margin-top:var(--brand-size-xs)}

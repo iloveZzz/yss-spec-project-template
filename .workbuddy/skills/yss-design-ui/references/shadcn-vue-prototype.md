@@ -1,6 +1,6 @@
 # Vue 产品原型与低保真草稿
 
-用于产品 UI 的低保真草稿及完善后的浏览器页面。后台工作台缺少项目设计基线时默认采用 [YSS 标准亮色主题](high-fidelity-default-theme.md)。先依据任务决定页面、内容、状态与视觉方向；项目明确的风格、颜色、排版、密度覆盖默认值。低保真仍使用相同 Vue + shadcn-vue 工具链，仅简化视觉表达；不保留独立 HTML 制作路线。用户明确指定其他格式时按该次范围处理。
+用于产品 UI 的低保真草稿及完善后的浏览器页面。后台工作台缺少项目设计基线时默认采用 [YSS 桌面主题（默认经典浅色）](high-fidelity-default-theme.md)。先依据任务决定页面、内容、状态与视觉方向；项目明确的风格、颜色、排版、密度覆盖默认值。低保真仍使用相同 Vue + shadcn-vue 工具链，仅简化视觉表达；不保留独立 HTML 制作路线。用户明确指定其他格式时按该次范围处理。
 
 ## 固定来源与独立使用
 
@@ -19,7 +19,7 @@
 
 原型默认模拟数据，不连接真实接口。记录组件来源与摘要、实际包及锁文件、许可证、运行方式、实际检查和未验证范围。网络、组件、依赖或浏览器不可用时保留已有设计成果，说明具体缺口；按用户需要交付可审阅的降级成果，列出未取得的组件和未验证的交互，不声称原型已运行或使用未取得组件。
 
-主题装配必须包含真正的 Token 定义（当前模板为 `.template-spec/design/tokens/variables.css`，已有项目使用其实际 Token）、`assets/prototype-theme.css` 的布局规则和 `assets/shadcn-vue-authoring/theme.css` 的语义映射。`prototype-theme.css` 只消费变量，不能作为完整 Token 定义。变量放在文档根或其他覆盖 Teleport 弹层的全局范围，检查缺失变量、计算样式和加载顺序；构建通过不等于样式正确。
+按[外观与动效装配](prototype-default-theme.md#主题选择器与动效的装配)接入共享资源。主题装配必须包含真正的 Token 定义（当前模板为 `.template-spec/design/tokens/variables.css`，已有项目使用其实际 Token）、`assets/prototype-theme.css` 的布局规则和 `assets/shadcn-vue-authoring/theme.css` 的语义映射。`prototype-theme.css` 只消费变量，不能作为完整 Token 定义。变量放在文档根或其他覆盖 Teleport 弹层的全局范围，检查缺失变量、计算样式和加载顺序；构建通过不等于样式正确。
 
 ## 按需引入与模板清单
 
@@ -37,13 +37,15 @@
 
 定义语义角色如 background、foreground、primary、border，再按设计意图调节变量和组件；避免把默认配色或固定 preset 当作唯一风格。不能确定组件或库版本时标为未知并停止猜测。组件自身支持焦点或键盘不证明整个页面已经通过无障碍检查。
 
-复用 Vue 页面示例时，选择 `assets/vue-business-patterns/` 中的入口及实际导入文件，放入新原型 `src/`，由 `src/main.ts` 导入入口；`workspace.ts`/页面依赖的组件按清单补齐。配置 JSON 只用于识别入口和场景，例如 `approval-standard.config.json` 指向 `approval-standard.ts` 和 `approval.scenarios.json`。将该场景 JSON 包装为 `public/scenarios.js` 中的 `window.prototypeScenarioContract`，并复制 `scenario-runtime.js` 到 `public/`；数据包装见 [产品原型](product-prototype.md)。HTML 先加载场景数据普通脚本，再加载运行器普通脚本，最后加载 Vue 模块入口。场景选择器与运行器共用该合同，无需额外的选项全局变量。
+复用 Vue 页面示例时，选择 `assets/vue-business-patterns/` 中的入口及实际导入文件，保留 `src/vue-business-patterns/` 目录层级，由 `src/main.ts` 导入其中的入口。按[主题装配](prototype-default-theme.md#主题选择器与动效的装配)将 `assets/appearance/` 复制到同级的 `src/appearance/`。工作区静态导入主题选择器，即使不展示入口也需要 button、input、popover 和它们的依赖。按实际页面补齐其余组件。配置 JSON 只用于识别入口和场景，例如 `approval-standard.config.json` 指向 `approval-standard.ts` 和 `approval.scenarios.json`。将该场景 JSON 包装为 `public/scenarios.js` 中的 `window.prototypeScenarioContract`，并复制 `scenario-runtime.js` 到 `public/`；数据包装见 [产品原型](product-prototype.md)。HTML 先加载场景数据普通脚本，再加载运行器普通脚本，最后加载 Vue 模块入口。场景选择器与运行器共用该合同，无需额外的选项全局变量。
 
 先执行 `pnpm exec vite build`，再实际打开页面，核对场景选项并操作切换、主要动作、失败重试和重置；未知场景 hash 应显示错误，不能回退正常场景。默认构建目录不等于支持 file:// 离线运行，需要离线交付时另外检查资源、路径与实际打开结果。不调用旧自定义构建/导出命令。
 
 ## 弹层稳定性
 
-- 复用全局 `prototype-theme.css` 的浮层规则，检查 Teleport 后实际命中的 `data-slot`、`data-state` 和 CSS 层级。默认遮罩与面板同步淡入、同步即时关闭。锚定菜单定位后直接呈现。保留组件的居中与碰撞定位，避免叠加缩放、位移和尺寸过渡。已有项目动效按项目规范适配，勿改固定组件快照。
+- 复用 `appearance/motion.css` 的浮层规则，检查 Teleport 后实际命中的 `data-slot`、`data-state` 和 CSS 层级。遮罩和面板原尺寸同步淡入 170ms、淡出 130ms。锚定菜单定位后原地淡入。减弱动效时即时切换。保留组件的居中与碰撞定位，避免叠加缩放、位移和尺寸过渡。已有项目动效按项目规范适配，勿改固定组件快照。
 - 将开关状态与最后一次显示的内容分开。关闭不能先清空标题、表单、选项或切到下一条记录。若有退场动画，保留原内容与尺寸到实际退场结束，快速重开时旧回调不得清空新内容。减少动态效果时同步完成，避免依赖定时器或只等动画事件。
 - 同一任务的列表、详情和编辑页共用外框与遮罩。按流程和可用视口确定高度，标题与操作区保持位置，正文独立滚动。搜索结果、校验提示和图片加载不能让弹窗反复重居中。短确认框仍可按内容定高。
 - 菜单打开弹窗或抽屉叠加弹窗时，只让最上层管理焦点。关闭后按触发方式返回仍可见的入口或合理后继，用 `preventScroll` 避免页面跳动。保留键盘焦点提示。实测普通动效和减少动效下的开关与切换过程，关注首帧、关闭前最后一帧及快速重开。
+
+使用 Reka 浮层时，从 `@/appearance/focus` 导入 `preserveOutsideFocus`，在内容组件上绑定 `@close-auto-focus="preserveOutsideFocus"`。已有自定义回焦逻辑时先调用它，返回 `true` 即保留用户移到的新控件。普通关闭仍回到原入口。单选菜单沿用共享样式的 4px 间隔，避免重复增加偏移。

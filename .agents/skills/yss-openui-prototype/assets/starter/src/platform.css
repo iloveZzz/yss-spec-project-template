@@ -35,22 +35,6 @@
   --brand-font-family:
     -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft Yahei',
     sans-serif;
-  --yss-colors-text-title: #141923;
-  --yss-colors-text: #343a46;
-  --yss-colors-text-secondary: #626977;
-  --yss-colors-border: #243a5b21;
-  --yss-colors-border-control: transparent;
-  --yss-colors-primary-control: #245fe5;
-  --yss-colors-primary-bg: #e9effc;
-  --yss-colors-error-text: #c12b35;
-  --yss-colors-error-bg: #ffeff0;
-  --brand-color-text: var(--yss-colors-text);
-  --brand-color-text-secondary: var(--yss-colors-text-secondary);
-  --brand-color-border: var(--yss-colors-border-control);
-  --yss-color-primary-control: var(--yss-colors-primary-control);
-  --brand-motion-duration-fast: 130ms;
-  --brand-motion-duration-mid: 210ms;
-  --brand-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --prototype-control-height: 44px;
   --oui-body: 15px;
   --oui-field: 16px;
@@ -89,17 +73,6 @@
     --oui-success-bg: #e5f6ef;
     --oui-warning: #85531b;
     --oui-warning-bg: #fff5e4;
-    --yss-colors-text-title: #19263e;
-    --yss-colors-text: #1c273c;
-    --yss-colors-text-secondary: #556279;
-    --yss-colors-border: #dfe5ef;
-    --yss-colors-border-control: #ccd7e8;
-    --yss-colors-primary-control: #365fd5;
-    --yss-colors-primary-control-hover: #2a50bd;
-    --yss-colors-primary-control-active: #254fbc;
-    --yss-colors-primary-bg: #edf3ff;
-    --yss-colors-error-text: #a12830;
-    --yss-colors-error-bg: #fff0f1;
     --oui-shadow: 0 2px 4px #18315306, 0 7px 20px -12px #18315319;
     --oui-overlay: rgb(25 34 55 / 24%);
     --oui-body: 13px;
@@ -137,9 +110,33 @@
     --oui-sidebar: #f4f7ff;
     --oui-selected: #dbe9ff;
     --oui-glass-shadow: inset 0 0 0 1px #8d9db5;
-    --yss-colors-border-control: #8d9db5;
-    --yss-colors-text-secondary: #38445b;
   }
+}
+:root[data-theme][data-scheme] {
+  --oui-field-bg: var(--yss-colors-surface);
+  --oui-divider: var(--yss-colors-border);
+  --oui-canvas: var(--yss-colors-canvas-layout);
+  --oui-neutral: var(--yss-colors-text-secondary);
+  --oui-neutral-bg: var(--yss-colors-surface-subtle);
+  --oui-nav-focus: var(--yss-colors-text);
+  --oui-success: var(--yss-colors-success-text);
+  --oui-success-bg: var(--yss-colors-success-bg);
+  --oui-warning: var(--yss-colors-warning-text);
+  --oui-warning-bg: var(--yss-colors-warning-bg);
+  --oui-hover: var(--yss-colors-surface-hover);
+  --oui-selected: var(--yss-colors-primary-bg);
+  --oui-overlay: var(--yss-colors-overlay);
+  --oui-shadow: var(--yss-shadow-card);
+}
+:root[data-theme][data-scheme]:not([data-theme="classic"][data-scheme="light"]) {
+  --oui-mist: var(--yss-glass);
+  --oui-top: var(--yss-glass);
+  --oui-sidebar: var(--yss-glass);
+  --oui-chrome: var(--yss-colors-surface);
+  --oui-glass-shadow: var(--yss-shadow-card);
+  --oui-background: var(--yss-canvas-image);
+  --oui-blur: var(--yss-blur);
+  --oui-nav-blur: var(--yss-blur);
 }
 body {
   font: var(--oui-body)/1.45 var(--brand-font-family);
@@ -228,70 +225,24 @@ body .picker.anchor-picker .option {
   padding: 2px 8px;
   border-radius: 6px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .studio.mobile button[data-slot='button']:not([data-record]),
-  .touch-picker button[data-slot] {
-    transition:
-      scale 180ms var(--oui-settle),
-      background-color 170ms ease,
-      color 170ms ease;
-  }
-  .studio.mobile button[data-slot='button']:not([data-record]):active:enabled,
-  .touch-picker button[data-slot]:enabled:active {
-    scale: 0.97;
-    transition-duration: 80ms;
-  }
-}
 body .picker.touch-picker[data-slot] {
-  background: var(--oui-popup, white);
+  background: var(--yss-glass);
   backdrop-filter: var(--oui-nav-blur);
   box-shadow:
     var(--oui-glass-shadow),
     0 12px 50px #09153026;
 }
-@supports (backdrop-filter: blur(8px)) {
-  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
-    body .picker.touch-picker {
-      --oui-popup: #ffffffca;
-    }
-  }
-}
+
+/* Keep the shared opacity and unmount timing. A drag follows the finger without easing. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Adjacent overlay belongs only to this picker, including inside another dialog. */
-  body [data-slot='dialog-overlay'][data-state='closed']:has(+ .touch-picker) {
-    animation: oui-dim-out 160ms ease-in both !important;
+  :root:not([data-reduced]) .picker.touch-picker.at-rest[data-state='open'] {
+    transition-property: opacity, transform;
+    transition-timing-function: ease-out, var(--yss-ease-drawer);
+    @starting-style { transform: translateY(18px); }
   }
-  @keyframes oui-dim-out {
-    to {
-      opacity: 0;
-    }
-  }
-  /* Follow the finger directly. Ease back only after an incomplete pull. */
-  body .picker.touch-picker.at-rest[data-state='open'] {
-    transition: transform 180ms ease-out !important;
-  }
-  body .picker.touch-picker[data-state='open'] {
-    animation: oui-present 210ms var(--oui-ease) backwards !important;
-  }
-  body .picker.touch-picker[data-state='closed'] {
-    animation: oui-dismiss 160ms ease-in both !important;
-    pointer-events: none;
-  }
-  @keyframes oui-present {
-    from {
-      opacity: 0.2;
-      transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(var(--pull, 0px));
-    }
-  }
-  @keyframes oui-dismiss {
-    to {
-      opacity: 0;
-      transform: translateY(calc(var(--pull, 0px) + 16px));
-    }
+  :root:not([data-reduced]) .picker.touch-picker[data-state='closed'] {
+    transition-property: opacity, transform;
+    transform: translateY(calc(var(--pull, 0px) + 16px));
   }
 }
 

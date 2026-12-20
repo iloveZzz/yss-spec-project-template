@@ -60,6 +60,8 @@
 
 ## 选择器的展开状态
 
+使用桌面主题资源时，手选模式和系统模式可能相反。让 Tailwind 的 `dark:`、原生控件与传送到 body 的浮层读取同一根节点上的 `data-scheme`，在 Tailwind 编译入口加载主题映射。紧凑入口收起后，保存失败的信息仍需可见且可关闭。
+
 当设计要求下拉外观统一时，复用项目已有的 shadcn/Reka Select 或适用的 Combobox，触发器和展开内容共同消费当前主题。只给原生 `<select>` 的外框、箭头和焦点加 CSS，不能证明系统弹出菜单的外观一致。例如“视图”选择器收起时匹配页面，展开后却出现系统黑边和蓝色选中块，就必须检查展开内容，不能只调整触发器。组件内部用于表单提交或辅助技术的隐藏原生 select 可以保留；修复覆盖本次受影响的共享组件及调用方，不要求迁移无关页面。
 
 实际展开检查默认、已选、hover、键盘焦点和 disabled 状态，核对菜单边框、圆角、阴影与选中标记；用长中文、靠近视口底部和适用窄屏检查宽高约束、避让及滚动。保留可访问标签、可见焦点、方向键导航、确认、Escape 关闭与焦点返回；不以移除 outline 或只看收起截图代替验证。
@@ -73,3 +75,7 @@ Dialog/Sheet 等应有可访问名称；需要隐藏标题时保留辅助技术�
 组件默认能力不代表页面通过：实际检查表单关联、焦点可见、错误恢复、窄屏与长内容；有动画时尊重 reduced-motion。截图检查视觉，浏览器动作检查交互，axe 检查自动可识别项；任一证据不代替其余证据。
 
 相关资料见 [shadcn-vue 官方技能](https://www.shadcn-vue.com/docs/skills)、[Reka Select](https://reka-ui.com/docs/components/select)、[Reka 可访问性](https://www.reka-ui.com/docs/overview/accessibility)、[MDN top layer](https://developer.mozilla.org/en-US/docs/Glossary/Top_layer) 和 [WAI-ARIA Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)。
+
+## 使用 YSS 桌面资产时
+
+核对当前安装的 `Popover`、`Input`、`Button` 及别名。Tailwind 的 dark 变体应读取实际明暗模式。按最终 CSS 层叠核对 Portal、`as-child` 触发器和 `data-side`，适配放在自有映射层。验证普通和减弱动效下快速反向开合，不覆盖固定上游源码。

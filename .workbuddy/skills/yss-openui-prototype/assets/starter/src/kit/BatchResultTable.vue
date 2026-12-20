@@ -47,7 +47,7 @@ const visibleRows = computed(() => (onlyIssues.value ? issues.value : props.deta
 </template>
 <style scoped>
 section {
-  border-top: 1px solid #e5eaf0;
+  border-top: 1px solid var(--yss-colors-border);
   padding-top: 16px;
 }
 .row {

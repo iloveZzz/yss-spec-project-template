@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { preserveOutsideFocus } from '@/appearance/focus'
 import {computed,ref,shallowRef,nextTick,watch} from 'vue'
 import {useMediaQuery} from '@vueuse/core'
 import {parseDate,type DateValue} from '@internationalized/date'
@@ -56,7 +57,7 @@ function keepInputInteraction(event:any){if(document.getElementById(`${props.id}
      <PopoverTrigger as-child><Button :id="id" variant="ghost" class="date-calendar-trigger" :disabled="disabled" :aria-label="`打开${label}日历`"><CalendarDays aria-hidden="true"/></Button></PopoverTrigger>
     </div>
    </PopoverAnchor>
-   <PopoverContent class="date-range-popover date-range-popover-wide" align="end" :collision-padding="8" :aria-label="`编辑${label}`" @open-auto-focus="focusOnOpen" @close-auto-focus="restoreControlFocus(id,$event)" @interact-outside="keepInputInteraction">
+   <PopoverContent class="date-range-popover date-range-popover-wide" align="end" :collision-padding="8" :aria-label="`编辑${label}`" @open-auto-focus="focusOnOpen" @close-auto-focus="!preserveOutsideFocus($event) && restoreControlFocus(id,$event)" @interact-outside="keepInputInteraction">
     <div :id="`${id}-calendar-panel`" class="date-range-layout">
      <div class="date-shortcuts" aria-label="快捷日期范围"><Button v-for="days in [7,30,90]" :key="days" variant="ghost" :aria-pressed="preset===days" @click="recent(days)">最近{{days}}天</Button></div>
      <RangeCalendarRoot v-slot="{grid,weekDays}" data-slot="range-calendar" class="date-range-calendar" :model-value="calendar" v-model:placeholder="placeholder" :number-of-months="wide?2:1" locale="zh-CN" :week-starts-on="1" :fixed-weeks="true" :calendar-label="label" @update:model-value="calendarChange">

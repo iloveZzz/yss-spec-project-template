@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemePicker from '@/appearance/ThemePicker.vue'
 import { computed, h, reactive, ref, nextTick, watch } from 'vue'
 import { createReusableTemplate, useMediaQuery, useTimeoutFn } from '@vueuse/core'
 import {
@@ -342,6 +343,7 @@ watch(
   },
   { immediate: true, flush: 'sync' },
 )
+const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 <template>
   <WorkspaceShell
@@ -372,6 +374,7 @@ watch(
       </template>
       <span v-else-if="mobile" class="phone-brand"><Layers />项目空间</span>
       <strong v-else>{{ current.label }}</strong>
+      <ThemePicker v-if="showAppearance" compact />
       <span class="push" />
       <Button
         v-if="!narrow"

@@ -1,4 +1,5 @@
 import { createApp, type Component } from 'vue'
+import { createAppearance } from '../appearance'
 import Workspace from './Workspace.vue'
 import { validateWorkspace } from './workspace-model.js'
 
@@ -18,6 +19,7 @@ export function mountWorkspace(definition: WorkspaceDefinition) {
   validateWorkspace(definition)
   document.documentElement.dataset.appearance = definition.appearance || 'standard'
   const app = createApp(Workspace, { definition })
+  app.use(createAppearance('vue:' + location.pathname))
   app.config.errorHandler = error => (window as any).prototypeRuntime.showError(error)
   app.mount('#app')
   return app
