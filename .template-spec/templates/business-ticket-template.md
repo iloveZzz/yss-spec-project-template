@@ -8,8 +8,8 @@ spec:
   ref: .work/<feature>/spec.md
   version: v1
   digest: sha256:<raw-bytes>
-requirement_refs: [FR-001]
-acceptance_refs: [AC-001]
+requirement_refs: [FR-ATT-01, FR-ATT-02]
+acceptance_refs: [AC-ATT-01]
 dependencies: []
 source_refs: []
 open_questions: []
@@ -17,7 +17,7 @@ open_questions: []
 
 # <用户行为与可验收结果>
 
-仅在明确要求拆票时使用，是业务规格的组织形式，不是额外必交付物。保留原 Spec、FR/AC 与稳定 ID；字段按实际来源填写，不为模板补造集合、身份或已确认决定。
+仅在明确要求拆票时使用，是业务规格的组织形式，不是额外必交付物。按主 Spec 的「对应需求」将相关 AC 填入 `acceptance_refs`，把关联的完整 FR 编号去重后填入 `requirement_refs`。上方为示例，按原稿替换。字段按实际来源填写，不为模板补造集合、身份或已确认决定。
 
 Ticket 是工作项，Issue 是一种承载方式。规则以原始来源为准；文件来源仍引用原文件，Issue 本身是来源时才以其正文为准。采用 tracker 时，当前执行状态在该 tracker 维护，此模板不要求另建状态台账或业务票与工程票两层结构。
 

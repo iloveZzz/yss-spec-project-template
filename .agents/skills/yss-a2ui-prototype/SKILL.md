@@ -15,6 +15,8 @@ description: 用 A2UI 1.0 消息动态组合 Vue 3 与 shadcn-vue 高保真交�
 
 示例调用：`使用 $yss-a2ui-prototype，根据现有活动报名规格制作高保真原型。从报名摘要进入入场指引，再返回同一条报名记录。`
 
+关联规格时分清可用入口、说明和测量附件，记录实际版本与适用条款或场景。目录只作定位，原型自检注明模拟边界。涉及 Playbook 查证时按项目根 `.template-spec/agents/spec-reader.md` 的「原件写法与回读」处理。
+
 ## 外观与状态
 
 按[装配说明](references/authoring.md)保留宿主的 `appearance` 目录和入口初始化。六主题、明暗与动效随 Vue 宿主生效。按需以 `VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1` 开启选择器。增量消息只更新对应业务区域，主题切换不重放业务消息、不重建草稿。

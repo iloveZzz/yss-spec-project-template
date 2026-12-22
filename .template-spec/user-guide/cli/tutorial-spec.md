@@ -76,6 +76,8 @@ yss workbench clauses --root . --source "$source" --json
 
 个人或获准的团队规格有三个阅读入口。“规格”查原文和出处，“需求与验收”对照原有 FR/AC 和场景，“Playbook”按调研、分析、规格、原型、交接、实施、验证、交付查证。八类按需选用，不按先后解锁。不同版本、环境和操作者的结果分别核实。没有证据时只说明未找到或不可读。个人资料不自动分享。
 
+查条款时，将 `yss workbench clauses` 返回的 FR、AC 编号及数量与主稿逐项比对，用每条 AC 的 `frRefs` 核对「对应需求」列。例如 `AC-FORM-03` 引用 `FR-FORM-01、FR-FORM-02` 时，应读出这两条需求。缺项时检查主稿版本、需求与验收是否分节、编号是否重复、是否完整列出已有 FR。不能按尾号补配。
+
 先查原件、样本与已有决定。仍需取舍时，在原会话引用分歧和对照场景，说明影响与建议。收到决定且获准修改后，沿原文修订需求、验收和受影响的交互说明、原型，核对实际变化并注明出处和版本。部分认可只覆盖相应范围。旧稿保留原文，无需录入问题或上报进度。
 
 仅在获准登记来源时运行 `yss workbench register --root . --source "$source" --json`。后续只更新已登记主文件可用 `yss workbench --if-running register --root . --source "$source" --refresh-only --json`。旧配置由工程所有者管理。获准迁移保存同步时，参照 `setup-yss-harness/references/spec-hooks.md`，先核实已启用的宿主再更新。其他命令沿用各自权限。独立作业从原作业入口查看和继续。

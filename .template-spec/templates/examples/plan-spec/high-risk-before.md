@@ -10,7 +10,7 @@ content_profile: plan-spec-v1
 
 | ID | 需求 | 优先级 | 来源引用 | 验收引用 | 未决项 |
 |---|---|---|---|---|---|
-| FR-001 | 具有审批权限的审核员可查看本部门单据 | P0 | .template-spec/templates/examples/plan-spec/high-risk-source.md :: id:H1 | AC-001 | 无 |
+| FR-ACL-01 | 具有审批权限的审核员可查看本部门单据 | P0 | .template-spec/templates/examples/plan-spec/high-risk-source.md :: id:H1 | AC-ACL-01 | 无 |
 
 ## 非功能需求
 
@@ -18,9 +18,9 @@ not-applicable：本样本未新增独立非功能目标。
 
 ## 验收标准
 
-| ID | 需求引用 | 前提 | 触发 | 可观察结果 | 场景类型 | 未决项 |
+| 验收编号 | 对应需求 | 前提 | 触发 | 可观察结果 | 场景类型 | 未决项 |
 |---|---|---|---|---|---|---|
-| AC-001 | FR-001 | 具有权限且单据属于本部门 | 查看单据 | 可见单据内容 | 成功 | 无 |
+| AC-ACL-01 | FR-ACL-01 | 具有权限且单据属于本部门 | 查看单据 | 可见单据内容 | 成功 | 无 |
 
 ## 未决项
 

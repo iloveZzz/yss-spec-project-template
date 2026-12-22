@@ -80,7 +80,9 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-integration-testing": [],
-        "yss-application-deploy": [],
+        "yss-application-deploy": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
         "open-code-review": [],
@@ -125,7 +127,9 @@
           ".template-spec/agents/home-repo-navigation.md"
         ],
         "yss-integration-testing": [],
-        "yss-application-deploy": [],
+        "yss-application-deploy": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
         "open-code-review": [],

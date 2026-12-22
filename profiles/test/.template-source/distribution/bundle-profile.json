@@ -88,7 +88,9 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
@@ -142,7 +144,9 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],

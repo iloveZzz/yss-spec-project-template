@@ -438,7 +438,8 @@
         "mvnd": [],
         "yss-config-crypto": [],
         "yss-prototype-logic": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/spec-reader.md"
         ],
         "publish-skills-sh": [],
         "resolving-merge-conflicts": [
@@ -791,7 +792,8 @@
         "mvnd": [],
         "yss-config-crypto": [],
         "yss-prototype-logic": [
-          ".template-spec/agents/matt-skills-adaptation.md"
+          ".template-spec/agents/matt-skills-adaptation.md",
+          ".template-spec/agents/spec-reader.md"
         ],
         "publish-skills-sh": [],
         "resolving-merge-conflicts": [

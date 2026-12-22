@@ -27,6 +27,10 @@ description: 设计页面结构、视觉和交互，制作界面原型与说明�
 
 制作方按 [共同复核方法](../prototype-review/references/review-method.md) 操作验证并修正。调试本地原型时参考其中的[浏览器核验](../prototype-review/references/review-method.md#浏览器核验)，沿用已核实的服务与页面。需要单独复核时使用 `.agents/skills/prototype-review/SKILL.md`。静态画面不证明交互，模拟结果不证明真实服务；未执行或工具受限如实记录。原型可以编写演示代码、数据和模拟请求来表达业务行为，不将这些结构或所用框架升级为生产 API、物理库表或技术选型，不自动修改生产代码。
 
-保存到项目已有或用户指定位置，保护已有成果。无约定的新 Spec 沿用固定 `YYYY-MM-DD-<topic>` key：主规格 `docs/spec/<key>/<key>-spec.md`，分文件交互说明为同目录 `<key>-interaction.md`，新独立原型为 `prototypes/<key>/`；具体复用与重名规则见 [设计方法](references/spec-design.md)。附规则与验收对应、查看方式、模拟范围、实际检查和未覆盖项；真实业务未决项回到规格。不自行批准、冻结或授予实施资格。
+保存到项目已有或用户指定位置，保护已有成果。无约定的新 Spec 沿用固定 `YYYY-MM-DD-<topic>` key：主规格 `docs/spec/<key>/<key>-spec.md`，分文件交互说明为同目录 `<key>-interaction.md`，新独立原型为 `prototypes/<key>/`；具体复用与重名规则见 [设计方法](references/spec-design.md)。
+
+承接主 Spec 时，按「对应需求」列将场景关联到完整的 `FR-模块编码-序号` 和 `AC-模块编码-序号`。核对编号、来源和版本，缺号、重号或关联不明时指出缺口。页面代号不能替代需求号，单独原型不自编条款。附查看方式、模拟范围、实际检查和未覆盖项，真实业务未决项回到规格。不自行批准、冻结或授予实施资格。
 
 共享默认值的采用、排除与验证范围见 [适配来源](references/integration-source.md)。
+
+关联规格时分清可用入口、说明和测量附件，记录实际版本与适用条款或场景。目录只作定位，原型自检注明模拟边界。涉及 Playbook 查证时按项目根 `.template-spec/agents/spec-reader.md` 的「原件写法与回读」处理。
