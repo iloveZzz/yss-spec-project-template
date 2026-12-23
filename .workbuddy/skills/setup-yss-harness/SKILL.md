@@ -69,6 +69,8 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 - `project` 是新安装默认范围，包含技能和项目资料。新产品 Home 通常用 `spec/project`。
 - `skills` 包含技能、宿主入口和必要引用资源。已有工程只需要项目内技能时使用相应 Profile 的 `skills`，仍需留意自定义 `AGENTS.md` 等入口可能冲突。
 
+**前端初始化。** `frontend` 的 `project` 和 `skills` 均必装 `modern-web-guidance`。在 `init`、`attach` 或首次同步到该技能的新版本后，按目标工程 `.agents/skills/modern-web-guidance/SKILL.md` 完成检索和正文读取，核实后再报告前端已初始化。YSS 命令只安装文件，未完成时单列原因。预览、只读查询及其他 Profile 不执行此步骤。
+
 新目录或空目录用 `init`，已有普通目录用 `attach`，已接入项目用 `sync`。常规同步沿用已有 Profile 和安装范围。
 
 ```text

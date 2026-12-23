@@ -2,7 +2,7 @@
 
 工程可选择 `spec`、`backend`、`frontend`、`test`、`deploy`、`maintain` 或 `review` 作为主 Profile。`project` 与 `skills` 是安装模式；同一 Profile 在两种模式下默认安装相同技能。Profile 选择影响预装内容，不代替用户授权，也不阻止承接已有能力能够完成的明确请求。
 
-Spec、Backend、Frontend 默认分别为 24、47、25 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 7 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
+Spec、Backend、Frontend 默认分别为 24、47、25 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 8 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
 ## 存量研发问题从哪里进入
 
@@ -140,7 +140,7 @@ Frontend 在共用 8 项之外预装以下 17 项。测试与质量工具方法�
 | `shadcn-vue` | 随包分发固定版本的官方技能资料，以目标包的配置、官方 registry 和本地源码选用、组合与定制组件 |
 | `formkit` | 已选 FormKit 的 Vue 或 Nuxt 表单推荐用独立 `*.form.schema.json` 管理渲染结构，按工程版本接入本地 shadcn-vue 控件、应用校验及写入恢复 |
 | `vueuse-functions` | 随包提供 VueUse 官方函数索引及离线参考，按项目版本选择交互、存储、异步任务与计时所需的组合式函数 |
-| `modern-web-guidance` | 薄技能托管 + 按需 CLI，作为 YSS 前端栈的 Web 平台补充层；命中现代 CSS、A11y/语义、CWV 性能、安全、原生 Web API 或自研交互时按 Baseline Widely Available 基线检索最佳实践，不绕过本地 UI 底座；`legacy-scan` 仅限显式现代化体检 |
+| `modern-web-guidance` | Frontend 和 Review 预装。前端初始化须实际检索并读取指南。前端审查、检查和验证必须按本次改动检索、核对并报告依据和缺口。开发涉及 Web 平台能力时先查对应指南，沿用本地组件栈 |
 | `vue-best-practices` | 在 Vue 响应性、状态、数据流、生命周期和组件行为任务中提供判断；纯文案、颜色与间距不触发 |
 | `create-adaptable-composable` | 需要独立状态职责或可复用组合式接口时使用；不为普通页面强制抽取 composable |
 | `code-review`、`codebase-design`、`diagnosing-bugs` | 分别审查前端候选及关联行为、梳理模块接口深度与接缝可测试性、诊断故障或性能问题；按实际涉及的 Vue 和应用行为选用专业技能，只读审计不自动修改代码 |
@@ -154,14 +154,14 @@ Frontend 有 12 项可按需补装。除下节的专项技能与 OCR 审查技�
 
 ## 测试、部署、运行维护与代码审查
 
-测试、部署、运行维护三类专项工程默认安装 `setup-yss-harness`、`yss-help` 和本职技能。测试工程另含 `prototype-review` 与 `diagnosing-bugs`。代码审查（`review`）工程默认安装 `code-review`、`open-code-review-delegate`、`open-code-review`、`yss-home-repo`、`yss-research`、`setup-yss-harness` 和 `yss-help`（`project` 模式另生成 `user-owned` 的 `.opencodereview/rule.json` 初始规则模板，并开放语言/领域规范按需补装）。七类工程均可从自己的目录按需补装下面任一项，保留单个主身份。
+测试、部署、运行维护三类专项工程默认安装 `setup-yss-harness`、`yss-help` 和本职技能。测试工程另含 `prototype-review` 与 `diagnosing-bugs`。代码审查（`review`）工程默认安装 `code-review`、`modern-web-guidance`、`open-code-review-delegate`、`open-code-review`、`yss-home-repo`、`yss-research`、`setup-yss-harness` 和 `yss-help`（`project` 模式另生成 `user-owned` 的 `.opencodereview/rule.json` 初始规则模板，并开放语言/领域规范按需补装）。七类工程均可从自己的目录按需补装下面任一项，保留单个主身份。
 
 | 工程类型 | 本职技能 | 交付结果 |
 | --- | --- | --- |
 | `test` | `yss-integration-testing`、`prototype-review`、`diagnosing-bugs` | 运行跨仓用例，独立复核原型，定位故障并核实业务终态 |
 | `deploy` | `yss-application-deploy` | 经已有通道发布并回读运行版本和业务结果 |
 | `maintain` | `yss-service-maintenance` | 核实用户影响并复验授权缓解结果 |
-| `review` | `code-review`、`open-code-review-delegate`、`open-code-review` | 结合本机 OCR 确定性文件筛选/多语言规则（无 OCR 时优雅降级）输出 YSS 三轴只读审查报告、文件覆盖率与行为影响摘要 |
+| `review` | `code-review`、`modern-web-guidance`、`open-code-review-delegate`、`open-code-review` | 前端审查必须核对适用的 Web 指南。结合本机 OCR 确定性文件筛选/多语言规则（无 OCR 时优雅降级）输出 YSS 三轴只读审查报告、文件覆盖率与行为影响摘要 |
 
 工作台的测试助手、部署助手与默认只读的代码审查助手可从本次允许的来源使用相同的专业方法。选择角色或安装技能本身不派发任务。
 

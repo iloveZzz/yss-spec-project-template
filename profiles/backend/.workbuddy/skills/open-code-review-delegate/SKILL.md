@@ -63,6 +63,8 @@ ocr delegate rule --format json [--from <ref> [--to <ref>]] [--commit <hash>] <p
 
 ### Step 5：逐文件核验与 YSS 三轴统一报告
 
+涉及前端时，即使 OCR 无告警，宿主也必须触发 `modern-web-guidance`。按本次改动检索、读取匹配指南并核对实际实现，在工程规范部分注明指南 ID、证据与未核实范围。只读工具受限时如实报告缺口，不扩大权限。
+
 遍历 Step 1 的每一条 `(path, status)`，对照 Step 3 规则组、YSS 工程规范与关联 Spec 核验，逐项记为 `reviewed` 或 `skipped`（附具体跳过原因）。**不得静默丢弃低严重度（Low）发现的核验流程**，仅存在具体反证时才剔除误报。
 
 输出严格遵循 YSS 三轴独立结构（永不跨轴混排或仅给单一跨轴总评级）：

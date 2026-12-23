@@ -1,6 +1,6 @@
 # Modern Web Guidance 与 YSS 前端栈适配边界
 
-本参考用于说明 `modern-web-guidance` 在 YSS Vue 3 + Tailwind 4 + shadcn-vue 工程中的裁决边界、典型触发对照、浏览器基线覆盖及离线降级方式。
+本参考用于说明 `modern-web-guidance` 在 YSS Vue 3 + Tailwind 4 + shadcn-vue 工程中的裁决边界、典型触发对照、浏览器基线覆盖及离线使用方式。
 
 ## 一、与既有技能的优先级与分工
 
@@ -19,7 +19,11 @@
 | 现代 CSS 布局与动效（Container Queries、Anchor Positioning、滚动条、暗色与对比度、视口单位） | `modern-web-guidance` | 先检索再落地，样式仍遵守 Tailwind 4 与 `DESIGN.md` 语义 Token。 |
 | A11y、CWV（LCP/INP/CLS）、HTML 消毒、CSP、Passkeys、日期/时区与自研原语 | `modern-web-guidance` | 先检索再实现，按基线策略处理回退。 |
 
-## 二、触发与跳过对照
+## 二、审查与开发的触发区别
+
+前端审查、检查、验证和复验都触发本技能，按 [审查与验证](../SKILL.md#前端审查检查与验证) 核对。例如，审查已有 Dialog 的关闭行为时检索 `restore dialog focus`，读取命中的 `dialog` 指南。核对组件库默认回焦、调用方的事件处理和触发控件消失后的焦点位置。静态结论只覆盖代码路径，实际键盘操作需单列实测结果。纯后端审查不触发。
+
+下列例子仅区分开发任务是否需要额外检索。
 
 - **应当先检索**：
   - 「实现侧边栏折叠后内部卡片随容器宽度自适应排版」→ 命中 Container Queries
@@ -28,7 +32,7 @@
   - 「优化首屏大图 LCP 与列表长内容渲染抖动」→ 命中 CWV / `fetchpriority` / `content-visibility`
   - 「完善登录/联系方式表单的自动填充与移动端键盘类型」→ 命中表单 autofill 与语义属性
   - 「在组件库没有对应控件时自研时间轴/吸顶对比表」→ 命中自研交互原语与现代 CSS
-- **不应触发**：
+- **只做开发且没有平台行为变化时可跳过检索**：
   - 「用现有 Dialog、FormKit Schema 和 DataTable 拼一个列表新增/编辑页」
   - 「把按钮文案从保存改为提交，主色按 DESIGN.md 调整」
   - 「接入 Orval 生成的新接口并补 Vitest 单测」
@@ -54,7 +58,6 @@
 - 现代内网桌面浏览器场景：
   `**Browser Support:** 面向 Chrome/Edge 130+，允许直接使用 Baseline Newly Available 特性，轻量特性检测即可，不编写冗余 polyfill。`
 
-## 五、离线与受限环境说明
+## 五、初始化和离线使用
 
-- 企业内网或完全离线工程若希望稳定离线调用，可在自身工程通过内部 npm 源执行 `pnpm add -D modern-web-guidance@1.0.3`，技能会自动优先走 `pnpm exec modern-web-guidance`。
-- 遇到未安装本地包且无外网、或环境 Node.js 版本低于 22 时，跳过 CLI 检索继续完成任务，并在交付结果中如实注明未执行 MWG 对照的原因与受影响范围。
+Frontend 初始化时，按 [前端初始化](../SKILL.md#前端初始化) 实际检索一次并读取正文。新建工程使用锁定的开发依赖，安装完成后可以离线检索。内网工程可复用已有依赖、包缓存或配置好的内部 npm 源。离线且无可用包时，明确说明初始化未完成，保留项目原配置与锁文件。

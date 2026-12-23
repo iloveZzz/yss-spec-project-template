@@ -29,7 +29,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/code-review/SKILL.md",
-        "effectiveHash": "49d1c3a9273773d9997bfed70f73fb1cad695c2f236b8dd7f87ae96cb0ee6a11",
+        "effectiveHash": "79ac5f7d49a5c758b1e41867d8e87ea67dcc9b711eab8b2520a0bd1738b3a76e",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "12daafb9c4f77deb3c3303dc2e6f8a3c2a0ff7928fc004af959ba18b8bd38068",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -55,7 +55,7 @@
         "source": "mattpocock/skills",
         "sourceType": "github",
         "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-        "effectiveHash": "d789a5241fff1799fd443b03f3091d6e1b5a5e3ee5b5e68da45fac5c95f79361",
+        "effectiveHash": "bd5ca8f470aa6d41eaa58d02ed231f61f99f9524a535fa5c76e64eb746d40b88",
         "sourceRevision": "0ab1b63a410a03d3627979a109c8695de27af954",
         "upstreamHash": "bcdaec9e1033901c396437fcb102161d8ad3cd87632007aaf270b19e03e70117",
         "adaptationRef": ".template-spec/agents/matt-skills-adaptation.md",
@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "583096c5676cac50b3214067ce5d9c93991f06aac6629fb582bc25b7a58b07fb",
+        "effectiveHash": "b434cec72f850e91e3707d62da5c3b3395db29c5d1047e9374b07c16abfedf11",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -676,7 +676,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "0e3784d0ab66a2d63ed7dd82190401f7c5f2d966889dc82506ad78ae5ad1eb03"
+        "effectiveHash": "46a2d36f1f58f72a41f06177888c6b9064a3aeb1b20347574bff2b88a50bf7a3"
       },
       "yss-application-deploy": {
         "source": "project",
@@ -706,7 +706,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "76e54a9b09989bc7226c2569d1a2898e583c7989265e66590e138d1902bfd021"
+        "effectiveHash": "497b21a7987f55cdce1add5c0fbd7e8f006d5f2a030d1eba81bafed753b645df"
       },
       "open-code-review": {
         "source": "project",
@@ -716,7 +716,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "25bffc8e6ab220dccd9ba7dc2419de67ef5ab1d7caa555f7766de8ac5e44e250"
+        "effectiveHash": "b703e96ab4130b1fad2caaf353b8417cee3b569a401447b7626b1b00c685444c"
       }
     },
     "platform": {}

@@ -6,6 +6,8 @@ Vue 3 + TypeScript + Vite，以 shadcn-vue、Tailwind CSS 4 和 Reka UI 为组�
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm exec modern-web-guidance search "prevent modal background scroll" --skill-version 2026_12_03-43a3eefc --telemetry=false
+pnpm exec modern-web-guidance retrieve "prevent-page-scroll-under-modal-dialog" --telemetry=false
 pnpm lint
 pnpm typecheck
 pnpm build
@@ -18,7 +20,7 @@ pnpm dev
 
 `components.json` 声明 new-york-v4 风格、CSS 入口和别名，其中 `ui` 指向 `src/components/ui`，`composables` 指向 `src/hooks`。Frontend Profile 的 `shadcn-vue` 技能指导组件开发。新增组件时用兼容版本的 shadcn-vue CLI 运行 `info --json`，核对本地组件与导出，按需从 registry 添加。用 `src/styles/theme.css` 将组件需要的语义色映射到 YSS tokens。
 
-如需 YSS 技能，先确认当前 CLI 支持 Frontend Profile，再在本目录单独执行 `yss attach --root . --profile frontend --installation skills`。这一步不接管应用源码；`.yss/scaffold.json` 只记录生成来源。
+完整初始化前端工程时，若尚未接入 YSS，在本目录执行 `yss attach --root . --profile frontend --installation skills`。用 `yss skills list --root .` 确认 `modern-web-guidance` 已安装。上面的检索应返回 `prevent-page-scroll-under-modal-dialog`，读取命令应输出该指南正文。两项均成功后，才算完成此技能的初始化。`.mwgrc` 默认采用 Baseline Widely Available 并关闭遥测。技能同步保留项目自定义配置，`.yss/scaffold.json` 只记录生成来源。
 
 ## 桌面主题
 

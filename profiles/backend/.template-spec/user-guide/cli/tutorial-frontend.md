@@ -17,15 +17,32 @@ yss sync --root <受管目录>
 
 本版 Bundle 由 `implement` 统筹明确研发，`to-tickets` 按显式请求拆业务票或工程票，具体实现使用 `yss-frontend-application`。局部修改与只读 review 可直接使用应用技能，不要求先建票。提供或定位本次采用的规格、原型、交互说明、设计规范与版本。工作树未提交内容也属于选定输入时，保留实际文件与差异。先读应用 `package.json`、锁文件、入口和项目约定，再按受影响范围实施。
 
-当前模板源码的 Frontend `project` 和 `skills` 两种模式均默认提供 24 项技能（含 `yss-home-repo`），可用库共 30 项。起草或修订 PR/MR 正文使用默认技能 `pr`，通过 PR/MR 交付选定材料使用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时，可用 `yss skills ensure retro --root .` 补装 `retro`。
+当前模板源码的 Frontend `project` 和 `skills` 两种模式均默认提供 25 项技能（含 `yss-home-repo`），可用库共 37 项。起草或修订 PR/MR 正文使用默认技能 `pr`，通过 PR/MR 交付选定材料使用 `yss-deliver-pr-mr`。用户明确要求复盘 Agent 会话时，可用 `yss skills ensure retro --root .` 补装 `retro`。
 
-组件工程使用 `shadcn-vue`，以工程的 `components.json` 和本地导出为准。`vueuse-functions` 提供官方函数索引及离线参考，按项目版本选用组合式函数。Vue 3 状态与组件逻辑使用 `vue-best-practices`，需要可复用的组合式接口时使用 `create-adaptable-composable`，梳理模块边界、接口深度与可测试性时使用默认提供的 `codebase-design`。纯文案与样式不因此引入 composable。设计、原型复核、逻辑原型和词汇维护可分别补装 `yss-design-ui`、`prototype-review`、`yss-prototype-logic`、`domain-modeling`。需要由 A2UI 1.0 消息组合交互原型时，可按需选用 `yss-a2ui-prototype`。不一次加载全部技能，不把可选设计方法变成开发前置。
+组件工程使用 `shadcn-vue`，以工程的 `components.json` 和本地导出为准。`vueuse-functions` 提供官方函数索引及离线参考，按项目版本选用组合式函数。Vue 3 状态与组件逻辑使用 `vue-best-practices`，需要可复用的组合式接口时使用 `create-adaptable-composable`，梳理模块边界、接口深度与可测试性时使用默认提供的 `codebase-design`。纯文案与样式不因此引入 composable。原型复核默认提供 `prototype-review`。设计、逻辑原型和词汇维护可分别补装 `yss-design-ui`、`yss-prototype-logic`、`domain-modeling`。需要由 A2UI 1.0 消息组合交互原型时，可按需选用 `yss-a2ui-prototype`。不一次加载全部技能，不把可选设计方法变成开发前置。
 
 需要 OpenUI 或要求组合可复用业务组件时，使用 `yss-openui-prototype`（Spec 预装，Frontend 按需补装）。
 
 涉及 FormKit 表单、验证、Schema 或自定义输入时，使用两种模式均默认提供的 `formkit`。先读依赖锁及项目中的 FormKit 配置，按工程版本优先查 Vue 或 Nuxt 官方用法。表单视觉沿用项目已有的 shadcn-vue 组件和主题，FormKit npm 依赖按任务采用。
 
-涉及现代 CSS 布局/滚动/动效、无障碍与语义细节、CWV 性能、客户端安全、原生 Web API 或组件库未覆盖的自研交互时，使用默认提供的 `modern-web-guidance` 按需检索平台最佳实践与 Baseline 兼容策略；遵循 YSS 工程栈优先与 Baseline Widely Available 基线，不以原生控件绕过本地 `shadcn-vue`/`FormKit`/`VueUse`，`legacy-scan` 仅限显式存量现代化体检。
+## 初始化 Modern Web Guidance
+
+`modern-web-guidance` 是 Frontend 必装技能。首次接入或同步到此技能的新版本后，Agent 须在工程根目录按 `.agents/skills/modern-web-guidance/SKILL.md` 完成初始化。YSS 安装技能文件，为缺少配置的工程提供用户自有的 `.mwgrc`，默认采用 Baseline Widely Available 并关闭遥测。已有配置和依赖锁保持不变。
+
+1. 用 `yss skills list --root . --json` 确认 `result.installed["modern-web-guidance"]` 为 `installed`。
+2. 使用 Node.js 22 或更高版本。新建 Vue 工程按自身版本要求执行冻结安装后，运行以下命令。仅装技能或没有本地依赖时，将命令前缀 `pnpm exec modern-web-guidance` 替换为 `pnpm dlx modern-web-guidance@1.0.5`。
+3. 检索结果应包含示例 ID，读取时应得到对应正文。也可用当前任务的实际检索和读取完成验证。失败时明确说明初始化未完成及原因，保留已安装内容。
+
+```sh
+pnpm exec modern-web-guidance search "prevent modal background scroll" --skill-version 2026_12_03-43a3eefc --telemetry=false
+pnpm exec modern-web-guidance retrieve "prevent-page-scroll-under-modal-dialog" --telemetry=false
+```
+
+## 前端实现与设计还原
+
+前端审查、检查、验证和修复复验必须触发 `modern-web-guidance`。围绕本次改动检索并读取匹配指南，在工程规范结论中注明指南 ID、核对证据和未验证范围。初始化记录不能替代本次核对。没有设计稿或 OCR 告警时仍要核对。只读审查不写入工程，检索受限时说明缺口。
+
+开发涉及现代 CSS、无障碍、Web 性能、客户端安全、原生 Web API 或自研交互时，先检索对应指南。工程约定、shadcn-vue、FormKit 和 VueUse 优先。仅在明确要求存量现代化体检时运行 `legacy-scan`。
 
 接续已完成的高保真原型时，读取已有 `prototype-review` 结论中实际验证的流程、视觉决定、演示与待验证范围。正式页面用目标工程的组件、主题、路由和服务重建。比如原型用计时器演示表格加载，工程使用 `yss-frontend-loading` 依据实际请求保留可见旧数据、保护关联动作并支持失败重试。仅模拟的状态和真实联调状态分别说明。
 
@@ -47,7 +64,7 @@ yss attach --root /absolute/output/my-frontend --profile frontend --installation
 
 输出父目录必须存在，目标目录必须不存在（包括空目录）。预览零写入，生成只复制内嵌静态资源并修改 package.name，不安装依赖或启动应用。生成收据 `.yss/scaffold.json` 不授予 sync 源码管理权。
 
-最小工程包含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint。Node/pnpm 要求以 catalog/package.json 为准。安装前检查父 workspace 范围，随后按 README 冻结安装、lint、typecheck、build、dev 并验证入口。轻量单页读取使用 VueUse 的 `useAsyncState`，Axios 和 Orval 按任务接入。已有查询管理器时复用其入口。
+最小工程包含 Vue 3、VueUse、TypeScript、Vite、Tailwind、Button/Input 和 ESLint。Node/pnpm 要求以 catalog/package.json 为准。安装前检查父 workspace 范围，随后按 README 冻结安装、完成 Modern Web Guidance 初始化，再按任务执行 lint、typecheck、build、dev 并验证入口。轻量单页读取使用 VueUse 的 `useAsyncState`，Axios 和 Orval 按任务接入。已有查询管理器时复用其入口。
 
 attach skills 保留既有源码、package/lock、README/DESIGN 和 .gitignore。新建缺失 .gitignore 记为 user-owned。旧 managed 收据不自动迁移，本地修改/删除后 sync 保留现状，doctor 返回实际差异。不要覆盖来强行通过接入。
 

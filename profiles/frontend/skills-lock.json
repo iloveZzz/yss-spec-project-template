@@ -25,7 +25,7 @@
       "revision": "004812b4aa0815f5745ac30a6a7dc4927aec7b3d"
     },
     "GoogleChrome/modern-web-guidance": {
-      "revision": "cee1948ec7b01c87573c095703278ee80074563e"
+      "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
     }
   },
   "skills": {
@@ -98,8 +98,8 @@
         "source": "GoogleChrome/modern-web-guidance",
         "sourceType": "github",
         "skillPath": "skills/modern-web-guidance/SKILL.md",
-        "sourceRevision": "cee1948ec7b01c87573c095703278ee80074563e",
-        "upstreamHash": "5c22f24b1d786f49f335606f7fcaa8dbb1fad73b15cc8f919e050601709ad1f9",
+        "sourceRevision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+        "upstreamHash": "a7d4ef83cd43097ba2f79da609c1c608602802b1a9d53ac49d7f656e09d42b91",
         "adaptationRef": ".template-spec/agents/frontend-skills-adaptation.md",
         "targets": [
           ".agents/skills",
@@ -139,7 +139,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "49d1c3a9273773d9997bfed70f73fb1cad695c2f236b8dd7f87ae96cb0ee6a11"
+        "effectiveHash": "79ac5f7d49a5c758b1e41867d8e87ea67dcc9b711eab8b2520a0bd1738b3a76e"
       },
       "codebase-design": {
         "source": "mattpocock/skills",
@@ -408,7 +408,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "76e54a9b09989bc7226c2569d1a2898e583c7989265e66590e138d1902bfd021"
+        "effectiveHash": "497b21a7987f55cdce1add5c0fbd7e8f006d5f2a030d1eba81bafed753b645df"
       },
       "open-code-review": {
         "source": "project",
@@ -418,7 +418,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "25bffc8e6ab220dccd9ba7dc2419de67ef5ab1d7caa555f7766de8ac5e44e250"
+        "effectiveHash": "b703e96ab4130b1fad2caaf353b8417cee3b569a401447b7626b1b00c685444c"
       }
     },
     "platform": {}

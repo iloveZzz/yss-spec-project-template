@@ -50,6 +50,7 @@
       ".claude/skills/open-code-review-delegate",
       ".cursorrules",
       ".gitignore",
+      ".mwgrc",
       ".template-spec/agents/backend-architecture-profiles.md",
       ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/frontend-skills-adaptation.md",
@@ -228,6 +229,10 @@
           "ownership": "user-owned"
         },
         {
+          "pattern": ".mwgrc",
+          "ownership": "user-owned"
+        },
+        {
           "pattern": "apps/**",
           "ownership": "user-owned"
         },
@@ -295,6 +300,10 @@
       "rules": [
         {
           "pattern": ".gitignore",
+          "strategy": "manual"
+        },
+        {
+          "pattern": ".mwgrc",
           "strategy": "manual"
         },
         {
@@ -431,6 +440,15 @@
         ".template-spec/user-guide/客户跟进项目全生命周期Demo.md"
       ],
       "skillDependencies": {
+        "code-review": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-application": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-scaffold-generator": [
+          "modern-web-guidance"
+        ],
         "yss-design-ui": [
           "prototype-review",
           "yss-prototype-logic",
@@ -476,6 +494,7 @@
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "modern-web-guidance": [
+          ".mwgrc",
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vue-best-practices": [
@@ -650,6 +669,15 @@
         ".gitignore"
       ],
       "skillDependencies": {
+        "code-review": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-application": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-scaffold-generator": [
+          "modern-web-guidance"
+        ],
         "yss-design-ui": [
           "prototype-review",
           "yss-prototype-logic",
@@ -695,6 +723,7 @@
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "modern-web-guidance": [
+          ".mwgrc",
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
         "vue-best-practices": [

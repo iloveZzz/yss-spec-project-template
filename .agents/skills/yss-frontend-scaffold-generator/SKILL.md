@@ -19,6 +19,8 @@ description: 新建 YSS 前端应用时，在新目录或受支持的独立空�
 
 用户已要求源码与项目技能时，生成后继续 `attach --profile frontend --installation skills`。实际报告含 nextSteps.command 时，核实目标和范围后使用本轮已核验的二进制绝对路径执行其 args 数组；不重新依赖 PATH，不拼接 shell。旧版缺少指引字段时按实际帮助使用已有命令，非 UTF-8 路径缺少 command 时保留文字指引。attach 失败保留生成源码及原入口，明确技能尚未接入，不删除工程或改用 project 覆盖。若有已知上游 Home/规格且允许修改工程入口，复用 README 等已有导航，再在 AGENTS 引用其实际位置；无上游不造关系。
 
+完整初始化前端工程时，生成后接入 Frontend 技能，按工程约定冻结安装依赖，再按项目根 `.agents/skills/modern-web-guidance/SKILL.md` 验证必装技能。新 starter 已锁定 `modern-web-guidance` 开发依赖并提供 `.mwgrc`。实际检索和读取成功后才能报告前端已初始化。仅要求生成源码时保留原范围，说明尚未完成技能接入和运行验证。
+
 starter 以 shadcn-vue 为 UI 底座。`components.json` 描述 style、Tailwind/CSS 与别名，本地组件以实际源码和导出为准。生成后的页面开发交给 `yss-frontend-application`，由 Frontend Profile 的 `shadcn-vue` 技能指导组件发现、组合和按需接入。脚手架生成使用 Bundle 内的静态资源。
 
 说明实际结果、未执行检查及来源。提交、推送、发布和部署遵循对应授权。适配与许可见 [来源](references/source-adaptation.md)。

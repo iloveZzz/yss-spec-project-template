@@ -40,6 +40,7 @@
       ".claude/skills/yss-write-docs",
       ".gitignore",
       ".template-spec/agents/backend-architecture-profiles.md",
+      ".template-spec/agents/frontend-skills-adaptation.md",
       ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/home-repo-navigation.md",
       ".template-spec/agents/issue-tracker-operations.md",
@@ -89,6 +90,7 @@
     "project": {
       "skills": [
         "code-review",
+        "modern-web-guidance",
         "open-code-review-delegate",
         "open-code-review",
         "yss-home-repo",
@@ -103,7 +105,11 @@
         ".template-spec/agents/spec-reader.md",
         ".template-spec/agents/backend-architecture-profiles.md"
       ],
-      "skillDependencies": {},
+      "skillDependencies": {
+        "code-review": [
+          "modern-web-guidance"
+        ]
+      },
       "skillReferences": {
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
@@ -135,7 +141,9 @@
           ".template-spec/agents/operation-contract.md"
         ],
         "vue-best-practices": [],
-        "modern-web-guidance": [],
+        "modern-web-guidance": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
         "prototype-review": [],
         "yss-write-docs": [],
         "pr": [],
@@ -156,6 +164,7 @@
     "skills": {
       "skills": [
         "code-review",
+        "modern-web-guidance",
         "open-code-review-delegate",
         "open-code-review",
         "yss-home-repo",
@@ -170,7 +179,11 @@
         ".template-spec/agents/spec-reader.md",
         ".template-spec/agents/backend-architecture-profiles.md"
       ],
-      "skillDependencies": {},
+      "skillDependencies": {
+        "code-review": [
+          "modern-web-guidance"
+        ]
+      },
       "skillReferences": {
         "code-review": [
           ".template-spec/agents/home-repo-navigation.md",
@@ -202,7 +215,9 @@
           ".template-spec/agents/operation-contract.md"
         ],
         "vue-best-practices": [],
-        "modern-web-guidance": [],
+        "modern-web-guidance": [
+          ".template-spec/agents/frontend-skills-adaptation.md"
+        ],
         "prototype-review": [],
         "yss-write-docs": [],
         "pr": [],

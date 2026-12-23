@@ -12,7 +12,9 @@ Frontend 承接 Spec 的业务规格、高保真原型与交互说明，完成 V
 
 Vue 或 Nuxt 工程使用 FormKit 实现表单、验证、Schema 或自定义输入时，按目标项目版本查阅 `formkit`。组件与样式沿用工程已有的 shadcn-vue 和主题，FormKit npm 依赖按任务采用。
 
-涉及现代 CSS、无障碍、CWV 性能、客户端安全、原生 Web API 或组件库未覆盖的自研交互时，使用 `modern-web-guidance`（薄技能托管 + 按需 CLI）按领域检索平台最佳实践；遵循 YSS 工程栈优先与 Baseline Widely Available 基线，不引入重型外部 Polyfill。
+Frontend 必装 `modern-web-guidance`。新建、接入或首次同步到新版技能后，按项目根 `.agents/skills/modern-web-guidance/SKILL.md` 完成初始化，在目标工程检索并读到指南正文。未成功时说明原因和待补步骤，不将安装成功算作初始化完成。两种模式首次安装均为缺少 `.mwgrc` 的工程提供默认配置。新建 Vue 工程另有锁定的开发依赖，存量工程保留配置和依赖锁。
+
+前端审查、检查、验证和修复复验必须触发 `modern-web-guidance`。围绕本次改动检索并读取匹配指南，在工程规范结论中注明指南 ID、核对证据和未验证范围。初始化记录不能替代本次核对。
 
 技能共享源统一位于根 `.agents/skills`，本覆盖层按白名单选择并分发；`.workbuddy/skills` 是对应的普通文件副本。安装后的具体集合以所用 CLI 内嵌 Bundle 为准。
 

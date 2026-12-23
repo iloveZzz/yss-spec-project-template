@@ -1,8 +1,8 @@
 interface:
   display_name: "Modern Web Guidance"
-  short_description: "检索现代 Web 平台 CSS、A11y、性能与安全规范（YSS 栈补充层）"
+  short_description: "初始化前端指南，按 Web 规范审查和验证前端改动"
   brand_color: "#2563eb"
-  default_prompt: "Use $modern-web-guidance to check modern HTML/CSS/Web API best practices and Baseline fallbacks for this frontend task."
+  default_prompt: "使用 $modern-web-guidance 检索并读取本次前端任务适用的指南，核对实际行为、兼容回退与未验证范围。"
 
 policy:
   allow_implicit_invocation: true
