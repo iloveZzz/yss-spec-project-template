@@ -93,6 +93,7 @@ def catalog(names):
 def generate(out, names, inventory, archive, examples):
     imports = ["import type { Component } from 'vue'"]
     views = []
+    loaders = []
     packages = {"@internationalized/date"}
     groups = inventory["groups"]
     for name in names:
@@ -119,6 +120,7 @@ def generate(out, names, inventory, archive, examples):
                     index.write(f"\nexport {{ {symbol} }} from '{module}'\n")
         packages.update(group["packages"])
         alias = "group" + "".join(word.title() for word in name.split("-"))
+        loaders.append(f"const {alias} = () => import('./ui/{name}')")
         imports.append(f"import * as {alias} from './ui/{name}'")
         if name == "sonner":
             imports.append("import 'vue-sonner/style.css'")
@@ -129,12 +131,28 @@ def generate(out, names, inventory, archive, examples):
             shutil.copyfile(ASSETS / "recipes" / (component + ".vue"), folder / (component + ".vue"))
             imports.append(f"import {component} from './ui/{name}/{component}.vue'")
             views.append(("Ui" + component, component))
+            loaders.append(f"const {component} = () => import('./ui/{name}/{component}.vue')")
     keys = [wire for wire, target in views]
     if len(set(keys)) != len(keys):
         raise ValueError("目录存在重名节点")
     registry = [*imports, "", "export const views: Record<string, Component> = {"]
     registry.extend(f"  {wire}: {target}," for wire, target in views)
-    (out / "registry.ts").write_text("\n".join([*registry, "}", ""]), encoding="utf-8")
+    registry.append("}")
+    if examples:
+        # Load a family before swapping surfaces so parent/child controls mount together.
+        registry = ["import type { Component } from 'vue'", *loaders]
+        if "sonner" in names:
+            registry.append("import 'vue-sonner/style.css'")
+        registry.append("const load: Record<string, () => Promise<Component>> = {")
+        for wire, target in views:
+            module, _, member = target.partition(".")
+            registry.append(f"  {wire}: async () => (await {module}()).{member or 'default'},")
+        registry.extend(["}", "export const views: Record<string, Component> = Object.create(null)",
+                         "export async function prepare(nodes: {component:string}[]) {",
+                         "  await Promise.all([...new Set(nodes.map(n => n.component))].map(async name => {",
+                         "    if (Object.hasOwn(load,name) && !views[name]) views[name] = await load[name]()",
+                         "  }))", "}"])
+    (out / "registry.ts").write_text("\n".join([*registry, ""]), encoding="utf-8")
     shutil.copyfile(ASSETS / "extension.ts", out / "extension.ts")
     (out / "LICENSE").write_bytes(archive.read("LICENSE"))
     json_file(out / "catalog.json", catalog(keys))

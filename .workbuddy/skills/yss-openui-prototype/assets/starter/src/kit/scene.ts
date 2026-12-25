@@ -3,13 +3,22 @@ import { createLibrary, createParser, defineComponent } from '@openuidev/vue-lan
 import { z } from 'zod'
 
 import { readPage } from './document'
-export type Block = { render: (args: string[]) => VNodeChild; validate: (args: string[]) => string }
+export type Block = {
+  optional?: string[]
+  render: (args: string[]) => VNodeChild
+  validate: (args: string[]) => string
+}
 export type Layout = Record<string, string[]>
 
 // One mandatory instance per business slot. Dependencies remain in the host.
-export function block(render: Block['render'], required: string[] = [], optional: string[] = []): Block {
+export function block(
+  render: Block['render'],
+  required: string[] = [],
+  optional: string[] = [],
+): Block {
   return {
     render,
+    optional,
     validate(args) {
       const missing = required.filter((v) => !args.includes(v))
       const unknown = args.filter((v) => !required.includes(v) && !optional.includes(v))

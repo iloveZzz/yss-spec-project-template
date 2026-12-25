@@ -13,6 +13,7 @@ type Options = {
   form?: string
   resolve?: (nodes: Layout, form: Record<string, unknown>) => Layout
   impact?: (prev: Layout, next: Layout, previousForm: string, nextForm: string) => string[]
+  restoreRegistry?: (registry: Record<string, unknown>) => () => void
   registry?: () => Record<string, Field>
   remember?: (form: string) => void
   check?: (nodes: Layout, form: Record<string, unknown>) => void
@@ -88,6 +89,8 @@ function compare(before: Design | undefined, after: Design) {
       .join('，')
     changes.push(label + ' · ' + verb + (b.length ? '　' + b.map(title).join(' / ') : ''))
   }
+  if (before.title !== after.title)
+    changes.push('标题 · ' + (before.title || '默认') + ' → ' + (after.title || '默认'))
   diff('工作区', before.order, after.order)
   for (const k of after.order) {
     diff(
@@ -171,9 +174,12 @@ async function digest(text: string) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, '0')).join('')
 }
-const capability = digest(
-  JSON.stringify(Object.entries(sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
-)
+export const canTransfer = !!globalThis.crypto?.subtle
+let fingerprint: Promise<string> | undefined
+const capability = () =>
+  (fingerprint ??= digest(
+    JSON.stringify(Object.entries(sources).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
+  ))
 type Packet = {
   source: string
   version: string
@@ -204,6 +210,8 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
   const live = shallowRef<Design>(),
     history = shallowRef<Design[]>([]),
     index = ref(-1)
+  const visual = ref(false),
+    formMode = ref(false)
   const editing = ref(false),
     busy = ref(false),
     error = ref(''),
@@ -227,7 +235,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
     if (opts.access && !opts.access()) throw Error('权限已收回')
     const doc = readPage(files.page)
     const page = printPage(doc)
-    parse(page)
+    parse(printPage({ ...doc, title: undefined }))
     let form
     try {
       form = parseForm(files.form || '{}')
@@ -238,7 +246,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
     if (!!files.form !== !!opts.form) throw Error('表单定义缺失或不适用于此页')
     opts.check?.(doc.nodes, form)
     const nodes = opts.resolve?.(doc.nodes, form) ?? doc.nodes
-    const rendered = printPage({ ...doc, nodes })
+    const rendered = printPage({ ...doc, nodes, title: undefined })
     if (rendered !== page) parse(rendered)
     return { ...doc, nodes, page, rendered, form: files.form ? pretty(canonical(form)) : '' }
   }
@@ -321,9 +329,14 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
     })
   }
   async function baseline(d: Files) {
-    return { 页面: await digest(d.page), 表单: await digest(d.form), 组件及绑定: await capability }
+    return {
+      页面: await digest(d.page),
+      表单: await digest(d.form),
+      组件及绑定: await capability(),
+    }
   }
   async function download() {
+    if (!canTransfer) return
     const start = history.value[0],
       current = live.value
     if (!start || !current || (opts.access && !opts.access())) return
@@ -336,10 +349,11 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
       base: await baseline(start),
       changes,
     }
-    if (opts.access && !opts.access()) return
+    if (live.value !== current || (opts.access && !opts.access())) return
     saveFile(data, '设计变化')
   }
   async function freeze() {
+    if (!canTransfer) return
     const current = live.value
     if (!current || busy.value || waiting.value || (opts.access && !opts.access())) return
     const entries = []
@@ -390,6 +404,7 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
     return compile({ page: before.page, form: before.form, ...packet.changes })
   }
   async function load(file: File) {
+    if (!canTransfer) return
     try {
       const packet = JSON.parse(await file.text())
       const design = await verify(packet)
@@ -495,7 +510,48 @@ export function createRevision(initial: string, blocks: Record<string, Block>, o
   } catch (e) {
     error.value = String(e)
   }
+  function restore(
+    saved: {
+      visual?: boolean
+      formMode?: boolean
+      history: Files[]
+      index: number
+      draft: Files
+      editing: boolean
+      target?: number
+      registry?: Record<string, unknown>
+    },
+    restoreData: () => void,
+  ) {
+    const designs = saved.history.map(compile)
+    const current = designs[saved.index]
+    if (!current || !same([designs[0].page, designs[0].form], [live.value?.page, live.value?.form]))
+      throw Error('设计基线已变化')
+    if (saved.target !== undefined && !designs[saved.target]) throw Error('无效历史位置')
+    const rollback = opts.restoreRegistry?.(saved.registry ?? {})
+    const before = live.value
+    try {
+      for (const d of designs) opts.remember?.(d.form)
+      live.value = current
+      restoreData()
+    } catch (e) {
+      live.value = before
+      rollback?.()
+      throw e
+    }
+    history.value = designs
+    index.value = saved.index
+    resetDraft(saved.target === undefined ? saved.draft : designs[saved.target])
+    target.value = saved.target
+    visual.value = saved.visual ?? false
+    formMode.value = saved.formMode ?? false
+    editing.value = saved.editing
+  }
   return {
+    blocks,
+    visual,
+    formMode,
+    restore,
     generation,
     editorKey,
     library,

@@ -31,7 +31,7 @@ groups = 'button input label textarea checkbox table tabs dialog sheet popover'.
 for group in groups:
     sources[vendor / 'ui' / group] = 'src/components/ui/' + group
 if args.workspace:
-    for name in ('App.vue', 'ProjectMark.vue', 'DeliverySchedule.vue', 'page.oui', 'projects.ts', 'project.form.schema.json', 'workspace.css'):
+    for name in ('App.vue', 'ProjectMark.vue', 'DeliverySchedule.vue', 'ReviewTree.vue', 'page.oui', 'projects.ts', 'project.form.schema.json', 'workspace.css'):
         sources[skill / 'assets/workspace' / name] = 'src/' + name
 elif args.fields:
     for name in ('App.vue', 'page.oui', 'task.form.schema.json'):

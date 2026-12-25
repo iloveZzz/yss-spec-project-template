@@ -7,7 +7,14 @@ import tailwindcss from '@tailwindcss/vite'
 import { projectHash } from './project.mjs'
 
 export default defineConfig({
-  define: { __OPENUI_PROJECT_HASH__: JSON.stringify(projectHash()) },
+  define: {
+    __OPENUI_PROJECT_ID__: JSON.stringify(
+      createHash('sha256')
+        .update(process.env.OPENUI_PROJECT_ID || fileURLToPath(new URL('.', import.meta.url)))
+        .digest('hex'),
+    ),
+    __OPENUI_PROJECT_HASH__: JSON.stringify(projectHash()),
+  },
   plugins: [
     {
       name: 'design-source-hash',

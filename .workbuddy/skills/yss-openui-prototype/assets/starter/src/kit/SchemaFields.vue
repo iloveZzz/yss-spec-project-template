@@ -2,15 +2,12 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import type { Field } from './fields'
+import { type Schema, applicable, available } from './fields'
 import ChoiceGroup from './ChoiceGroup.vue'
 import SingleSelect from './SingleSelect.vue'
 import ClearField from './ClearField.vue'
 defineProps<{
-  schema: {
-    properties: Record<string, Field>
-    required: string[]
-  }
+  schema: Schema
   display?: (key: string, value: string) => string
   groups: string[][]
   double: boolean
@@ -23,7 +20,7 @@ defineEmits<{ change: [key: string, value: string] }>()
 <template>
   <div v-for="(group, i) in groups" :key="i" class="field-group" :class="{ double }">
     <div
-      v-for="key in group"
+      v-for="key in group.filter((k) => applicable(schema, k, values))"
       :key="key"
       :class="{ span: schema.properties[key]['x-widget'] === 'textarea' }"
     >
@@ -35,7 +32,7 @@ defineEmits<{ change: [key: string, value: string] }>()
         v-if="schema.properties[key].items"
         :id="prefix + key"
         :label="schema.properties[key].title"
-        :options="schema.properties[key].items!.oneOf"
+        :options="available(schema, key, values)"
         :model-value="values[key] ?? ''"
         :display="display ? (v) => display!(key, v) : undefined"
         @change="(v) => $emit('change', key, v)"
@@ -45,7 +42,7 @@ defineEmits<{ change: [key: string, value: string] }>()
         v-else-if="schema.properties[key].oneOf"
         :id="prefix + key"
         :label="schema.properties[key].title"
-        :options="schema.properties[key].oneOf!.map((o) => ({ label: o.title, value: o.const }))"
+        :options="available(schema, key, values).map((o) => ({ label: o.title, value: o.const }))"
         :model-value="values[key] ?? ''"
         :placeholder="
           display?.(key, values[key]) || schema.properties[key]['x-ui']?.placeholder || '请选择'

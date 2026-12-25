@@ -12,6 +12,9 @@ export const presentation = z.strictObject({
     .refine((v) => new Set(v).size === v.length)
     .optional(),
   after: text.optional(),
+  visibleWhen: z.strictObject({ field: text, equals: text }).optional(),
+  optionsFrom: z.strictObject({ source: text, field: text }).optional(),
+  notBefore: text.optional(),
 })
 export type Presentation = z.infer<typeof presentation>
 type View = z.infer<typeof view>

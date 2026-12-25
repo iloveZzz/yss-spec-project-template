@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { preserveOutsideFocus } from '@/appearance/focus'
-import { onErrorCaptured, computed, ref, watch } from 'vue'
+import { defineAsyncComponent, onErrorCaptured, computed, ref, watch } from 'vue'
 import { Renderer } from '@openuidev/vue-lang'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogDescription,
 } from '@/components/ui/dialog'
-import type { Revision } from './revision'
+import { canTransfer, type Revision } from './revision'
 const { scene } = defineProps<{ scene: Revision }>()
 const {
   page,
@@ -45,9 +45,12 @@ const {
   resetDraft,
   apply,
 } = scene
+const VisualEditor = defineAsyncComponent(() => import('./VisualEditor.vue'))
+const { visual, formMode } = scene
 const file = ref<HTMLInputElement>()
-const formMode = ref(false)
-watch(editing, () => (formMode.value = false))
+watch(editing, (open) => {
+  if (!open) formMode.value = false
+})
 const key = computed(() => (formMode.value ? 'form' : 'page'))
 const locked = computed(() => target.value !== undefined || !!imported.value)
 const action = computed(() =>
@@ -99,7 +102,11 @@ onErrorCaptured((e) => {
         }
       "
     >
-      <DialogContent @close-auto-focus="preserveOutsideFocus" class="editor revision" @interact-outside.prevent>
+      <DialogContent
+        @close-auto-focus="preserveOutsideFocus"
+        class="editor revision"
+        @interact-outside.prevent
+      >
         <DialogHeader
           ><DialogTitle>修改页面组合</DialogTitle
           ><DialogDescription
@@ -118,18 +125,26 @@ onErrorCaptured((e) => {
             >重做</Button
           >
           <span class="push" />
-          <Button variant="ghost" :disabled="!page || busy" @click="download">导出设计</Button>
-          <Button variant="outline" :disabled="busy || !!waiting || !page" @click="scene.freeze"
+          <Button variant="ghost" :disabled="!canTransfer || !page || busy" @click="download"
+            >导出设计</Button
+          >
+          <Button
+            variant="outline"
+            :disabled="!canTransfer || busy || !!waiting || !page"
+            @click="scene.freeze"
             >固化工程</Button
           >
           <input hidden type="file" accept=".json" ref="file" @change="read" />
-          <Button variant="outline" :disabled="busy || !page" @click="file?.click()"
+          <Button variant="outline" :disabled="!canTransfer || busy || !page" @click="file?.click()"
             >导入设计</Button
           >
           <Button v-if="preview && !imported" variant="outline" @click="inspect(preview)"
             >复核上次导入</Button
           >
         </div>
+        <p v-if="!canTransfer" role="status">
+          当前地址可编辑。导入、导出或固化工程请使用 localhost 或 HTTPS。
+        </p>
         <div v-if="pending" class="alert">
           尚有候选未应用，是否放弃设计编辑？业务输入会保留。
           <div class="row">
@@ -157,7 +172,18 @@ onErrorCaptured((e) => {
               >{{ label }}</Button
             >
           </div>
-          <div class="row" v-if="options.form">
+          <div class="row">
+            <Button
+              v-if="!locked"
+              variant="outline"
+              :aria-pressed="visual"
+              @click="visual = !visual"
+              >{{ visual ? '查看源码' : '可视化编辑' }}</Button
+            >
+            <slot name="storage" />
+          </div>
+          <VisualEditor v-if="visual && !locked" :scene="scene" />
+          <div class="row" v-if="options.form && (!visual || locked)">
             <Button :variant="formMode ? 'ghost' : 'secondary'" @click="formMode = false"
               >页面与布局</Button
             ><Button :variant="formMode ? 'secondary' : 'ghost'" @click="formMode = true"
@@ -165,6 +191,7 @@ onErrorCaptured((e) => {
             >
           </div>
           <Textarea
+            v-if="!visual || locked"
             :aria-label="formMode ? '表单定义' : 'OpenUI 页面描述'"
             :readonly="locked || busy"
             :model-value="draft[key]"

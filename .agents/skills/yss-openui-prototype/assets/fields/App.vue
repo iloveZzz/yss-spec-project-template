@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { z } from 'zod'
+import RecoveryNotice from './kit/RecoveryNotice.vue'
+import { useRecovery, records, recordFields } from './kit/recovery'
 import ThemePicker from '@/appearance/ThemePicker.vue'
 import { computed, h, nextTick, ref } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
@@ -139,66 +142,102 @@ function save() {
   active.value = row
   close()
 }
+const recovery = useRecovery(
+  scene,
+  () => 'local',
+  () => ({
+    rows: rows.value,
+    active: active.value?.id,
+    editing: editing.value,
+    draft: editing.value ? draft.value : {},
+  }),
+  (raw) => {
+    const value = z
+      .object({
+        rows: records,
+        active: z.string().optional(),
+        editing: z.boolean(),
+        draft: recordFields,
+      })
+      .parse(raw)
+    fields.verifyValues([...value.rows, value.draft])
+    rows.value = value.rows
+    active.value = rows.value.find((r) => r.id === value.active)
+    editing.value = value.editing && (!value.active || !!active.value)
+    if (editing.value)
+      draft.value = entries(layout.value.Editor, (k) => value.draft[k] ?? active.value?.[k] ?? '')
+  },
+)
 const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 <template>
-  <main class="frame">
-    <div class="heading row">
-      <h1>任务列表</h1>
-      <span class="push" />
-      <ThemePicker v-if="showAppearance" compact />
-      <Button variant="outline" @click="scene.edit">修改组合</Button>
-      <Button :disabled="!scene.live.value || !access()" @click="edit">新增任务</Button>
-    </div>
-    <section class="surface">
-      <DefinePanel>
-        <RecordPanel
-          open
-          :drawer="!editing"
-          :locked="scene.editing.value || discardOpen"
-          :title="editing ? (active ? '编辑任务' : '新增任务') : '任务详情'"
-          @close="requestClose"
-        >
-          <form v-if="editing" @submit.prevent="save">
-            <ConfirmAction
-              v-model:open="discardOpen"
-              title="放弃本次编辑？"
-              description="未保存的任务内容将丢失。"
-              action="确认放弃"
-              @confirm="close"
-            />
-            <SchemaFields
-              prefix="task-"
-              :schema="schema"
-              :display="display"
-              :groups="[layout.Editor]"
-              :double="false"
-              :values="draft"
-              :errors="errors"
-              @change="
-                (k, v) => {
-                  draft[k] = v
-                  delete errors[k]
-                }
-              "
-            />
-            <div class="row mt-5">
-              <Button type="button" variant="ghost" @click="scene.edit">修改组合</Button
-              ><span class="push" /><Button type="button" variant="outline" @click="requestClose"
-                >取消</Button
-              ><Button type="submit">保存</Button>
-            </div>
-          </form>
-          <template v-else-if="active"
-            ><RecordFields :items="details" />
-            <div class="row end">
-              <Button variant="outline" @click="close">关闭详情</Button
-              ><Button @click="edit">编辑</Button>
-            </div></template
+  <template v-if="recovery.ready.value">
+    <RecoveryNotice
+      v-if="!scene.editing.value && (recovery.issue.value || recovery.conflict.value)"
+      :state="recovery"
+    />
+    <main class="frame">
+      <div class="heading row">
+        <h1>{{ scene.live.value?.title || '任务列表' }}</h1>
+        <span class="push" />
+        <ThemePicker v-if="showAppearance" compact />
+        <Button variant="outline" @click="scene.edit">修改组合</Button>
+        <Button :disabled="!scene.live.value || !access()" @click="edit">新增任务</Button>
+      </div>
+      <section class="surface">
+        <DefinePanel>
+          <RecordPanel
+            open
+            :drawer="!editing"
+            :locked="scene.editing.value || discardOpen"
+            :title="editing ? (active ? '编辑任务' : '新增任务') : '任务详情'"
+            @close="requestClose"
           >
-        </RecordPanel>
-      </DefinePanel>
-      <RevisionSurface :scene="scene" />
-    </section>
-  </main>
+            <form v-if="editing" @submit.prevent="save">
+              <ConfirmAction
+                v-model:open="discardOpen"
+                title="放弃本次编辑？"
+                description="未保存的任务内容将丢失。"
+                action="确认放弃"
+                @confirm="close"
+              />
+              <SchemaFields
+                prefix="task-"
+                :schema="schema"
+                :display="display"
+                :groups="[layout.Editor]"
+                :double="false"
+                :values="draft"
+                :errors="errors"
+                @change="
+                  (k, v) => {
+                    draft[k] = v
+                    delete errors[k]
+                  }
+                "
+              />
+              <div class="row mt-5">
+                <Button type="button" variant="ghost" @click="scene.edit">修改组合</Button
+                ><span class="push" /><Button type="button" variant="outline" @click="requestClose"
+                  >取消</Button
+                ><Button type="submit">保存</Button>
+              </div>
+            </form>
+            <template v-else-if="active"
+              ><RecordFields :items="details" />
+              <div class="row end">
+                <Button variant="outline" @click="close">关闭详情</Button
+                ><Button @click="edit">编辑</Button>
+              </div></template
+            >
+          </RecordPanel>
+        </DefinePanel>
+        <RevisionSurface :scene="scene"
+          ><template #storage><RecoveryNotice :state="recovery" /></template
+        ></RevisionSurface>
+      </section>
+    </main>
+  </template>
+  <p v-else-if="recovery.revoked.value" role="alert">当前身份或权限已变化，请重新打开。</p>
+  <p v-else role="status">正在核对本机记录与访问权限…</p>
 </template>

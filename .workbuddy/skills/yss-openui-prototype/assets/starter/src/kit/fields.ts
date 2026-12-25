@@ -24,7 +24,8 @@ const shape = z.strictObject({
   required: z.array(z.string()),
   properties: z.record(z.string(), z.unknown()),
 })
-type Schema = { properties: Record<string, Field>; required: string[] }
+type Sources = Record<string, (parent: string) => readonly string[]>
+export type Schema = { sources?: Sources; properties: Record<string, Field>; required: string[] }
 type Values = Record<string, string>
 const isExtra = (k: string) => /^x_[a-zA-Z][a-zA-Z0-9_]*$/.test(k)
 function stable(v: unknown): unknown {
@@ -48,6 +49,7 @@ export function fieldBlock(
   const spec = block(render, fixed, optional)
   return {
     render,
+    optional,
     validate(args) {
       if (new Set(args).size !== args.length) return '字段重复'
       return spec.validate(args.filter((k) => !isExtra(k)))
@@ -55,11 +57,35 @@ export function fieldBlock(
   }
 }
 
+export function applicable(
+  schema: Schema,
+  key: string,
+  values: Values,
+  seen = new Set<string>(),
+): boolean {
+  if (seen.has(key)) return true
+  seen.add(key)
+  const ui = schema.properties[key]['x-ui']
+  const rule = ui?.visibleWhen
+  if (rule && (!applicable(schema, rule.field, values, seen) || values[rule.field] !== rule.equals))
+    return false
+  return !ui?.optionsFrom || applicable(schema, ui.optionsFrom.field, values, seen)
+}
+export function available(schema: Schema, key: string, values: Values) {
+  const field = schema.properties[key],
+    rule = field['x-ui']?.optionsFrom
+  const options = fieldOptions(field) ?? []
+  if (!rule) return options
+  const ids = new Set(schema.sources?.[rule.source]?.(values[rule.field] ?? '') ?? [])
+  return options.filter((o) => ids.has(o.const))
+}
+
 export function createFields(
   baseForm: string,
   slots: { edit: string; list: string; detail: string },
   access: () => boolean,
   seed: Record<string, Field> = {},
+  sources: Sources = {},
 ) {
   if (new Set(Object.values(slots)).size !== 3) throw Error('列表、详情和编辑须分别指定')
   const pinned = JSON.parse(baseForm) as Schema
@@ -69,14 +95,30 @@ export function createFields(
   function parse(raw: string) {
     const schema = decode(raw)
     for (const f of Object.values(schema.properties)) f.title = caption(f)
-    return schema
+    return { ...schema, sources }
   }
   function remember(raw: string) {
     registry = mergeRegistry(registry, decode(raw).properties)
   }
+  function verifyValues(rows: Values[]) {
+    if (!access()) throw Error('权限已收回')
+    for (const row of rows)
+      for (const [key, raw] of Object.entries(row)) {
+        if (!isExtra(key)) continue
+        if (!Object.hasOwn(registry, key)) throw Error('本机记录字段未登记')
+        if (registry[key].items) unpack(raw)
+      }
+  }
   function bindings(rows: () => Values[]) {
     return {
       registry: () => registry,
+      restoreRegistry: (saved: Record<string, unknown>) => {
+        const before = registry
+        registry = mergeRegistry(registry, z.record(z.string(), extension).parse(saved))
+        return () => {
+          registry = before
+        }
+      },
       remember,
       resolve: (nodes: Layout, form: Record<string, unknown>) =>
         bind(nodes, form.properties as Record<string, Field>, targets),
@@ -121,6 +163,31 @@ export function createFields(
         ids.add(o.const)
       }
     }
+    const editor = bind(nodes, properties as Record<string, Field>, targets)[slots.edit]
+    for (const [key, value] of Object.entries(properties)) {
+      const f = value as Field,
+        ui = f['x-ui']
+      if (!ui) continue
+      for (const ref of [ui.visibleWhen?.field, ui.optionsFrom?.field, ui.notBefore]) {
+        if (!ref) continue
+        const parent = properties[ref] as Field
+        if (
+          !parent ||
+          editor.indexOf(ref) < 0 ||
+          editor.indexOf(ref) >= editor.indexOf(key) ||
+          parent.items ||
+          parent.readOnly
+        )
+          throw Error(key + ' 需引用编辑区中排在前面的可编辑单值字段 ' + ref)
+      }
+      if (ui.optionsFrom && (!fieldOptions(f) || !Object.hasOwn(sources, ui.optionsFrom.source)))
+        throw Error(key + ' 请选择已登记的选项来源')
+      if (
+        ui.notBefore &&
+        (f['x-widget'] !== 'date' || (properties[ui.notBefore] as Field)['x-widget'] !== 'date')
+      )
+        throw Error(key + ' 只能比较日期字段')
+    }
     mergeRegistry(registry, properties as Record<string, Field>)
     for (const slot of Object.values(slots))
       for (const key of nodes[slot]) {
@@ -152,14 +219,28 @@ export function createFields(
   }
   function validate(schema: Schema, nodes: Layout, draft: Values, saved: Values) {
     if (!access()) throw Error('权限已收回')
+    const values = { ...saved, ...draft }
     const errors: Values = {}
     for (const key of nodes[slots.edit]) {
+      if (!applicable(schema, key, values)) continue
       const field = schema.properties[key],
         v = draft[key] ?? saved[key] ?? ''
       const issue = invalid(field, v)
       if (field.readOnly || obsolete(field, v, saved[key] ?? '').length)
         errors[key] = '取值不可写，请改选或清空'
       else if (issue) errors[key] = issue
+      else {
+        const ui = field['x-ui'],
+          earlier = ui?.notBefore
+        if (v && earlier && applicable(schema, earlier, values) && v < values[earlier])
+          errors[key] = '不得早于' + schema.properties[earlier].title
+        if (v && ui?.optionsFrom) {
+          const ids = new Set(available(schema, key, values).map((o) => o.const))
+          const old = field.items ? unpack(saved[key]) : [saved[key]]
+          if ((field.items ? unpack(v) : [v]).some((id) => !ids.has(id) && !old.includes(id)))
+            errors[key] = '关联选项已变化，请改选或清空'
+        }
+      }
     }
     return errors
   }
@@ -167,7 +248,9 @@ export function createFields(
     const issue = Object.entries(validate(schema, nodes, draft, saved))[0]
     if (issue) throw Error(issue.join(' · '))
     const out: Values = {}
+    const values = { ...saved, ...draft }
     for (const k of nodes[slots.edit]) {
+      if (!applicable(schema, k, values)) continue
       const v = draft[k] ?? saved[k] ?? ''
       out[k] = schema.properties[k]['x-widget'] === 'money' ? money(v) : v
     }
@@ -219,5 +302,16 @@ export function createFields(
     for (const { key, restore } of lost) draft[key] = restore
     for (const k of next[slots.edit]) if (!prev[slots.edit].includes(k)) draft[k] = saved[k] ?? ''
   }
-  return { bindings, validate, check, remember, display, patch, losses, reconcile, parse }
+  return {
+    verifyValues,
+    bindings,
+    validate,
+    check,
+    remember,
+    display,
+    patch,
+    losses,
+    reconcile,
+    parse,
+  }
 }

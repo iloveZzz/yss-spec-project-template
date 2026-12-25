@@ -46,7 +46,7 @@ cp "$DESIGN/assets/shadcn-vue-authoring/theme.css" "$DIR/src/theme.css"
 
 ```sh
 cd prototypes/demo-a2ui  # 与上一步的目标目录一致
-pnpm add --save-exact @a2ui/web_core@0.16.1
+pnpm add --save-exact @a2ui/web_core@0.19.1
 pnpm exec vite build
 VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1
 ```
@@ -57,7 +57,7 @@ VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1
 
 ## 一次界面更新如何发生
 
-1. `scenes.ts` 用 `version: "1.0"` 和官方 Basic Catalog ID 创建一个 surface。组件通过稳定 ID 引用，`root` 是内容入口。文案可直接给出，数据用 `{"@path":"/time"}` 绑定。
+1. `scenes.ts` 用 `version: "1.0"` 和官方 Basic Catalog ID 创建一个 surface。组件 ID 用英文字母或下划线开头，随后只用英文字母、数字或下划线。组件通过稳定 ID 引用，`root` 是内容入口。文案可直接给出，数据用 `{"@path":"/time"}` 绑定。
 2. `updateComponents` 更新已有 ID 或添加节点。切换布局时改父节点的 `children`。从可见树移除一项只需断开父引用。单独修改文案或业务字段使用 `updateDataModel`；更新单个字段时明确给出 `path`。
 3. `surface.ts` 调用官方 v1.0 消息 Schema、Basic Catalog 和 Core。它只接收指定 surface 的三种消息。它在临时处理器中重放从创建开始的短消息序列，整段成功后才替换 Vue 中的可见树。失败保留上次画面与动作，错误通过宿主呈现。这种处理适合本地短场景；长时流式会话需另外处理增量、轮次和生命周期。
 4. `SurfaceNode.vue` 用 Card、Button 及语义布局渲染 Core 解析出的节点。基础子集包括 Card 单子节点、Column 纵向拉伸子列表（`items-stretch`）、Row 横向自动换行子列表（`flex-wrap`）、Text 纯文本或路径、带文本标签的 Button 具名事件（`w-fit`，不随列宽拉满）。Basic Catalog 的 `Button.variant` 枚举与 shadcn-vue 映射如下，**不要在 Basic `Button` 上直接写 `outline` 或 `ghost`**（否则会触发 A2UI 协议校验拦截）：
@@ -85,3 +85,9 @@ VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1
 | 点击“测试未映射组件”，再点主操作按钮 | 显示未映射组件错误，旧画面仍可操作，下一次有效更新清除错误 |
 
 在原型交互说明注明模拟数据、已验证的动作和未覆盖的组件。真实模型、传输协议或后台服务仅在任务要求并实际接入时计入验证。版本字段与消息方向见 [A2UI 1.0 JSON Schemas](https://a2ui.org/specification/v1.0/schemas/)，组件字段见 [Basic Catalog](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/)。
+
+## 工作台中的两种答复
+
+独立原型沿用本地 catalog 和宿主动作。工作台消息的 Column 可以包含一个扩展节点，例如 `{"id":"draft","component":"YssForm","@catalogId":"urn:yss:a2ui:draft:v1","fields":[{"id":"plan","label":"方案","type":"select","options":["甲","乙"]},{"id":"day","type":"date","label":"日期","visibleWhen":{"field":"plan","equals":"乙"}}]}`。填入草稿只追加文本，用户继续编辑后自行发送。
+
+要暂停原轮等待答复，由宿主调用 ask_structured_input，指定 cardType 为 form、title 和 fields。短表单 1 至 6 项，支持 text、textarea、date、select、multi 和 object。选择类的 options 用不重复字符串，object 可搜索。section 分区，previousValue 对照原值，visibleWhen 只引用前面的字段。使用真实待答卡提交，消息不能指定正式答复目标。送达不明先核对回执，已锁定的答复只能重试原内容。禁止索取凭据。

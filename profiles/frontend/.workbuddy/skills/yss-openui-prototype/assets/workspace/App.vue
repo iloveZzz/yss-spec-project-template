@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { z } from 'zod'
+import RecoveryNotice from './kit/RecoveryNotice.vue'
+import { useRecovery, records, recordFields } from './kit/recovery'
 import ThemePicker from '@/appearance/ThemePicker.vue'
 import { computed, h, reactive, ref, nextTick, watch } from 'vue'
 import { createReusableTemplate, useMediaQuery, useTimeoutFn } from '@vueuse/core'
@@ -44,7 +47,29 @@ import { createRevision } from './kit/revision'
 import { move } from './kit/document'
 import { useWorkspacePages } from './kit/useWorkspacePages'
 import { sampleProjects, type Project } from './projects'
-import DeliverySchedule from './DeliverySchedule.vue'
+import { defineAsyncComponent } from 'vue'
+const ReviewTree = defineAsyncComponent(() => import('./ReviewTree.vue'))
+const reviewState = z.object({
+  open: z.boolean(),
+  query: z.string(),
+  stage: z.string(),
+  page: z.number().int().positive(),
+  selected: z.array(z.string()),
+  collapsed: z.array(z.string()),
+  failed: z.array(z.string()),
+  passed: z.array(z.string()),
+})
+const review = ref<z.infer<typeof reviewState>>({
+  open: false,
+  query: '',
+  stage: '',
+  page: 1,
+  selected: [],
+  collapsed: [],
+  failed: [],
+  passed: [],
+})
+const DeliverySchedule = defineAsyncComponent(() => import('./DeliverySchedule.vue'))
 import ProjectMark from './ProjectMark.vue'
 import fieldHistory from './field-history.json?raw'
 import page from './page.oui?raw'
@@ -63,7 +88,8 @@ const pages = computed(() => [
   { key: 'drafts', label: '草稿箱', icon: NotebookPen, count: drafts.size },
 ])
 const lookup = (id: string) => projects.value.find((r) => r.id === id)
-const { route, navigate, warning } = useWorkspacePages(
+const requestedHash = location.hash
+const { route, navigate, warning, recheck } = useWorkspacePages(
   () => pages.value.map((p) => p.key),
   (id, view) => (id === 'new' ? view === 'edit' : !!lookup(id)),
 )
@@ -107,6 +133,10 @@ const fields = createFields(
   { list: 'Records', detail: 'Details', edit: 'Editor' },
   access,
   JSON.parse(fieldHistory),
+  {
+    teamsByStage: (stage) =>
+      stage === 'research' ? ['product', 'design'] : ['design', 'ops', 'product', 'dev'],
+  },
 )
 const listFirst = (slots: string[]) => slots.indexOf('list') < slots.indexOf('cards')
 const requiredStages = [
@@ -321,8 +351,7 @@ function star(id: string) {
     })
 }
 function reset() {
-  history.replaceState(null, '', location.pathname + location.search)
-  location.reload()
+  void recovery.reset()
 }
 const heading = computed(() =>
   route.value.view === 'index'
@@ -343,305 +372,409 @@ watch(
   },
   { immediate: true, flush: 'sync' },
 )
+const recovery = useRecovery(
+  scene,
+  () => 'local',
+  () => ({
+    review: review.value,
+    projects: projects.value,
+    stars: [...favorites],
+    drafts: [...drafts],
+    filters,
+    route: route.value,
+    phase: phase.value,
+    month: month.value,
+    date: selectedDate.value,
+    view: viewOverride.value,
+    phone: phone.value,
+    compact: compact.value,
+  }),
+  (raw) => {
+    const value = z
+      .object({
+        review: reviewState.optional(),
+        projects: records,
+        stars: z.array(z.string()),
+        drafts: z.array(z.tuple([z.string(), recordFields])),
+        filters: recordFields,
+        route: z.object({
+          page: z.string(),
+          view: z.enum(['index', 'detail', 'edit']),
+          id: z.string(),
+        }),
+        phase: z.string(),
+        month: z.string(),
+        date: z.string(),
+        view: z.enum(['list', 'cards']).optional(),
+        phone: z.boolean().optional(),
+        compact: z.boolean(),
+      })
+      .parse(raw)
+    fields.verifyValues([...value.projects, ...value.drafts.map(([, row]) => row)])
+    projects.value = value.projects
+    if (value.review) {
+      const restored = value.review
+      restored.selected = [...new Set(restored.selected.filter((id) => lookup(id)))]
+      if (!phaseOptions.value.some((o) => o.const === restored.stage)) restored.stage = ''
+      review.value = restored
+    }
+    favorites.clear()
+    for (const id of value.stars) if (lookup(id)) favorites.add(id)
+    for (const [id, row] of value.drafts) {
+      const saved = lookup(id)
+      if (saved || id === 'new')
+        drafts.set(
+          id,
+          Object.fromEntries(layout.value.Editor.map((k) => [k, row[k] ?? saved?.[k] ?? ''])),
+        )
+    }
+    for (const { key } of pages.value) filters[key] = value.filters[key] ?? ''
+    phase.value = phaseOptions.value.some((o) => o.const === value.phase) ? value.phase : ''
+    month.value = value.month
+    selectedDate.value = value.date
+    if (!new URLSearchParams(location.search).has('mode')) phone.value = value.phone ?? false
+    compact.value = value.compact
+    viewOverride.value = value.view
+    const target = value.route
+    if (requestedHash) {
+      history.replaceState(null, '', requestedHash)
+      recheck()
+    } else navigate(target.page, target.view, target.id, true)
+  },
+)
 const showAppearance = import.meta.env.VITE_YSS_APPEARANCE === 'true'
 </script>
 <template>
-  <WorkspaceShell
-    v-model:compact="compact"
-    :class="{ preview: phone && !narrow }"
-    :mode="mobile ? 'mobile' : 'desktop'"
-    title="项目空间"
-    :items="pages"
-    :page="current.key"
-    @navigate="(page) => navigate(page)"
-  >
-    <template #logo
-      ><span class="logo"><Layers :size="19" /></span
-    ></template>
-    <template #aside
-      ><div class="who">
-        <b>林</b>
-        <div>林遥<small>设计协作组</small></div>
-      </div></template
+  <template v-if="recovery.ready.value">
+    <RecoveryNotice
+      v-if="!scene.editing.value && (recovery.issue.value || recovery.conflict.value)"
+      :state="recovery"
+    />
+    <WorkspaceShell
+      v-model:compact="compact"
+      :class="{ preview: phone && !narrow }"
+      :mode="mobile ? 'mobile' : 'desktop'"
+      :title="scene.live.value?.title || '项目空间'"
+      :items="pages"
+      :page="current.key"
+      @navigate="(page) => navigate(page)"
     >
-    <template #top>
-      <span v-if="!mobile" class="crumb"><ChevronRight :size="14" /></span>
-      <template v-if="mobile && route.view !== 'index'">
-        <Button variant="ghost" aria-label="返回列表" class="back" @click="back"
-          ><ChevronLeft />返回</Button
-        >
-        <strong class="nav-title">{{ route.view === 'edit' ? heading : '项目详情' }}</strong>
-      </template>
-      <span v-else-if="mobile" class="phone-brand"><Layers />项目空间</span>
-      <strong v-else>{{ current.label }}</strong>
-      <ThemePicker v-if="showAppearance" compact />
-      <span class="push" />
-      <Button
-        v-if="!narrow"
-        variant="ghost"
-        :aria-label="phone ? '桌面模式' : '移动模式'"
-        @click="phone = !phone"
-        ><Monitor v-if="phone" /><Smartphone v-else /><span v-if="!mobile">移动模式</span></Button
+      <template #logo
+        ><span class="logo"><Layers :size="19" /></span
+      ></template>
+      <template #aside
+        ><div class="who">
+          <b>林</b>
+          <div>林遥<small>设计协作组</small></div>
+        </div></template
       >
-      <Button variant="outline" aria-label="修改组合" @click="scene.edit"
-        ><SlidersHorizontal /><span v-if="!mobile">修改组合</span></Button
-      >
-      <Button
-        v-if="!mobile || route.view === 'index'"
-        variant="ghost"
-        aria-label="重置样例"
-        title="重置样例"
-        @click="resetOpen = true"
-        ><RotateCcw
-      /></Button>
-    </template>
-    <ConfirmAction
-      v-model:open="discardOpen"
-      title="放弃本次编辑？"
-      description="将删除当前草稿。返回列表可保留草稿。"
-      action="确认放弃"
-      @confirm="cancel"
-    />
-    <ConfirmAction
-      v-model:open="resetOpen"
-      title="重置样例？"
-      description="本次会话的项目修改、收藏、草稿和未导出的设计都会清空。"
-      action="确认重置"
-      @confirm="reset"
-    />
-    <div role="status" class="notice-host">
-      <span v-if="message" class="saved"><CircleCheck />{{ message }}</span>
-    </div>
-    <div class="project-page">
-      <div class="row page-heading" :class="{ 'edit-heading': route.view === 'edit' }">
-        <Button
-          v-if="!mobile && route.view !== 'index'"
-          variant="ghost"
-          aria-label="返回列表"
-          @click="back"
-          ><ArrowLeft
-        /></Button>
-        <h1 :class="{ 'sr-only': mobile && route.view === 'edit' }" data-page-heading tabindex="-1">
-          {{ heading }}
-        </h1>
-        <span v-if="route.view === 'index'" class="qty" role="status"
-          ><span class="sr-only">{{
-            filtered && current.key !== 'calendar' ? '筛选结果' : '项目数'
-          }}</span
-          >{{ pageCount }}</span
+      <template #top>
+        <span v-if="!mobile" class="crumb"><ChevronRight :size="14" /></span>
+        <template v-if="mobile && route.view !== 'index'">
+          <Button variant="ghost" aria-label="返回列表" class="back" @click="back"
+            ><ChevronLeft />返回</Button
+          >
+          <strong class="nav-title">{{ route.view === 'edit' ? heading : '项目详情' }}</strong>
+        </template>
+        <span v-else-if="mobile" class="phone-brand"
+          ><Layers />{{ scene.live.value?.title || '项目空间' }}</span
         >
+        <strong v-else>{{ current.label }}</strong>
+        <ThemePicker v-if="showAppearance" compact />
         <span class="push" />
         <Button
-          class="add-project"
-          aria-label="新增项目"
-          v-if="route.view === 'index' && current.key === 'all'"
-          @click="go('new', true)"
-          ><Plus /><span v-if="!mobile">新增项目</span></Button
+          v-if="!narrow"
+          variant="ghost"
+          :aria-label="phone ? '桌面模式' : '移动模式'"
+          @click="phone = !phone"
+          ><Monitor v-if="phone" /><Smartphone v-else /><span v-if="!mobile">移动模式</span></Button
         >
-        <Button v-if="route.view === 'detail' && active" @click="go(active.id, true)"
-          ><Pencil />{{ drafts.has(active.id) ? '继续编辑' : '编辑' }}</Button
+        <Button variant="outline" aria-label="修改组合" @click="scene.edit"
+          ><SlidersHorizontal /><span v-if="!mobile">修改组合</span></Button
         >
+        <Button
+          v-if="!mobile || route.view === 'index'"
+          variant="ghost"
+          aria-label="重置样例"
+          title="重置样例"
+          @click="resetOpen = true"
+          ><RotateCcw
+        /></Button>
+      </template>
+      <ConfirmAction
+        v-model:open="discardOpen"
+        title="放弃本次编辑？"
+        description="将删除当前草稿。返回列表可保留草稿。"
+        action="确认放弃"
+        @confirm="cancel"
+      />
+      <ConfirmAction
+        v-model:open="resetOpen"
+        title="重置样例？"
+        description="当前版本的本机记录、项目修改、收藏、草稿和未导出的设计都会清空。"
+        action="确认重置"
+        @confirm="reset"
+      />
+      <div role="status" class="notice-host">
+        <span v-if="message" class="saved"><CircleCheck />{{ message }}</span>
       </div>
-      <p v-if="warning" role="alert" class="alert">{{ warning }}</p>
-      <DefineProjects>
-        <div
-          v-if="summary"
-          class="overview"
-          :class="{
-            'slide-filter':
-              mobile && phaseOptions.length <= 5 && phaseOptions.every((o) => o.title.length <= 3),
-          }"
-          :style="{
-            '--n': phaseOptions.length,
-            '--at': Math.max(
-              0,
-              phaseOptions.findIndex((o) => o.const === phase),
-            ),
-          }"
-          role="group"
-          aria-label="按项目阶段筛选"
-        >
+      <div class="project-page">
+        <div class="row page-heading" :class="{ 'edit-heading': route.view === 'edit' }">
           <Button
-            v-for="item in phaseOptions"
-            :key="item.const"
+            v-if="!mobile && route.view !== 'index'"
             variant="ghost"
-            :aria-label="item.title"
-            :aria-pressed="phase === item.const"
-            @click="phase = item.const"
+            aria-label="返回列表"
+            @click="back"
+            ><ArrowLeft
+          /></Button>
+          <h1
+            :class="{ 'sr-only': mobile && route.view === 'edit' }"
+            data-page-heading
+            tabindex="-1"
           >
-            {{ item.title
-            }}<b>{{ matches.filter((r) => !item.const || r.x_phase === item.const).length }}</b>
-          </Button>
+            {{ heading }}
+          </h1>
+          <span v-if="route.view === 'index'" class="qty" role="status"
+            ><span class="sr-only">{{
+              filtered && current.key !== 'calendar' ? '筛选结果' : '项目数'
+            }}</span
+            >{{ pageCount }}</span
+          >
+          <span class="push" />
+          <Button
+            variant="outline"
+            v-if="route.view === 'index' && current.key === 'all'"
+            @click="review.open = true"
+            >审批预览</Button
+          >
+          <ReviewTree
+            v-if="review.open"
+            v-model="review"
+            :projects="projects"
+            :stages="phaseOptions"
+          />
+          <Button
+            class="add-project"
+            aria-label="新增项目"
+            v-if="route.view === 'index' && current.key === 'all'"
+            @click="go('new', true)"
+            ><Plus /><span v-if="!mobile">新增项目</span></Button
+          >
+          <Button v-if="route.view === 'detail' && active" @click="go(active.id, true)"
+            ><Pencil />{{ drafts.has(active.id) ? '继续编辑' : '编辑' }}</Button
+          >
         </div>
-        <ViewDeck v-model="view" :mobile="mobile" :rows="visible" :empty="emptyTitle">
-          <template #filters>
-            <div class="find">
-              <Search :size="16" /><ClearField label="搜索项目" v-model="query"
-                ><Input
-                  id="project-search"
-                  v-model="query"
-                  aria-label="搜索项目"
-                  placeholder="搜索项目名称"
-              /></ClearField>
-            </div>
-            <span v-if="current.key === 'drafts' && !mobile" class="count">仅在本次会话保留</span>
-          </template>
-          <template #empty>
-            <component :is="filtered ? SearchX : current.icon" :size="28" aria-hidden="true" />
-            <p v-if="filtered">试试其他名称，或清空当前筛选条件。</p>
-            <p v-else-if="current.key === 'drafts'">
-              编辑项目后返回列表，未保存的内容会留在这里。刷新后清空。
-            </p>
-            <p v-else>点击项目旁的星标，即可在这里快速找到它。</p>
-            <Button v-if="filtered" variant="link" @click="clearFilters">清空筛选</Button>
-            <Button v-else variant="outline" @click="navigate('all')">查看全部项目</Button>
-          </template>
-          <template #card="{ row }">
-            <article class="project-card">
-              <div class="row">
+        <p v-if="warning" role="alert" class="alert">{{ warning }}</p>
+        <DefineProjects>
+          <div
+            v-if="summary"
+            class="overview"
+            :class="{
+              'slide-filter':
+                mobile &&
+                phaseOptions.length <= 5 &&
+                phaseOptions.every((o) => o.title.length <= 3),
+            }"
+            :style="{
+              '--n': phaseOptions.length,
+              '--at': Math.max(
+                0,
+                phaseOptions.findIndex((o) => o.const === phase),
+              ),
+            }"
+            role="group"
+            aria-label="按项目阶段筛选"
+          >
+            <Button
+              v-for="item in phaseOptions"
+              :key="item.const"
+              variant="ghost"
+              :aria-label="item.title"
+              :aria-pressed="phase === item.const"
+              @click="phase = item.const"
+            >
+              {{ item.title
+              }}<b>{{ matches.filter((r) => !item.const || r.x_phase === item.const).length }}</b>
+            </Button>
+          </div>
+          <ViewDeck v-model="view" :mobile="mobile" :rows="visible" :empty="emptyTitle">
+            <template #filters>
+              <div class="find">
+                <Search :size="16" /><ClearField label="搜索项目" v-model="query"
+                  ><Input
+                    id="project-search"
+                    v-model="query"
+                    aria-label="搜索项目"
+                    placeholder="搜索项目名称"
+                /></ClearField>
+              </div>
+              <span v-if="current.key === 'drafts' && !mobile" class="count">保存在本机</span>
+            </template>
+            <template #empty>
+              <component :is="filtered ? SearchX : current.icon" :size="28" aria-hidden="true" />
+              <p v-if="filtered">试试其他名称，或清空当前筛选条件。</p>
+              <p v-else-if="current.key === 'drafts'">
+                编辑项目后返回列表，未保存的内容会留在这里。刷新后清空。
+              </p>
+              <p v-else>点击项目旁的星标，即可在这里快速找到它。</p>
+              <Button v-if="filtered" variant="link" @click="clearFilters">清空筛选</Button>
+              <Button v-else variant="outline" @click="navigate('all')">查看全部项目</Button>
+            </template>
+            <template #card="{ row }">
+              <article class="project-card">
+                <div class="row">
+                  <ProjectMark :id="row.id" />
+                  <div class="subject">
+                    <Button :data-record="row.id" variant="link" @click="go(row.id)">{{
+                      row.name
+                    }}</Button><small>{{ row.id === 'new' ? '新建草稿' : row.id }}</small>
+                  </div>
+                  <Button
+                    v-if="row.id !== 'new'"
+                    :aria-pressed="favorites.has(row.id)"
+                    :aria-label="'收藏 ' + row.name"
+                    variant="ghost"
+                    class="pin"
+                    @click="star(row.id)"
+                    ><Star
+                  /></Button>
+                </div>
+                <dl>
+                  <template v-for="k in columns.filter((k) => k !== 'name')" :key="k"
+                    ><dt>{{ title(k) }}</dt>
+                    <dd :class="{ phase: k === 'x_phase' }" :data-phase="row[k]">
+                      {{ value(row, k) }}
+                    </dd></template
+                  >
+                </dl>
+              </article>
+            </template>
+            <template #mobile="{ row }">
+              <article class="phone-card">
                 <ProjectMark :id="row.id" />
-                <div class="subject">
-                  <Button :data-record="row.id" variant="link" @click="go(row.id)">{{
-                    row.name
-                  }}</Button><small>{{ row.id === 'new' ? '新建草稿' : row.id }}</small>
+                <div class="phone-copy">
+                  <Button
+                    :data-record="row.id"
+                    class="subject"
+                    variant="link"
+                    @click="go(row.id)"
+                    >{{ row.name }}</Button
+                  >
+                  <dl>
+                    <div
+                      v-for="k in columns.filter((k) => k !== 'name')"
+                      :key="k"
+                      :class="{ phase: k === 'x_phase' }"
+                      :data-phase="row[k]"
+                    >
+                      <dt
+                        :class="{
+                          'sr-only':
+                            ['x_phase', 'x_due', 'x_team'].includes(k) &&
+                            !schema.properties[k]['x-ui']?.label,
+                        }"
+                      >
+                        {{ title(k) }}
+                      </dt>
+                      <dd>{{ value(row, k) }}</dd>
+                    </div>
+                  </dl>
                 </div>
                 <Button
                   v-if="row.id !== 'new'"
-                  :aria-pressed="favorites.has(row.id)"
-                  :aria-label="'收藏 ' + row.name"
                   variant="ghost"
                   class="pin"
+                  :aria-pressed="favorites.has(row.id)"
+                  :aria-label="'收藏 ' + row.name"
                   @click="star(row.id)"
                   ><Star
                 /></Button>
-              </div>
-              <dl>
-                <template v-for="k in columns.filter((k) => k !== 'name')" :key="k"
-                  ><dt>{{ title(k) }}</dt>
-                  <dd :class="{ phase: k === 'x_phase' }" :data-phase="row[k]">
-                    {{ value(row, k) }}
-                  </dd></template
+                <ChevronRight v-else />
+              </article>
+            </template>
+            <template #list>
+              <Table class="project-table"
+                ><TableHeader
+                  ><TableRow
+                    ><TableHead v-for="k in columns" :key="k">{{ title(k) }}</TableHead
+                    ><TableHead>收藏</TableHead></TableRow
+                  ></TableHeader
                 >
-              </dl>
-            </article>
-          </template>
-          <template #mobile="{ row }">
-            <article class="phone-card">
-              <ProjectMark :id="row.id" />
-              <div class="phone-copy">
-                <Button :data-record="row.id" class="subject" variant="link" @click="go(row.id)">{{
-                  row.name
-                }}</Button>
-                <dl>
-                  <div
-                    v-for="k in columns.filter((k) => k !== 'name')"
-                    :key="k"
-                    :class="{ phase: k === 'x_phase' }"
-                    :data-phase="row[k]"
-                  >
-                    <dt
-                      :class="{
-                        'sr-only':
-                          ['x_phase', 'x_due', 'x_team'].includes(k) &&
-                          !schema.properties[k]['x-ui']?.label,
-                      }"
+                <TableBody
+                  ><TableRow v-for="row in visible" :key="row.id">
+                    <TableCell v-for="k in columns" :key="k"
+                      ><Button
+                        v-if="k === 'name'"
+                        :data-record="row.id"
+                        variant="link"
+                        @click="go(row.id)"
+                        >{{ row.name }}</Button
+                      ><span v-else :class="{ phase: k === 'x_phase' }" :data-phase="row[k]">{{
+                        value(row, k)
+                      }}</span></TableCell
                     >
-                      {{ title(k) }}
-                    </dt>
-                    <dd>{{ value(row, k) }}</dd>
-                  </div>
-                </dl>
-              </div>
-              <Button
-                v-if="row.id !== 'new'"
-                variant="ghost"
-                class="pin"
-                :aria-pressed="favorites.has(row.id)"
-                :aria-label="'收藏 ' + row.name"
-                @click="star(row.id)"
-                ><Star
-              /></Button>
-              <ChevronRight v-else />
-            </article>
-          </template>
-          <template #list>
-            <Table class="project-table"
-              ><TableHeader
-                ><TableRow
-                  ><TableHead v-for="k in columns" :key="k">{{ title(k) }}</TableHead
-                  ><TableHead>收藏</TableHead></TableRow
-                ></TableHeader
+                    <TableCell
+                      ><Button
+                        v-if="row.id !== 'new'"
+                        class="pin"
+                        :aria-pressed="favorites.has(row.id)"
+                        :aria-label="'收藏 ' + row.name"
+                        variant="ghost"
+                        @click="star(row.id)"
+                        ><Star /></Button
+                    ></TableCell> </TableRow></TableBody
+              ></Table>
+            </template>
+          </ViewDeck>
+        </DefineProjects>
+        <DefineSchedule>
+          <DeliverySchedule
+            v-model:month="month"
+            v-model:selected="selectedDate"
+            :mobile="mobile"
+            :rows="timeline"
+            :phase="columns.includes('x_phase') ? (row) => value(row, 'x_phase') : undefined"
+            @open="go"
+          />
+        </DefineSchedule>
+        <DefineDetails>
+          <section v-if="active" class="paper">
+            <div class="row banner">
+              <ProjectMark :id="active.id" /><span>{{ active.id }}</span
+              ><span class="push" /><span v-if="drafts.has(active.id)" class="tag amber"
+                >有未保存的草稿</span
               >
-              <TableBody
-                ><TableRow v-for="row in visible" :key="row.id">
-                  <TableCell v-for="k in columns" :key="k"
-                    ><Button
-                      v-if="k === 'name'"
-                      :data-record="row.id"
-                      variant="link"
-                      @click="go(row.id)"
-                      >{{ row.name }}</Button
-                    ><span v-else :class="{ phase: k === 'x_phase' }" :data-phase="row[k]">{{
-                      value(row, k)
-                    }}</span></TableCell
-                  >
-                  <TableCell
-                    ><Button
-                      v-if="row.id !== 'new'"
-                      class="pin"
-                      :aria-pressed="favorites.has(row.id)"
-                      :aria-label="'收藏 ' + row.name"
-                      variant="ghost"
-                      @click="star(row.id)"
-                      ><Star /></Button
-                  ></TableCell> </TableRow></TableBody
-            ></Table>
-          </template>
-        </ViewDeck>
-      </DefineProjects>
-      <DefineSchedule>
-        <DeliverySchedule
-          v-model:month="month"
-          v-model:selected="selectedDate"
-          :mobile="mobile"
-          :rows="timeline"
-          :phase="columns.includes('x_phase') ? (row) => value(row, 'x_phase') : undefined"
-          @open="go"
-        />
-      </DefineSchedule>
-      <DefineDetails>
-        <section v-if="active" class="paper">
-          <div class="row banner">
-            <ProjectMark :id="active.id" /><span>{{ active.id }}</span
-            ><span class="push" /><span v-if="drafts.has(active.id)" class="tag amber"
-              >有未保存的草稿</span
-            >
-          </div>
-          <RecordFields
-            :items="Object.fromEntries(layout.Details.map((k) => [title(k), value(active!, k)]))"
-          />
-        </section>
-      </DefineDetails>
-      <DefineEditor>
-        <form class="paper edit-paper" @submit.prevent="save">
-          <p class="count">切换页面保留输入，刷新会清空本次会话。</p>
-          <SchemaFields
-            :prefix="'project-'"
-            :schema="schema"
-            :groups="[layout.Editor]"
-            :double="!mobile"
-            :values="draft"
-            :errors="errors"
-            :display="(k, v) => fields.display(schema, k, v)"
-            @change="change"
-          />
-          <div class="row end form-actions">
-            <Button type="button" variant="outline" @click="requestCancel">放弃编辑</Button
-            ><Button type="submit">保存项目</Button>
-          </div>
-        </form>
-      </DefineEditor>
-      <RevisionSurface :scene="scene" />
-    </div>
-  </WorkspaceShell>
+            </div>
+            <RecordFields
+              :items="Object.fromEntries(layout.Details.map((k) => [title(k), value(active!, k)]))"
+            />
+          </section>
+        </DefineDetails>
+        <DefineEditor>
+          <form class="paper edit-paper" @submit.prevent="save">
+            <p class="count">切换页面保留输入，刷新会清空本次会话。</p>
+            <SchemaFields
+              :prefix="'project-'"
+              :schema="schema"
+              :groups="[layout.Editor]"
+              :double="!mobile"
+              :values="draft"
+              :errors="errors"
+              :display="(k, v) => fields.display(schema, k, v)"
+              @change="change"
+            />
+            <div class="row end form-actions">
+              <Button type="button" variant="outline" @click="requestCancel">放弃编辑</Button
+              ><Button type="submit">保存项目</Button>
+            </div>
+          </form>
+        </DefineEditor>
+        <RevisionSurface :scene="scene"
+          ><template #storage><RecoveryNotice :state="recovery" /></template
+        ></RevisionSurface>
+      </div>
+    </WorkspaceShell>
+  </template>
+  <p v-else-if="recovery.revoked.value" role="alert">当前身份或权限已变化，请重新打开。</p>
+  <p v-else role="status">正在核对本机记录与访问权限…</p>
 </template>
