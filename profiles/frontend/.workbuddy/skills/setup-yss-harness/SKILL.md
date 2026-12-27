@@ -1,20 +1,11 @@
 ---
 name: setup-yss-harness
-description: 安装升级 YSS CLI 与技能，生成脚手架，诊断同步与宿主发现问题，配置单仓 Git、工单及可选的规格保存同步。
+description: 安装或升级 YSS CLI 和技能，初始化产品 Home、生成脚手架，配置 Git、工单和可选的规格同步，排查同步冲突与技能发现问题。
 ---
 
 # 安装与接入 YSS
 
-## 一次准备研发项目
-
-确认创建完整项目时，一次复用产品名、英文标识、领域、规模、范围原话和目标目录。逐仓区分新建、复用与跳过。推荐 Spec 兼任 Home、七模块 DDD 和 Vue 3。允许显式选择六模块、MVC、资源或仅源码。咨询只说明命令。既有根仓内生成不另建 Git 或自动建立地图。
-
-1. 查实际版本、`init --help`、`scaffold catalog --json` 和所选子命令帮助。完整项目需要 `productHome`，七模块须有 `ddd7`。缺少能力在写入前提示升级或主动改选。核对目录交叠、子模块、地图标识、已有检出、配方和授权。逐仓预览共享与本机影响，一次确认后按顺序执行。
-2. 新建 Home 用 `yss init --profile spec --root /Projects/care-spec --project-name 客户协作平台 --project-key care`，按输入追加 `--business-domain`、`--team-size`、`--product-scope`。核对 README、身份、词汇、Wiki、规格、原型和决策入口。范围说明默认不算主规格。
-3. 应用按对应脚手架技能生成，同时传 `--product-name 客户协作平台 --home-id spec`（沿用真实地图标识）。仅在选择工程技能时接着 `attach --installation skills`。复用默认只核对与登记。保留历史收据，依据当前模块与入口描述现状。只补资料时逐项展示缺口，手工正文、已登记范围和未选仓不动。
-4. 对获准新仓建立本地空基线，按 `yss-home-repo` 核实真实检出、创建或沿用 REPOSITORIES.md、反向入口与忽略且未跟踪的本机绑定。工作台可用时核实登记，离线时单列未登记。未选提交就保留未提交状态，选中也仅提交核过的本次共享成果。个人文件、锁与事务排除。构建和启动另按选择执行，汇报每仓结果及证据，失败只重试缺项。频道创建单独确认。
-
-按用户目标选择操作，复用已有路径和授权。
+按用户目标选择操作，沿用已有路径和授权。程序升级、工程同步和独立技能更新分别执行。
 
 | 用户目标 | 操作 |
 | --- | --- |
@@ -25,22 +16,52 @@ description: 安装升级 YSS CLI 与技能，生成脚手架，诊断同步与�
 | 完整初始化或接入单个工程 | 按[工程初始化与协作配置](references/project-onboarding.md)安排源码、技能、Git、远程、Issue tracker 与 triage 标签。已有配置优先复用，目标未定时继续能独立完成的工作 |
 | 组建或巡检产品/工程 Home Repo 与多仓关系 | 交由 `yss-home-repo` 处理（盘点关联仓、维护对齐工作台的 `REPOSITORIES.md`、本机绑定与多仓漂移体检） |
 
-使用 CLI 前核对实际程序路径、`yss version`、`yss help` 和目标命令帮助。示例中的 `yss` 使用本轮已核验的程序。模板和技能来自该程序的内嵌 Bundle。独立技能可直接安装。正式版本和支持平台以所选来源的实际 Release 为准。
+已有 CLI 时，macOS 用 `command -v yss`，Windows PowerShell 用 `Get-Command yss -All` 查入口。核对实际程序的 `yss version --json`、`yss help` 和目标命令帮助。未安装时直接按下文初装。示例中的 `yss` 指本轮核实的程序。
 
 ## 安装或升级程序
 
-在线默认使用 [GitHub 公开发行](https://github.com/iloveZzz/yss-cli/releases)，显式选择 GitLab 时使用 `https://gitlab.yss.test:9443/yss/yss-cli`。优先采用用户指定版本，无指定时查询所选来源的最新正式 Release，排除草稿、预发布和未来发行，固定版本、来源、完整 Rust target 和归档摘要。资产通常为 `yss_<版本>_<完整Rust target>.tar.gz`，Windows 为 `.zip`。按发行实际资产核实当前系统和架构是否有包。当前轻量 Rust CLI 携带模板 Bundle，YSS Desktop 独立提供 Node.js 工作台服务。旧版是否内嵌运行时以对应发行清单和命令帮助为准。Apple 芯片运行新版工作台需要 macOS 13.5 或以上；项目同步、脚手架等工程命令独立运行。
+优先采用用户指定版本。未指定时查询所选来源的最新正式 Release，排除草稿、预发布和未来发行。固定版本、来源、完整 Rust target 与归档摘要，核实当前系统有对应资产。轻量 CLI 内嵌模板与技能，工程命令无需 Node.js 或桌面服务。YSS Desktop 独立提供工作台。
 
-GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_CA_FILE` 和有项目、Release、资产读取权限的受限 PAT `YSS_GITLAB_TOKEN`。核实完整项目路径、Web URL 和动态正数项目 ID。令牌只经内存中的受限请求头发送，URL、参数、日志和产物保持无凭据。`--source` 仅用于在线升级，离线使用 `--artifact` 和 `--sha256`。沿用已选来源及其校验方式。遇到 `NOT_READY` 核实发行和平台资产，遇到 `NETWORK` 核实网络、CA 或访问凭据，遇到 `DIGEST_MISMATCH` 停止使用该归档并核实发布摘要。
+### 选择发行包
 
-首次安装或替换旧 Go 安装入口时，下载匹配归档及 `SHA256SUMS`。先核验归档摘要，再检查仅有预期的程序和 `release-manifest.json`，拒绝越界、链接、重复路径和特殊文件。在实际物理路径的临时目录取得程序。核对清单的 `format: yss.release`、`formatVersion: 1`、构建记录、精确 target 及载荷摘要，再查看程序版本和帮助。初装使用 Git 工作树之外的独立新目录或空目录，保留旧程序目录及收据。
+以 [YSS CLI 4.4.1](https://github.com/iloveZzz/yss-cli/releases/tag/v4.4.1) 为例，两个平台共用一份 [SHA256SUMS](https://github.com/iloveZzz/yss-cli/releases/download/v4.4.1/SHA256SUMS)。其他版本按其实际资产选择，不沿用示例版本或摘要。
+
+| 平台 | 归档 | 在下载目录计算 SHA-256 |
+| --- | --- | --- |
+| macOS 13.5 及以上，Apple Silicon | `yss_4.4.1_aarch64-apple-darwin.tar.gz` | `shasum -a 256 yss_4.4.1_aarch64-apple-darwin.tar.gz` |
+| Windows x64，PowerShell | `yss_4.4.1_x86_64-pc-windows-msvc.zip` | `(Get-FileHash .\yss_4.4.1_x86_64-pc-windows-msvc.zip -Algorithm SHA256).Hash.ToLowerInvariant()` |
+
+只下载当前平台的包时，按完整文件名匹配清单中的唯一一行。对比归档本身的 64 位小写摘要，不能用解压后程序的摘要代替。来源不明、条目缺失、重复或摘要不符时停止安装。
+
+### 已有 Rust 安装
+
+默认使用 [GitHub 公开发行](https://github.com/iloveZzz/yss-cli/releases)，匿名读取。已确认授权升级到 4.4.1 且入口所在目录有 Rust 工具收据时，可执行以下命令。仅要求预览时止于第一条。
 
 ```text
-<已校验的新程序> upgrade --artifact <归档绝对路径> --sha256 <实际归档摘要> --tool-root <新的工具目录>
-<新工具目录中的程序> doctor --root <新的工具目录> --json
+yss upgrade --to 4.4.1 --dry-run --json
+yss upgrade --to 4.4.1 --json
+yss version --json
 ```
 
-升级命令可加 `--dry-run` 查看目标版本和归档摘要。核对安装后的程序版本、构建和 `.yss/tool.json` 后，按安装授权配置 PATH 或入口链接。先保留现有入口的恢复方式，切换后重新核对入口解析及实际执行的程序。已有 Rust 安装可以在线更新，例如 `yss upgrade --source <github或gitlab> --to <固定版本> --tool-root <工具目录>`。CLI 更新与工程同步分别执行。
+`--to` 指定稳定版本。目标安装不在当前程序目录时，预览和执行均显式传 `--tool-root <实际工具目录>`。核对预览中的 `targetVersion`、`target`、`archiveSha256`。同版同包且程序完整时可返回 `unchanged`。禁止降级，不强行覆盖同版本不同来源的程序。
+
+`--source gitlab` 只访问 CLI 固定的 `https://gitlab.yss.test:9443/yss/yss-cli`，不会跟随工程的 Git 远端。仅此在线来源使用显式 CA `YSS_GITLAB_CA_FILE` 和有项目、Release、资产读取权限的受限 PAT `YSS_GITLAB_TOKEN`。核实完整项目路径、Web URL 和动态正数项目 ID。令牌只经内存中的受限请求头发送，URL、参数、日志和产物保持无凭据。
+
+### 首次安装与离线升级
+
+使用其他 GitLab 实例时，从用户选定项目的 Release 下载平台归档和校验清单，按上表校验后离线安装。内网镜像使用 HTTP 时，另从可信渠道核对同一归档的摘要。不要把内网地址传给 `--source`，也不要向镜像发送固定来源的令牌。`--artifact` 和 `--sha256` 必须配对，不能与 `--source` 混用。
+
+首次安装或替换旧 Go 入口时，先核验归档摘要。检查归档根目录仅有 `yss` 或 `yss.exe` 和 `release-manifest.json`，拒绝越界、链接、重复路径与特殊文件。在独立的物理临时目录解包，核对清单的 `format: yss.release`、`formatVersion: 1`、构建来源、精确 target 和程序载荷摘要。核实后才运行新程序查看版本和帮助。初装在 Git 工作树外选择新目录或空目录，保留旧安装及收据。
+
+```text
+<已核验程序> upgrade --artifact <归档绝对路径> --sha256 <归档摘要> --tool-root <工具目录> --dry-run --json
+<已核验程序> upgrade --artifact <归档绝对路径> --sha256 <归档摘要> --tool-root <工具目录> --json
+<工具目录中的程序> doctor --root <工具目录> --json
+```
+
+已有 Rust 安装离线更新时可用原程序，目标指向原工具目录。使用真实物理路径，避免 `..` 和符号链接。安装后对照 `.yss/tool.json` 的 `build` 和 `archiveSha256`，分别核实程序版本、架构、来源提交、Bundle 和归档摘要。按授权更新 PATH 或入口链接，保留恢复方式，重新解析入口并运行 `yss version --json`。4.4.1 可用 `yss license` 查看许可证。
+
+遇到 `NOT_READY` 核实正式发行与平台资产。遇到 `NETWORK` 核实网络、来源、CA 或访问权限，保留原来源重试。遇到 `DIGEST_MISMATCH` 停止使用该归档，核查发行摘要。不要自动切换来源。
 
 ### 轻量 CLI 与桌面服务
 
@@ -48,7 +69,7 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 
 先核对目标版本帮助。轻量版工程命令、脚手架、团队远程客户端和 `workbench local-scan` 独立运行。使用本机在线功能时启动 YSS Desktop，在设置中选对目录，运行 `yss workbench instances --root . --json` 核实实例。多个实例匹配时指定 `--data-dir <绝对路径>`。运行 `yss workbench` 取得一次性浏览器链接后退出，`--no-open` 只显示链接。在线命令默认只复用已运行服务，兼容 `--if-running` 和 `--port 0`。
 
-从 3.26.6 升级 CLI 保留业务库、原运行缓存、常驻偏好及在途作业。独立保留旧程序、收据和备份，升级器禁止直接降级。需要接管更早的 Rust 数据时，先在旧版本核对未完成作业、取回草稿，原始 JSON 先在旧入口转为 SQLite。经授权停服后，按目标检出 `docs/desktop-build.md` 在桌面资源目录调用随包组件。macOS 使用 `./node-runtime/node ./app/dist/cli.js`，Windows 使用对应的 node.exe。
+从 3.26.6 升级 CLI 保留业务库、原运行缓存、常驻偏好及在途作业。独立保留旧程序、收据和备份，升级器禁止直接降级。需要接管更早的 Rust 数据时，先在旧版本核对未完成作业、取回草稿，原始 JSON 先在旧入口转为 SQLite。经授权停服后，在桌面资源目录调用随包组件，先核对所装桌面版本的维护命令，参见[桌面维护说明](https://github.com/iloveZzz/yss-cli/blob/v4.4.1/docs/desktop-build.md)。macOS 使用 `./node-runtime/node ./app/dist/cli.js`，Windows 使用对应的 node.exe。
 
 ```text
 ./node-runtime/node ./app/dist/cli.js adopt --data-dir <旧库隔离副本> --backup-dir <独立新备份目录>
@@ -71,13 +92,17 @@ GitHub 发行可匿名读取。仅选择 GitLab 时使用显式 CA `YSS_GITLAB_C
 
 **前端初始化。** `frontend` 的 `project` 和 `skills` 均必装 `modern-web-guidance`。在 `init`、`attach` 或首次同步到该技能的新版本后，按目标工程 `.agents/skills/modern-web-guidance/SKILL.md` 完成检索和正文读取，核实后再报告前端已初始化。YSS 命令只安装文件，未完成时单列原因。预览、只读查询及其他 Profile 不执行此步骤。
 
-新目录或空目录用 `init`，已有普通目录用 `attach`，已接入项目用 `sync`。常规同步沿用已有 Profile 和安装范围。
+新目录或空目录用 `init`，已有普通目录用 `attach`，已接入项目用 `sync`。同步读取当前程序的内嵌 Bundle。更新公开技能仓不会改变已发布的 CLI。核对目标工程 `.yss/project.json` 中的 `profile`、`installation`、`explicitSkills` 和 `bundleDigest`。常规同步沿用原工程类型、安装范围和显式选项，按新 Bundle 重算默认技能。`sync --profile` 仅校验工程类型。
 
 ```text
 yss init --root <新目录> --profile spec --installation skills
 yss attach --root <已有工程> --profile backend --installation skills
-yss sync --root <受管目录>
+yss sync --root <受管目录> --dry-run --json
+yss sync --root <受管目录> --json
+yss doctor --root <受管目录> --json
 ```
+
+按目标选择命令。跨版本同步先查看预览的 `result.changes` 和 `result.preserved`，确认增删范围与用户授权一致再写入。同步后对照收据和 `doctor` 差异，保留用户定制。
 
 明确要求切换安装范围时才传 `--installation project|skills`。例如切换到 `project` 时用 `yss sync --root <受管目录> --installation project --dry-run --json` 核对 `changes` 中的新增、替换、删除和 `preserved` 中的保留项。退出选集且未修改的受管文件可能被删除。预览符合目标后执行同一命令，去掉 `--dry-run`。
 
@@ -104,15 +129,28 @@ npx skills@<已核实版本> add iloveZzz/yss-spec-dev-skills --skill setup-yss-
 
 默认安装到当前项目。用户要求用户级安装时加 `--global`，宿主参数按实际目标填写，例如 Claude Code 使用 `--agent claude-code`。同名时先查已有来源、内容和宿主发现路径，保留用户定制。环境不适合运行 skills CLI 时，可将选定技能、引用资源与许可证放入宿主确认支持的目录。独立技能沿自身安装来源更新，受管项目按项目收据同步。
 
+## 一次准备研发项目
+
+确认创建完整项目时，复用产品名、英文标识、领域、规模、范围原话和目标目录。逐仓区分新建、复用与跳过。推荐 Spec 兼任 Home、七模块 DDD 和 Vue 3。允许显式选择六模块、MVC、资源或仅源码。咨询只说明命令。既有根仓内生成不另建 Git 或自动建立地图。
+
+1. 查实际版本、`yss init --help` 和所选子命令帮助。完整项目需要 `yss scaffold catalog --json` 的 `result.productHome` 为 `true`，七模块还需 `result.architectures` 包含 `ddd7`。缺少能力时，在写入前说明可升级或改选的方案。核对目录交叠、子模块、地图标识、已有检出、配方和授权。逐仓预览共享与本机影响，一次确认后按顺序执行。
+2. 新建 Home 用 `yss init --profile spec --root ./care-spec --project-name 客户协作平台 --project-key care`，按输入追加 `--business-domain`、`--team-size`、`--product-scope`。核对 README、身份、词汇、Wiki、规格、原型和决策入口。范围说明默认不算主规格。
+3. 应用按对应脚手架技能生成，同时传 `--product-name 客户协作平台 --home-id spec`（沿用真实地图标识）。仅在选择工程技能时接着 `attach --installation skills`。复用默认只核对与登记。保留历史收据，依据当前模块与入口描述现状。只补资料时逐项展示缺口，手工正文、已登记范围和未选仓不动。
+4. 对获准新仓建立本地空基线，按 `yss-home-repo` 核实真实检出、创建或沿用 REPOSITORIES.md、反向入口与忽略且未跟踪的本机绑定。工作台可用时核实登记，离线时单列未登记。未选提交就保留未提交状态，选中也仅提交核过的本次共享成果。个人文件、锁与事务排除。构建和启动另按选择执行，汇报每仓结果及证据，失败只重试缺项。频道创建单独确认。
+
 ## 生成工程源码
 
-Java 使用 `scaffold catalog`、`scaffold ddd` 或 `scaffold mvc`：简短命令只需五项工程参数（`--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`），其余技术参数按 `catalog` 的默认配方或唯一匹配补齐，也支持显式指定平台和坐标；自 CLI 3.25.0 起 `scaffold ddd` 同步生成 `*-client` 契约模块及其 POM。Vue 使用 CLI 3.3.0 起支持的 `scaffold frontend`，需要对应 Bundle 资源。先读实际帮助与 catalog。
+按 `yss scaffold catalog --json`、目标子命令帮助和实际 Bundle 选择生成器。`ddd7` 生成七模块工程，ACL 是空骨架，Web 放在 Adapter。`ddd` 保留含 `*-client` 的六模块结构，`mvc` 生成分层 MVC 工程。Java 的五个必填参数见下例，技术参数由默认配方或唯一匹配补齐，也可显式指定平台与坐标。4.4.1 的默认配方为 YSS 4.0.0-SNAPSHOT、Spring Boot 4.2.0、Java 17。
 
 ```text
 yss scaffold catalog --json
+yss scaffold ddd7 --help
+yss scaffold ddd7 --project-name care-api --base-package com.example.care --group-id com.example --project-version 1.0.0-SNAPSHOT --output-dir . --dry-run --json
 yss scaffold frontend --help
-yss scaffold frontend --project-name <小写kebab-case工程名> --output-dir <已存在父目录>
+yss scaffold frontend --project-name care-web --output-dir . --dry-run --json
 ```
+
+按选择执行。父目录必须已存在。若应用属于产品 Home，预览和执行均传入已核实的 `--product-name` 和 `--home-id`。授权生成时去掉 `--dry-run`。
 
 默认要求目标目录尚未存在。若对应子命令的帮助列出 `--into-empty`，可在独立空目录中生成 Vue、DDD 或 MVC 工程。仍以父目录作为 `--output-dir`，目录名作为 `--project-name`。先预览目录和 Git 边界，保留已有内容及事务记录。已有源码的工程按原工程增量改造。
 

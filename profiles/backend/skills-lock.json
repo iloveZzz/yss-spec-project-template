@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "b434cec72f850e91e3707d62da5c3b3395db29c5d1047e9374b07c16abfedf11",
+        "effectiveHash": "6fa7d453161ff33f95b26cfb7222ec1ea261b6244bec0e0afb6175dfae6c552b",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
