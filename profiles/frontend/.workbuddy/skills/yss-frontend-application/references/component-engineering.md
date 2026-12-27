@@ -78,4 +78,6 @@ Dialog/Sheet 等应有可访问名称；需要隐藏标题时保留辅助技术�
 
 ## 使用 YSS 桌面资产时
 
+新 starter 在 `src/styles/tokens.css` 维护角色，在 `src/styles/theme.css` 映射组件。Grok 的 `--yss-colors-primary` 用于强调图形，`--primary`、`--ring` 和链接使用 `--yss-color-primary-control`，主按钮文字使用 `--yss-color-on-primary`。侧栏 `--sidebar-accent` 取 `--yss-colors-nav-selected`，即使切换强调色也保持中性。保留错误、警告和成功的独立语义。不要在业务组件中固定绿色、白字或阴影。
+
 核对当前安装的 `Popover`、`Input`、`Button` 及别名。Tailwind 的 dark 变体应读取实际明暗模式。按最终 CSS 层叠核对 Portal、`as-child` 触发器和 `data-side`，适配放在自有映射层。验证普通和减弱动效下快速反向开合，不覆盖固定上游源码。

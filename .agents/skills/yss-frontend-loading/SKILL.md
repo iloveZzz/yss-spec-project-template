@@ -42,6 +42,8 @@ description: 实现或审查 Vue 前端的启动、路由与分区加载、Skele
 
 ## 组件与动效边界
 
+采用 Grok 时，骨架用中性 `--yss-colors-surface-subtle`，等待文字沿用正文或次要文字色。行内进度图标可用 `--yss-color-primary-control`，按钮内图标继承按钮前景。切换强调色和效果时保持加载区域的尺寸、请求状态和焦点。
+
 使用 YSS 桌面基线时，可从 `src/appearance/useWaiting.ts` 调用 `useWaiting(busy, kind)`。骨架延迟 160ms，行内和表格 180ms。提示出现后，装饰元素使用 `data-yss-wait`，4.4s 后停止动画并保留静态状态文字。隐藏或减弱动效不结束请求。不要叠加无限旋转动画。检查真实组件的计算样式，尤其注意 Skeleton 自带的循环动画。加载开始立即更新 `aria-busy` 和操作保护，延迟只作用于可见提示。
 
 - 复用项目已装的 shadcn-vue `Skeleton`、`Spinner` 和 `Button`。原语管样式与基础语义；反馈组件管文案、可访问播报与动效；页面或现有 composable 管数据是否可用、等待范围、权限和重试。抽取多处公用的反馈，保留各场景的布局与业务动作。CSS 遮罩的 `pointer-events` 只影响指针，禁用行操作要覆盖键盘和处理函数。

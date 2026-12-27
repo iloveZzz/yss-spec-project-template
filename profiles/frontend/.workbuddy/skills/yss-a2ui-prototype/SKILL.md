@@ -19,4 +19,4 @@ description: 用 A2UI 1.0 消息动态组合 Vue 3 与 shadcn-vue 高保真交�
 
 ## 外观与状态
 
-按[装配说明](references/authoring.md)保留宿主的 `appearance` 目录和入口初始化。六主题、明暗与动效随 Vue 宿主生效。按需以 `VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1` 开启选择器。增量消息只更新对应业务区域，主题切换不重放业务消息、不重建草稿。
+按[装配说明](references/authoring.md)保留宿主的 `appearance` 目录和入口初始化。无既有基线时默认 Grok 浅色、绿色、柔和效果。七套主题、明暗及 Grok 颜色与效果由 Vue 宿主管理。按需以 `VITE_YSS_APPEARANCE=true pnpm exec vite --host 127.0.0.1` 开启选择器。增量消息只更新对应业务区域，主题切换不重放业务消息、不重建草稿。

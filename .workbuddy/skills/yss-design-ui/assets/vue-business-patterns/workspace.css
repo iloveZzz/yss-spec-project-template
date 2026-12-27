@@ -30,6 +30,8 @@
 .workspace-page-tag[data-slot="badge"] {display:inline-flex;align-items:center;gap:0;flex:none;padding:0;border:1px solid var(--brand-color-border);border-radius:var(--brand-border-radius);background:var(--brand-color-bg-container);color:var(--brand-color-text-secondary);overflow:visible;font-size:var(--brand-font-size);transition:background-color var(--brand-motion-duration-fast) var(--brand-motion-ease-in-out),border-color var(--brand-motion-duration-fast) var(--brand-motion-ease-in-out)}
 .workspace-page-tag:hover {border-color:var(--brand-color-primary-border-hover)}
 .workspace-page-tag.current-page-tag {background:var(--yss-colors-primary-bg);color:var(--yss-color-primary-control-active);border-color:var(--brand-color-primary-border)}
+:root[data-theme="grok"] .workspace-page-tag,:root[data-theme="grok"] .workspace-page-tag button {border-radius:var(--yss-rounded-pill)}
+:root[data-theme="grok"] .workspace-page-tag.current-page-tag {background:var(--yss-colors-nav-selected);color:var(--yss-colors-text);border-color:var(--yss-colors-border-control)}
 .workspace-page-tag :is(.page-tag-label,.page-tag-close) {height:var(--yss-control-height-compact);min-height:var(--yss-control-height-compact);min-width:var(--yss-control-height-compact);padding-block:0}
 .workspace-page-tag .page-tag-label {white-space:nowrap;font-weight:var(--yss-typography-body-font-weight);color:inherit;background:transparent;padding-inline:var(--brand-size-xs);gap:var(--brand-size-xxs);border:0;border-radius:var(--brand-border-radius);box-shadow:none}
 .workspace-page-tag.current-page-tag .page-tag-label {font-weight:var(--brand-font-weight-strong)}

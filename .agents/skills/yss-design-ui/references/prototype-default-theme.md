@@ -4,11 +4,11 @@
 
 ## 密度与视觉角色
 
-新页面默认 YSS 经典浅色：small 紧凑控件采用 `components.button-default.height`（24px），容器采用 `components.card-compact.padding`（16px）。`data-density="compact"` 与默认 small 均使用 24px 控件，显式 medium / `comfortable` 使用 36px 控件和 20px Card 内边距。小于 720px 或粗指针时常用控件优先 44px，并让筛选、动作换行。表格按任务选择局部滚动或显式 `.responsive-list` 摘要，不能给所有表格强制转卡片。密度不压缩正文、焦点或错误说明，不把生产 compact algorithm 的排版结果直接套给原型，也不再次运行算法。
+无设计基线的新后台默认 Grok 浅色、绿色、柔和效果。small 紧凑控件采用 `components.button-default.height`（24px），容器采用 `components.card-compact.padding`（16px）。`data-density="compact"` 与默认 small 均使用 24px 控件，显式 medium / `comfortable` 使用 36px 控件和 20px Card 内边距。小于 720px 或粗指针时常用控件优先 44px，并让筛选、动作换行。表格按任务选择局部滚动或显式 `.responsive-list` 摘要，不能给所有表格强制转卡片。密度不压缩正文、焦点或错误说明，不把生产 compact algorithm 的排版结果直接套给原型，也不再次运行算法。
 
 正文使用 `typography.body`，页面标题和分区标题分别使用 `heading-lg`、`heading-md`，辅助信息才用 `caption`。页面、内容、浮层分别使用对应表面角色；主操作使用 button-primary 系列，不能回退到品牌 seed。筛选、列表、表单和审批优先用边界与分组表达层次。
 
-`variables.css` 中 `--yss-colors-*`、`--yss-typography-*`、`--yss-components-*` 是规范角色投影；既有 `--brand-*` 保留运行时桥接。兼容别名引用规范角色，不手工维护第二套值。修改 DESIGN 或 Token 后，同步本次采用的直接映射；只有项目工具真实支持时才调用派生。摘要登记已同步的经典浅色基线。六套主题及深浅色使用 appearance 运行时，历史暗色和 compact 快照仅供旧项目兼容。新主题的计算样式须与当前根规范比对，历史缺少角色别名的快照不作为当前规范一致性的证据。
+`variables.css` 中 `--yss-colors-*`、`--yss-typography-*`、`--yss-components-*` 是规范角色投影；既有 `--brand-*` 保留运行时桥接。兼容别名引用规范角色，不手工维护第二套值。修改 DESIGN 或 Token 后，同步本次采用的直接映射；只有项目工具真实支持时才调用派生。摘要登记已同步的 Grok 默认基线。七套主题及深浅色使用 appearance 运行时，历史暗色和 compact 快照仅供旧项目兼容。新主题的计算样式须与当前根规范比对，历史缺少角色别名的快照不作为当前规范一致性的证据。
 
 ## 默认页面结构
 
@@ -25,7 +25,7 @@
 
 键盘焦点、禁用、选中与校验状态均须可辨。输入组仅在外层保留一处清晰焦点，错误不被焦点覆盖。按下、按住和取消保持悬停或焦点的原外观。强制颜色下使用系统轮廓。
 
-弹出选项不使用通用控件粗外框：Select 的选中态使用蓝字、500 字重与勾选，Hover / 当前项使用灰底，Select / Combobox / DropdownMenu 的键盘当前项使用左侧细指示线；强制颜色模式保留系统色内轮廓。核对焦点移动与选中值分别表达，Enter 确认、Escape 关闭和焦点返回仍可用。
+弹出选项不使用通用控件粗外框：Select 的选中态使用主操作色、500 字重与勾选，Hover / 当前项使用灰底，Select / Combobox / DropdownMenu 的键盘当前项使用左侧细指示线；强制颜色模式保留系统色内轮廓。核对焦点移动与选中值分别表达，Enter 确认、Escape 关闭和焦点返回仍可用。
 
 按[原位点击反馈](../assets/DESIGN.md#原位点击反馈)检查组件和页面覆盖。逐帧检查按钮和行内操作不改尺寸或位置，禁用动作不误触父行，弹层退场即时停止交互。
 
@@ -37,6 +37,8 @@
 
 在挂载前执行 `app.use(createAppearance('稳定的应用标识'))`。使用现有的 `mountWorkspace` 时已经初始化。单页和工作区入口保持相同，业务按需放置 `ThemePicker.vue`。示例通过 `VITE_YSS_APPEARANCE=true` 展示。使用应用自己的存储时传入第二个参数，提供同步的 `read()` 与 `write(value)`。缺省使用按应用隔离的浏览器存储。预览只影响当前页面，取消或关闭即恢复。保存失败要提示用户，仍允许本次使用。
 
-从 `@/appearance` 引入 `useAppearance`。组件内用 `preview('ocean')` 预览、`preview(null)` 取消、`apply({ theme: 'ocean', mode: 'system' })` 确认。读取 `saved` 获取已确认偏好，`current` 包含临时主题。文档根的 `data-theme`、`data-scheme` 和 `data-reduced` 同时控制正文与 Teleport。系统或应用任一选择减弱动效都应生效。不要用主题作为业务组件 key。
+从 `@/appearance` 引入 `useAppearance`。用 `preview('ocean')` 临时预览、`preview(null)` 取消，`apply({ theme: 'grok', mode: 'system', grokColor: 'green', grokEffect: 'soft' })` 确认。读取 `saved` 获取已确认偏好，`current` 包含临时主题。新建或无有效偏好时使用 `grok / light / green / soft`，旧记录逐项补缺。选择器中的颜色和效果直接保存。临时预览不写入存储。
+
+文档根的 `data-theme`、`data-scheme` 和 `data-reduced` 同时控制正文与 Teleport。仅 Grok 激活时设置 `data-grok-color` 和 `data-grok-effect`。色值与变体见[默认规范](../assets/DESIGN.md#grok-的表面和操作)。导航当前项使用 `--yss-colors-nav-selected`，主操作、正文链接和焦点使用 `--yss-color-primary-control`。柔和与扁平切换时核对面板、浮层、分段控件和可选的 `--yss-bubble` 消息背景。系统或应用任一选择减弱动效都应生效。不要用主题作为业务组件 key。
 
 页面开合沿用 `appearance/motion.css`。用 `useWaiting(busy, 'table')` 延迟显示等待提示，给装饰指示器添加 `data-yss-wait`，保留独立的状态文字与正在处理的语义。禁止把动画结束作为业务成功。

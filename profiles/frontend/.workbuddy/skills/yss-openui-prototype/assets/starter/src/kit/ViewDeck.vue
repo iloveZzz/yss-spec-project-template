@@ -50,7 +50,7 @@ header {
 .switch {
   display: flex;
   gap: 2px;
-  background: #536c951a;
+  background: var(--yss-colors-surface-subtle);
   border-radius: 7px;
   padding: 3px;
   margin-left: auto;
@@ -63,7 +63,7 @@ header {
 .switch button[aria-pressed='true'] {
   background: var(--yss-colors-surface);
   color: var(--yss-color-primary-control);
-  box-shadow: 0 1px 3px #2037601a;
+  box-shadow: var(--oui-thumb-shadow);
 }
 .tiles {
   display: grid;

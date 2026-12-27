@@ -33,4 +33,4 @@ description: 指定 OpenUI 或要求组合可复用业务组件时，制作可�
 
 ## 外观
 
-新工程自动带入设计技能的 `assets/appearance`。经典浅色默认启用，按需使用 `VITE_YSS_APPEARANCE=true pnpm dev` 展示选择器。通过 Vue 宿主切换配色与明暗，不在组合文档内重复存储主题。核对默认、字段及工作区入口，切换主题保留修订、选择和草稿。
+新工程自动带入设计技能的 `assets/appearance`。无既有基线时默认 Grok 浅色、绿色、柔和效果。按需使用 `VITE_YSS_APPEARANCE=true pnpm dev` 展示选择器。通过 Vue 宿主切换配色与明暗，不在组合文档内重复存储主题。核对默认、字段及工作区入口，切换主题保留修订、选择和草稿。

@@ -17,6 +17,8 @@ shadcn-vue 将可维护的 Vue 组件源码放入应用。在 Frontend Profile �
 
 ## 组合与主题
 
+无既有设计的 YSS 新后台默认采用工作台 Grok 浅色、绿色、柔和效果。复用 `src/styles/theme.css` 的 `primary`、`primary-foreground`、`ring` 和 `sidebar-accent`，保留中性导航。文档根的 `data-scheme` 统一驱动 Tailwind `dark:`、原生控件和 Portal，无需再切换 `.dark` 或套用 preset。已有项目以实际 CSS 入口和设计规范为准。
+
 | 需求 | 做法 |
 | --- | --- |
 | 表单与筛选 | 组合 Field/Label 与适用控件，关联标签、校验消息和禁用状态。按选择语义选 RadioGroup、Checkbox、Select 或 ToggleGroup。简单表单使用现有响应式状态，复杂表单按需协作项目已有表单库。[表单示例](./rules/forms.md) |

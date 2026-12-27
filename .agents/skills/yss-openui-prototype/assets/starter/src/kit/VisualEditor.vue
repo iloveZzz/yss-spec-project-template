@@ -164,7 +164,7 @@ section {
 }
 .sort button[aria-pressed='true'] {
   background: var(--yss-colors-surface-subtle);
-  color: var(--brand-color-primary);
+  color: var(--yss-color-primary-control);
 }
 .sort input {
   width: 38%;

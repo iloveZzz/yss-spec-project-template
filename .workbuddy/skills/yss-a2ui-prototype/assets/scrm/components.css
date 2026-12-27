@@ -25,7 +25,7 @@
   height: 15px;
   flex: none;
   margin-top: 1.5px;
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
 }
 .crm-form-callout[data-tone='neutral'] .crm-form-callout-icon {
   color: var(--yss-colors-text-secondary);
@@ -82,7 +82,7 @@
 .crm-stage-pill[data-tone='stage'] {
   border-color: color-mix(in srgb, var(--yss-colors-primary) 30%, transparent);
   background: var(--yss-colors-primary-bg);
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
 }
 .crm-stage-pill[data-tone='success'] {
   border-color: color-mix(in srgb, var(--yss-colors-success-text) 28%, transparent);
@@ -104,7 +104,7 @@
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--yss-colors-primary-bg);
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
   font-size: 12px;
   line-height: 18px;
 }

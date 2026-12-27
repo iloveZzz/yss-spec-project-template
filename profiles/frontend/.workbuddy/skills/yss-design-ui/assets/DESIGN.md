@@ -1,70 +1,71 @@
 ---
 version: alpha
-name: YSS 经典
-description: YSS 桌面设计基线。默认经典浅色，支持六个主题、浅色、深色及跟随系统。
+name: YSS Grok
+description: YSS 桌面设计基线。默认 Grok 浅色、绿色、柔和效果。七套主题均支持浅色、深色及跟随系统。
 
 colors:
-  primary: "#365fd5"
-  primary-control: "#365fd5"
-  primary-control-hover: "#2a50bd"
-  primary-control-active: "#2a50bd"
-  primary-hover: "#2a50bd"
-  primary-active: "#2a50bd"
-  primary-disabled: "#b9c9ef"
-  primary-bg: "#edf3ff"
+  primary: "#05a35c"
+  primary-control: "#0d7546"
+  primary-control-hover: "#0f6840"
+  primary-control-active: "#0f6840"
+  primary-hover: "#0f6840"
+  primary-active: "#0f6840"
+  primary-disabled: "#e4e4e4"
+  primary-bg: "#eaeaea"
   on-primary: "#ffffff"
-  text-title: "#19263e"
-  text: "#1c273c"
-  text-secondary: "#556279"
-  text-tertiary: "#556279"
-  decorative-muted: "#72757b"
-  text-disabled: "#8895a8"
-  canvas-layout: "#e6eef8"
+  text-title: "#1c1c1c"
+  text: "#1c1c1c"
+  text-secondary: "#626262"
+  text-tertiary: "#626262"
+  decorative-muted: "#737373"
+  text-disabled: "#828282"
+  canvas-layout: "#fbfbfb"
   surface: "#ffffff"
   surface-elevated: "#ffffff"
-  surface-subtle: "#f6f8fc"
-  surface-nav: "#eef0f4"
-  surface-hover: "#f1f4f8"
-  surface-editing: "#edf3ff"
+  surface-subtle: "#f1f1f1"
+  surface-nav: "#f5f5f5"
+  nav-selected: "#e4e4e4"
+  surface-hover: "#f1f1f1"
+  surface-editing: "#eaeaea"
   stage-new: "#365fd5"
   stage-won: "#00ae83"
   stage-lost: "#ff6b6b"
-  overlay: "rgba(25, 34, 55, 0.24)"
-  border: "#dfe5ef"
-  border-control: "#ccd7e8"
-  border-secondary: "#dfe5ef"
-  success: "#11654f"
-  success-hover: "#85db5b"
-  success-active: "#40a110"
-  success-disabled: "#b9eba1"
-  success-bg: "#e5f6ef"
-  success-text: "#11654f"
-  warning: "#85531b"
-  warning-hover: "#ffb319"
-  warning-active: "#c98d14"
-  warning-disabled: "#ffe1a3"
-  warning-bg: "#fff5e4"
-  warning-text: "#85531b"
-  error: "#a12830"
-  error-hover: "#f66e6e"
-  error-active: "#a12830"
-  error-disabled: "#faacac"
-  error-bg: "#fff0f1"
-  error-text: "#a12830"
-  info-bg: "#edf3ff"
-  chart-primary-1: "#e7ecfa"
-  chart-primary-2: "#d7dff7"
-  chart-primary-3: "#bbc9f1"
-  chart-primary-4: "#a5b7ec"
-  chart-primary-5: "#869fe6"
-  chart-primary-6: "#5e7fdd"
-  chart-primary-7: "#365fd5"
-  chart-primary-8: "#3156c0"
-  chart-primary-9: "#2b4caa"
-  chart-primary-10: "#264295"
-  chart-primary-11: "#203980"
-  chart-primary-12: "#1b306a"
-  chart-primary-13: "#162655"
+  overlay: "rgba(0, 0, 0, 0.4)"
+  border: "#e9e9e9"
+  border-control: "#d6d6d6"
+  border-secondary: "#e9e9e9"
+  success: "#086445"
+  success-hover: "#0b593f"
+  success-active: "#0b593f"
+  success-disabled: "#b0cdc3"
+  success-bg: "#e9f1ee"
+  success-text: "#086445"
+  warning: "#834309"
+  warning-hover: "#743d0c"
+  warning-active: "#743d0c"
+  warning-disabled: "#d7c3b0"
+  warning-bg: "#f4eee9"
+  warning-text: "#834309"
+  error: "#a42a30"
+  error-hover: "#90282d"
+  error-active: "#90282d"
+  error-disabled: "#e2bbbd"
+  error-bg: "#f7ecec"
+  error-text: "#a42a30"
+  info-bg: "#eaeaea"
+  chart-primary-1: "#e1f4eb"
+  chart-primary-2: "#cdedde"
+  chart-primary-3: "#aae0c8"
+  chart-primary-4: "#8fd6b6"
+  chart-primary-5: "#69c89d"
+  chart-primary-6: "#37b57d"
+  chart-primary-7: "#05a35c"
+  chart-primary-8: "#059353"
+  chart-primary-9: "#04824a"
+  chart-primary-10: "#047240"
+  chart-primary-11: "#036237"
+  chart-primary-12: "#03522e"
+  chart-primary-13: "#024125"
 
 typography:
   body:
@@ -130,7 +131,8 @@ rounded:
   sm: 6px
   md: 6px
   lg: 12px
-  pill: 9999px
+  xl: 20px
+  pill: 999px
 
 spacing:
   xxs: 4px
@@ -145,7 +147,7 @@ spacing:
 components:
   workspace-header:
     height: 40px
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.canvas-layout}"
     typography: "{typography.body}"
   workspace-sidebar:
     width: 168px
@@ -264,7 +266,7 @@ components:
     rounded: "{rounded.sm}"
     padding: "{spacing.xs} {spacing.sm}"
   badge-processing-solid:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.primary-control}"
     textColor: "{colors.on-primary}"
     typography: "{typography.caption}"
     rounded: "{rounded.sm}"
@@ -314,7 +316,7 @@ components:
     width: 64px
   application-rail:
     width: 62px
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.surface-nav}"
     textColor: "{colors.text}"
   module-navigation:
     width: 168px
@@ -385,14 +387,15 @@ components:
 
 # YSS 桌面设计规范
 
-无既有设计基线的企业后台、交互原型和新工程共用本规范。默认使用 YSS 经典浅色。已有项目优先沿用品牌、布局、组件和交互约定，获得迁移授权后再调整。主题选择不改变权限、数据、业务校验或草稿归属。
+无既有设计基线的企业后台、交互原型和新工程默认采用 YSS 可视化工作台的 **Grok 浅色、绿色、柔和效果**。已有项目优先沿用指定设计、品牌、组件和交互约定，获得迁移授权后再调整。升级保留有效偏好。主题选择不改变权限、数据、业务校验或草稿归属。
 
 ## 颜色与语义
 
-下表取自 YSS CLI 工作台的外观色板。文档头部定义经典浅色的基础角色，六套主题共用语义名称。切换时使用实际明暗模式对应的角色，区分品牌强调色与按钮前景、背景。状态须有文字或图形，阶段色与成功、警告、错误相互独立。
+文档头部定义 Grok 默认浅色角色。七套主题共用语义名称，按实际明暗模式取值。用文字或图形说明状态，业务阶段色与成功、警告、错误保持独立。
 
-| 名称 | 标识 | 浅色主色 | 深色主色 | 表面 |
+| 名称 | 标识 | 浅色强调色 | 深色强调色 | 表面 |
 |---|---|---|---|---|
+| Grok（默认） | grok | #05A35C | #52DF9C | 中性实底，导航选中用灰色。绿色可换，效果独立 |
 | YSS 经典 | classic | #365FD5 | #91B4FF | 浅色使用暖杏、雾蓝、浅紫渐变与浅色毛玻璃 |
 | 简净灰 | graphite | #445267 | #B6C5D9 | 实色、低阴影 |
 | 海蓝 | ocean | #006198 | #6AC8FF | 冷蓝 |
@@ -400,7 +403,30 @@ components:
 | 暖砂 | sand | #904611 | #F5B47A | 暖棕 |
 | 暮紫 | violet | #6940AA | #C8ACFF | 淡紫 |
 
-经典浅色标题 #19263E、正文 #1C273C、辅助 #556279、基础边框 #DFE5EF。固定列与长文阅读使用不透明表面。卡片以浅内沿、柔和投影区分层级，菜单和弹窗可模糊背景。不支持模糊、减少透明度、增强对比度或强制颜色时改用实底。强制颜色保留系统焦点与选中标记。
+### Grok 的表面和操作
+
+| 角色 | 浅色 | 深色 |
+|---|---|---|
+| 工作区与顶栏 / 侧栏 | #FBFBFB / #F5F5F5 | #171717 / #1D1D1D |
+| 输入、卡片与浮层 / 次级表面 | #FFFFFF / #F1F1F1 | #222222 / #2B2B2B |
+| 标题与正文 / 辅助文字 | #1C1C1C / #626262 | #F5F5F5 / #B3B3B3 |
+| 分隔线 / 控件边界 | #E9E9E9 / #D6D6D6 | #353535 / #505050 |
+| 选项底色 / 导航选中 | #EAEAEA / #E4E4E4 | #363636 / #3C3C3C |
+| 默认主操作 / 操作前景 | #0D7546 / #FFFFFF | #52DF9C / #121212 |
+| 成功 / 警告 / 错误 | #086445 / #834309 / #A42A30 | #80DFB7 / #FFCA81 / #FFAEAB |
+
+工作区与顶栏连成同一平面，侧栏加深一级。表格固定列、输入、卡片和弹层保持不透明。Grok 不铺壁纸、彩色渐变或毛玻璃。用分隔线、间距和文字层级组织内容，避免逐层套卡。经典浅色保留原有背景和玻璃效果。
+
+颜色与效果分别保存为 `grokColor` 和 `grokEffect`。切去其他主题时停用，切回 Grok 时恢复。两者都不改变控件密度与字号。
+
+| 强调色 | 绿色 green | 蓝色 blue | 紫色 violet | 橙色 orange | 石墨灰 graphite |
+|---|---|---|---|---|---|
+| 浅色 | #05A35C | #207FED | #8856D9 | #D26A10 | #404040 |
+| 深色 | #52DF9C | #78B9FF | #C6A2FF | #FFB36A | #D4D4D4 |
+
+强调图形与色样取 `primary`。链接、文字按钮、主按钮底色、勾选和输入焦点取 `primary-control`。浅色用 sRGB 混合 66% 强调色和 34% 正文色，深色直接使用强调色。主按钮使用 `on-primary` 前景，悬停底色混入 15% 正文色。导航选中只用 `nav-selected` 和加深的图文。危险操作沿用错误角色。避免用亮绿承载浅底小字。
+
+柔和（`soft`）的面板和导航选中圆角 12px，消息气泡与组合输入区 20px，搜索及分段选择可用 999px 胶囊。轻阴影用于卡片和浮层，细微渐变仅用于消息气泡。扁平（`flat`）对应 6px、8px 和 6px，使用纯色、细边界和无阴影表面。普通单行表单保持下表尺寸。增强对比度、减少透明度或强制颜色时去除装饰阴影和渐变，强化边界。强制颜色保留系统焦点与选中标记。
 
 选择器按业务需要放置。鼠标停留 180ms 才临时预览，方向键立即预览。Esc、关闭或移除选择器撤销预览，点击或 Enter 确认后保存。保留页面、滚动位置、输入、校验和已打开的浮层。明暗模式支持浅色、深色、跟随系统，只有最后一种响应系统切换。保存模式本身，避免将跟随系统固化成一次解析结果。
 
@@ -411,7 +437,7 @@ components:
 | 排版 | 系统字体，正文 13px，辅助 11–12px，标题 24px | 中文长标题和说明可换行，必要时允许区域自然增高 |
 | 表单 | 常规单行控件高 24px、12px 字、圆角 6px | 字段组间距 10px，纵向标签间距 4px，行内标签与复选框居中。多行说明和错误不裁切 |
 | 表格 | 表头与行高基准 40px、正文 13px | 有副行可采用 52px 或随内容增高，横滚限于表格，固定列不透底 |
-| 触摸 | 窄于 720px 或粗指针时主要控件至少 44px，输入 16px，控件圆角 8px | 容器圆角 12px，动作换行，避免输入时放大或横向溢出 |
+| 触摸 | 窄于 720px 或粗指针时主要控件至少 44px，输入 16px，控件圆角 8px | 容器圆角跟随效果，动作换行，避免输入时放大或横向溢出 |
 
 ## 图标
 
@@ -423,7 +449,7 @@ components:
 
 按业务组合布局。独立表单可以只有内容和操作区。多模块工作台可选用 40px 通栏顶栏、主导航和 40px 标签栏。主导航默认可收起为 62px，宽度达到 720px 时可展开到 168px。多工程场景可增加 64px 工程栏。窄屏将工程入口改为横向滚动或抽屉，保证主要操作可达。浏览器内不预留桌面窗口控制区。
 
-导航图标和文字收起时保留可访问名称。主导航选中加深线条，使用淡中性底色。工程选中用浅底和轻阴影。两者都不加蓝色边框或短竖线。焦点、禁用、只读、错误与选中状态单独表达。关闭有修改的页签先执行草稿保护，取消关闭保留内容，返回恢复列表和阅读位置。
+导航收起时保留可访问名称。主导航选中加深图标与文字，使用中性底色。工程选中用中性底色，柔和效果可加轻阴影。两者都不加彩色边框或短竖线。焦点、禁用、只读、错误与选中状态单独表达。关闭有修改的页签先执行草稿保护，取消关闭保留内容，返回恢复列表和阅读位置。
 
 ## 圆角、阴影与动效
 
@@ -452,9 +478,9 @@ components:
 - **工具与筛选区**：工具栏最小 46px，换行可增高；宽屏筛选列参考最小 360px、标签最小 70px，窄屏按容器宽度重排。查询/重置放网格最后一列并右对齐，允许按钮换行。批量动作复用现有工具栏，选中后不新增“已选 N 项”栏推动表格；说明当前页或跨页选择、清空与禁用项语义。
 - **平面列表**：仅 `.list-surface` 内可去除整行 hover 底色，保留选中态、操作 hover 与键盘焦点；其他表格沿用实际规范。需要时移除外框、保留行分隔，不全局取消 hover。
 - **可选外壳细节**：导航、顶栏搜索、头像和在线标记按项目组合，尺寸为 CSS px；不从高分屏截图物理像素反推。头像使用项目有授权的图像或已有图标/文字，占位图有邻近姓名时使用空 alt；不引入来源不明素材或通用的联系人/公司业务动作。
-- **页内 Tabs**：14/20 常规字重，标签间距 24px，选中主题强调色 + 2px 底线，桌面命中区域至少 28px 高，触屏采用 44px。内容较多时只在页签区横向滚动；不可把视觉底线包成整块粗边框。
-- **组合筛选**：相邻 Select / Input 共用 8px 外圆角、内部直角和单条 1px 分隔；只有当前操作的子控件变蓝。每个子控件有独立名称，组标签不能代替子控件的可访问名称；独立控件仍保留正常键盘顺序。
-- **下拉**：28px 基础选项行、上下 4px 菜单留白、12px 浮层圆角，宽度至少等于触发器且不超出视口。当前项和选中值分开，禁用项不可确认，长项自然增高。下拉箭头、搜索与勾选统一使用 16px Lucide SVG。
+- **页内 Tabs** 用 14/20 常规字重，标签间距 24px，选中项用主操作色和 2px 底线，桌面命中区域至少 28px 高，触屏采用 44px。内容较多时只在页签区横向滚动。
+- **组合筛选** 中相邻 Select / Input 共用控件外圆角、内部直角和单条 1px 分隔。只有当前操作的子控件使用焦点色。每个子控件有独立名称，组标签不能代替子控件的可访问名称。独立控件仍保留正常键盘顺序。
+- **下拉** 使用 28px 基础选项行和上下 4px 菜单留白。浮层圆角跟随面板，宽度至少等于触发器且不超出视口。当前项和选中值分开，禁用项不可确认，长项自然增高。下拉箭头、搜索与勾选统一使用 16px Lucide SVG。
 - **日期区间**：24px 高的开始/结束输入与日历图标组成单一外边框；端点各自有名称，正在编辑的端点用 `surface-editing`。标准日期样例宽屏使用双月，浮层参考 662px（快捷项 102px + 双月各 280px）；窄屏实际只渲染单月、快捷项换行，不能让整个页面横向溢出。日期点击格 28px、可见圆形日期 24px，触摸目标优先采用 44px；极窄屏日历七列可按可用宽度均分，保证至少 24px，区间与端点分别表达。日期、时区、包含边界和清空行为由业务合同决定。
 - **团队选择**：范围 Select 与员工选择触发器相连；弹层宽 680px、主体基准高 320px，左侧搜索及部门/员工，右侧已选清单与清空。部门支持半选，选择数量与标签可读；窄屏上下排列，底栏确认/取消可达。搜索、移除和清空先改草稿，确认才生效；候选隐藏不删除已选，显示全部不扩大数据权限。
 - **视图切换**：卡片 / 列表使用 24px 分段控件，外圆角 6px、内部直角，激活主操作底色与对应前景、无阴影。只切换呈现，保留同一查询、排序和筛选；改变查询须由交互合同明确。不要直接复用带底线的页内 Tabs 外观。
@@ -463,7 +489,7 @@ components:
 
 ## 图表与交互
 
-`chart-primary-1…13` 由本主题主色与白/黑混合派生，是有序量的连续蓝色阶，不是 13 个分类色。浅阶用于填充；线条、图例与文字分别核验对比度。分类系列需有可区分颜色及名称、线型或标记，不把相邻浅蓝当不同业务类别。明暗、零基线、单位、精度、缺失值和无数据表达由图表任务决定。
+`chart-primary-1…13` 由当前主题强调色与白色或黑色混合，表达有序量的连续色阶。浅阶用于填充，线条、图例与文字分别核验对比度。分类系列需有可区分颜色及名称、线型或标记，避免把相邻色阶当作不同类别。明暗、零基线、单位、精度、缺失值和无数据表达由图表任务决定。
 
 需要交互的图表使用实际 SVG / Canvas / 图表组件，支持 Hover Tooltip 及键盘或点击/触摸的等价读数入口；必要时提供数据表或文字摘要。静态展示图按用途提供摘要，不强制添加无意义 Hover。不用截图冒充可交互图表。
 

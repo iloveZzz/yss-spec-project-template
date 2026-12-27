@@ -24,9 +24,9 @@ pnpm dev
 
 ## 桌面主题
 
-默认 YSS 经典浅色。运行 `VITE_YSS_APPEARANCE=true pnpm dev` 可在首页试用选择器，或将 `src/appearance/ThemePicker.vue` 放进业务设置区。启用后可搜索主题、悬停预览、用方向键浏览、按 Enter 确认或 Esc 取消。明暗支持浅色、深色与跟随系统。
+首次访问默认使用 YSS 工作台 Grok 浅色、绿色、柔和效果。运行 `VITE_YSS_APPEARANCE=true pnpm dev` 可在首页试用选择器，或将 `src/appearance/ThemePicker.vue` 放进业务设置区。入口隐藏时主题照常应用。七个主题均支持浅色、深色和跟随系统，可搜索、悬停预览、用方向键浏览、按 Enter 确认或 Esc 取消。Grok 另有五种强调色和柔和、扁平两种效果，切回时保留设置。
 
-`src/main.ts` 按应用名初始化一次。组件调用 `useAppearance()`，用 `preview('ocean')` 预览、`preview(null)` 撤销、`apply({ theme: 'classic', mode: 'system', motion: 'reduce' })` 保存。默认保存到当前浏览器，可给 `createAppearance` 传入自有的同步读写接口。使用 `saved` 读取已确认值，`current` 包含临时预览，`notice` 给出保存异常。系统减弱动效始终生效。
+`src/main.ts` 按应用名初始化一次。组件调用 `useAppearance()`，用 `preview('ocean')` 预览、`preview(null)` 撤销、`apply({ theme: 'grok', mode: 'system', grokColor: 'blue', grokEffect: 'flat' })` 保存。默认保存到当前浏览器，可给 `createAppearance` 传入自有的同步读写接口。使用 `saved` 读取已确认值，`current` 包含临时预览，`notice` 给出保存异常。系统减弱动效始终生效。
 
 主题由文档根控制。使用 `.yss-panel`、`.yss-form`、`.yss-field` 与 `.yss-fixed-column` 组合卡片、表单、字段和表格固定列。请求保护由业务状态驱动。需要等待提示时使用 `src/appearance/useWaiting.ts` 延迟显示，给装饰指示器加 `data-yss-wait`，保留可读状态。
 

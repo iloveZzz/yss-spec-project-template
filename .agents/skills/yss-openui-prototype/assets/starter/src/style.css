@@ -129,7 +129,7 @@ button[data-slot='button']:is(
 }
 .feedback {
   background: var(--yss-colors-primary-bg);
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
 }
 .record,
 .editor {
@@ -190,7 +190,7 @@ button[data-slot='button']:is(
   font-size: 12px;
   border-radius: 5px;
   padding: 2px 8px;
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
   background: var(--yss-colors-primary-bg);
 }
 .tag.green {
@@ -218,7 +218,7 @@ button[data-slot='button']:is(
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--yss-colors-primary);
+  background: var(--yss-color-primary-control);
   color: var(--yss-colors-on-primary);
 }
 .appbar strong {
@@ -340,7 +340,7 @@ button[data-slot='button']:focus-visible,
 }
 button[data-slot='button'][aria-busy='true']:disabled {
   background: var(--yss-colors-primary-bg);
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
   cursor: progress;
 }
 [data-slot='input'][aria-invalid='true'] {

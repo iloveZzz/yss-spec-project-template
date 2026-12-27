@@ -41,7 +41,7 @@ watch(() => [props.labels, current.value], reveal)
   scroll-margin-inline: 3px;
 }
 .ordered-tabs :deep([role='tab']:focus-visible) {
-  outline: 2px solid var(--yss-colors-primary);
+  outline: 2px solid var(--yss-color-primary-control);
   outline-offset: -2px;
 }
 </style>

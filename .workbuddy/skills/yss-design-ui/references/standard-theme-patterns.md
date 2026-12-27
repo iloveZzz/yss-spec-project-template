@@ -12,7 +12,7 @@
 
 顶部展示一级模块菜单，左侧展示当前模块的二级业务菜单，可按业务分组并展开子项。内容顶部的已开页面标签栏跨模块保留，同一页面重复打开时激活原页签。
 
-主导航当前项加深图标与文字，铺淡中性底色。工程栏选中保留浅底和轻投影，二者不额外绘制蓝色线条。
+主导航当前项加深图标与文字，铺中性选中底色。工程栏选中保留浅底，柔和效果可加轻影。两者都不额外绘制彩色线条。
 
 - 切换模块更新左侧业务菜单。点击已开页签时，内容、顶部模块选中项和左侧业务菜单当前项同步更新，页面保留筛选、分页、草稿与滚动位置。
 - 工作台作为固定首页始终保留，其余页签分别提供独立 X 关闭按钮。页签激活按钮与关闭按钮并列，各自具有可访问名称。
@@ -28,9 +28,9 @@
 | 模式 | 现有组件与样式 | 状态与内容约束 |
 |---|---|---|
 | 搜索 | `Label` + `InputGroup` + `InputGroupAddon` + `InputGroupInput` + Lucide `Search` | 图标 16px；外容器只有一层边框；输入保留独立名称、清空与无结果反馈 |
-| 普通下拉 | `Select` / `SelectTrigger` / `SelectContent` / `SelectItem` | 触发器 24px，选项基础 28px、长项增高；选中主题强调色文字 + 勾选，当前项灰底，键盘当前项细内嵌线 |
+| 普通下拉 | `Select` / `SelectTrigger` / `SelectContent` / `SelectItem` | 触发器 24px，选项基础 28px、长项增高。选中项用主操作色文字和勾选，当前项灰底，键盘当前项细内嵌线 |
 | 组合筛选 | `.compound-field` 包含标准控件、`TeamPicker` 触发器或 `DateRange embedded` | Select 的无 DOM 根组件可放在组内；每个触发器独立命名；边界重合 1px，只有外侧圆角；窄屏分行恢复完整圆角 |
-| 页内分类 | `Tabs` + `TabsList` + `TabsTrigger` + `TabsContent` | 标签间距 24px，桌面 28px 点击高度，触屏 44px。选中项用主题强调色文字和独立的 2px 直线。用定位伪元素或指示器绘制，避免按钮圆角带弯底线。保留键盘方向键与可见焦点，只在 TabsList 内横滚 |
+| 页内分类 | `Tabs` + `TabsList` + `TabsTrigger` + `TabsContent` | 标签间距 24px，桌面 28px 点击高度，触屏 44px。选中项用主操作色文字和独立的 2px 直线。用定位伪元素或指示器绘制，避免按钮圆角带弯底线。保留键盘方向键与可见焦点，只在 TabsList 内横滚 |
 | 视图切换 | 同一 `Tabs` 组合，为 `TabsList` 添加 `.view-switch` | 相邻分段共享外边界，激活主操作底色和对应前景，移除页签底线；筛选和排序保存在父级，不能切换时重新初始化 |
 | 日期范围 | `DateRange.vue` 的双输入 + `Popover` + 固定 RangeCalendar 原语 | 默认宽屏双月、窄屏单月；最近 7/30/90 天按固定参考日计算；确认才应用 |
 | 跟进团队 | 范围 `Select` + `TeamPicker.vue` | 搜索、部门展开、多选/半选、已选列表、移除、清空与确认/取消；候选范围由父页提供 |
@@ -40,7 +40,7 @@
 
 弹层的 `as-child` 会替换按钮的 `data-slot`；触发按钮显式传 `variant`，主题按保留的 `data-variant` 映射样式，不能只靠 `[data-slot="button"]`。
 
-组合筛选使用正常组件，不另包一套 Select 状态机。跟进团队将范围 `Select` 与 `TeamPicker` 放进有组名称的 `div.compound-field`，范围触发器添加 `.filter-operator` 并提供 `aria-label="团队范围"`，选择器传 `id` 和 `label`。日期条件将范围 `Select` 与 `DateRange embedded` 并排；组名称不能代替子控件名称。内部控件的错误边框优先于蓝色焦点，禁用与只读含义保持不同。
+组合筛选使用正常组件，不另包一套 Select 状态机。跟进团队将范围 `Select` 与 `TeamPicker` 放进有组名称的 `div.compound-field`，范围触发器添加 `.filter-operator` 并提供 `aria-label="团队范围"`，选择器传 `id` 和 `label`。日期条件将范围 `Select` 与 `DateRange embedded` 并排；组名称不能代替子控件名称。内部控件的错误边框优先于主操作色焦点，禁用与只读含义保持不同。
 
 ## 日期区间尺寸
 

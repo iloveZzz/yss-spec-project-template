@@ -9,7 +9,7 @@
   --primary-foreground: var(--yss-color-on-primary);
   --secondary: var(--brand-color-fill-secondary);
   --secondary-foreground: var(--brand-color-text);
-  --muted: var(--brand-color-bg-layout);
+  --muted: var(--yss-colors-surface-subtle);
   --muted-foreground: var(--brand-color-text-secondary);
   --accent: var(--yss-colors-primary-bg, var(--brand-color-primary-bg));
   --accent-foreground: var(--brand-color-text);
@@ -23,7 +23,7 @@
   --sidebar-foreground: var(--brand-color-text);
   --sidebar-primary: var(--yss-color-primary-control);
   --sidebar-primary-foreground: var(--yss-color-on-primary);
-  --sidebar-accent: var(--yss-colors-primary-bg);
+  --sidebar-accent: var(--yss-colors-nav-selected, var(--yss-colors-primary-bg));
   --sidebar-accent-foreground: var(--brand-color-text);
   --sidebar-border: var(--yss-colors-border);
   --sidebar-ring: var(--yss-color-primary-control);

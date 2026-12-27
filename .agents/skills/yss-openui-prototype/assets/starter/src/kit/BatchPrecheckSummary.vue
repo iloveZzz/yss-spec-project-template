@@ -21,7 +21,7 @@ defineProps<{
 </template>
 <style scoped>
 .available {
-  color: var(--yss-colors-primary);
+  color: var(--yss-color-primary-control);
 }
 p {
   font-size: 13px;

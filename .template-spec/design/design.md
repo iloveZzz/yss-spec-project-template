@@ -4,7 +4,7 @@
 
 ## 当前标准
 
-无基线的企业后台采用 YSS 经典浅色，另支持简净灰、海蓝、Vercel、暖砂、暮紫及每套主题的深色与跟随系统模式；具体色值、排版、尺寸、图标、响应式、动效与图表规则均从根规范读取。本文件不另抄一套值表。设计和 UI 原型由 `yss-design-ui` 承担，业务行为、权限与异常恢复仍由 Spec 和交互说明承载。
+无基线的企业后台默认采用 YSS 工作台 Grok 浅色、绿色、柔和效果。Grok 可独立切换颜色与效果。保留 YSS 经典、简净灰、海蓝、Vercel、暖砂、暮紫，各主题均支持明暗与跟随系统。具体色值、排版、尺寸、图标、响应式、动效与图表规则均从根规范读取。本文件不另抄一套值表。设计和 UI 原型由 `yss-design-ui` 承担，业务行为、权限与异常恢复仍由 Spec 和交互说明承载。
 
 ## 资源关系
 
@@ -13,7 +13,7 @@
 | 根 `DESIGN.md` | 规范角色及使用规则；保持 Google design.md alpha 字段边界 |
 | 技能 `references/high-fidelity-default-theme.md` | 无基线时的采用规则，已有规范与用户覆盖的优先级 |
 | 技能 `assets/DESIGN.md` | 默认规范的分发副本，可用于建立新项目 DESIGN.md |
-| `tokens/variables.css` | 六套主题角色 `--yss-*` 与 `--brand-*` 兼容别名，覆盖页面和 Teleport 浮层 |
+| `tokens/variables.css` | 七套主题角色 `--yss-*` 与 `--brand-*` 兼容别名，覆盖页面和 Teleport 浮层 |
 | 技能 `assets/prototype-theme.css` | 默认密度、布局和自适应规则 |
 | 技能 `assets/shadcn-vue-authoring/theme.css` | 固定组件的语义映射，不修改上游 vendor 文件 |
 | `tokens/theme.json` / `tokens.default.json` | 旧组件库键名的兼容参考；本次明确角色已映射，未映射预设及 Grid 键保持历史含义，不代表生产 API 验证 |

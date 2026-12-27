@@ -27,4 +27,4 @@ starter 以 shadcn-vue 为 UI 底座。`components.json` 描述 style、Tailwind
 
 ## 核对默认外观
 
-新模板随 starter 分发 `src/appearance`、`src/styles/tokens.css` 和 DESIGN.md。无项目基线时使用 YSS 经典浅色，业务按需启用选择器。查看真实生成目录及 `.yss/scaffold.json` 中的来源与摘要，缺少这些资源时按实际版本说明差异。仅更新技能不会重写已生成的工程。
+新模板随 starter 分发 `src/appearance`、`src/styles/tokens.css` 和 `DESIGN.md`。无项目基线时默认使用 **YSS 工作台 Grok，浅色、绿色、柔和效果**。业务按需启用选择器。查看真实生成目录及 `.yss/scaffold.json` 中的来源与摘要，旧 Bundle 缺少 Grok 时按实际版本说明差异。仅更新技能不会重写已生成的工程。

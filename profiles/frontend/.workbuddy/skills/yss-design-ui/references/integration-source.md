@@ -2,7 +2,7 @@
 
 本次比较来源为 SCRM scrm-frontend 的提交 `a5a331548bf7d2d4c46153506c4b823b4bcd14eb`，只读取已提交内容，不消费其工作区改动。对照设计技能有 9 个变化文件、1 个新增头像；根 DESIGN 同步参考。来源项目的业务实现不是模板的默认产品。
 
-当前桌面规范对照 yss-cli 的 ui/DESIGN.md、ui/src/styles 及 features/appearance。以模板 DESIGN.md 为分发基线。以下早期适配和验证记录仅说明来源，不作为当前尺寸或已验证范围。
+当前桌面规范对照 yss-cli 工作台（本次核对 `69ac0476`）。`workbench-node/src/protocol/appearance.ts` 提供默认偏好，`ui/src/features/appearance/palettes.ts` 提供七主题与 Grok 五色，`ui/src/styles/appearance.css` 和 `ui/DESIGN.md` 提供表面、操作色与效果。模板根 DESIGN.md 记录采用的角色，原型与新工程共用同一套外观资源。保留项目级偏好存储，未引入工作台服务、Bot 布局或桌面窗口能力。以下早期适配和验证记录仅说明来源，不作为当前尺寸或已验证范围。
 
 修改只落在自有主题、方法和 Vue 示例。固定 shadcn-vue vendor 文件及许可保持原样；其清单摘要仍表示原上游内容。Spec 原型继续使用 `assets/prototype` 的独立 package/lock，不与应用 starter 合并依赖。原有上游记录保留，本地适配不冒充上游版本。
 

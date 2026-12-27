@@ -26,6 +26,8 @@ scaffold 成功而 attach 失败属于部分成功：保留源码、`.yss/scaffo
 
 需要运行时，先看父目录 package.json / pnpm-workspace.yaml 的实际范围，防止安装落入其他 workspace。使用声明的环境执行 `pnpm install --frozen-lockfile`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm dev`；验证页面与键盘焦点。工程包含 `src/appearance/ThemePicker.vue` 时，可用 `VITE_YSS_APPEARANCE=true pnpm dev` 单独核对选择器。预览构建需在 `pnpm build` 时传入该变量。识别模板以 `.yss/scaffold.json` 的包摘要与实际文件为准，避免仅凭 CLI 版本号判断。只执行本次所需检查，不要求新增脚本/套件。页面用 `views/<Page>/{index.vue,components,hooks,schemas}`，通用 hooks 在 `src/hooks`。
 
+带 Grok 的模板在未保存偏好时直接显示浅色、绿色、柔和效果。选择器开关只控制入口是否显示。核对 `src/appearance/index.ts` 的默认值与生成工程的 `DESIGN.md`，需要验证切换时使用独立浏览器上下文，保留用户原有外观记录。
+
 JSON 输出使用现有 yss.output 信封。失败的 phase/stagingPath/targetPath/cleanup 表示实际阶段和残留；renameApplied=true、phase=published 表示目标已发布但后续检查失败。保留目标并说明状态，不把非事务暂存目录交给 recover，也不声称已安全回滚。
 
 ## 组件配置与后续接入

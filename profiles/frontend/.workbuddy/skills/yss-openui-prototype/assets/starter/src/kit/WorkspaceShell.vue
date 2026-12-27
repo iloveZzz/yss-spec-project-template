@@ -140,7 +140,6 @@ nav {
   height: 48px;
   padding: 0 12px;
   color: var(--brand-color-text-secondary);
-  border-radius: 12px;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -161,7 +160,7 @@ nav {
   background: var(--yss-colors-surface-hover);
 }
 .rail button[aria-current] {
-  background: var(--yss-colors-surface-hover);
+  background: var(--yss-colors-nav-selected, var(--yss-colors-surface-hover));
   color: var(--yss-colors-text-title);
   font-weight: 600;
 }
@@ -223,7 +222,7 @@ nav {
   z-index: -1;
   background: var(--oui-chrome);
   backdrop-filter: var(--oui-blur);
-  mask-image: linear-gradient(black 70%, transparent);
+  mask-image: var(--oui-chrome-mask, linear-gradient(black 70%, transparent));
 }
 .mobile .rail {
   position: fixed;
@@ -250,12 +249,10 @@ nav {
   gap: 0;
   min-height: 66px;
   padding: 5px;
-  border-radius: 100px;
+  border-radius: var(--yss-rounded-pill);
   background: var(--oui-mist);
   backdrop-filter: var(--oui-nav-blur);
-  box-shadow:
-    var(--oui-glass-shadow),
-    0 9px 24px -8px #25365724;
+  box-shadow: var(--oui-dock-shadow, var(--oui-glass-shadow), 0 9px 24px -8px #25365724);
 }
 .mobile nav::before {
   content: '';
@@ -280,11 +277,12 @@ nav {
   gap: 3px;
   font-size: 11.5px;
   line-height: 1.25;
-  border-radius: 32px;
+  border-radius: inherit;
   background: transparent;
 }
 .mobile nav button[aria-current] {
-  color: var(--yss-color-primary-control);
+  background: transparent;
+  color: var(--oui-nav-current, var(--yss-color-primary-control));
   font-weight: 650;
 }
 .mobile nav button :deep(svg) {
@@ -302,6 +300,7 @@ nav {
 .studio:not(.mobile) .rail button {
   min-width: 0;
   overflow: hidden;
+  border-radius: var(--yss-rounded-lg);
 }
 .studio:not(.mobile) .rail button :deep(svg) {
   flex: none;

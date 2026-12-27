@@ -128,7 +128,7 @@
   --oui-overlay: var(--yss-colors-overlay);
   --oui-shadow: var(--yss-shadow-card);
 }
-:root[data-theme][data-scheme]:not([data-theme="classic"][data-scheme="light"]) {
+:root[data-theme][data-scheme]:where(:not([data-theme="classic"][data-scheme="light"])) {
   --oui-mist: var(--yss-glass);
   --oui-top: var(--yss-glass);
   --oui-sidebar: var(--yss-glass);
@@ -138,6 +138,20 @@
   --oui-blur: var(--yss-blur);
   --oui-nav-blur: var(--yss-blur);
 }
+:root[data-theme="grok"][data-scheme] {
+  --oui-top: var(--yss-components-workspace-header-background-color);
+  --oui-chrome: var(--oui-top);
+  --oui-chrome-mask: none;
+  --oui-sidebar: var(--yss-colors-surface-nav);
+  --oui-nav-current: var(--yss-colors-text);
+  --oui-selected: var(--yss-colors-nav-selected);
+  --oui-segment-selected: var(--oui-selected);
+  --oui-thumb-shadow: var(--yss-shadow-card);
+  --oui-dock-shadow: var(--yss-shadow-card);
+  --oui-panel-radius: var(--yss-rounded-lg);
+  --oui-control-radius: var(--yss-rounded-md);
+  --oui-field-radius: var(--yss-rounded-md);
+}
 body {
   font: var(--oui-body)/1.45 var(--brand-font-family);
   background: var(--oui-background) fixed;
@@ -146,7 +160,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body:has(.studio.preview) {
-  background: #e4e9f2;
+  background: var(--yss-colors-surface-subtle);
 }
 .studio.preview {
   background: var(--oui-background) fixed;
@@ -232,6 +246,9 @@ body .picker.touch-picker[data-slot] {
     var(--oui-glass-shadow),
     0 12px 50px #09153026;
 }
+:root[data-theme="grok"] body :is(.picker.touch-picker[data-slot], [data-slot="dialog-content"], [data-slot="popover-content"], [data-slot="sheet-content"]) {
+  box-shadow: var(--yss-shadow-popup);
+}
 
 /* Keep the shared opacity and unmount timing. A drag follows the finger without easing. */
 @media (prefers-reduced-motion: no-preference) {
@@ -254,8 +271,8 @@ body .editor textarea[data-slot='textarea'] {
   min-height: 155px;
 }
 body [data-slot='checkbox'][data-state='unchecked'] {
-  border: 1px solid #939eb1;
-  background: white;
+  border: 1px solid var(--yss-colors-text-secondary);
+  background: var(--yss-colors-surface);
 }
 body :is(.form-actions, .record, .revision-actions) button[data-variant='outline'] {
   background: var(--yss-colors-primary-bg);

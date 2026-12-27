@@ -20,6 +20,8 @@ A、B 为项目内来源，未在所取业务文件、工程根许可或 package
 
 ## 两端样式来源
 
+当前默认外观对照 yss-cli 工作台 `69ac0476` 的 Grok，取色和效果见设计技能的 `references/integration-source.md`。工程内的 `src/platform.css` 保留端侧布局、触控与安全区，Grok 使用实底和中性导航。下面的壁纸和玻璃材质只用于经典浅色。
+
 2026-12-16 按用户指定的 yss-cli 工作树取样，基线 ef00ac01。ui/DESIGN.md 含本地修订，实际读取工作树。SCRM 沿用输入、清空和选择行为，样式由以下两端定义。
 
 - 桌面采用 ui/DESIGN.md、src/App.vue、src/styles/workbench-palette.css、tokens.css、glass.css、motion.css 和 src/components/SingleSelect.vue。使用普通工作台浅色主题，随工程保留 ui/src/assets/bot/tide.svg 背景。仅在演示所需范围内复用导航、表单和浮层，无 Electron 窗口控件。

@@ -176,7 +176,7 @@ async function revealInvalid(event: Event) {
   background: var(--yss-colors-surface-hover);
 }
 .form-section-trigger[data-slot='collapsible-trigger']:focus-visible {
-  outline: 2px solid var(--yss-colors-primary);
+  outline: 2px solid var(--yss-color-primary-control);
   outline-offset: 2px;
   box-shadow: none;
 }
