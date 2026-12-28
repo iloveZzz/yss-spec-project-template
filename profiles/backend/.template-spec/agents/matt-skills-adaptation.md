@@ -363,3 +363,7 @@ Lombok、MapStruct 示例按模型职责修订，Backend implement、testing 与
 | C2 复查（`adversarial-review.md` 补强 L4 内存实证引导后） | 79s 退出 0，`0` 增 `0` 改 `0` 删；同输入下主动用无副作用 `node --input-type=module` 将 **AC-04（缺失 `balanceCents` 序列化响应）与 AC-03（1000 次并发调度余额不透支）推进至 L4 实证**，AC-01/AC-02 如实标为 L3，工作树与候选哈希零变化 | 单次复查不证明所有场景均自动对每项高危缺陷做 L4 复现；已同步三套 `.workbuddy` 副本并将 Backend `code-review.effectiveHash` 更新为 `287dc60f42aa…` |
 
 以上观察仅覆盖本机 `codex-cli 0.174.0` 在匿名源码合成工作区中的单次样本，不替代跨宿主（Claude Code / Antigravity / WorkBuddy / Pi）原生发现验证、正式 `yss-cli` 打包发行或真实业务项目收益结论；未提交、未推送、未更新外部实例。
+
+## 2026-12-28 选择性同步
+
+对照 [上游 a4351dd7](https://github.com/mattpocock/skills/tree/a4351dd7ce7ab86cc94a183efb05abaccbae2470)，将基线与未跟踪文件的范围提示前移至 `code-review` 入口，补充目标仓贡献指南。补全 `tdd` 对真实依赖返回值、异常和写入行为的核对要求。`diagnosing-bugs` 已有相应的复现验证。保留本地按授权实施、测试与提交的约定，原始来源记录不变。
