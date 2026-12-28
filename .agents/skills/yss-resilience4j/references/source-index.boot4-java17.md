@@ -2,24 +2,24 @@
 
 Index schema: `backend-component-source-index-v2`
 Platform line: `boot4-java17`
-Generated: 2026-11-16
-Source commit: `ad2642dd05527c073eb1da1213843b1130b44703`
+Generated: 2026-12-28
+Source commit: `bdf966b24b060005a7219d28bf73195f9d247be0`
 Component worktree: `working-tree`
-Source status SHA-256: `3821d54a47c93935fff8e516d777ebc27a0e764e83d7bc09d236cbca89b3dc75`
-Source content SHA-256: `ab507485a5ff5451302b72e30a4a0e8887151a9491c85434d44a9ebff07f0b72`
+Source status SHA-256: `25412b3b6552b1d8cf697c07efd6318d96ae0d880207f185fa6ad6de55965a26`
+Source content SHA-256: `769ff069edd5e3a2d2ccf6e3e0500ae43143fcb6b02b467b0c4faada4d32ffcd`
 Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable source checkout.
 
-路径以该环境变量对应的源码根为基准，可按模块GAV定位。HEAD描述提交基线，当前未提交B1/B2/B3改动由内容摘要另行标识。内容摘要算法与本轮C2一致，将相对路径到文件SHA-256的映射按Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化后计算SHA-256，文件集合为Git tracked及非ignored untracked文件。它描述采集时源码，消费工程仍需核验实际解析构件。
+源码路径相对于组件工程根目录。HEAD 标识提交基线，工作树包含本次本地升级。状态摘要来自 `git status --porcelain=v1 -z --untracked-files=all`。内容摘要覆盖 Git 跟踪文件和未忽略的新文件，将仓库相对路径到文件 SHA-256 的映射按 Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化，再计算 SHA-256。目录摘要使用相同规则筛选对应路径前缀。消费时核对实际解析的制品。
 
 ## Component Path Hints
 
-- `yss-microservice-components/yss-component-resilience4j-starter` — HEAD tree `dde2d21831a7a28d810f9ae7e2e6f73ae9e3e6f5`，当前内容 `sha256:33b7d581a67f22f471d31f14f4772b7ea8d724cfeb2d4da432351e66cb0ae31f`
+- `yss-microservice-components/yss-component-resilience4j-starter` — HEAD tree `78fb1e055d1a2066b7fe3d9b55221e0bb6a7d149`，当前内容 `sha256:5ba5c547fb3df4c4965088858d3757142a7236cb359e414138b5ebb3e56a274f`
 
 ## Inherited POM Identity
 
-- `pom.xml` — `sha256:57cf2619ba118c89d8bf99c9c4fee0784e07842573d2d2dab3aeb1767308fb74`
-- `yss-components-bom/pom.xml` — `sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83`
-- `yss-microservice-components/pom.xml` — `sha256:10067db08f0f01332e870098610298070991a566b965659849572d7dd9db3bb1`
+- `pom.xml` — `sha256:1f88e7c993de9097b3186c72b9660b31ebbc8c906eb28898eda01c3e5eb05d4c`
+- `yss-components-bom/pom.xml` — `sha256:34a56568836dc861c75cfacb63aea9d3afd9381eea24cb4373df96b16f8b2932`
+- `yss-microservice-components/pom.xml` — `sha256:ce1fa7069d0d75601a29a3a4e89cbf5cba7fd05a35f5a6fd2daf218870112cd4`
 
 ## Maven Modules
 
@@ -27,8 +27,8 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 
 ## Platform Signals
 
-- Java `17`，Spring Boot `4.1.2`，Spring Cloud `2025.1.4`，Spring Cloud Alibaba `2025.1.0.0`。
-- 本索引记录当前候选源码入口，具体本地消费与未测范围见平台目录对应candidate配方的verification_scope。远程发布与宿主原生验证分别确认。
+- Java `17`，Spring Boot `4.2.1`，Spring Cloud `2026.0.1`，Spring Cloud Alibaba `2025.1.0.0`。
+- 本地验证范围见平台目录中 Boot 4.2.1 配方的 `verification_scope`。远程发布与宿主原生验证分别确认。
 
 ## Current API and Configuration
 

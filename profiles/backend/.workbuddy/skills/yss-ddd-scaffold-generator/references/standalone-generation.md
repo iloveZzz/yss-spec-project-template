@@ -1,8 +1,8 @@
 # CLI 能力缺口与资产使用边界
 
-当前 Template 的默认配方为 YSS `4.0.0-SNAPSHOT` / Boot `4.2.0` / Java `17`。五项必填参数、3.2 选择与完整自定义见 [命令示例](command-examples.md)，补全与歧义规则见 [平台选择](platform-selection.md)。
+当前 Template 的默认配方为 YSS `4.0.0-SNAPSHOT` / Boot `4.2.1` / Java `17`。五项必填参数、3.2 选择与完整自定义见 [命令示例](command-examples.md)，补全与歧义规则见 [平台选择](platform-selection.md)。
 
-新建空工程优先使用现装 CLI 支持的 `scaffold ddd/mvc`。CLI 缺失时先使用 `setup-yss-harness` 安装，再核对版本、catalog 和帮助。
+新建空工程优先使用现装 CLI 支持的 `scaffold ddd7`、`scaffold ddd` 或 `scaffold mvc`。CLI 缺失时先使用 `setup-yss-harness` 安装，再核对版本、catalog 和帮助。
 
 现装 CLI 缺少用户要求的目标能力时，先记录具体缺口和适用版本。只有保留资产确实覆盖所需结构、版本和依赖，且手工创建属于用户授权范围时，才可由 Agent 评估资产 fallback。资产含教学业务场景，按需参考其实现思路，空工程只创建当前需要的骨架。无法确认兼容性时说明待解决输入。
 

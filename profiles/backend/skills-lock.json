@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "6fa7d453161ff33f95b26cfb7222ec1ea261b6244bec0e0afb6175dfae6c552b",
+        "effectiveHash": "d596594cd4ec139809f29ce24be989f65be622a01d3874aecc471c60d427eb5a",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -359,7 +359,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-audit-log/SKILL.md",
-        "effectiveHash": "6796b40b175b6c97f3c2e2c1b9cd7f4815fb35ae2cccb8fd15bd275023e81524",
+        "effectiveHash": "aede50f86bd5f6efb7294e507e2669fbf587a9a2335017387860afbedbd03b31",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -379,7 +379,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-cache/SKILL.md",
-        "effectiveHash": "c5f0c0d5458f9613507c4b97f1ac760e7bb233a0be76060dc3c47375b1a4622f",
+        "effectiveHash": "0df40cff297ceddccc176e07ef0f357cb884d5915a8b8eca905755ba2f562dbb",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -389,7 +389,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-ddd-scaffold-generator/SKILL.md",
-        "effectiveHash": "f538f4198784ff941b3844adfe19f5e6b3552eeffdce38e2c7a82f68b73bdb51",
+        "effectiveHash": "129f50327765952c5ac41d3592ec0e0a5186be71a01857e6cafbca2d9699da86",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -399,7 +399,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-distributed-id/SKILL.md",
-        "effectiveHash": "5e47a9b53b8964aa696613c8489833a03f5fa0c2e34af0f386a1ca788ed5f176",
+        "effectiveHash": "c79118e30f30f2d320da88e7a5ed33d65c30592cbca7b1c65a9063560096b029",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -419,7 +419,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-dto/SKILL.md",
-        "effectiveHash": "1c24d23ec6fb023f38495785ab6c405fb8d71df222f536ffeee70619128a4a56",
+        "effectiveHash": "17041871be5b1e35e30e7b1f9895d0600a73bae964f6c1334c2cbcc4a1be3c92",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -429,7 +429,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-excel-mvc/SKILL.md",
-        "effectiveHash": "9e51a739a0a5ba02b3274ad3b78df5826a415249f651f813dce03c46467c3c53",
+        "effectiveHash": "e97ef2ec17a29658ef2e523ab3ffbc841af8a31f56d07b17de165881f37d2341",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -439,7 +439,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-exception/SKILL.md",
-        "effectiveHash": "ea051323ff967a7cfe0b54a3385210a9069bd85a02e6417e9550d76a93fbd326",
+        "effectiveHash": "e0ae1bb844a5acb87ab8c494c414dd3f66d4ad848b12ac4400788bfd99ac6324",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -449,7 +449,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-layered-mvc-scaffold-generator/SKILL.md",
-        "effectiveHash": "b7251d523a41175c729e62ff9d07f62dde3c23bf87b71a9f3ebf83b865327a80",
+        "effectiveHash": "3b1c378dbc4280e719d48027477098ac883dfd04ec66b8f8133209bf142f639d",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -459,7 +459,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-mybatis/SKILL.md",
-        "effectiveHash": "17526ec0ad7fc174b478f5ed0782fae5a71f00d25171adbd7967aa4ecc90e241",
+        "effectiveHash": "c6519389777cb25a5bea4cff6d9562c75fbf6656e5dc5bd2ceede73d178b40d3",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -512,7 +512,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-resilience4j/SKILL.md",
-        "effectiveHash": "e9f7b2181d1537532d6fb37053e6af016354949d169c83f3f5738e36af615114",
+        "effectiveHash": "3677c3645bbdd5b21b97a9ea63eae19ccf03b7b4d4bd1bd4d94ae2354bb7cedd",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -522,7 +522,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-security-algorithm/SKILL.md",
-        "effectiveHash": "de6c57c25b145b5e0a5eeab6738ea1adcf20b72d3d8223f92745fd3178f82d71",
+        "effectiveHash": "52ff3124c182a0f646f690ac7ef96ae586fe2e7ceb8b694155d8acc9039094bb",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -582,7 +582,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-userinfo/SKILL.md",
-        "effectiveHash": "ad1d9ab82352d02bc20be4e23743d7fbde37c8bdf545a0664baf7799e3ae44a7",
+        "effectiveHash": "64c7af2efc04050fcfa97b02a2371e72858cfef94a3e31ef25f9bfce17b14519",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -592,7 +592,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-validation/SKILL.md",
-        "effectiveHash": "3a809196734eca859fe1d21eac3194212c14c04bdc532d7abf7a887bf7bb0e57",
+        "effectiveHash": "d3fd7eb20b3a23ae2b3750018547435094c90229c13627315d557acce2680d78",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"

@@ -23,7 +23,7 @@
       "revision": "922642ee49989216c281e5cc8442ce01dc5986a0"
     },
     "vueuse/skills": {
-      "revision": "004812b4aa0815f5745ac30a6a7dc4927aec7b3d"
+      "revision": "1d68392e1c11b29cfbe95bb116e49889f260eb00"
     },
     "GoogleChrome/modern-web-guidance": {
       "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
@@ -775,8 +775,8 @@
         "source": "vueuse/skills",
         "sourceType": "github",
         "skillPath": "skills/vueuse-functions/SKILL.md",
-        "sourceRevision": "004812b4aa0815f5745ac30a6a7dc4927aec7b3d",
-        "upstreamHash": "898b0286e6c5eefab0d5cf010925d3911b2e127ea776adbf17027e2eca059888",
+        "sourceRevision": "1d68392e1c11b29cfbe95bb116e49889f260eb00",
+        "upstreamHash": "b7bae7036f6c72cdd2c0ccd6ad569725c76cf15e7e6bf4bccbfe9f6ea09f373a",
         "adaptationRef": ".template-spec/agents/frontend-skills-adaptation.md",
         "targets": [
           ".agents/skills",

@@ -88,7 +88,7 @@ const { data } = useFetch(url, { timeout: 100 })
 
 ### Intercepting a request
 
-The `beforeFetch` option can intercept a request before it is sent and modify the request options and URL. Handle failures inside an asynchronous `beforeFetch` hook and call `cancel()` when the request cannot proceed. In VueUse 15.0.0, a rejected `beforeFetch` runs outside the fetch error and loading cleanup path. In the token examples, `getMyToken` is provided by the application's auth layer and resolves to no token when the request must be canceled.
+The `beforeFetch` option can intercept a request before it is sent and modify the request options and URL. Handle failures inside an asynchronous `beforeFetch` hook and call `cancel()` when the request cannot proceed. In VueUse 15.1.0, a rejected `beforeFetch` runs outside the fetch error and loading cleanup path. In the token examples, `getMyToken` is provided by the application's auth layer and resolves to no token when the request must be canceled.
 
 ```ts
 import { useFetch } from '@vueuse/core'
@@ -350,6 +350,10 @@ export interface UseFetchReturn<T> {
     type?: string,
   ) => UseFetchReturn<T> & PromiseLike<UseFetchReturn<T>>
   options: (
+    payload?: MaybeRefOrGetter<unknown>,
+    type?: string,
+  ) => UseFetchReturn<T> & PromiseLike<UseFetchReturn<T>>
+  query: (
     payload?: MaybeRefOrGetter<unknown>,
     type?: string,
   ) => UseFetchReturn<T> & PromiseLike<UseFetchReturn<T>>

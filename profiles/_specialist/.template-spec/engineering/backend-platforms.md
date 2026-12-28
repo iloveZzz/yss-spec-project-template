@@ -4,9 +4,17 @@
 
 新建和维护工程不要求生成平台合同、Manifest、批准包或资格记录。先读实际 POM、组件源码和用户需求；缺失关键版本先调查，实际冲突需解决，不能因取消流程门禁而忽略依赖错误。
 
-## 当前4.0.0-SNAPSHOT默认配方
+## 新建工程默认配方
 
-`default_recipe_id` 指向 `yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17`。新建默认 Spring Boot `4.2.0` / Java `17`，Parent 为 `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT`，BOM 为 `com.yss.cloud:yss-components-bom:4.0.0-SNAPSHOT`，Cloud `2026.0.0`，Alibaba `2025.1.0.0`。配方为 `candidate`，本次组件来源为 `825deda5` 的已核验发布快照 `4.0.0-20261207.121814-3`。以实际 CLI catalog、有效 POM 和依赖树确认生成结果。已有工程按已解析平台选择相应资料。
+`default_recipe_id` 指向 `yss-cloud-microservice-4.0.0-snapshot-boot-4.2.1-jdk17`。七模块 DDD（`ddd7`）、六模块 DDD（`ddd`）和分层 MVC（`mvc`）共用 Java 17、Spring Boot 4.2.1、Spring Framework 7.1.1、Spring Cloud 2026.0.1、Spring Cloud Alibaba 2025.1.0.0。Tomcat 11.0.30 由 Boot 管理。
+
+Parent 为 `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT`，BOM 为 `com.yss.cloud:yss-components-bom:4.0.0-SNAPSHOT`。同名快照的内容可能变化。新配方使用本地构建，状态为 `candidate`。核对实际解析的父 POM、BOM 与依赖树，避免把旧快照的验证结果套到新版本。已有工程以自身 effective POM 为准。
+
+2026-12-28 在 macOS ARM64、Corretto 17.0.16 上使用本地安装的父 POM、BOM 和组件生成 DDD7、DDD、MVC 空工程。三者均以 `scaffold-local` 和 H2 完成 `clean package`、可执行 JAR 启动与 `GET /actuator/health` 检查，均返回 HTTP 200 和 `UP`。已逐一比对打包的 YSS 组件与本地安装文件。验证范围不含生产数据库、远程发布或 Windows 原生执行。
+
+### Boot 4.2.0 历史验证
+
+保留 `yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17` 供显式选择 Spring Boot `4.2.0` / Java `17`，Parent 为 `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT`，BOM 为 `com.yss.cloud:yss-components-bom:4.0.0-SNAPSHOT`，Cloud `2026.0.0`，Alibaba `2025.1.0.0`。配方为 `candidate`，当时组件来源为 `825deda5` 的已核验发布快照 `4.0.0-20261207.121814-3`。以实际 CLI catalog、有效 POM 和依赖树确认生成结果。已有工程按已解析平台选择相应资料。
 
 macOS ARM64 使用已核验快照验证了 DDD 与分层 MVC 的真实 HTTP Excel 导入导出，两种架构各通过 3 项。DDD 由候选 CLI 直接生成六个模块，完整 Maven 构建产出 `*-client` JAR。平台目录记录测试范围和证据摘要。
 

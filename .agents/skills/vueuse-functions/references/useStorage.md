@@ -171,7 +171,7 @@ const density = useStorage(
 view.value = 'grid' // Load the grid preference when the key watcher runs.
 ```
 
-In VueUse 15.0.0, with the default `flush: 'pre'`, updating the stored ref and changing the key in the same tick can write the old view's value to the new key. Let pending writes finish under the original key before changing it. For account- or tenant-scoped preferences, initialize a separate storage ref with a fixed key for each identity and stop the previous effect scope on switch.
+In VueUse 15.1.0, with the default `flush: 'pre'`, updating the stored ref and changing the key in the same tick can write the old view's value to the new key. Let pending writes finish under the original key before changing it. For account- or tenant-scoped preferences, initialize a separate storage ref with a fixed key for each identity and stop the previous effect scope on switch.
 
 ## Type Declarations
 

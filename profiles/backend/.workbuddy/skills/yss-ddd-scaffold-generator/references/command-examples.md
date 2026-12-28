@@ -39,7 +39,7 @@ yss scaffold mvc \
   --project-version 1.0.0-SNAPSHOT
 ```
 
-基于当前 Template 构建的 CLI catalog 默认补齐组件与 Parent/BOM `4.0.0-SNAPSHOT`、Boot `4.2.0`、Java `17`，`--project-version` 是工程自身版本。
+基于当前 Template 构建的 CLI catalog 默认补齐组件与 Parent/BOM `4.0.0-SNAPSHOT`、Boot `4.2.1`、Java `17`，`--project-version` 是工程自身版本。
 
 ## 只选组件3.2
 
@@ -65,7 +65,7 @@ yss scaffold ddd \
   --group-id com.example \
   --project-version 1.0.0-SNAPSHOT \
   --platform-profile spring-boot-4.2-jdk17 \
-  --spring-boot-version 4.2.0 \
+  --spring-boot-version 4.2.1 \
   --java-version 17 \
   --parent-group-id com.example.platform \
   --parent-artifact-id application-parent \

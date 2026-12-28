@@ -5,7 +5,7 @@
 ## 固定来源与独立使用
 
 - 组件仓库 `https://github.com/unovue/shadcn-vue`，固定提交 `67c9a3926dc0a854507b325c6337ff2210d16379`；逐文件路径、来源及 SHA-256 见 [清单](../assets/prototype/registry-manifest.json)。清单表示已登记来源，实际安装以目标原型源码为准。清单外官方组件可在本任务中调查固定来源并记录，不得猜测来源或依赖；模板清单更新仍需明确维护任务。
-- 使用 [package.json](../assets/prototype/package.json) 与 [pnpm-lock.yaml](../assets/prototype/pnpm-lock.yaml)：Node `^20.19.0 || >=22.12.0`、pnpm `10.32.1`。`assets/shadcn-vue-authoring/` 随附其中 28 组固定组件快照；扩展清单中的其余组件按需获取，`node_modules` 不随技能分发。[上游许可](../assets/prototype/SHADCN-LICENSE.txt)随原型交付保留。
+- 使用 [package.json](../assets/prototype/package.json) 与 [pnpm-lock.yaml](../assets/prototype/pnpm-lock.yaml)：Node `>=22.12.0`、pnpm `10.34.10`。`assets/shadcn-vue-authoring/` 随附其中 28 组固定组件快照；扩展清单中的其余组件按需获取，`node_modules` 不随技能分发。[上游许可](../assets/prototype/SHADCN-LICENSE.txt)随原型交付保留。
 - 优先使用本技能精选指导；宿主支持且官方 shadcn-vue Skill 可用时，可针对组件 API、组合和主题按需协作，不要求安装。指导参考上游 Skill 提交 `d9aec43ae5eb258d62d532cc788c0f693c07bd5b`；它与组件提交不同，不能假设版本兼容。人工审查后更新固定版本，不能静默使用 `@latest` 或可变默认注册表。
 
 ## 准备流程
@@ -15,7 +15,7 @@
 1. 新建时在用户约定位置创建新的空原型目录；存在任何用户文件时停止，另选新目录，不覆盖、不静默升级。复制本技能 `assets/prototype/package.json`、`pnpm-lock.yaml`、[Vite 配置](../assets/prototype/vite.config.ts) 和许可证到新目录。命令在该原型目录执行，不在技能或生产目录安装。
 2. 根据页面需要查清组件文件及依赖，例如 `ui/button/`、`ui/card/` 下必要文件。优先核对 `assets/shadcn-vue-authoring/registry-manifest.json` 中路径与 SHA-256，匹配时复制快照到新原型 `src/components/ui/`。未随附的已登记组件，将每个 `source_url` 的 `https://github.com/unovue/shadcn-vue/blob/` 前缀替换为 `https://raw.githubusercontent.com/unovue/shadcn-vue/`，保留提交及路径；下载至原型目录外的新临时文件，核对摘要后复制。清单外官方组件按下节处理。模板 vendor 保持原样，目标原型的局部适配另记差异；不得使用可变 registry 或凭空补充未知文件。
 3. 创建 `src/lib/utils.ts`，以 `clsx` 和 `tailwind-merge` 实现 `cn(...inputs) = twMerge(clsx(inputs))`；创建 `index.html`、`src/main.ts`、`src/App.vue` 和 `src/style.css`；入口导入 CSS 和 App。CSS 使用 `@import "tailwindcss";` 和 `@import "tw-animate-css";`，以支持固定组件中的动画工具类，并依据原型实际组件需要提供语义变量与 `@theme inline` 映射。涉及弹窗、抽屉或菜单时，应用[弹层稳定性](#弹层稳定性)。
-4. 使用 pnpm 10.32.1 在原型目录执行 `pnpm install --frozen-lockfile`，再执行 `pnpm exec vite --host 127.0.0.1`。本机无对应版本时先在隔离工具环境准备，不修改用户全局配置。浏览器实际打开页面后才声称已渲染；需要交互时实际操作要验证的路径。
+4. 使用 pnpm 10.34.10 在原型目录执行 `pnpm install --frozen-lockfile`，再执行 `pnpm exec vite --host 127.0.0.1`。本机无对应版本时先在隔离工具环境准备，不修改用户全局配置。浏览器实际打开页面后才声称已渲染；需要交互时实际操作要验证的路径。
 
 原型默认模拟数据，不连接真实接口。记录组件来源与摘要、实际包及锁文件、许可证、运行方式、实际检查和未验证范围。网络、组件、依赖或浏览器不可用时保留已有设计成果，说明具体缺口；按用户需要交付可审阅的降级成果，列出未取得的组件和未验证的交互，不声称原型已运行或使用未取得组件。
 

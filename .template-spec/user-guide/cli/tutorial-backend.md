@@ -16,9 +16,9 @@ yss sync --root <受管后端工程> --dry-run
 
 ## 生成 Java 骨架
 
-新骨架先读 `scaffold catalog --json` 和对应子命令帮助，再使用 `scaffold ddd` 或 `scaffold mvc`。最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。CLI `3.8.0` 从 catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.2.0`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。三个完整场景见项目根 `.agents/skills/yss-ddd-scaffold-generator/references/command-examples.md`。旧 CLI 先核对实际帮助，已有工程从 POM/effective POM 与解析依赖选择平台。`--dry-run` 只在内存预览，不创建目标、控制目录或计划。目标必须不存在，输出路径不能经过符号链接，已有工程不能用脚手架覆盖。
+新骨架先读 `scaffold catalog --json` 和对应子命令帮助，再按实际支持情况选择七模块 `scaffold ddd7`、六模块 `scaffold ddd` 或分层 `scaffold mvc`。最少五项工程参数为 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，工程版本继续必填。使用当前模板构建的 CLI 从 catalog 的 `defaultRecipeId` 补齐 YSS `4.0.0-SNAPSHOT`、Boot `4.2.1`、Java `17`、Parent `com.yss.cloud:yss-cloud-microservice:4.0.0-SNAPSHOT` 和同版本 `com.yss.cloud:yss-components-bom`。显式技术参数优先，仅补齐唯一匹配组合。只选组件 `3.2.0-SNAPSHOT` 时补齐其 Parent 与 Boot `3.5.16` / Java `17`，歧义按错误补参数，未知版本需显式提供 Parent 等缺项。完整自定义输入沿用实际输入与兼容 warnings。三个完整场景见项目根 `.agents/skills/yss-ddd-scaffold-generator/references/command-examples.md`。旧 CLI 先核对实际帮助，已有工程从 POM/effective POM 与解析依赖选择平台。`--dry-run` 只在内存预览，不创建目标、控制目录或计划。目标必须不存在，输出路径不能经过符号链接，已有工程不能用脚手架覆盖。
 
-以下示例在当前已存在父目录生成 MVC 工程，需要 DDD 分层时将 mvc 替换为 ddd。
+以下示例在当前已存在父目录生成 MVC 工程，需要 DDD 分层时按选型将 `mvc` 替换为 `ddd7` 或 `ddd`。
 
 ```text
 yss scaffold catalog --json
@@ -29,7 +29,7 @@ yss attach --root ./sample-api --profile backend --installation skills
 
 最后一条用于已明确要求安装项目技能的任务。选择旧组件配方时，在生成命令中增加 `--yss-components-version 3.2.0-SNAPSHOT`。完整自定义 Parent 与 BOM 时，按 catalog 与帮助补齐精确技术参数。
 
-4.0 默认配方的 evidenceStatus 仍为 candidate。已登记证据覆盖本地源码构件、macOS ARM64 上的 MVC/DDD 构建和启动监听，以及代表性 H2/PostgreSQL 消费场景。远程当前 SNAPSHOT、Windows 原生运行及本次新工程的实际结果须另行核验，warnings 随配方证据返回。
+4.0 默认配方的 evidenceStatus 仍为 candidate。验证范围以所选配方的 `verificationScope` 为准，历史平台的数据库和 Excel 测试记录仅适用于其标明的快照。远程当前 SNAPSHOT、Windows 原生运行及本次新工程的实际结果须另行核验，warnings 随配方证据返回。
 
 当前生成空模块、POM、机械启动配置、Maven Wrapper 和 `.yss/scaffold.json` 来源收据。教学 reference 按需参考，业务实现后续按需求添加。生成不需要合同、批准或平台资格证据，不生成测试与门禁，也不自动执行 Maven。后续业务实现复用适用 YSS 技能，工程命令优先根 `./mvnw`。按任务实际需要验证并报告结果。
 

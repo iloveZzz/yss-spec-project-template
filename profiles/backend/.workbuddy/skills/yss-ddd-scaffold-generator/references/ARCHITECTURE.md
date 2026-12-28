@@ -73,7 +73,7 @@
 ### Adapter/Web
 
 - 保持薄 HTTP 适配：路由映射、鉴权上下文注入、Bean Validation（`@Valid`）、全局异常到 HTTP/YSS Result 的翻译（协议错误壳保留在 `rest.dto.response.common`，如 `DesignedErrorResponse`）、以及 Jackson 3 线协议编解码模块 / Spring Formatter / `@InitBinder`。
-- 新 6 模块 DDD 直接复用 `*-client` 契约作为 Controller 入参与出参，直接转发 Application Service：**零 `*WebConvertor`、零业务 `rest.dto.*`、零生产 MapStruct**（`web/pom.xml` 不引入生产范围 MapStruct）。
+- 新六模块和七模块 DDD 直接复用 `*-client` 契约作为 Controller 入参与出参，直接转发 Application Service：**零 `*WebConvertor`、零业务 `rest.dto.*`、零生产 MapStruct**（`web/pom.xml` 不引入生产范围 MapStruct）。
 - 既有未迁 5 模块 DDD 兼容保留 `{base_package}.rest.dto` 与构造器注入的 `@Mapper(componentModel = "spring")` `*WebConvertor`。
 - Web 不直接依赖 Infrastructure，不把 Domain Model、PO 或 Mapper 作为 Controller seam。
 
@@ -97,7 +97,7 @@ Bootstrap -> Web + Infrastructure
 - `Infrastructure → Client / Web`
 - `Client → Domain / Application / Infrastructure / Web / spring-webmvc / jackson-databind`
 - `Application → Infrastructure / Web`
-- `Web → Infrastructure`（新 6 模块 DDD 同时禁止 Web 生产源码持有 `*WebConvertor`、业务 `rest.dto.*` 或 `org.mapstruct.*`）
+- `Web → Infrastructure`（新六模块和七模块 DDD 同时禁止 Web 生产源码持有 `*WebConvertor`、业务 `rest.dto.*` 或 `org.mapstruct.*`）
 - Domain Gateway 接收 `client`/HTTP DTO、返回 `Response`/`VO`/`PageResult`
 - Repository 把 PO 直接返回给 Application/Web
 

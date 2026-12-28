@@ -6,7 +6,7 @@ category: Utilities
 
 With the default options, polling waits one interval, awaits the callback, then schedules the next timeout. Handle recoverable failures inside the callback to keep polling after a failed request.
 
-In VueUse 15.0.0, `immediateCallback: true` also runs a callback on resume without waiting for it before starting the timer. Leave it `false` for serial polling. Pausing stops future polls while paused; an in-flight request can still finish. If polling resumes before that request settles, guard its result and avoid starting overlapping work.
+In VueUse 15.1.0, `immediateCallback: true` also runs a callback on resume without waiting for it before starting the timer. Leave it `false` for serial polling. Pausing stops future polls while paused; an in-flight request can still finish. If polling resumes before that request settles, guard its result and avoid starting overlapping work.
 
 ## Usage
 

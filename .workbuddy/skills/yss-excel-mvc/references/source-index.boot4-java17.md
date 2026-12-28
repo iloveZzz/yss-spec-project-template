@@ -2,14 +2,14 @@
 
 Index schema: `backend-component-source-index-v2`
 Platform line: `boot4-java17`
-Generated: 2026-12-07
-Source commit: `825deda5c05f692248f482a1a10b9343f89dbfe9`
-Component worktree: `committed`
-Source status SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-Source content SHA-256: `2ba765ed7c715d02a8556837434cc2f2a2a509098e31d016abc20b4aea627085`
+Generated: 2026-12-28
+Source commit: `bdf966b24b060005a7219d28bf73195f9d247be0`
+Component worktree: `working-tree`
+Source status SHA-256: `25412b3b6552b1d8cf697c07efd6318d96ae0d880207f185fa6ad6de55965a26`
+Source content SHA-256: `769ff069edd5e3a2d2ccf6e3e0500ae43143fcb6b02b467b0c4faada4d32ffcd`
 Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable source checkout.
 
-源码路径相对于组件工程根目录。内容摘要按 Git 跟踪文件及非 ignored 的未跟踪文件收集，将相对路径与文件 SHA-256 映射按键排序、紧凑序列化后计算 SHA-256。消费时以实际解析的制品和可读取的匹配源码为准。
+源码路径相对于组件工程根目录。HEAD 标识提交基线，工作树包含本次本地升级。状态摘要来自 `git status --porcelain=v1 -z --untracked-files=all`。内容摘要覆盖 Git 跟踪文件和未忽略的新文件，将仓库相对路径到文件 SHA-256 的映射按 Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化，再计算 SHA-256。目录摘要使用相同规则筛选对应路径前缀。消费时核对实际解析的制品。
 
 ## 组件位置
 
@@ -17,13 +17,15 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 
 ## 父 POM 与 BOM
 
-- `pom.xml` 对应 `sha256:f36d693cef3a593c30144a23ffae73eb704648ceb5c8df31d6908d7d73268b4a`。
-- `yss-components-bom/pom.xml` 对应 `sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83`。
-- `yss-microservice-components/pom.xml` 对应 `sha256:10067db08f0f01332e870098610298070991a566b965659849572d7dd9db3bb1`。
+- `pom.xml` 对应 `sha256:1f88e7c993de9097b3186c72b9660b31ebbc8c906eb28898eda01c3e5eb05d4c`。
+- `yss-components-bom/pom.xml` 对应 `sha256:34a56568836dc861c75cfacb63aea9d3afd9381eea24cb4373df96b16f8b2932`。
+- `yss-microservice-components/pom.xml` 对应 `sha256:ce1fa7069d0d75601a29a3a4e89cbf5cba7fd05a35f5a6fd2daf218870112cd4`。
 
-## 已发布 Maven 快照
+## 历史发布快照（Boot 4.2.0）
 
-- 声明版本为 `com.yss.cloud:yss-component-excel-mvc:4.0.0-SNAPSHOT`，本次已回读快照为 `4.0.0-20261207.121814-3`。
+以下制品对应 2026-12-07 的源码提交 `825deda5c05f692248f482a1a10b9343f89dbfe9`，不代表当前 Boot 4.2.1 候选已发布。
+
+- 声明版本为 `com.yss.cloud:yss-component-excel-mvc:4.0.0-SNAPSHOT`，当时回读的快照为 `4.0.0-20261207.121814-3`。
 - 组件 POM 位于 `yss-microservice-components/yss-component-excel-mvc/pom.xml`，继承 `com.yss.cloud:yss-microservice-components:4.0.0-SNAPSHOT`。
 - 主 JAR对应 `sha256:0fb2afdadf57a1087ea3c840fde8a93eb789de229c17562ad92dbf7c67c97a77`。
 - 源码 JAR对应 `sha256:6a027ff4ebc9bc9f20a77b42b3c7ec2f5226a221b18cb0b7f2586d475e22e839`。
@@ -31,7 +33,7 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 
 ## 平台与公开契约
 
-- Java `17`，Spring Boot `4.2.0`，Spring Cloud `2026.0.0`，Spring Cloud Alibaba `2025.1.0.0`。组件使用 Fesod Sheet `2.1.0-incubating` 与统一 POI `6.0.0`。
+- Java `17`，Spring Boot `4.2.1`，Spring Cloud `2026.0.1`，Spring Cloud Alibaba `2025.1.0.0`。组件使用 Fesod Sheet `2.1.0-incubating` 与统一 POI `6.0.0`。
 - Servlet WebMVC 可通过 `AutoConfiguration.imports` 自动注册 `FastExcelAutoConfiguration`，也可显式使用 `@EnableExcelMvc`。解析和导出行为见 [Boot 4 导入导出契约](boot4-contract.md)。
 - `RequestExcel` 包含 `strict` 和 `optionalColumns`。严格模式的累计约束及错误明细来自 `ExcelMvcProperties` 和 `ExcelDataValidationData`。输出 XLSX 由 `ResponseFastExcelReturnValueHandler` 处理。
 

@@ -2,30 +2,30 @@
 
 Index schema: `backend-component-source-index-v2`
 Platform line: `boot4-java17`
-Generated: 2026-11-16
-Source commit: `ad2642dd05527c073eb1da1213843b1130b44703`
+Generated: 2026-12-28
+Source commit: `bdf966b24b060005a7219d28bf73195f9d247be0`
 Component worktree: `working-tree`
-Source status SHA-256: `3821d54a47c93935fff8e516d777ebc27a0e764e83d7bc09d236cbca89b3dc75`
-Source content SHA-256: `ab507485a5ff5451302b72e30a4a0e8887151a9491c85434d44a9ebff07f0b72`
+Source status SHA-256: `25412b3b6552b1d8cf697c07efd6318d96ae0d880207f185fa6ad6de55965a26`
+Source content SHA-256: `769ff069edd5e3a2d2ccf6e3e0500ae43143fcb6b02b467b0c4faada4d32ffcd`
 Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable source checkout.
 
-路径以该环境变量对应的源码根为基准，可按模块GAV定位。HEAD描述提交基线，当前未提交B1/B2/B3改动由内容摘要另行标识。内容摘要算法与本轮C2一致，将相对路径到文件SHA-256的映射按Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化后计算SHA-256，文件集合为Git tracked及非ignored untracked文件。它描述采集时源码，消费工程仍需核验实际解析构件。
+源码路径相对于组件工程根目录。HEAD 标识提交基线，工作树包含本次本地升级。状态摘要来自 `git status --porcelain=v1 -z --untracked-files=all`。内容摘要覆盖 Git 跟踪文件和未忽略的新文件，将仓库相对路径到文件 SHA-256 的映射按 Python `json.dumps(sort_keys=True, separators=(",", ":"))` 序列化，再计算 SHA-256。目录摘要使用相同规则筛选对应路径前缀。消费时核对实际解析的制品。
 
 ## Component Path Hints
 
-- `yss-microservice-components/yss-component-cache-parent` — HEAD tree `9e4ce676eef2b41141c945e1b12952e8f8a8d9c1`，当前内容 `sha256:0ff8b24c839f5b27a167a521c4a87af68041f854e8786cdc5c34637b198ca7ad`
+- `yss-microservice-components/yss-component-cache-parent` — HEAD tree `27931dd621a131deacebe69dd4e6d1391a837d35`，当前内容 `sha256:306af4dae8a0ab27f40fd2ad1bc697b97b0225a55786d97eebe31a708d8ba7e1`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-cache-starter` — HEAD tree `31385940719c12c20e055bcb833367b1f0272766`，当前内容 `sha256:603ba3d6d5efb51eafc3fce145f45cc6a18427f67b9d068353d2f22165e12063`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-caffeine-cache` — HEAD tree `89d3db07f810bee4f1b9073c860dfe58e69000e6`，当前内容 `sha256:e93c93f05fa91b8e055a1f4cd945d8b179c54f2892488a700a64f7dfe1b031a3`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-hazelcast-cache` — HEAD tree `5aa58c1a8809e7850f63ad236d9852d6dd04c635`，当前内容 `sha256:1740101d86c3ab25c4df6fe70a80cd67feb5f33c07d81fd85f48ee1d29b5e15c`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-jetcache` — HEAD tree `5fe1bcea0e90bdd5e1051b8441617e8b5880416b`，当前内容 `sha256:9b84526ca8a592ad08add2e421bcce4df53956e65dba1e657c0cf624d8db6ce2`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache` — HEAD tree `c7486aa0731dfcd2b9b0b618e4e2d4c3a94b3a95`，当前内容 `sha256:185028dc9e20286b8d481b52b75fa5140636da9932f9aa4c131c5cbcfa7a8331`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache` — HEAD tree `173962ac25d9064626b5f3ca39a2c403aaf6b12d`，当前内容 `sha256:379d7f7ffa62c458bcb12a519fa589b6cb15cdbf18f1cdad6cc15fa3819736d9`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-jetcache` — HEAD tree `a10886dc3b68f84fac0e2c41a37109017028d202`，当前内容 `sha256:0921a30f6c2d190e1044b7d297260378a657dfc3cc16444d862a1f24eb63bae5`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache` — HEAD tree `e58a0826f3657d09710868304eec573db30f6443`，当前内容 `sha256:5ffbb233f1501b5cabf5e11c22ef6bd6ff48ee3a9d29e35a736fc38579c26948`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache` — HEAD tree `9bcdf52d37e533a737e96ea57425bfd8275d8899`，当前内容 `sha256:e5f17930ac857006870930ffdb18e56c66b2eaed76aaec3ff2ca91a70ca65fe3`
 
 ## Inherited POM Identity
 
-- `pom.xml` — `sha256:57cf2619ba118c89d8bf99c9c4fee0784e07842573d2d2dab3aeb1767308fb74`
-- `yss-components-bom/pom.xml` — `sha256:bdc7a61153352abf186f9e4da29cc00dc3af0c994ed901d83dd0e3d90c64ed83`
-- `yss-microservice-components/pom.xml` — `sha256:10067db08f0f01332e870098610298070991a566b965659849572d7dd9db3bb1`
+- `pom.xml` — `sha256:1f88e7c993de9097b3186c72b9660b31ebbc8c906eb28898eda01c3e5eb05d4c`
+- `yss-components-bom/pom.xml` — `sha256:34a56568836dc861c75cfacb63aea9d3afd9381eea24cb4373df96b16f8b2932`
+- `yss-microservice-components/pom.xml` — `sha256:ce1fa7069d0d75601a29a3a4e89cbf5cba7fd05a35f5a6fd2daf218870112cd4`
 
 ## Maven Modules
 
@@ -39,12 +39,12 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 
 ## Platform Signals
 
-- Java `17`，Spring Boot `4.1.2`，Spring Cloud `2025.1.4`，Spring Cloud Alibaba `2025.1.0.0`。
-- 本索引记录当前候选源码入口，具体本地消费与未测范围见平台目录对应candidate配方的verification_scope。远程发布与宿主原生验证分别确认。
+- Java `17`，Spring Boot `4.2.1`，Spring Cloud `2026.0.1`，Spring Cloud Alibaba `2025.1.0.0`。
+- 本地验证范围见平台目录中 Boot 4.2.1 配方的 `verification_scope`。远程发布与宿主原生验证分别确认。
 
 ## Current API and Configuration
 
-- Spring Cache 使用QueryCache/UpdateCache/ClearCache和cacheComposeResolver，active-type默认redis，默认TTL一小时，空key默认legacy-clear。Redis故障策略为fail-fast/bypass/fallback，fallback仅支持caffeine。
+- Spring Cache 使用QueryCache/UpdateCache/ClearCache和cacheComposeResolver，active-type默认redis，默认TTL一小时，空key默认legacy-clear。Redis故障策略为fail-fast/bypass/fallback，fallback仅支持caffeine。Redis 区域清理使用 `yss.cache.redis.clear-strategy`，默认 `keys`，也支持 `scan`。
 - Spring Cache 的CacheType为 `com.yss.cloud.cache.CacheType`，定义位于DTO模块。JetCache包装器实际参数仍为 `org.springframework.boot.autoconfigure.cache.CacheType`，两参数getCache默认五分钟，重载接收Duration。
 - Boot4 Redis绑定 `org.springframework.boot.data.redis.autoconfigure.DataRedisProperties` 与spring.data.redis，旧spring.redis经EnvironmentPostProcessor迁移。
 - RedisTemplate使用Jackson3 JsonMapper和JacksonJsonRedisSerializer。RedisCacheManager仍使用JDK value serialization和cacheName::前缀，两条数据路径的迁移分别处理。
@@ -58,7 +58,7 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 - `yss-microservice-components/yss-component-cache-parent/yss-component-hazelcast-cache/src/main/resources/META-INF/spring.factories` — 仅历史注释，当前无注册项
 - `yss-microservice-components/yss-component-cache-parent/yss-component-hazelcast-cache/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — `com.yss.cloud.cache.hazelcast.config.CacheHazelcastManagerConfig`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-jetcache/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — `com.yss.cloud.cache.jetcache.JetCacheAdapterAutoConfiguration`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/resources/META-INF/spring.factories` — `org.springframework.boot.env.EnvironmentPostProcessor=\ | com.yss.cloud.cache.redis.config.RedisLegacyPropertiesEnvironmentPostProcessor`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/resources/META-INF/spring.factories` — `org.springframework.boot.EnvironmentPostProcessor=\ | com.yss.cloud.cache.redis.config.RedisLegacyPropertiesEnvironmentPostProcessor`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — `com.yss.cloud.cache.redis.config.RedisConnFactoryConfig | com.yss.cloud.cache.redis.config.RedisTemplateConfig | com.yss.cloud.cache.redis.config.RedisMappingConfig`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/resources/META-INF/spring.factories` — 仅历史注释，当前无注册项
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — `com.yss.cloud.cache.config.CacheOperationSourceConfiguration | com.yss.cloud.cache.config.YssCachingAutoConfiguration`
@@ -76,8 +76,8 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 - `yss-microservice-components/yss-component-cache-parent/yss-component-jetcache/src/main/java/com/yss/cloud/cache/jetcache/JetCacheAdapterAutoConfiguration.java` — `sha256:9976fd95a646cb7a696a778ce95d2f638d458e08af81fd1024d24b60d57e428a`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisCacheBackendProvider.java` — `sha256:0c42c7e0ee457e03a16c14704ba7ca50bced37e7b82b7e0f22ff922f93c42beb`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisConnFactoryConfig.java` — `sha256:03cfdbc8154d34d3b7bdf328cb1c159dc69677f9e744c0f70cfc4f9853e3a0fe`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisLegacyPropertiesEnvironmentPostProcessor.java` — `sha256:db87505b069217633fa443890241063d9914e4f46b5dc2a0323f725a3b166120`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisTemplateConfig.java` — `sha256:d8351db69ac8bd26d76aa48edba641bb008a2b8566fadb112042d8fb6b5cef61`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisLegacyPropertiesEnvironmentPostProcessor.java` — `sha256:7fe2451406fdea0cec23d254bc7c0d6e3b2d53d42efe7d9fb3d87c16567f346f`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/RedisTemplateConfig.java` — `sha256:a0ca3f554683cd99967ca751252fbbb159ae8beeac87c12aae19b4ba4f70b8b2`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/SafeRedisCache.java` — `sha256:9c0440cb9be42d3485b7db13fc73c6f3bd9c30747992adf79eef00c0f8a37859`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/redis/config/YssCacheRedisResolver.java` — `sha256:6fffd157fea909ee898908e7385c3fa99ccb22496a4fb2d4c57f04e1df0b93fe`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-redis-cache/src/main/java/com/yss/cloud/cache/repository/BaseRedisRepository.java` — `sha256:c79736715e3881a3c8fcb57f44b9024813954c8bc4d9185d9ddbe78f1d6eb749`
@@ -91,7 +91,7 @@ Indexed source root: set `YSS_SOURCE_ROOT_BOOT4_JAVA17` to the matching readable
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/EnableYssCloudRedisCache.java` — `sha256:1600cf165ab949be30436e50569ac1d0e9e15618fa4319840f1b93e60ab5b217`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/YssCacheBackendProvider.java` — `sha256:3276420a1a2d97083fb763a1ef3df5cc96c4fc0c8e169785fec745a859985fff`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/YssCacheInterceptor.java` — `sha256:6e130c33b1076107f0dde3b56bc42d4c85a73b8f4652904ee84075b22e0b8dff`
-- `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/YssCacheProperties.java` — `sha256:653537a777ed9b4252cf6ec73b347db1ed03a0037634dadc9a65c9b7ba91ca41`
+- `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/YssCacheProperties.java` — `sha256:c754fc0166ba8ba89e6262031cc56e5d525f9882a8075ab964e8b8611968fe69`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/annotation/ClearCache.java` — `sha256:61dd140b8a2126e2619f19484908757409766a0647bd2fdd7c0d96a1600452cf`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/annotation/QueryCache.java` — `sha256:7368d795819edc21ecf38a9c1604e5642cdb4d841251e85634d6a877e5b13529`
 - `yss-microservice-components/yss-component-cache-parent/yss-component-spring-cache/src/main/java/com/yss/cloud/cache/annotation/UpdateCache.java` — `sha256:2efe5f0d1134cba3bc0076770f3fb4b2cf78433bc2c53d21c256bb3dd7aa2a92`

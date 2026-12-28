@@ -80,7 +80,7 @@ Frontend 的 `project` 和 `skills` 默认加入 `yss-frontend-loading`。Spec �
 
 ## 2026-11-25 VueUse 官方函数参考
 
-Frontend 的 `project` 和 `skills` 默认分发 `vueuse-functions`，随包提供固定上游提交的完整函数索引及 270 份离线参考。索引保留官方调用标记，主入口用常见工程场景引导按需查阅。既有参考的示例修正、MIT 许可和来源摘要继续随包分发，适配见 `vueuse-functions/upstream.json`。实际调用以项目安装的 VueUse 版本为准。
+2026-12-28 将 `vueuse-functions` 同步到 [VueUse 15.1.0 的技能提交](https://github.com/vueuse/skills/commit/1d68392e1c11b29cfbe95bb116e49889f260eb00)。对照上表的初始版本合并 8 份函数参考，保留 YSS 的倒计时和请求示例修订。来源摘要按 skills.sh 的原始技能目录算法计算，覆盖上游入口和 270 份参考。Frontend 的 `project` 和 `skills` 默认分发该技能、完整函数索引及 270 份离线参考。索引保留官方调用标记，主入口用常见工程场景引导按需查阅。既有参考的示例修正、MIT 许可和来源摘要继续随包分发，适配见 `vueuse-functions/upstream.json`。实际调用以项目安装的 VueUse 版本为准。
 
 ## 2026-11-25 FormKit 官方技能
 

@@ -8,7 +8,7 @@ description: "实现或排查 YSS Spring MVC 的 Excel 导入、固定列和动�
 ## 选择平台与接入方式
 
 - 读取目标工程的父 POM、有效 POM 和实际解析的组件，再按 [平台源码索引](references/source-index.md) 选择资料。
-- 已发布的 Boot 4 快照以 Java 17、Spring Boot 4.2.0、Fesod Sheet 2.1.0-incubating 和 POI 6.0.0 验证。先复用项目的 YSS 父 POM 或 BOM 管理版本。Servlet 应用由 `FastExcelAutoConfiguration` 自动注册 MVC 处理器，也可用 `@EnableExcelMvc` 显式接入。 [Boot 4 来源](references/source-index.boot4-java17.md)
+- 当前本地候选使用 Java 17 和 Spring Boot 4.2.1。历史发布快照以 Java 17、Spring Boot 4.2.0、Fesod Sheet 2.1.0-incubating 和 POI 6.0.0 验证。先复用项目的 YSS 父 POM 或 BOM 管理版本。Servlet 应用由 `FastExcelAutoConfiguration` 自动注册 MVC 处理器，也可用 `@EnableExcelMvc` 显式接入。 [Boot 4 来源](references/source-index.boot4-java17.md)
 - 保留项目的 Controller 返回结构、业务校验、权限和 Service 事务边界。优先复用现有导入和导出模型。
 
 ## Boot 4 导入与导出

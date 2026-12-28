@@ -2,7 +2,7 @@
 
 Find a function by category and open its reference for usage examples and type declarations. Check signatures and availability against the installed VueUse version.
 
-The tables come from VueUse skills at commit `004812b4aa0815f5745ac30a6a7dc4927aec7b3d`. This package includes 256 references from that commit alongside the 14 existing references with YSS corrections where applicable. [Upstream source](https://github.com/vueuse/skills/blob/004812b4aa0815f5745ac30a6a7dc4927aec7b3d/skills/vueuse-functions/SKILL.md#functions)
+The tables come from VueUse skills at commit `1d68392e1c11b29cfbe95bb116e49889f260eb00`. The 270 bundled references include the YSS corrections listed in `upstream.json`. [Upstream source](https://github.com/vueuse/skills/blob/1d68392e1c11b29cfbe95bb116e49889f260eb00/skills/vueuse-functions/SKILL.md#functions)
 
 ## State
 

@@ -249,6 +249,41 @@
       "openfeign_line": "5.1",
       "spring_cloud_minimum": "2026.0.0",
       "spring_cloud_version": "2026.0.0"
+    },
+    {
+      "id": "spring-boot-4.2-jdk17",
+      "spring_boot_version": "4.2.1",
+      "java_version": 17,
+      "framework_line": "7.1",
+      "tomcat_line": "11.0",
+      "servlet_version": "6.1",
+      "validation_namespace": "jakarta",
+      "validation_group": "jakarta.validation",
+      "validation_artifact": "jakarta.validation-api",
+      "web_starter": "spring-boot-starter-webmvc",
+      "web_test_starter": "spring-boot-starter-webmvc-test",
+      "aop_starter": "spring-boot-starter-aspectj",
+      "mybatis_plus_starter": "mybatis-plus-spring-boot4-starter",
+      "springdoc_major": 3,
+      "jackson_major": 3,
+      "swagger_artifact": "swagger-annotations-jakarta",
+      "versions": {
+        "mapstruct": "1.6.3",
+        "lombok": "1.18.48",
+        "lombok_mapstruct_binding": "0.2.0",
+        "swagger": "2.2.22",
+        "archunit": "1.4.1",
+        "compiler": "3.16.0",
+        "enforcer": "3.5.0",
+        "surefire": "3.6.1"
+      },
+      "candidate_blockers": [],
+      "spring_cloud_line": "2026.0",
+      "openfeign_line": "5.1",
+      "spring_cloud_minimum": "2026.0.0",
+      "spring_cloud_version": "2026.0.1",
+      "spring_cloud_alibaba_version": "2025.1.0.0",
+      "component_platform_line": "boot4-java17"
     }
   ],
   "compatibility": [
@@ -1709,6 +1744,131 @@
         "verified_coordinates": 69,
         "verified_artifacts": 175
       }
+    },
+    {
+      "id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.2.1-jdk17",
+      "profile_id": "spring-boot-4.2-jdk17",
+      "spring_boot_version": "4.2.1",
+      "parent": {
+        "group_id": "com.yss.cloud",
+        "artifact_id": "yss-cloud-microservice",
+        "version": "4.0.0-SNAPSHOT"
+      },
+      "bom": {
+        "group_id": "com.yss.cloud",
+        "artifact_id": "yss-components-bom",
+        "version": "4.0.0-SNAPSHOT"
+      },
+      "status": "candidate",
+      "capabilities": [],
+      "component_capabilities": {},
+      "evidence": [],
+      "blockers": [],
+      "verification_scope": {
+        "java_version": 17,
+        "spring_boot_version": "4.2.1",
+        "status": "candidate",
+        "source_state": "working-tree",
+        "source_commit": "bdf966b24b060005a7219d28bf73195f9d247be0",
+        "artifact_resolution": "local-install",
+        "limits": [
+          "Local YSS snapshots only. Remote publication, production databases and native Windows execution are unverified."
+        ],
+        "source_content_sha256": "sha256:769ff069edd5e3a2d2ccf6e3e0500ae43143fcb6b02b467b0c4faada4d32ffcd",
+        "architectures": [
+          "domain-driven",
+          "layered-mvc"
+        ],
+        "environment": {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "java_runtime": "Corretto 17.0.16"
+        },
+        "runtime_versions": {
+          "spring_boot": "4.2.1",
+          "spring_webmvc": "7.1.1",
+          "tomcat": "11.0.30",
+          "h2": "2.5.252"
+        },
+        "scaffold_commands": {
+          "ddd7": {
+            "modules": [
+              "client",
+              "domain",
+              "application",
+              "infrastructure",
+              "adapter",
+              "bootstrap",
+              "acl"
+            ],
+            "profile": "scaffold-local",
+            "build": "clean package",
+            "health_path": "/actuator/health",
+            "http_status": 200,
+            "health": "UP",
+            "local_yss_jars_matched": 5
+          },
+          "ddd": {
+            "modules": [
+              "client",
+              "domain",
+              "application",
+              "infrastructure",
+              "adapter",
+              "bootstrap"
+            ],
+            "profile": "scaffold-local",
+            "build": "clean package",
+            "health_path": "/actuator/health",
+            "http_status": 200,
+            "health": "UP",
+            "local_yss_jars_matched": 5
+          },
+          "mvc": {
+            "modules": [
+              "server",
+              "service",
+              "repository"
+            ],
+            "profile": "scaffold-local",
+            "build": "clean package",
+            "health_path": "/actuator/health",
+            "http_status": 200,
+            "health": "UP",
+            "local_yss_jars_matched": 4
+          }
+        },
+        "empty_build": "passed",
+        "empty_runtime": "passed"
+      },
+      "platform_artifact_bindings": {
+        "parent": {
+          "role": "parent",
+          "status": "resolved",
+          "group_id": "com.yss.cloud",
+          "artifact_id": "yss-cloud-microservice",
+          "declared_version": "4.0.0-SNAPSHOT",
+          "resolved_version": "4.0.0-SNAPSHOT",
+          "published_at": null,
+          "pom_sha256": "sha256:1f88e7c993de9097b3186c72b9660b31ebbc8c906eb28898eda01c3e5eb05d4c",
+          "source_commit": "bdf966b24b060005a7219d28bf73195f9d247be0",
+          "source_state": "working-tree",
+          "resolution": "local-install"
+        },
+        "bom": {
+          "role": "bom",
+          "status": "resolved",
+          "group_id": "com.yss.cloud",
+          "artifact_id": "yss-components-bom",
+          "declared_version": "4.0.0-SNAPSHOT",
+          "resolved_version": "4.0.0-SNAPSHOT",
+          "published_at": null,
+          "pom_sha256": "sha256:34a56568836dc861c75cfacb63aea9d3afd9381eea24cb4373df96b16f8b2932",
+          "source_commit": "bdf966b24b060005a7219d28bf73195f9d247be0",
+          "source_state": "working-tree",
+          "resolution": "local-install"
+        }
+      }
     }
   ],
   "component_retirement_policy": {
@@ -1721,5 +1881,5 @@
       "30-90-day-zero-usage-window"
     ]
   },
-  "default_recipe_id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.2-jdk17"
+  "default_recipe_id": "yss-cloud-microservice-4.0.0-snapshot-boot-4.2.1-jdk17"
 }

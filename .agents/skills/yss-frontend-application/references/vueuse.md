@@ -76,4 +76,6 @@ export function usePageRead<T>(read: (signal: AbortSignal) => Promise<T>) {
 
 v15 的 API 变动需按对应版本核对：templateRef 使用 Vue 的 useTemplateRef 替代，timer 选项和 useThrottleFn 的 trailing 默认值不可照搬旧示例。保持产品触发语义时显式传 leading/trailing 等参数；不要增加兼容分支。涉及生命周期时使用目标工程已有能力验证挂载/卸载、监听清理、pending debounce cancel 与明确 throttle 语义；本版本不提供测试套件。
 
-详细依据：[官方技能](https://github.com/vueuse/skills/tree/004812b4aa0815f5745ac30a6a7dc4927aec7b3d/skills/vueuse-functions)、[最佳实践](https://vueuse.org/guide/best-practice)、[v15 变更](https://github.com/vueuse/vueuse/releases/tag/v15.0.0)。官网会更新，版本特有行为以安装包及对应 tag 为准。
+VueUse 15.1 的 `useCountdown` 将更新后的剩余秒数传入 `onTick(remaining)`。暂停后调用无参数 `resume()` 继续，重设用 `reset(seconds)`，重新计时用 `start(seconds)`。
+
+详细依据：[官方技能](https://github.com/vueuse/skills/tree/1d68392e1c11b29cfbe95bb116e49889f260eb00/skills/vueuse-functions)、[最佳实践](https://vueuse.org/guide/best-practice)、[v15 变更](https://github.com/vueuse/vueuse/releases/tag/v15.0.0)。官网会更新，版本特有行为以安装包及对应 tag 为准。
