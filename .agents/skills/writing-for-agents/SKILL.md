@@ -1,11 +1,11 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: Write or restructure AGENTS.md, CLAUDE.md, SKILL.md, and linked instructions so agents can find the right rules for a task.
 ---
 
 # Writing for Agents
 
-Write instructions that help an Agent make the right decision in the intended task. Preserve the host repository's authority, user authorization and existing conventions.
+Use project instructions for durable boundaries and ambiguous choices, a skill for a task, and a linked resource for detail needed only on one branch. Keep a single source for rules shared by several hosts. Preserve the host repository's authority, user authorization and existing conventions.
 
 - Put the distinguishing trigger first. Separate source facts, mandatory boundaries and optional methods.
 - Keep necessary inputs, branch choices, fragile invariants, stopping conditions and completion evidence visible.

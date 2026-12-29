@@ -1,9 +1,11 @@
 ---
 name: package-yss-desktop
-description: 构建或校验 YSS 工作台的 macOS ARM64 桌面候选。当前工作台使用 Electron 和随包 Node.js。
+description: 构建或检查 macOS ARM64 的 YSS 工作台 Electron 桌面候选及随包 Node.js。
 ---
 
 # 打包 YSS 工作台桌面版
+
+先区分构建候选、检查已有安装包和公开发行。只核验现有候选时保留原件，记录包来源、架构和缺少的运行证据。独立 CLI 的发行由 `release-yss-cli` 处理。
 
 先进入用户指定的 `yss-cli` 检出，未指定位置时从 `~/Projects/yss-cli` 核对目标分支。读取该检出的 `AGENTS.md` 和 `docs/desktop-build.md`，按实际构建入口选择方式。默认交付 macOS ARM64。Windows x64 仅在用户明确要求时构建或校验。
 

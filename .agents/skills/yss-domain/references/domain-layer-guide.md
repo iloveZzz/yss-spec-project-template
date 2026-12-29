@@ -27,7 +27,7 @@ Domain 不拥有：
 └── event
 ```
 
-新 6 模块 DDD 的对外业务契约（`*Cmd`/`*Query`/`*Page`/`*Response`）位于独立 `*-client` 模块（`{base_package}.client.dto.*`），既有未迁 5 模块 DDD 仍在 `{base_package}.rest.dto`，领域值对象始终归 Domain；**Domain 严禁依赖 `*-client`**，也不得把对外契约放回 Domain module。
+七模块或六模块 DDD 的对外业务契约（`*Cmd`/`*Query`/`*Page`/`*Response`）位于独立 `*-client` 模块（`{base_package}.client.dto.*`），既有未迁 5 模块 DDD 仍在 `{base_package}.rest.dto`，领域值对象始终归 Domain；**Domain 严禁依赖 `*-client`**，也不得把对外契约放回 Domain module。
 
 ## 3. Aggregate 与行为
 

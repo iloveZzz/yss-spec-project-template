@@ -1,11 +1,11 @@
 ---
 name: alibaba-java-code-style
-description: 应用阿里巴巴 Java 手册审查或实现 Java 代码；按当前项目框架与数据库基线选择适用规范。
+description: 实现或审查 Java 代码时，按工程的框架、数据库和 JDK 选用阿里巴巴 Java 手册规则。
 ---
 
 # 阿里巴巴 Java 规范
 
-本 Skill 从用户提供的《阿里巴巴 Java 开发手册》1.4.0 提炼适用规范。`mandatory` 违规阻断审查，除非仓库 `AGENTS.md`、安全约束或现有框架约定明确要求不同模式；例外须有依据。`recommended` / `reference` 保留建议等级，不因进入下文检查提要变为强制规则。
+本 Skill 从用户提供的《阿里巴巴 Java 开发手册》1.4.0 提炼适用规范。审查时标明适用的规则、触发位置和实际后果。`mandatory` 违规按强制规则报告，除非仓库 `AGENTS.md`、安全约束或现有框架约定明确要求不同模式；例外须有依据。`recommended` / `reference` 保留建议等级，不因进入下文检查提要变为强制规则。
 
 ## 工作流
 

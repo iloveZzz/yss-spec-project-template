@@ -2,7 +2,16 @@
 
 `.agents/skills` 是共享内容源，包括前端应用与 Vue 技能；`profiles/backend/.agents/skills` 保存后端专有内容。Frontend 按显式白名单选择共享技能分发，不另存同内容主源。新增或修订技能描述时，按[主描述与菜单短描述](../../.agents/skills/maintaining-skills/references/authoring.md#主描述与菜单短描述)选择语言、说明用途，保留既有技能名称、来源和运行时策略。
 
-Profile 默认能力和衔接说明维护在 `.template-spec/agents/profile-skills.md`，Backend、Frontend 分发同内容副本。默认成员与安装依赖以六类工程各自的 `bundle-profile.json` 为准；修改集合或职责时同步地图、适用注册表和平台内容，修改导航不重算未变化技能的哈希。地图由六类工程的两种安装模式分发，入口按需引用，不要求每项任务先读地图。
+工程安装实际使用 `.template-source/distribution/entries/` 的入口和各清单 `installations.<模式>.entries` 的映射。Spec、Backend、Frontend 各有完整和精简入口，Test、Deploy、Maintain、Review 各自复用一个入口。仓库根和 `profiles/*/AGENTS.md` 面向模板维护者。共享工程规则由 `AGENTS.md` 承载，Claude 入口通过 `@AGENTS.md` 导入，保留已有工程自管文件。
+
+修改分发时区分默认集合、补装依赖和只借用的文件。对照两种模式的选集和调用策略，跨技能资料连同其实际引用与许可一起核对。使用有效工程内容验证各宿主副本和已有 `effectiveHash`。源码快照、CLI 内嵌包和已安装版本分别说明。
+
+Profile 默认能力和衔接说明维护在 `.template-spec/agents/profile-skills.md`，Backend、Frontend 分发同内容副本。默认成员与安装依赖以七类工程各自的 `bundle-profile.json` 为准；修改集合或职责时同步地图、适用注册表和平台内容，修改导航不重算未变化技能的哈希。地图由七类工程的两种安装模式分发，入口按需引用，不要求每项任务先读地图。
+
+某个技能在目标工程的可用库中不存在时，不在它的技能目录下单独投放资料。现有 CLI 会将该目录报告为不可用技能。以下资料在消费方 `profiles/test/` 或 `profiles/review/` 下的 `.template-spec/agents/references/` 同步同名普通文件，按各工程的 `allowFiles` 和 `skillReferences` 分发，变更时按字节对照共享源。
+
+- Test 的原型复核借用 `.agents/skills/yss-write-docs/references/` 的 `visual-explanation.md` 和 `show-me-LICENSE.txt`。
+- Review 的 OpenAPI 治理借用 `.agents/skills/yss-dto/references/openapi-wire-profile.yaml`。如来源技能日后已在可用库中，优先按工程根借用原路径，不增加另一份副本。
 
 技能内可携带直接支撑生成或转换的确定性脚本，验证使用临时材料或消费工程已有测试；不新增安装包装脚本、通用测试套件、自动门禁或发布资格系统。Agent 直接完成以下操作：
 

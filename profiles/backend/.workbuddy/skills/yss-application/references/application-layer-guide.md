@@ -1,11 +1,11 @@
 # YSS Application Target Profile 指南
 
-本页描述新 6 模块 DDD（含独立 `*-client`）中 Application 的用例边界与 `application` 布局。既有未迁 5 模块 DDD 沿用真实模块、内部 Command/Result 与包名维护职责，MVC Service 的事务、幂等与转换读取 [MVC 用例说明](profiles/layered-mvc-service.md)。
+本页描述七模块或六模块 DDD（含独立 `*-client`）中 Application 的用例边界与 `application` 布局。既有未迁 5 模块 DDD 沿用真实模块、内部 Command/Result 与包名维护职责，MVC Service 的事务、幂等与转换读取 [MVC 用例说明](profiles/layered-mvc-service.md)。
 
 ## 1. 职责
 
 - 定义 Use Case Service 与内部查询/事实 Port。
-- 新 6 模块 DDD 中，Application 直接以独立 `*-client` 对外契约（`*Cmd`/`*Query`/`*Page`/`*Response` 及 YSS `Result` 包装）作为用例入口与出口，在用例内部完成与 Domain 模型及 Query Port 内部事实之间的转换与字段权限投影；不强制 1:1 复制同名内部 Command/Query/Result，仅在确有跨用例复用、复杂视图组装或隔离需要时保留包内 `*Projection`/内部输入输出模型。
+- 七模块或六模块 DDD 中，Application 直接以独立 `*-client` 对外契约（`*Cmd`/`*Query`/`*Page`/`*Response` 及 YSS `Result` 包装）作为用例入口与出口，在用例内部完成与 Domain 模型及 Query Port 内部事实之间的转换与字段权限投影；不强制 1:1 复制同名内部 Command/Query/Result，仅在确有跨用例复用、复杂视图组装或隔离需要时保留包内 `*Projection`/内部输入输出模型。
 - 编排 Domain Model、Domain Service 和 Domain Gateway。
 - 定义写用例事务边界、幂等和事件发布时点。
 - 为分页、列表和投影查询定义 Application Query Port（使用 Application 内部查询条件与内部投影模型，不向 Infrastructure 暴露 `*-client` 契约）。
@@ -16,7 +16,7 @@ Application 不依赖 Infrastructure 或 Web（不引入 HTTP 协议错误壳、
 
 ## 2. 包结构
 
-新 6 模块 DDD 按需组织以下子包，不制造空包：
+七模块或六模块 DDD 按需组织以下子包，不制造空包：
 
 ```text
 {base_package}.application.{segment}
@@ -45,7 +45,7 @@ public class QualityTemplateService {
 }
 ```
 
-- 新 6 模块 DDD 的 Controller 直接将校验后的 `client` `*Cmd` 转发给 Application Service，零 `*WebConvertor`；部分更新（PATCH）需区分字段缺失与显式 `null` 时，在 `client` 请求契约保留 `*Supplied` 标记并由 Application 显式传给领域行为，避免被空值忽略策略静默吞掉。
+- 七模块或六模块 DDD 的 Controller 直接将校验后的 `client` `*Cmd` 转发给 Application Service，零 `*WebConvertor`；部分更新（PATCH）需区分字段缺失与显式 `null` 时，在 `client` 请求契约保留 `*Supplied` 标记并由 Application 显式传给领域行为，避免被空值忽略策略静默吞掉。
 - 既有未迁 5 模块 DDD 及 MVC `server` 继续由 Web/Server Convertor 在调用前把 HTTP Request 转为内部 Command。
 - 核心规则由 Aggregate 公开方法执行，不复制到 AppService，也不把 `client` `*Cmd` 传入 Domain 实体或 Gateway。
 - 一次用例一个明确事务 seam；读操作按用例需要决定 `readOnly` 和总数策略。
@@ -73,7 +73,7 @@ public interface QualityTemplateApplicationConvertor {
 }
 ```
 
-禁止静态 `INSTANCE`；使用构造器注入，不为简单单字段或无差异场景造空壳映射器。新 6 模块 DDD 的 Web 层零生产 MapStruct，PO 转换留在 Infrastructure；MVC `server` 与既有 5 模块 DDD 的 Web DTO 转换仍留在 Web/Server。
+禁止静态 `INSTANCE`；使用构造器注入，不为简单单字段或无差异场景造空壳映射器。七模块或六模块 DDD 的 Web 层零生产 MapStruct，PO 转换留在 Infrastructure；MVC `server` 与既有 5 模块 DDD 的 Web DTO 转换仍留在 Web/Server。
 
 ## 6. Error seam
 
@@ -90,7 +90,7 @@ public interface QualityTemplateApplicationConvertor {
 
 ## 8. 既有工程边界
 
-按真实调用方检查 AppService 的输入输出、Gateway 和依赖方向。新 6 模块 DDD 沿用 `*-client` 直接契约与零 `*WebConvertor`；既有 5 模块 DDD 或 MVC 的 `core/service` 与 Web/Server 转换按当前结构增量维护，不强行整仓重构。HTTP 协议壳穿透、公开接口变化或职责冲突结合当前行为处理，架构迁移按用户授权另行评估范围与兼容性。
+按真实调用方检查 AppService 的输入输出、Gateway 和依赖方向。七模块或六模块 DDD 沿用 `*-client` 直接契约与零 `*WebConvertor`；既有 5 模块 DDD 或 MVC 的 `core/service` 与 Web/Server 转换按当前结构增量维护，不强行整仓重构。HTTP 协议壳穿透、公开接口变化或职责冲突结合当前行为处理，架构迁移按用户授权另行评估范围与兼容性。
 
 ## 事务与外部副作用
 

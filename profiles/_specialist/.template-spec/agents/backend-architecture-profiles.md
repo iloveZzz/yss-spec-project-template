@@ -2,6 +2,19 @@
 
 本文件说明 DDD/MVC 的分层职责、对象命名与外部规范适配。以实际工程结构和当前需求选择适用规则，不从目录名、注册状态或历史合同推断架构。
 
+## 先识别实际结构
+
+用根 POM 的 `modules`、子模块依赖和实际调用链判断。模块数按顶层统计，根聚合器和 Adapter 下的 Web 不重复计数。脚手架收据只说明初始选择。
+
+| 工程 | 应沿用的边界 |
+| --- | --- |
+| 七模块 DDD（`ddd7`） | 在 Client、Domain、Application、Infrastructure、Adapter、Bootstrap 之外增加独立 ACL。Application 可依赖 ACL，Infrastructure 不直接依赖 ACL 或 Client。空 ACL 不提供业务授权，不能据此省略权限校验。 |
+| 六模块 DDD（`ddd`） | 有独立 Client，Web 在 Adapter 下，与七模块共享契约规则。无需为补齐模块数引入 ACL。 |
+| 已有五模块 DDD | 沿用工程既有 Web DTO、转换器和内部用例模型。未选择迁移时不强制拆出 Client。 |
+| 分层 MVC | 沿用 Server、Service 或 Core 和 Repository，按下方 MVC 约定核对。 |
+
+完整新产品选择 DDD 时推荐七模块。新建先核实当前 CLI 的 `scaffold catalog`和目标子命令，用户已选六模块或 MVC 时按所选架构执行。工具不支持时说明限制，不用其他布局代替。
+
 ## MVC 分层
 
 - `layered-mvc-service` 的用例层为 `service`；已退役 `mvc-data-analysis-v1` 的历史用例层为 `core`。后者是薄应用层，不是合并 Domain 的容器。MVC 不加载 `yss-domain`，不生成 DDD Gateway。
@@ -19,12 +32,12 @@
 |---|---|---|
 | 数据库映射对象 | 新 YSS 工程的持久化类型使用 `*PO`；DDD 位于 Infrastructure，MVC 位于 repository。手册/COLA 的数据库 `DO`（Data Object）按此职责适配，不表示 Domain Entity。 | `yss-repository` + `yss-mybatis` |
 | DDD 聚合根 / Entity | 默认 `*Entity`，位于 Domain；值对象、事件和具体类型由当前战术设计确定，不带 ORM、Web、Client 或 YSS DTO/Exception 依赖。 | `yss-tactical-design` + `yss-domain` |
-| 内部命令 / 查询 / 结果 | MVC（`service`/`core`）维护独立 `*Command` / `*Query` / `*Result`，不借用 HTTP DTO。DDD 六模块下 Application 直接接收并返回 `client` 契约，不再强制为每个用例重复造同构内部模型；仅在跨用例复用、复杂多源投影或内部桥接时按需保留包私有 `*Projection` / `*ApplicationConvertor` / 内部模型（既有 5 模块 DDD 沿用原结构增量维护）。 | `yss-application` |
+| 内部命令 / 查询 / 结果 | MVC（`service`/`core`）维护独立 `*Command` / `*Query` / `*Result`，不借用 HTTP DTO。七模块或六模块 DDD 中 Application 直接接收并返回 `client` 契约，不再强制为每个用例重复造同构内部模型；仅在跨用例复用、复杂多源投影或内部桥接时按需保留包私有 `*Projection` / `*ApplicationConvertor` / 内部模型（既有 5 模块 DDD 沿用原结构增量维护）。 | `yss-application` |
 | 公开 HTTP 契约（请求 / 响应） | 公开 HTTP 请求默认按 `cmd / query / page` 三元形态组织：写操作 `*Cmd extends CommandDTO`，非分页查询 `*Query extends QueryDTO`，分页查询 `*Page extends BasePage`（工程唯一公共分页基类，继承 `QueryDTO` 且精确忽略 `PageQuery` 内部字段）；响应为 `*Response`。新 DDD 工程统一归属独立 `*-client` 模块（`{base_package}.client.dto.{request,response}.{segment}`），Web 仅保留协议错误壳（如 `DesignedErrorResponse`）且保持 0 个 `*WebConvertor`；既有 5 模块 DDD 沿原位置增量维护，MVC 继续按本文件的 server/client 与 MapStruct 转换分流。 | `yss-dto` + `yss-web-controller` |
 
 - 既有工程已确认使用 `*DO` 或其他领域类型名时沿用该基线，不自动改名；新增同职责类型保持工程内一致。改名不能解除跨层依赖或持久化泄漏，也不为同一数据映射同时创建 PO 和 DO。命名例外记录具体职责、类型及依据。
 - 阿里手册的 Service/Manager/DAO 分层按所选 Profile 映射，不新增 Manager 层或把 DAO 对象直接传到 Web。DDD 的领域行为与不变量归 Domain；MVC 的规则和事务归 service/core，不为 MVC 补造 Domain/Gateway。
-- COLA 仅作分层参考，不自动引入 `com.alibaba.cola` 依赖、注解、组件或返回包装；新 DDD 采用六模块独立 `*-client` 契约拓扑（`client` 零内部层、Spring Web 与 Jackson Databind 依赖），同时严格禁止 `Domain → client`、`Infrastructure → client`、Domain `BizException`、字段注入或静态 MapStruct `INSTANCE`。异常、wire 协议、转换和注入分别按 `yss-exception`、`yss-dto`、`mapstruct` 及当前 Profile 执行。
+- COLA 仅作分层参考，不自动引入 `com.alibaba.cola` 依赖、注解、组件或返回包装；七模块和六模块 DDD 均采用独立 `*-client` 契约拓扑（`client` 零内部层、Spring Web 与 Jackson Databind 依赖），同时严格禁止 `Domain → client`、`Infrastructure → client`、Domain `BizException`、字段注入或静态 MapStruct `INSTANCE`。异常、wire 协议、转换和注入分别按 `yss-exception`、`yss-dto`、`mapstruct` 及当前 Profile 执行。
 - PO/DTO 的通用 POJO 建议不代替领域身份、值相等、创建/重建和不变量；不得据此为 Entity 添加任意 setter、机械 `@Data`，或禁止创建入口校验。DTO 默认值与公开字段以当前 wire 合同为准，不以手册一般条款删除组件协议。
 
 ## PO 与 Domain 实现形态
@@ -36,7 +49,7 @@
 
 ## HTTP 边界与转换方向
 
-- **新 DDD（六模块）**：业务 Request/Response 统一归 `*-client`（`client.dto.request` 与 `client.dto.response` 分包且逐层隔离嵌套字段、集合元素、Map 值和泛型参数），严禁 `client` 依赖 `domain`/`application`/`infrastructure`/`spring-webmvc`/`tools.jackson.databind`，严禁 `Domain` 与 `Infrastructure` 依赖 `client`。Controller 直接转发 `client` 请求并返回 `client` 响应，Web 生产源码保持 **0 个 `*WebConvertor`**、**0 个业务 `rest.dto.*`**（仅保留协议错误壳如 `DesignedErrorResponse`）及 **0 个生产态 MapStruct 依赖**；Application 内部负责 `client` 契约与 Domain/Query Port 事实之间的转换与投影。
+- **七模块或六模块 DDD**：业务 Request/Response 统一归 `*-client`（`client.dto.request` 与 `client.dto.response` 分包且逐层隔离嵌套字段、集合元素、Map 值和泛型参数），严禁 `client` 依赖 `domain`/`application`/`infrastructure`/`spring-webmvc`/`tools.jackson.databind`，严禁 `Domain` 与 `Infrastructure` 依赖 `client`。Controller 直接转发 `client` 请求并返回 `client` 响应，Web 生产源码保持 **0 个 `*WebConvertor`**、**0 个业务 `rest.dto.*`**（仅保留协议错误壳如 `DesignedErrorResponse`）及 **0 个生产态 MapStruct 依赖**；Application 内部负责 `client` 契约与 Domain/Query Port 事实之间的转换与投影。
 - **既有 5 模块 DDD 与 MVC server**：Request、Response 与内部模型分离，逐层检查嵌套字段、集合元素、Map 值和泛型参数；WebConvertor 执行 Request → 用例 Command/Query、用例 Result → Response，不直接映射 Request → Domain Entity/PO。
 - **Boot 4 / Jackson 3 严格反序列化与缺失/null 语义**：Jackson 3 默认关闭 `FAIL_ON_UNKNOWN_PROPERTIES` 且允许部分标量隐式强转与大数浮点截断；严格 OpenAPI 契约工程应在统一 `JsonMapper.Builder` 开启 `FAIL_ON_UNKNOWN_PROPERTIES`、`USE_BIG_DECIMAL_FOR_FLOATS` 并对 `Textual`/`Boolean`/`Integer`/`Float` 配置 `CoercionAction.Fail`，同时在 `BasePage` 精确标注 `@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})` 隔离内部协作字段。缺失字段、显式 `null`、空字符串和空集合按接口语义分别处理：部分更新区分“保持/清空”优先用显式清空标记（如 `clearXxx`）或独立解绑接口；当接口需区分“省略字段”与“显式传 `null`”以触发清空或 422 非空校验时，在请求 DTO 通过 `@JsonIgnore boolean xxxSupplied` 标记位由 setter 记录出现状态，不手写业务级 `JsonNode` 解析器。
 - **校验层次分界与按需线协议 SPI**：DTO 上的 Bean Validation 仅拦截语法/结构合法性（`400`），业务规则、范围策略或状态冲突校验（如 `422`）由 Application/Domain 承担，避免在 DTO 注解抢先返回 `400` 掩盖业务状态码。当契约确需前后端字符串 ID/版本/金额或动态字段级权限裁剪时，按 `yss-dto` 参考手册在 `client` 声明纯元注解/接口、由 Web 层 Jackson 3 `SimpleModule` + `AnnotationIntrospector` SPI 与 Spring Formatter 统一编解码。
@@ -66,7 +79,7 @@
 
 ## 存量模块与调用方向
 
-先选一个实际操作，从启动配置和装配入口沿调用到适配器。分别列出根聚合构建、顶层模块、嵌套 Web 等子模块，标出契约、访问控制、用例、领域行为、存储适配和最终装配由谁承担。只在发现具体越界时建议局部修正。已有扩展即使改变模块数量也可保留。MVC 沿用原分层，新选 DDD 可采用独立 Client 的六模块，均无需为对照案例新增权限模块。
+先选一个实际操作，从启动配置和装配入口沿调用到适配器。分别列出根聚合构建、顶层模块、嵌套 Web 等子模块，标出契约、访问控制、用例、领域行为、存储适配和最终装配由谁承担。只在发现具体越界时建议局部修正。已有扩展即使改变模块数量也可保留。MVC 沿用原分层，存量 DDD 无需为对照案例增加 ACL 或拆分 Client。
 
 | 问题 | 核实方法 |
 | --- | --- |

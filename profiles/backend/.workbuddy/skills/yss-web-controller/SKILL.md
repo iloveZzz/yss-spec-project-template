@@ -1,6 +1,6 @@
 ---
 name: yss-web-controller
-description: 按接口需求与用例实现或重构 YSS 控制器、请求 DTO、响应 VO 及其模型转换。
+description: 按现有用例和接口约定实现或重构控制器，处理请求 DTO、响应 VO 与用例模型的转换。
 ---
 
 # YSS Web 适配
@@ -9,7 +9,7 @@ description: 按接口需求与用例实现或重构 YSS 控制器、请求 DTO�
 
 涉及跨端字段或写入时按 `.template-spec/agents/operation-contract.md` 分别跟踪写入、查回执与重放的实际拦截和结果裁剪。核对错误包装、文件下载响应及调用方解析。
 
-新 DDD（六模块）的业务契约统一归属独立 `*-client` 模块，Web 层保持薄 HTTP 适配（路由、安全上下文、异常翻译、线协议编解码与响应头）且 **0 个 `*WebConvertor`、0 个业务 `rest.dto.*`、0 个生产态 MapStruct 依赖**，Controller 直接调用 Application；既有 5 模块 DDD 沿原位置增量维护；MVC 的 Server 继续按 `references/profiles` 调用已有 Service 并维护 Server 侧 MapStruct 转换。DDD 细节参考 [Web 分层](references/web-adapter-layer-guide.md)。
+七模块或六模块 DDD的业务契约统一归属独立 `*-client` 模块，Web 层保持薄 HTTP 适配（路由、安全上下文、异常翻译、线协议编解码与响应头）且 **0 个 `*WebConvertor`、0 个业务 `rest.dto.*`、0 个生产态 MapStruct 依赖**，Controller 直接调用 Application；既有 5 模块 DDD 沿原位置增量维护；MVC 的 Server 继续按 `references/profiles` 调用已有 Service 并维护 Server 侧 MapStruct 转换。DDD 细节参考 [Web 分层](references/web-adapter-layer-guide.md)。
 
 - 按项目根 `.template-spec/agents/backend-architecture-profiles.md` 检查嵌套字段、集合和泛型，禁止穿透 Domain Entity 或 PO；新 DDD 契约归 `{base_package}.client.dto.{request,response}.{segment}`（Web 仅保留通用错误响应壳如 `DesignedErrorResponse`），响应禁止继承 `Map`/`LinkedHashMap`。
 - 请求 DTO 按 `cmd / query / page` 三分：写操作用 `*Cmd extends CommandDTO`，非分页查询用 `*Query extends QueryDTO`，分页查询用 `*Page extends BasePage`（工程唯一公共分页基类，继承 `QueryDTO` 并精确标注 `@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})`）。1～2 个简单 GET 标量参数可用 `@PathVariable` / `@RequestParam`，3 个及以上条件或分页统一收口为 `@Valid` 对象绑定。

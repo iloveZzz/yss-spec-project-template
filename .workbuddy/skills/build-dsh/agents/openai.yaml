@@ -1,4 +1,4 @@
 interface:
   display_name: "DSH 构建、打包与查询"
-  short_description: "从指定 DeepSeek Harness 源码构建桌面包，并查询本机版本与插件"
-  default_prompt: "使用 $build-dsh，按指定的本地 DSH 源码构建并校验 Apple 芯片 macOS 候选，记录源码、产物和签名状态。"
+  short_description: "构建 DSH 桌面候选或核对本机运行版本"
+  default_prompt: "$build-dsh 核对我指定的 DSH 源码与本机安装，按选定平台构建桌面候选并说明签名和验证情况。"

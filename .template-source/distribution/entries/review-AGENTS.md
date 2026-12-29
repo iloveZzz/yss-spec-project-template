@@ -1,7 +1,10 @@
-# 代码审查工程
+# YSS 代码审查
 
-使用简体中文。代码审查任务优先从[代码审查主入口](.agents/skills/code-review/SKILL.md)进入，默认保持只读，结合[Open Code Review 委托模式](.agents/skills/open-code-review-delegate/SKILL.md)完成确定性文件筛选、多语言规则解析与 YSS 三轴独立报告；仅在明确需要异构模型交叉二审或全仓扫描时显式调用[Open Code Review 原生模式](.agents/skills/open-code-review/SKILL.md)。
+使用简体中文。按用户当前目标和已有授权工作。用 [code-review](.agents/skills/code-review/SKILL.md) 核实审查范围、真实 Git 基线和目标版本。默认只读，用户另有明确修复请求且具备写权时才改代码。
 
-前端审查、检查、验证和修复复验必须触发 `modern-web-guidance`。围绕本次改动检索并读取匹配指南，在工程规范结论中注明指南 ID、核对证据和未验证范围。初始化记录不能替代本次核对。即使没有设计稿或 OCR 告警也适用。只读审查保留目标工程配置和依赖，工具不可用时报告缺口。纯后端审查不触发。
+- 常规审查优先用 `open-code-review-delegate` 筛选文件和规则，由当前模型核实缺陷。工具不可用时继续本地审查并说明覆盖缺口。
+- 仅明确请求独立二审、原生扫描、SARIF 或回放时显式使用 `open-code-review`。核实外发权限，缺少原生条件不静默换模式。
+- 前端检查、审查、验证及复验必须使用 `modern-web-guidance`，报告指南 ID、代码证据与未核实范围。纯后端不触发。只读审查不安装依赖或改配置。
+- `project` 初装可提供 `.opencodereview/rule.json`，`skills` 不创建该文件。优先核实实际规则，保留工程定制。分开报告需求、工程规范与适用的 UI 证据，列明基线、未覆盖文件和不能验证的结论。
 
-本工程的 `.opencodereview/rule.json` 归项目自主维护（默认开启 `merge_system_rule: true`），升级同步不覆盖本地规则定制；本机未安装 `ocr` CLI 或 `git < 2.41` 时自动降级回纯 YSS 审查并在覆盖率区域披露缺口。多仓审查按 `yss-home-repo` 核实仓库拓扑与只读边界；工程身份、目录与按需补装语言规范技能使用 `yss-help` 和 `setup-yss-harness`。
+多仓拓扑用 `yss-home-repo`。同名技能优先核对目标工程的实际路径和调用策略。跨仓读 [Home 导航](.template-spec/agents/home-repo-navigation.md)。询问能力时用 `yss-help`，安装或补装用 `setup-yss-harness`。技能可用不代表已获执行或对外发送授权。

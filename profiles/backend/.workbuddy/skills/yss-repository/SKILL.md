@@ -1,11 +1,11 @@
 ---
 name: yss-repository
-description: 按既定架构和数据模型实现或重构持久化对象、仓储及转换器，适配领域网关与查询接口。
+description: 按既定数据模型实现或重构持久化对象、仓储与转换器，衔接领域网关或查询接口。
 ---
 
 # YSS 持久化实现
 
-依据当前工程的 DDD/MVC 架构、数据结构和实际调用方，实现或调整 PO、Repository、Convertor 与 Adapter。不要求登记、Manifest、批准合同或验证报告。按架构读取 [DDD](references/profiles/target-domain-model.md) 或 [MVC Service](references/profiles/layered-mvc-service.md)；既有工程参考 [DDD Maven](references/profiles/existing-domain-driven-maven.md) / [MVC Maven](references/profiles/existing-layered-mvc-maven.md)，仅维护既有数据分析代码时参考 [数据分析持久层](references/profiles/mvc-data-analysis-v1.md)。
+先沿一条读写路径核对调用方需要的业务结果、事务归属和持久化边界。区分查无记录、无权查看与并发写入未生效。依据当前工程的 DDD/MVC 架构和数据结构，实现或调整 PO、Repository、Convertor 与 Adapter。不要求登记、Manifest、批准合同或验证报告。按架构读取 [DDD](references/profiles/target-domain-model.md) 或 [MVC Service](references/profiles/layered-mvc-service.md)；既有工程参考 [DDD Maven](references/profiles/existing-domain-driven-maven.md) / [MVC Maven](references/profiles/existing-layered-mvc-maven.md)，仅维护既有数据分析代码时参考 [数据分析持久层](references/profiles/mvc-data-analysis-v1.md)。
 
 按 `.template-spec/agents/backend-architecture-profiles.md` 的事务时间线核实锁对象、顺序、版本与实际提交点。结果读取和认领按 `.template-spec/agents/operation-contract.md` 核对主体、单位、操作与去重范围，持久化快照不得代替当前业务授权。
 

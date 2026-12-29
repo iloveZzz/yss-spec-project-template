@@ -1,3 +1,3 @@
 interface:
   display_name: "梳理业务词汇与边界"
-  short_description: "澄清业务术语、责任范围和关键决策，更新适用的词汇表或 ADR"
+  short_description: "统一业务术语和责任边界，维护词汇表与决策记录"

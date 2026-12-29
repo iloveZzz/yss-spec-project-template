@@ -1,6 +1,6 @@
 ---
 name: yss-layered-mvc-scaffold-generator
-description: 在新目录生成 YSS 分层 MVC Java 空工程。已有工程沿用服务层和持久层增量维护。
+description: 新建分层 MVC Java 空工程时生成 YSS 服务层和持久层骨架。存量工程按现有分层增量维护。
 ---
 
 # YSS 分层 MVC 工程生成
@@ -16,7 +16,7 @@ description: 在新目录生成 YSS 分层 MVC Java 空工程。已有工程沿�
 
 ## 新建工程
 
-当前 Template 的默认配方需要五项工程参数 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`，默认 YSS `4.0.0-SNAPSHOT` / Boot `4.2.1` / Java `17`。显式值优先，仅补齐唯一组合；歧义按提示补参数，未知版本需明确 Parent 等缺项。参数示例见 [CLI 命令](../yss-ddd-scaffold-generator/references/command-examples.md)，DDD 与 MVC 使用相同参数集合。
+先从已核实的 CLI 帮助检查工程参数 `--project-name`、`--base-package`、`--output-dir`、`--group-id`、`--project-version`。从 `scaffold catalog --json` 的 `defaultRecipeId` 核对当前配方与平台，区分内嵌版本和目标环境已验证可用的依赖。显式值优先，仅补齐唯一组合；歧义按提示补参数，未知版本需明确 Parent 等缺项。参数示例见工程根 `.agents/skills/yss-ddd-scaffold-generator/references/command-examples.md`，DDD 与 MVC 使用相同参数集合。
 
 新目标默认不存在，实际帮助支持 `--into-empty` 时可显式选用已核实的独立空目录。核对写入授权、路径、符号链接和 Git 子模块边界，保留 CLI 的输入、版本兼容校验与文件保护。`--dry-run` 仅预览，实际生成使用去掉该参数的命令。
 

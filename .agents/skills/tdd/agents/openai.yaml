@@ -1,3 +1,3 @@
 interface:
   display_name: "测试驱动开发"
-  short_description: "在明确要求测试优先时，通过失败示例、实现和重构逐步开发"
+  short_description: "按明确的测试优先请求逐步实现和重构"

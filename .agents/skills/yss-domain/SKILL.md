@@ -1,11 +1,11 @@
 ---
 name: yss-domain
-description: 在已确认的 DDD 边界内实现或重构领域行为、不变量、状态机与领域网关。
+description: 在既定 DDD 边界内实现或重构聚合行为、不变量、状态转换与领域网关。划分聚合属于战术设计。
 ---
 
 # YSS 领域实现
 
-在当前 DDD 业务边界内实现领域行为、不变量、状态机与 Gateway。先阅读现有领域代码和规则；需要重新设计聚合边界时使用 yss-technical-design 或 yss-tactical-design。MVC 工程不套用本技能。
+在当前 DDD 业务边界内实现领域行为、不变量、状态机与 Gateway。先阅读现有领域代码和规则；需要重新划分聚合时，先说明哪条不变量或事务边界无法成立，再按目标工程的调用策略选用技术或战术设计。MVC 工程不套用本技能。
 
 先以必须共同生效的变化划界。查询投影、结果提供者与调度放在对应协作方，见 `.template-spec/agents/backend-architecture-profiles.md`。涉及操作者时按 `.template-spec/agents/operation-contract.md` 核对当前业务授权与领域不变量分别由谁保证。
 

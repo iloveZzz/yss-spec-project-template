@@ -1,15 +1,15 @@
 ---
 name: yss-exception
-description: "接入 YSS 统一异常处理组件，排查自动配置、错误码及异常到 HTTP 响应的映射。"
+description: "接入或排查 YSS 统一异常处理，检查自动配置、错误码和 HTTP 错误响应映射。"
 ---
 
 # yss-exception
 
-处理 YSS 业务、系统及未知异常的错误码、日志和 HTTP 映射；结论使用当前项目契约及匹配的平台源码。
+从实际失败请求查明异常类型、命中的处理器和对外 HTTP 响应。对照项目契约与平台源码核对状态码、业务错误码和可见消息，避免把内部堆栈或敏感字段写入响应。
 
 ## 源码定位
 
-按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-exception` 仅是模块路径提示。
+按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-exception` 仅是模块路径提示。
 
 ## 工作流
 

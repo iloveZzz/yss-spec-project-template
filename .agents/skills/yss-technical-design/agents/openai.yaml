@@ -1,6 +1,6 @@
 interface:
   display_name: "YSS 技术设计"
-  short_description: "按已确认 DDD 或 MVC 架构组织技术设计合同"
-  default_prompt: "基于当前批准输入和已确认架构，按已确认 DDD 或 MVC 架构组织技术设计合同，返回待生命周期审查的结果。"
+  short_description: "按已选 DDD 或 MVC 架构梳理技术方案与设计取舍"
+  default_prompt: "$yss-technical-design 根据目标工程和已知需求比较设计取舍，按实际 DDD 或 MVC 分层说明职责、接口、事务与未决问题，仅输出方案。"
 policy:
   allow_implicit_invocation: false

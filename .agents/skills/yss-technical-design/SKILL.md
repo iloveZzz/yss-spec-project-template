@@ -1,6 +1,6 @@
 ---
 name: yss-technical-design
-description: 在 YSS 技术分析中统一承接需求与战略输入，按已确认的 DDD 或传统 MVC 架构组织设计合同。
+description: 显式要求技术设计时，按已确认的 DDD 或 MVC 架构组织模块职责、接口、数据和设计取舍，不启动实现。
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,6 @@ disable-model-invocation: true
 
 DDD 设计聚合、不变量、Gateway、Application 编排与事务；MVC 设计 Controller、Service、Repository、用例规则与事务。说明数据模型、API 行为、错误处理、并发、幂等及外部依赖。
 
-按当前任务需要形成简明设计或直接落实到实现；使用 yss-tactical-design、yss-application、yss-repository、yss-web-controller 等相关技能。不要求固定技术合同、Schema 校验、阶段批准或门禁回执。
+只请求方案时交付设计取舍、影响和未决项。另有明确研发授权时，按目标工程的调用策略接续战术设计、用例、仓储和控制器实现。不要求固定技术合同、Schema 校验、阶段批准或门禁回执。
 
 平台和组件版本以项目 POM、实际源码和已有资料为依据；未知兼容性如实记录，不把设计完成当作已经运行成功。

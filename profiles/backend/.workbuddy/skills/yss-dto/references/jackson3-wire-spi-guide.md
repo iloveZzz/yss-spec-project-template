@@ -42,7 +42,7 @@ public static JsonMapper.Builder configure(JsonMapper.Builder builder) {
 
 **适用触发条件**：前端为 JavaScript/TypeScript（53-bit `Number.MAX_SAFE_INTEGER` 限制），OpenAPI 约定业务主键 ID、乐观锁版本、固定小数金额在 JSON/QueryString 中以规范十进制字符串传输，但计数/字节数/页码仍保持 JSON Number（因此禁止全局将所有 `Long` 转为字符串）。
 
-**六模块解耦模式（保持 `client` 零 `tools.jackson.databind` 与零 `spring-webmvc` 依赖）**：
+**七模块或六模块的契约解耦（保持 `client` 零 `tools.jackson.databind` 与零 `spring-webmvc` 依赖）**：
 
 1. **`*-client` 模块（`{base_package}.client.wire`）只放纯声明式元注解与容器**：
    - 元注解（`RUNTIME` 保留、零 Jackson Databind 注解）：如 `@WireId`、`@WireVersion`、`@WireMoney`、`@WireIsoDate`、`@WireInstant`、`@WireDynamicValue`。

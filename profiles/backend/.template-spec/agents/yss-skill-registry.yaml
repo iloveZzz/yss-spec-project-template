@@ -736,6 +736,15 @@ invocation_contract:
       invocation_mode: user
       primary_output: maintenance-operation
   overrides:
+    open-code-review:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-native-ocr-or-independent-review
+      - explicit-ocr-scan-sarif-or-replay
+      exclusion_conditions:
+      - ordinary-diff-review
+      - host-delegated-review-only
+      primary_output: native-ocr-review-scan-or-replay
     database-analysis-docs:
       invocation_mode: both
       trigger_conditions:
@@ -751,6 +760,7 @@ invocation_contract:
       - code-only-work
       - command-only-work
       - unrelated-conversation
+      - progress-update-only
       - user-disabled
       primary_output: document-writing-assistance
     git-commit-core:
@@ -770,10 +780,11 @@ invocation_contract:
     yss-prototype-logic:
       invocation_mode: both
       trigger_conditions:
-      - prototype-request
+      - backend-state-algorithm-or-interface-experiment
       exclusion_conditions:
+      - product-ui-design
       - production-implementation-request
-      primary_output: prototype-evidence
+      primary_output: technical-experiment-observations
     writing-for-agents:
       invocation_mode: both
       trigger_conditions:
@@ -814,10 +825,12 @@ invocation_contract:
     yss-deliver-pr-mr:
       invocation_mode: user
       trigger_conditions:
-      - explicit-handoff-request
+      - explicit-pr-mr-handoff-request
       exclusion_conditions:
-      - no-handoff-request
-      primary_output: session-handoff
+      - description-draft-only
+      - handoff-prompt-only
+      - review-only
+      primary_output: selected-pr-mr-delivery
     publish-skills-sh:
       invocation_mode: user
     llm-wiki:
@@ -907,6 +920,7 @@ invocation_contract:
       - spring-config-auto-decrypt-troubleshooting
       exclusion_conditions:
       - legacy-security-algorithm-risk-audit
+      - new-production-adoption-of-restricted-component
       - config-secrets-enc-v1-format
       primary_output: config-crypto-integration-or-encrypted-value-guidance
     yss-backend-testing:

@@ -12,9 +12,10 @@
 - 前端检查和验证必须触发 `modern-web-guidance`。从审查工程或目标前端工程读取 `.agents/skills/modern-web-guidance/SKILL.md` 的「前端审查、检查与验证」。按本次改动 `search`，匹配后 `retrieve`，将指南与目标浏览器策略、项目组件实现及适用回退逐项对照。遵守本地 shadcn-vue、FormKit 和 VueUse 约定。常规审查不运行 `legacy-scan`。
 - 工程规范部分注明指南 ID、代码位置或验证动作、观察结果和未覆盖范围。初始化记录、OCR 无告警及构建通过均不能代替此次核对。技能或 CLI 不可用、检索无匹配时说明缺口，不判为通过或代码缺陷。只读审查不补装、不改配置。UI 还原仅在有相关设计时另行核对。
 
-后端模型与分层审查按项目根读取 `.template-spec/agents/backend-architecture-profiles.md`，先确认目标工程实际架构（新 6 模块 DDD、既有 5 模块 DDD 或 MVC）再检查实际类型及调用链，不以新 6 模块规则误判 MVC `server` 或既有未迁 5 模块 DDD：
+后端模型与分层审查按项目根读取 `.template-spec/agents/backend-architecture-profiles.md`，先确认目标工程实际架构（七模块或六模块 DDD、既有 5 模块 DDD 或 MVC）再检查实际类型及调用链，不以独立 Client 的规则误判 MVC `server` 或既有未迁 5 模块 DDD：
 
-- **新 6 模块 DDD（含独立 `*-client`）边界**：核查 `domain ↛ client`、`infrastructure ↛ client`、`client ↛ domain/application/infrastructure/web/spring-webmvc/jackson-databind`；Web 生产源码零 `*WebConvertor`、零业务 `rest.dto.*`（仅保留协议错误壳）与零生产 MapStruct；Application 直接收发 `client` 契约并负责内部转换与字段权限投影，不机械复制 1:1 内部 Command/Query/Result，也不向 Domain 或 Infrastructure 透传 `client` 契约。
+- **七模块特有的 ACL**：看实际模块依赖和业务授权调用。允许 Application 依赖 ACL，检查 Infrastructure 是否直接依赖 ACL。不要把空骨架当成已执行的权限校验，也不以缺少 ACL 判定六模块违规。
+- **七模块或六模块 DDD（含独立 `*-client`）边界**：核查 `domain ↛ client`、`infrastructure ↛ client`、`client ↛ domain/application/infrastructure/web/spring-webmvc/jackson-databind`；Web 生产源码零 `*WebConvertor`、零业务 `rest.dto.*`（仅保留协议错误壳）与零生产 MapStruct；Application 直接收发 `client` 契约并负责内部转换与字段权限投影，不机械复制 1:1 内部 Command/Query/Result，也不向 Domain 或 Infrastructure 透传 `client` 契约。
 - **HTTP 契约与 Jackson 3 严格线协议**：核查请求/响应分包及嵌套类型、泛型返回、继承和全限定名引用隔离；Boot 4 / Jackson 3 工程核查未知字段拒绝、标量强转拒绝、`USE_BIG_DECIMAL_FOR_FLOATS` 与 `BasePage` 的 `@JsonIgnoreProperties({"offset", "needTotalCount", "tempTotalCount"})` 配合、PATCH 字段缺失与显式 `null`（`*Supplied`）语义、以及 400 格式/声明式校验与 422 业务策略校验边界；若启用 `@WireId`/`@WireMoney` 等纯声明式线协议元注解，额外核查 `client` 零 `jackson-databind` 依赖及 `@InitBinder` 防止 Spring `CustomNumberEditor` 静默吞错。
 - **模型、持久化与编排**：模型检查对象身份、不变量与中文注释含义；持久化检查扫描所有权和生成链；编排检查权限、事务、幂等与副作用顺序。Infrastructure 实现 Application Port 并返回其内部查询投影/结果是合法依赖，不能仅凭包名报错。原有正确组件接入不重复整改，未知状态不写成违规。
 

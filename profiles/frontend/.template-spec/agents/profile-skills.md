@@ -4,6 +4,18 @@
 
 Spec、Backend、Frontend 默认分别为 24、47、25 项。测试工程默认 5 项，部署、运行维护各默认 3 项，代码审查（`review`）工程默认 8 项。各工程入口均可直接问用法，明确研发请求由现有专业技能承接；后续根据实际任务中反复出现的能力缺口调整预装，不按技能数量判断完整程度。本地图供需要了解能力组成或衔接时阅读，普通任务直接选用相关技能，不要求全量加载。
 
+## 同名入口如何选择
+
+先看目标工程，再看任务。按需打开目标根的 `.agents/skills/<名称>/SKILL.md` 及适用的调用策略。宿主有时仅显示名称和位置。工程实际安装与本表不同，以核实过的内容为准。被停用或仅限显式调用的入口不能借个人同名版本自动启动。
+
+| 用户目标 | 共享入口 | Backend 专有入口 |
+| --- | --- | --- |
+| 组织交付 | `implement` 协调单仓或跨仓研发。明确要求拆票时用 `to-tickets` 区分业务票和工程票 | `implement` 落实后端行为。明确要求或完整交付确需拆分时用 `to-tickets` 组织工程任务 |
+| 设计与分析 | 按需分析业务。技术与战术设计限显式请求 | `yss-analyze-business` 限显式请求，技术或战术设计可随适用任务选择 |
+| 验证假设 | `yss-prototype-logic` 验证业务规则和状态 | 同名技能用最小技术试验验证算法、接口或状态模型 |
+
+已安装、宿主已发现、允许自动选择、本次实际采用分别核实。只持有其他技能的参考文件不能算作已安装该技能。需要排查时由 `yss-help` 接续。
+
 ## 存量研发问题从哪里进入
 
 - 跨页复用、读缓存和轮询从 `yss-frontend-application`、`codebase-design` 看现有分层、调用者和状态所有者。保留能承载的结构，已选 Tier 2 走公开入口。等待与失败找 `yss-frontend-loading`，表单沿用已选栈。
@@ -89,7 +101,7 @@ Spec 可按需补装 `code-review`、`formkit`、`modern-web-guidance` 等工程
 
 Home 是产品目标与关联工程的默认会话入口，默认由 Spec 仓兼任，也支持纯多仓工程 Home（Backend / Frontend 仓同样默认安装 `yss-home-repo`）。组建 Home、维护对齐工作台契约的 `REPOSITORIES.md`、管理 gitignored 本机绑定 `.yss/home-local.json`、配置子仓反向指针、新人冷启动及多仓漂移体检，统一使用 `yss-home-repo`。
 
-所有跨仓任务（`implement`、`yss-research`、`llm-wiki`、`triage`、`code-review`、`diagnosing-bugs`、`yss-deliver-pr-mr`、`retro` 等）进入关联工程前，统一按项目根读取 `.template-spec/agents/home-repo-navigation.md`：按「显式路径 → 本机绑定缓存（须 `git rev-parse` 复核）→ `REPOSITORIES.md` 与有限父目录查找」定位目标，严守 `read-only-ref` 权限边界，并执行同名技能三步防错护栏（先读目标 `AGENTS.md`、核对目标 `.yss/project.json` 与有效 `SKILL.md` 路径、在交付摘要注明跨仓采用技能来源）。改变 shell cwd 不代表宿主重新加载规则；宿主原生发现与多客户端差异见 `setup-yss-harness/references/host-compatibility.md`。首次研发写入及委派写入前仍须按 [写入前核对](../../.agents/skills/implement/references/repository-scope.md#写入前核对) 核对实际 Git 目标与 Spec 确认。
+所有跨仓任务（`implement`、`yss-research`、`llm-wiki`、`triage`、`code-review`、`diagnosing-bugs`、`yss-deliver-pr-mr`、`retro` 等）进入关联工程前，统一按项目根读取 `.template-spec/agents/home-repo-navigation.md`：按「显式路径 → 本机绑定缓存（须 `git rev-parse` 复核）→ `REPOSITORIES.md` 与有限父目录查找」定位目标，严守 `read-only-ref` 权限边界，并执行同名技能三步防错护栏（先读目标 `AGENTS.md`、核对目标 `.yss/project.json` 与有效 `SKILL.md` 路径、在交付摘要注明跨仓采用技能来源）。改变 shell cwd 不代表宿主重新加载规则；宿主原生发现与多客户端差异见 `setup-yss-harness/references/host-compatibility.md`。首次研发写入及委派写入前，按目标研发工程 `implement/references/repository-scope.md` 的「写入前核对」核实 Git 目标、采用版本与适用确认。测试、审查、部署或维护工程不必为了查地图另装实现技能。
 
 Home 内明确区分**业务规格区**（Spec 型 Home 的 `docs/spec/`、`prototypes/`，保持业务纯净）与**跨仓共享区**（`REPOSITORIES.md`、权威 `CONTEXT.md`、仅限跨多仓系统级决策的 `docs/adr/` 与跨仓 `wiki/`）。Monorepo 无论 Home 安装根是否在子目录均复用 Git 根唯一 `CONTEXT.md`；工程技术方案、单服务 ADR、源码与验证仍留在各自工程仓。仅安装 skills 不创建地图、不把已有工程自动改为 Home，也不启动研发或发布。
 
@@ -108,7 +120,7 @@ Backend 在共用 8 项之外预装以下 39 项。较完整的后端研发由 `
 | `to-tickets` | 明确要求后端拆分，或完整交付确需细化时，组织研发实现切片；沿业务行为贯通实际技术层，不先补业务票 |
 | `yss-ddd-scaffold-generator`、`yss-layered-mvc-scaffold-generator` | 仅在新工程需要时，依据实际选定架构生成脚手架；共享生成资源不意味着选择 DDD |
 | `mvnd` | 使用 Maven Daemon 本地启动或断点调试 Spring Boot，按需要用工程 Maven Wrapper 对照 |
-| `yss-config-crypto` | 接入或使用 YSS 配置加解密组件（SM4/SM2 外部密钥）及 Maven 插件完成敏感配置值加解密与启动自动解密排查 |
+| `yss-config-crypto` | 使用配置组件与 Maven 插件处理既有配置及启动解密故障，调试能力不改变组件生产准入 |
 | `alibaba-java-code-style`、`lombok`、`mapstruct` | 分别支撑适用 Java 规范、对象代码生成与模型映射；按本次代码和实际版本选用 |
 | `yss-domain`、`yss-application` | DDD 分别实现领域行为与用例编排；MVC 由 `implement → yss-application` 在现有 Service 中处理规则、事务与幂等，按需协作持久化和 Web 技能 |
 | `yss-repository`、`yss-mybatis` | 分别处理持久化职责实现、MyBatis 组件用法与兼容性；读取已有模型、Mapper 和实际依赖 |

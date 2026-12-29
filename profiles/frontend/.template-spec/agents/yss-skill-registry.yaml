@@ -41,6 +41,48 @@ invocation_contract:
   runtime_metadata_version: 1
   scope: discovery-only
   overrides:
+    shadcn-vue:
+      invocation_mode: model
+      trigger_conditions:
+      - shadcn-vue-component-or-preset-work
+      exclusion_conditions:
+      - unrelated-vue-logic-only
+      primary_output: project-component-guidance
+    open-code-review:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-native-ocr-or-independent-review
+      - explicit-ocr-scan-sarif-or-replay
+      exclusion_conditions:
+      - ordinary-diff-review
+      - host-delegated-review-only
+      primary_output: native-ocr-review-scan-or-replay
+    yss-deliver-pr-mr:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-pr-mr-handoff-request
+      exclusion_conditions:
+      - description-draft-only
+      - handoff-prompt-only
+      - review-only
+      primary_output: selected-pr-mr-delivery
+    yss-prototype-logic:
+      invocation_mode: both
+      trigger_conditions:
+      - business-rule-or-state-prototype-request
+      exclusion_conditions:
+      - visual-design-only
+      - production-implementation-request
+      primary_output: prototype-evidence
+    to-tickets:
+      invocation_mode: user
+      trigger_conditions:
+      - explicit-business-or-engineering-ticket-request
+      exclusion_conditions:
+      - spec-confirmation-only
+      - handoff-preparation-only
+      - implementation-without-ticket-request
+      primary_output: business-or-engineering-ticket-drafts
     pr:
       invocation_mode: both
       trigger_conditions:
@@ -362,6 +404,15 @@ skills:
   impacts:
   - discovery
 skill_dependencies:
+  yss-frontend-application:
+  - skill: modern-web-guidance
+    type: context-required
+  yss-frontend-scaffold-generator:
+  - skill: modern-web-guidance
+    type: context-required
+  code-review:
+  - skill: modern-web-guidance
+    type: context-required
   yss-a2ui-prototype:
   - skill: yss-design-ui
     type: context-required

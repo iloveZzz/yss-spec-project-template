@@ -1,6 +1,6 @@
 interface:
   display_name: "编写与修改研发文档"
-  short_description: "起草或修订规格、周报、PR/MR 描述与复盘，保留事实、证据和未决项"
-  default_prompt: "使用 $yss-write-docs，按已给材料修订当前研发文档，保留业务规则、证据、未决项和实际验证情况。"
+  short_description: "按依据整理中文研发文档，按需图解规则与交互"
+  default_prompt: "$yss-write-docs 按给定材料修订当前研发文档，明确事实、规则、未决事项与实际验证范围。"
 policy:
   allow_implicit_invocation: true

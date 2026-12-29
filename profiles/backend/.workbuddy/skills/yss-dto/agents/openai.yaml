@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "实现与核验 DTO"
-  short_description: "实现或核验命令、查询、分页与结果 DTO 的公开接口格式"
-  default_prompt: "Use $yss-dto to define YSS-style DTOs, page queries, commands, unified response models, and their OpenAPI HTTP/JSON wire shapes."
+  short_description: "核对 DTO、分页结果和对外序列化格式"
+  default_prompt: "$yss-dto 对照消费者核对命令、查询和分页 DTO 的字段、空值与实际序列化格式。"

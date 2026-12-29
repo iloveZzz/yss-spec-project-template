@@ -1,9 +1,11 @@
 ---
 name: yss-distributed-id
-description: "接入或排查 YSS 分布式 ID 的 Segment、Snowflake、主键注入与迁移；旧 CosId 只做分诊。"
+description: "配置或排查 YSS Segment、Snowflake 与主键注入，处理分布式 ID 迁移。旧 CosId 仅分诊。"
 ---
 
 # yss-distributed-id
+
+先区分未生成、重复、写入时被覆盖和前端展示精度丢失。沿一次写入对照生成值、库中主键和接口返回，确认差异出现在哪一段，再决定是否需要改动生成策略。
 
 ## 接入决策
 

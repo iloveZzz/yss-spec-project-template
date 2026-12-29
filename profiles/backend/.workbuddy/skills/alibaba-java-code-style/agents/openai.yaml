@@ -1,4 +1,4 @@
 interface:
   display_name: "检查 Java 编码规范"
-  short_description: "结合当前项目约定，按阿里巴巴 Java 手册实现或审查代码"
-  default_prompt: "Use $alibaba-java-code-style to implement or review Java code against Alibaba Java development conventions."
+  short_description: "按工程基线应用阿里巴巴 Java 编码规范"
+  default_prompt: "$alibaba-java-code-style 按当前项目的 Java 与数据库版本核对适用规则，指出能定位到改动的差异。"

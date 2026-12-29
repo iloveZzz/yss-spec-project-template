@@ -1,3 +1,3 @@
 interface:
   display_name: "解决 Git 合并冲突"
-  short_description: "解决 Git 合并或变基过程中出现的冲突，核对双方改动意图"
+  short_description: "解决合并或变基冲突，保留双方有效改动"

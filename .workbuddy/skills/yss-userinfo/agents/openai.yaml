@@ -1,4 +1,4 @@
 interface:
   display_name: "获取当前用户上下文"
-  short_description: "接入或排查已认证的用户上下文、受信网关头与后台身份"
-  default_prompt: "Use yss-userinfo for this YSS backend component task."
+  short_description: "核对用户上下文、网关信任边界和后台任务身份"
+  default_prompt: "$yss-userinfo 沿一次请求或后台任务核对身份来源、受信边界和用户上下文清理。"

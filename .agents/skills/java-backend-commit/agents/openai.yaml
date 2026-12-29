@@ -1,7 +1,7 @@
 interface:
   display_name: "Java 后端规范提交"
-  short_description: "分析真实改动并生成、校验 Java 后端项目的规范化 Git 提交"
-  default_prompt: "使用 $java-backend-commit 检查当前 Java 后端改动并创建一条规范、原子的 Git 提交。"
+  short_description: "起草或检查 Java 后端提交，按明确授权执行"
+  default_prompt: "$java-backend-commit 根据实际差异检查提交范围，给出 Java 后端提交信息草稿。未明确要求提交时保留暂存区原状。"
 
 policy:
   allow_implicit_invocation: false

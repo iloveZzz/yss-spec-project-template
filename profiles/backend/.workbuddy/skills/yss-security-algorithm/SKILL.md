@@ -1,11 +1,11 @@
 ---
 name: yss-security-algorithm
-description: "审查、迁移或排查既有 YSS 加解密、JWT/JWK、密码编码与密钥使用；当前组件禁止新生产接入。"
+description: "仅审查、排查或迁移已有 YSS 加解密、JWT/JWK、密码编码和密钥用法，禁止当前组件新接入生产。"
 ---
 
 # yss-security-algorithm
 
-作为既有 YSS 安全算法组件的盘点、分诊、风险收敛和迁移入口。当前组件禁止新生产接入；准入结论不因源码可读或可编译而改变。
+先区分现有组件维护、配置工具排障和新增生产用途。盘点和迁移只记录用途、版本与受影响的调用方，使用脱敏证据。当前组件禁止新生产接入；准入结论不因源码可读或可编译而改变。
 
 ## 当前准入结论
 
@@ -17,7 +17,7 @@ description: "审查、迁移或排查既有 YSS 加解密、JWT/JWK、密码编
 
 ## 源码定位
 
-按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-security-algorithm` 仅是模块路径提示。
+按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-security-algorithm` 仅是模块路径提示。
 
 ## 工作流
 

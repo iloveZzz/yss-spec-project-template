@@ -1,4 +1,4 @@
 interface:
   display_name: "yss-security-algorithm"
-  short_description: "盘点既有加解密、令牌和密钥用法，排查故障或协助迁移，禁止新生产接入"
-  default_prompt: "Use yss-security-algorithm for this YSS backend component task."
+  short_description: "核对和迁移既有安全组件用法，禁止新增生产接入"
+  default_prompt: "$yss-security-algorithm 只读核对已有组件的用途、版本与迁移影响，不输出密钥或敏感样本，不新增生产接入。"

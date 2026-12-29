@@ -1,5 +1,5 @@
 interface:
   display_name: "业务与工程拆票"
-  short_description: "明确要求时按实际目标组织业务票或工程票，保留来源与验收"
+  short_description: "按明确拆票请求区分业务票和工程实现票"
 policy:
   allow_implicit_invocation: false

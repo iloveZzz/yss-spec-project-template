@@ -15,6 +15,17 @@
 
 技能内相对资源以该技能目录为基准，明确的工程根引用按目标工程根解析。正文与必要资源核对同一有效来源，缺失时说明依赖缺口及可继续工作。显式读取接续单独记录，保留首次误用、人工纠正和恢复后的结果。刷新方式依实际宿主核实，新会话仍需核对读取内容；退出码、最终自述与文件一致各自只支持其可观察范围。
 
+## 工程说明是否真的加载
+
+先核实客户端版本、启动目录和有效设置。YSS 的工程约定写在 `AGENTS.md`，配套的 `CLAUDE.md` 只保留相对导入 `@AGENTS.md`。项目已有自定义入口时先比较内容，按授权合并，不靠重复写入同一套规则解决发现问题。
+
+- [Codex 的工程指令](https://learn.chatgpt.com/docs/agent-configuration/agents-md)按启动目录决定读取链。分别核对用户层、工程根到当前目录各层的 `AGENTS.override.md`、`AGENTS.md`、已配置的候选名和累计字节预算。同层只选一个有效文件，覆盖文件可能遮住同目录的默认入口。仓库下级规则不会因文件存在就全部常驻。
+- [Claude Code 的工程说明](https://code.claude.com/docs/en/memory#agentsmd)支持 `@AGENTS.md` 相对导入。支持直接读取的版本（自 2.1.277 起）默认在没有适用的项目级 Claude 入口时才回退。遇到 `CLAUDE.local.md`、上级入口或项目指令设置时，用 `/memory` 核对生效来源与导入结果，避免双重加载。个人设置与工程文件分开判断。
+- [WorkBuddy Code 的项目配置](https://cloud.tencent.com/document/product/1831/137442)优先使用根 `CODEBUDDY.md`，缺失时才回退到根 `AGENTS.md`。先核对客户端模式和已有文件，不能假设所有 WorkBuddy 会话行为一致。
+- DSH 按实际启用的指令插件核对来源。能看见 `CLAUDE.md` 不证明其解释了 Claude 的导入语法，仍须核对是否加载了完整 `AGENTS.md`。
+
+技能入口、工程说明与实际动作是三件事。只缺菜单或未自动选中时，先定位宿主和目标路径，不重装整个项目。
+
 ## 各宿主采用方式
 
 | 宿主 | 工程内内容与 Home 使用方式 | 边界 |
@@ -29,6 +40,8 @@
 同名技能按任务用途和真实来源选择，例如 Spec 的业务拆票与 Backend 的实现切片并非同一方法。Pi/DSH 复用 canonical 内容，不增加另一套手工内容源。宿主不能直接加载外部目录时，先验证显式读取；不可访问时报告缺少挂载/权限，不换成另一个 checkout。
 
 ## 核对 Codex 原生发现
+
+[Codex CLI 的技能说明](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli)指出，从 0.176.0 起，模型的初始列表默认只给出名称和位置。设置和宿主可能改变这一行为。菜单能显示描述、清单能查到技能，均不能说明正文已经进入本次任务。任务名有歧义时查工程入口的选择提示，再读命中的正文。显式限定以目标技能的有效策略为准。
 
 以实际客户端使用的 Codex 二进制运行 `codex app-server --listen stdio://`。桌面客户端的随包二进制可能与 shell 中的版本不同。发送 `initialize` 并等它成功，再发送 `initialized` 和 `skills/list`。将示例中的 `cwds` 换成要核验的工程或 worktree 的绝对路径。
 

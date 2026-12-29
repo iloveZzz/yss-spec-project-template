@@ -1,17 +1,17 @@
 ---
 name: yss-validation
-description: "接入或排查 YSS Bean Validation、校验消息与校验错误映射。"
+description: "接入或排查 YSS Bean Validation，核对约束生效、校验消息与错误响应映射。"
 ---
 
 # yss-validation
 
-处理 YSS Bean Validation 注解、消息资源和校验失败映射；先区分 DTO 校验与当前不可用的历史 EL/parser 请求。
+从一条未通过或意外通过的请求核对字段路径、校验分组、约束、消息资源与错误映射。先区分 DTO 校验与当前不可用的历史 EL/parser 请求。
 
 涉及跨端字段或写入时按 `.template-spec/agents/operation-contract.md` 区分边界形状校验与当前业务授权，按字段核对省略、清空、受保护历史项、金额精度和配置版本，提交须按当前规则重验。
 
 ## 源码定位
 
-按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-validation-jsr303` 仅是模块路径提示。
+按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-validation-jsr303` 仅是模块路径提示。
 
 ## 工作流
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "YSS CLI 构建与发布"
-  short_description: "构建与发布 YSS CLI，默认仅 macOS ARM64"
-  default_prompt: "使用 $release-yss-cli，按本次指定的版本、平台和授权范围构建发行产物；如已授权发布，上传实际产物并报告来源与未完成检查。"
+  short_description: "构建和核验独立 CLI 发行包，按授权发布"
+  default_prompt: "$release-yss-cli 为指定版本构建并核验独立 CLI 发行包，仅在授权范围内发布并回读结果。"

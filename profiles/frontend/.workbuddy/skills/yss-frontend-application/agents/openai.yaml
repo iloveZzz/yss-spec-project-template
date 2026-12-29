@@ -1,4 +1,4 @@
 interface:
   display_name: "YSS 前端应用工程"
-  short_description: "首次落地高保真设计，承接新版原型增量、页面修复、工程审查及只读对照"
-  default_prompt: "使用 $yss-frontend-application，按我的请求和授权范围处理目标前端。涉及设计或原型时先核对采用版本。需要落地设计、实施原型增量、接入接口或修复时，复用目标工程的组件和约定，验证受影响的体验。仅委托审查或对照时，报告发现和可复核证据。"
+  short_description: "落地前端设计、接入接口或只读核对原型差异"
+  default_prompt: "$yss-frontend-application 对照选定原型和现有 Vue 工程，按请求只读核对或实施指定差异，分别说明浏览器和真实接口验证结果。"

@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "实现 Excel 导入导出"
-  short_description: "在 Spring MVC 中实现 Excel 导入导出，核对动态列与数据映射"
-  default_prompt: "Use $yss-excel-mvc to implement or debug Excel import and export endpoints in Spring MVC."
+  short_description: "核对 Excel 导入导出、动态列与字段映射"
+  default_prompt: "$yss-excel-mvc 按给定表头核对 Excel 导入导出、动态列顺序及异常行反馈。"

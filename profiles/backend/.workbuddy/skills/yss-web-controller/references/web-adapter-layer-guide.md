@@ -1,8 +1,8 @@
 # YSS Web Adapter Target Profile 指南
 
-本页描述新 DDD（六模块）Web Adapter 的薄 HTTP 边界、客户端契约归属、严格线协议、YSS Result 包装、异常翻译与边界守卫。Web 只调用 Application 并直接复用 `*-client` 契约，不直接访问 Domain Gateway、Repository 或 PO，且保持 **0 个 `*WebConvertor`**。既有 5 模块 DDD 沿原位置增量维护；MVC 的 Server 按 [MVC 结构说明](profiles/layered-mvc-service.md) 调用已有 Service 并保留 Server 侧 MapStruct 转换。
+本页描述七模块或六模块 DDDWeb Adapter 的薄 HTTP 边界、客户端契约归属、严格线协议、YSS Result 包装、异常翻译与边界守卫。Web 只调用 Application 并直接复用 `*-client` 契约，不直接访问 Domain Gateway、Repository 或 PO，且保持 **0 个 `*WebConvertor`**。既有 5 模块 DDD 沿原位置增量维护；MVC 的 Server 按 [MVC 结构说明](profiles/layered-mvc-service.md) 调用已有 Service 并保留 Server 侧 MapStruct 转换。
 
-## 1. 模块与包结构（新 DDD 六模块默认）
+## 1. 模块与包结构（七模块与六模块 DDD）
 
 ```text
 {project}-client
@@ -80,7 +80,7 @@ public class QualityRuleController {
 
 ## 4. 转换层归属与兼容边界
 
-- **新 DDD（六模块）**：Web 层不创建 `*WebConvertor`，`web/pom.xml` 不在生产范围依赖 `org.mapstruct:mapstruct`（仅测试如需调用 Application 转换器时设为 `test` 作用域）。`client` 契约与 Domain 领域模型/Query Port 事实之间的转换与投影统一收口在 Application 层。
+- **七模块或六模块 DDD**：Web 层不创建 `*WebConvertor`，`web/pom.xml` 不在生产范围依赖 `org.mapstruct:mapstruct`（仅测试如需调用 Application 转换器时设为 `test` 作用域）。`client` 契约与 Domain 领域模型/Query Port 事实之间的转换与投影统一收口在 Application 层。
 - **MVC 与既有 5 模块 DDD（兼容）**：仍需使用 `*WebConvertor` 时，须遵循构造器注入的纯声明式 `@Mapper(componentModel = "spring")`（见 `assets/templates/WebConvertor.java.template`），禁止静态 `INSTANCE`、禁止 0 抽象方法空壳 `@Mapper`、禁止接口常量泄漏、禁止引用 `JsonNode` 或输入异常、禁止导入 Domain Model 或 Repository PO。
 
 ## 5. Exception Translator
@@ -101,7 +101,7 @@ public class QualityRuleController {
 ## 7. 验证与推荐边界守卫范式
 
 - 推荐在消费工程的 JUnit 边界测试（如 `RestDtoBoundaryTest` 与 `LayerDependencyBoundaryTest`）中通过字节码与反射守住以下红线（零白名单锁死；存量迁移中的工程可按子包递减白名单推进直至清零）：
-  - **六模块依赖红线**：`domain ↛ client`、`infrastructure ↛ client`、`client ↛ {domain, application, infrastructure, rest, adapter, spring-web, spring-http, jakarta.servlet, tools.jackson.databind, mybatis, sql}`。
+  - **七模块与六模块依赖约束**：`domain ↛ client`、`infrastructure ↛ client`、`client ↛ {domain, application, infrastructure, rest, adapter, spring-web, spring-http, jakarta.servlet, tools.jackson.databind, mybatis, sql}`。
   - **Web 纯薄红线**：`G-NO-WEB-CONV`（生产源码 0 个 `*WebConvertor`）、`G-NO-REST-DTO`（`rest.dto.*` 仅保留统一错误壳）、`G-NO-WEB-MAPSTRUCT`（Web 生产源码 0 个 `@Mapper` / `org.mapstruct.*` 引用）。
   - **DTO 与响应红线**：`G-DTO-01`（零裸 `JsonNode`/`Map`/`MultiValueMap` 入参，第三方回调协议除外）、`G-DTO-02`（`@RequestBody` 与 `QueryDTO` 全量 `@Valid`）、`G-DTO-03`（零 `PageQuery` 继承与成员泄漏）、`G-CONV-02`（响应模型禁止继承 `Map`）。
   - **安全门面红线**：Controller 不直接引用 `@AuthenticationPrincipal`、`Jwt`、`JwtAuthenticationToken` 或 `@CurrentSecurityContext`。

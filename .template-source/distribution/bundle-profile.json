@@ -408,13 +408,57 @@
           "yss-dto"
         ],
         "yss-web-controller": [
-          "yss-dto"
+          "yss-dto",
+          "alibaba-java-code-style"
         ],
         "yss-a2ui-prototype": [
           "yss-design-ui"
         ],
         "yss-openui-prototype": [
           "yss-design-ui"
+        ],
+        "yss-frontend-application": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-scaffold-generator": [
+          "modern-web-guidance"
+        ],
+        "java-backend-commit": [
+          "git-commit-core"
+        ],
+        "yss-backend-spec-review": [
+          "alibaba-java-code-style"
+        ],
+        "code-review": [
+          "modern-web-guidance"
+        ],
+        "yss-ddd-scaffold-generator": [
+          "alibaba-java-code-style"
+        ],
+        "yss-layered-mvc-scaffold-generator": [
+          "alibaba-java-code-style"
+        ],
+        "yss-domain": [
+          "alibaba-java-code-style"
+        ],
+        "yss-application": [
+          "alibaba-java-code-style"
+        ],
+        "yss-userinfo": [
+          "yss-dto"
+        ],
+        "yss-audit-log": [
+          "yss-userinfo",
+          "yss-dto"
+        ],
+        "yss-validation": [
+          "yss-exception"
+        ],
+        "yss-security-algorithm": [
+          "yss-exception"
+        ],
+        "yss-exception": [
+          "yss-dto"
         ]
       },
       "skillReferences": {
@@ -547,9 +591,13 @@
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ],
-        "yss-audit-log": [],
+        "yss-audit-log": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-backend-spec-review": [],
-        "yss-cache": [],
+        "yss-cache": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-ddd-scaffold-generator": [
           ".template-spec/engineering/backend-platforms.md",
           ".template-spec/engineering/backend-platforms.json"
@@ -570,18 +618,29 @@
         ],
         "yss-dto": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
-        "yss-excel-mvc": [],
+        "yss-excel-mvc": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-exception": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-layered-mvc-scaffold-generator": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/command-examples.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/standalone-generation.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/platform-selection.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/ARCHITECTURE.md",
+          ".template-spec/engineering/backend-platforms.md",
+          ".template-spec/engineering/backend-platforms.json"
         ],
         "yss-mybatis": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-openapi-governance": [
           ".template-spec/agents/operation-contract.md"
@@ -609,8 +668,12 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
-        "yss-resilience4j": [],
-        "yss-security-algorithm": [],
+        "yss-resilience4j": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
+        "yss-security-algorithm": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-skill-source-index-refresh": [],
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md",
@@ -630,10 +693,12 @@
         ],
         "yss-userinfo": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-validation": [
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-web-controller": [
           ".template-spec/agents/backend-architecture-profiles.md",
@@ -759,13 +824,57 @@
           "yss-dto"
         ],
         "yss-web-controller": [
-          "yss-dto"
+          "yss-dto",
+          "alibaba-java-code-style"
         ],
         "yss-a2ui-prototype": [
           "yss-design-ui"
         ],
         "yss-openui-prototype": [
           "yss-design-ui"
+        ],
+        "yss-frontend-application": [
+          "modern-web-guidance"
+        ],
+        "yss-frontend-scaffold-generator": [
+          "modern-web-guidance"
+        ],
+        "java-backend-commit": [
+          "git-commit-core"
+        ],
+        "yss-backend-spec-review": [
+          "alibaba-java-code-style"
+        ],
+        "code-review": [
+          "modern-web-guidance"
+        ],
+        "yss-ddd-scaffold-generator": [
+          "alibaba-java-code-style"
+        ],
+        "yss-layered-mvc-scaffold-generator": [
+          "alibaba-java-code-style"
+        ],
+        "yss-domain": [
+          "alibaba-java-code-style"
+        ],
+        "yss-application": [
+          "alibaba-java-code-style"
+        ],
+        "yss-userinfo": [
+          "yss-dto"
+        ],
+        "yss-audit-log": [
+          "yss-userinfo",
+          "yss-dto"
+        ],
+        "yss-validation": [
+          "yss-exception"
+        ],
+        "yss-security-algorithm": [
+          "yss-exception"
+        ],
+        "yss-exception": [
+          "yss-dto"
         ]
       },
       "skillReferences": {
@@ -898,9 +1007,13 @@
           ".template-spec/agents/backend-architecture-profiles.md",
           ".template-spec/agents/operation-contract.md"
         ],
-        "yss-audit-log": [],
+        "yss-audit-log": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-backend-spec-review": [],
-        "yss-cache": [],
+        "yss-cache": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-ddd-scaffold-generator": [
           ".template-spec/engineering/backend-platforms.md",
           ".template-spec/engineering/backend-platforms.json"
@@ -921,18 +1034,29 @@
         ],
         "yss-dto": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
-        "yss-excel-mvc": [],
+        "yss-excel-mvc": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-exception": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-layered-mvc-scaffold-generator": [
-          ".template-spec/agents/backend-architecture-profiles.md"
+          ".template-spec/agents/backend-architecture-profiles.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/command-examples.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/standalone-generation.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/platform-selection.md",
+          ".agents/skills/yss-ddd-scaffold-generator/references/ARCHITECTURE.md",
+          ".template-spec/engineering/backend-platforms.md",
+          ".template-spec/engineering/backend-platforms.json"
         ],
         "yss-mybatis": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-openapi-governance": [
           ".template-spec/agents/operation-contract.md"
@@ -960,8 +1084,12 @@
           ".agents/skills/setup-yss-harness/references/host-compatibility.md",
           ".template-spec/agents/home-repo-navigation.md"
         ],
-        "yss-resilience4j": [],
-        "yss-security-algorithm": [],
+        "yss-resilience4j": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
+        "yss-security-algorithm": [
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
+        ],
         "yss-skill-source-index-refresh": [],
         "yss-analyze-business": [
           ".agents/skills/grilling/SKILL.md",
@@ -981,10 +1109,12 @@
         ],
         "yss-userinfo": [
           ".template-spec/agents/backend-architecture-profiles.md",
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-validation": [
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".agents/skills/yss-skill-source-index-refresh/references/source-location.md"
         ],
         "yss-web-controller": [
           ".template-spec/agents/backend-architecture-profiles.md",

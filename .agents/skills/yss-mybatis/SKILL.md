@@ -1,11 +1,11 @@
 ---
 name: yss-mybatis
-description: 接入或核验 YSS MyBatis/MyBatis-Plus 的映射与仓储基类，排查分页、批量 SQL、映射器扫描和数据源问题。
+description: 接入或排查 YSS MyBatis、MyBatis-Plus 映射与仓储基类，核对分页、批量 SQL、扫描和数据源。
 ---
 
 # yss-mybatis
 
-本 Skill 只维护 `yss-component-persistence` 的组件能力、选择条件和排障顺序。PO、Repository、Convertor、Gateway/Query Adapter 的结构与生成边界由 `yss-repository` 负责。
+排查 `yss-component-persistence` 时，先区分映射器未注册、SQL 没有执行、结果映射错误和事务未提交。沿调用、实际数据源和可核实的语句定位问题，避免把读写库差异当成映射错误。PO、Repository、Convertor、Gateway/Query Adapter 的结构与生成边界由 `yss-repository` 负责。
 
 配置读写和任务认领按 `.template-spec/agents/backend-architecture-profiles.md` 核对方言、锁顺序与事务范围。按 `.template-spec/agents/operation-contract.md` 复核对象范围与去重键在实际 SQL 和绑定值中的约束，特别检查缺少单位条件时是否错误扩大更新范围。
 
@@ -13,7 +13,7 @@ Boot 4 当前 MP 接入使用 `mybatis-plus-spring-boot4-starter`，JDBC 自动�
 
 ## 来源与适用范围
 
-1. 精确类名、方法签名、配置 key、默认值或启用条件先用 [source-index.md](references/source-index.md) 定位，再按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 读取当前源码。
+1. 精确类名、方法签名、配置 key、默认值或启用条件先用 [source-index.md](references/source-index.md) 定位，再按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 读取当前源码。
 2. 索引与当前源码不同或组件子树有未提交修改时，以可读源码说明事实和差异；源码不可读的精确结论保留未知。调查不要求先清理工作树或刷新索引，索引写入仍需对应授权。
 3. 当前新 DDD / MVC 脚手架只支持 `mybatis-plus` Profile。普通 MyBatis 用于既有工程维护、兼容与排障；不能假定现有脚手架可生成不支持的 Profile。
 

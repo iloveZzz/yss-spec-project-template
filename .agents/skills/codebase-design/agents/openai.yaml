@@ -1,3 +1,3 @@
 interface:
   display_name: "设计模块接口"
-  short_description: "梳理模块边界、依赖和接口，使实现细节能留在模块内部"
+  short_description: "梳理模块边界，缩小接口并隔离实现细节"

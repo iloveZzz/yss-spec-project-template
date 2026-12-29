@@ -1,11 +1,11 @@
 ---
 name: yss-design-ui
-description: 设计页面结构、视觉和交互，制作界面原型与说明，或将已采纳的正式前端视觉或交互回写原型。
+description: 设计或修订界面、交互原型和操作说明，按请求将已采纳的正式前端差异回写原型。生产页面实现用 yss-frontend-application。
 ---
 
 # 产品设计与 UI 原型
 
-用户指定 OpenUI 或要求组合可复用业务组件时，按需使用同项目 `yss-openui-prototype`。普通页面继续使用本方法。局部修改已有 Vue 或 A2UI 原型时沿用原方式，除非用户明确要求迁移。
+按目标选原型。普通页面在这里设计，指定 A2UI 或需要依意图改变界面结构时查 `yss-a2ui-prototype`，指定 OpenUI 或组合可复用业务组件时查 `yss-openui-prototype`。已有原型局部修改沿用原载体。局部修改已有 Vue 或 A2UI 原型时沿用原方式，除非用户明确要求迁移。
 
 承担产品设计和 UI 原型制作。先读已有规格、业务决定、DESIGN.md、页面与组件约定，按 [设计方法](references/spec-design.md) 明确任务、信息结构、操作及状态。缺少事实交给 `.agents/skills/yss-research/SKILL.md`；先复用已有答复。影响本次交付且只有业务方能决定的取舍，当轮按 `grilling`（`.agents/skills/grilling/SKILL.md`）向用户澄清，说明影响和建议，不用视觉选择替代业务决定。
 

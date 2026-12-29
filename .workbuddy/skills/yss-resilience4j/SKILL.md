@@ -1,15 +1,15 @@
 ---
 name: yss-resilience4j
-description: "接入或排查 YSS Resilience4j 组件，核对网关熔断、限流和降级配置。"
+description: "配置或排查 YSS Resilience4j 网关熔断、限流与降级，核对触发条件和实际回退行为。"
 ---
 
 # yss-resilience4j
 
-处理 YSS 网关断路器、fallback 响应和韧性配置；阈值、状态与恢复行为按服务 SLO 和当前 API 契约核验。
+先区分请求被限流、断路器拒绝、下游超时和降级响应。按实际路由、服务目标与 API 契约核对阈值、用户结果和恢复条件。只读诊断不在共享环境制造故障或修改流量。
 
 ## 源码定位
 
-按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-resilience4j-starter` 仅是模块路径提示。
+按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-resilience4j-starter` 仅是模块路径提示。
 
 ## 工作流
 

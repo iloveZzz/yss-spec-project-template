@@ -1,6 +1,6 @@
 ---
 name: vue-best-practices
-description: Use when implementing or reviewing Vue 3 reactivity, component data flow, composables, or Vue-specific runtime behavior. Prefer Composition API with script setup and TypeScript within the project's conventions. Pure copy, color, or spacing edits do not trigger this skill.
+description: Implement or review Vue 3 reactivity, data flow, composables, and runtime behavior. Skip copy-only and purely visual edits.
 license: MIT
 metadata:
   author: github.com/vuejs-ai
@@ -9,7 +9,7 @@ metadata:
 
 # Vue Best Practices Workflow
 
-Use the guidance relevant to the affected Vue logic. The current repository's instructions, existing conventions, task scope and user authorization take precedence over upstream workflow, AUTO or mandatory-selection rules. A review request remains read-only; installing or reading this skill does not authorize implementation, dependency changes, commits or publication.
+Start with the affected Vue behavior. Trace who owns the state, who updates it, and what should happen on unmount. Pure copy, color, and spacing changes do not need the reactivity workflow. The current repository's instructions, existing conventions, task scope and user authorization take precedence over upstream workflow, AUTO or mandatory-selection rules. A review request remains read-only; installing or reading this skill does not authorize implementation, dependency changes, commits or publication.
 
 ## Core Principles
 - **Keep state predictable:** one source of truth, derive everything else.

@@ -1,6 +1,6 @@
 ---
 name: vueuse-functions
-description: 在 Vue 3 或 Nuxt 中按需选用 VueUse 组合式函数处理存储、浏览器交互、响应式状态、异步任务和计时，查阅用法与类型。
+description: 为 Vue 3 或 Nuxt 选用 VueUse 组合式函数，核对存储、浏览器交互、异步状态与计时的用法和类型。
 license: MIT
 metadata:
     author: SerKo <https://github.com/serkodev>
@@ -10,7 +10,7 @@ compatibility: Requires Vue 3 (or above) or Nuxt 3 (or above) project
 
 # VueUse hooks 选用
 
-先确定要处理的事件、状态或时间语义，以及负责清理的组件或 effect scope。在目标工程的锁文件中核对对应 VueUse 包的版本。按下面的常见场景或 [上游函数索引](references/functions.md) 选择函数，再读对应的离线参考。随附参考来自 VueUse 15.1.0 的上游快照，调用签名和默认值以工程已安装的类型为准。
+先看工程是否已有合适的组合式函数。明确要处理的事件、状态或时间语义，以及负责清理的组件或 effect scope。在目标工程的锁文件中核对对应 VueUse 包的版本。按下面的常见场景或 [上游函数索引](references/functions.md) 选择函数，再读对应的离线参考。随附参考来自 VueUse 15.1.0 的上游快照，调用签名和默认值以工程已安装的类型为准。
 
 索引保留上游的调用标记。`AUTO` 表示在需求和项目约定适用时可选用。`EXTERNAL` 要先确认工程已有相应依赖，确需新增时遵循项目的依赖变更约定。`EXPLICIT_ONLY` 只在用户明确要求时使用。已有请求层、状态管理或组件实现能满足需求时优先沿用。
 

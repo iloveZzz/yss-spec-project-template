@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "编排应用用例"
-  short_description: "编排用例、事务与跨聚合协作，处理幂等和模型转换"
-  default_prompt: "Use $yss-application to implement the application layer for a YSS backend module."
+  short_description: "编排用例，核对事务边界、幂等与跨聚合协作"
+  default_prompt: "$yss-application 根据现有用例梳理并实现事务边界、幂等和跨聚合协作，检查失败后的状态。"

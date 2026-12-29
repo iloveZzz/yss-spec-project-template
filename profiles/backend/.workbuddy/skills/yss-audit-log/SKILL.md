@@ -1,11 +1,11 @@
 ---
 name: yss-audit-log
-description: "接入或排查 YSS AuditLog 的 SpEL 摘要、异步发布、订阅注册与审计投递。"
+description: "接入或诊断 YSS AuditLog，追踪 SpEL 摘要、异步发布、订阅注册和审计投递。"
 ---
 
 # yss-audit-log
 
-用于处理 `yss-component-audit-log` 的接入、排障和代码修改。
+接入或排查 `yss-component-audit-log` 时，从一笔脱敏业务操作追踪摘要、发布、接收与落库。业务执行成功、已发出事件与审计已送达分别取证。
 
 ## 何时使用
 
@@ -22,7 +22,7 @@ description: "接入或排查 YSS AuditLog 的 SpEL 摘要、异步发布、订�
 
 ## 源码索引
 
-- 源码位置不要假设固定目录；先按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 定位。
+- 源码位置不要假设固定目录；先按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 定位。
 - 当前技能索引：`references/source-index.md`
 - 重点源码入口通常包括审计注解、启用注解、切面、发布服务、事件模型、默认订阅器。
 

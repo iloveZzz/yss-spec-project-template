@@ -1,11 +1,13 @@
 ---
 name: shadcn-vue
-description: 在 Vue 工程中初始化 shadcn-vue 或切换 preset（含 --preset 代码），选用、添加、组合或审查组件，定制表单、弹层与主题，排查组件注册表配置。
+description: 在 Vue 工程配置 shadcn-vue、切换 preset、选用或审查组件，调整表单、弹层和主题，排查注册表问题。
 license: MIT
 user-invocable: false
 ---
 
 # shadcn-vue
+
+先检查目标工程的组件路径、注册表、主题和本地修改。已有组件优先复用，更新前比较生成内容与本地差异，保留业务扩展和键盘交互。只问选型时给出建议，不执行初始化或覆盖组件。
 
 shadcn-vue 将可维护的 Vue 组件源码放入应用。在 Frontend Profile 中，用本技能处理 UI 组件的选用、组合和更新，页面工程、设计还原、接口以及交互验证由 `yss-frontend-application` 衔接。使用简体中文。只读审查依据已有源码、配置和可用工具进行，安装 Profile 本身只分发技能。
 

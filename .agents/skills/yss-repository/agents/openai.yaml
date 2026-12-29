@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "实现持久化适配"
-  short_description: "实现持久化对象、仓储及转换器，适配领域网关与查询接口"
-  default_prompt: 使用 $yss-repository 按当前用户目标和已有工程资料完成任务，保留用户文件并如实说明实际结果。
+  short_description: "实现仓储和持久化转换，衔接领域网关与查询"
+  default_prompt: "$yss-repository 按既有数据模型实现仓储读写和对象转换，核对事务、空结果及并发更新语义。"

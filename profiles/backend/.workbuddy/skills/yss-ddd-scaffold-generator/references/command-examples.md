@@ -1,10 +1,11 @@
 # Java 空工程 CLI 命令
 
-先读取现装程序的接口。CLI 缺失时使用 `setup-yss-harness` 安装。
+先读取现装程序的接口，按已选架构查看对应子命令，旧版不支持的选项不可直接执行。CLI 缺失时使用 `setup-yss-harness` 安装。
 
 ```bash
 yss --version
 yss scaffold catalog --json
+yss scaffold ddd7 --help
 yss scaffold ddd --help
 yss scaffold mvc --help
 ```

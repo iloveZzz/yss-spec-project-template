@@ -1,11 +1,11 @@
 ---
 name: mvnd
-description: 用 Maven Daemon 在本机启动或断点调试 Spring Boot 后端，核对 mvnd 与项目 Maven Wrapper 的差异。
+description: 需要本机启动或断点调试 Spring Boot 时使用 mvnd，排查与项目 Maven Wrapper 的环境差异。
 ---
 
 # 用 mvnd 启动和调试后端
 
-用于本地 Spring Boot 启动、断点调试和 mvnd 构建差异排查。用户要求使用 mvnd，或项目已支持它时，按下文选择入口。普通构建、CI 和发布沿用项目约定，YSS 后端默认使用工程根 `./mvnw`，Windows 使用 `mvnw.cmd`。共享环境运行维护沿用该环境的既有流程。
+先分清服务进程、构建守护进程和调试端口的归属。只查状态时不重启实例，排查构建差异时在同一模块、JDK 和参数下比较。用户要求使用 mvnd，或项目已支持它时，按下文选择入口。普通构建、CI 和发布沿用项目约定，YSS 后端默认使用工程根 `./mvnw`，Windows 使用 `mvnw.cmd`。共享环境运行维护沿用该环境的既有流程。
 
 核对 Wrapper 校验或评估脚手架升级时，读 [Wrapper 兼容性](references/wrapper-compatibility.md)。
 

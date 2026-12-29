@@ -1,6 +1,6 @@
 ---
 name: yss-dto
-description: "实现或核验 YSS 命令、查询、分页与结果 DTO 及其公开的 HTTP 请求和响应格式。"
+description: "定义或核验 YSS 命令、查询、分页与结果 DTO，核对公开 HTTP 请求和响应的字段与序列化格式。"
 ---
 
 # yss-dto
@@ -9,7 +9,7 @@ description: "实现或核验 YSS 命令、查询、分页与结果 DTO 及其�
 
 涉及跨端字段或写入时按 `.template-spec/agents/operation-contract.md` 核对 DTO 真实序列化和消费调用，分别验证缺失、空值、空集合、清空标志、受限结果与冲突错误。
 
-本 skill 同时负责把中台 DTO 映射到公开 HTTP/JSON 边界。`references/openapi-wire-profile.yaml` 是可复用的机器可读映射源；OpenAPI 治理和 Draft Review 必须消费它，不得各自复制一份 wrapper 或分页字段表。
+区分内部用例模型与实际对外的 HTTP/JSON 字段。`references/openapi-wire-profile.yaml` 是可复用的机器可读映射源；OpenAPI 治理和 Draft Review 必须消费它，不得各自复制一份 wrapper 或分页字段表。
 
 Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来自 `com.fasterxml.jackson.annotation`。公开 wire shape 继续消费既有 wire profile，并通过目标 HTTP mapper 核验。
 
@@ -17,7 +17,7 @@ Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来�
 
 - 对象命名、嵌套/泛型边界和转换方向消费项目根 `.template-spec/agents/backend-architecture-profiles.md`；外部 DTO/VO 示例不改变当前 wire profile 的包装、默认值、字段或模块归属，PO/Domain 的实现形态不扩为 HTTP DTO 禁用 record。
 - 先辨认实际工程架构：
-  - **新 DDD（六模块默认）**：公开业务契约（`*Cmd`/`*Query`/`*Page`/`*Response`）与纯声明式线协议元注解统一归属独立 `*-client` 模块（`{base_package}.client.dto.{request,response}.{segment}`，`client` 严禁依赖 `domain`/`application`/`infrastructure`/`spring-webmvc`/`tools.jackson.databind`）；Application 直接接收并返回 `client` 契约，Web 仅保留协议级错误响应壳（如 `DesignedErrorResponse`）且 0 个 `*WebConvertor`，`Domain` 与 `Infrastructure` 严禁依赖 `client`。
+  - **七模块或六模块 DDD**：公开业务契约（`*Cmd`/`*Query`/`*Page`/`*Response`）与纯声明式线协议元注解统一归属独立 `*-client` 模块（`{base_package}.client.dto.{request,response}.{segment}`，`client` 严禁依赖 `domain`/`application`/`infrastructure`/`spring-webmvc`/`tools.jackson.databind`）；Application 直接接收并返回 `client` 契约，Web 仅保留协议级错误响应壳（如 `DesignedErrorResponse`）且 0 个 `*WebConvertor`，`Domain` 与 `Infrastructure` 严禁依赖 `client`。
   - **既有 5 模块 DDD**：沿用原 Web `rest.dto.*` + `WebConvertor` 基线增量维护，不擅自批量迁移。
   - **MVC**：通用 MVC 私有 DTO 在 server、已批准公开 DTO 在 client；数据分析 MVC 公开 DTO 在 client。`service`/`core` 自有内部 Command/Query/Result，不依赖 client DTO；`server` 用 MapStruct 转换。
 - `Result` / `SingleResult` / `MultiResult` / `PageResult`、`CommandDTO` / `QueryDTO` / `PageQuery` 的 canonical package、工厂方法、字段语义、默认值、枚举和禁用字段由本 skill 及 `references/openapi-wire-profile.yaml` 唯一持有。
@@ -40,7 +40,7 @@ Boot 4 当前使用 Jackson 3 的 `tools.jackson` databind，JSON 注解仍来�
 
 ## 源码索引
 
-- 源码位置不要假设固定目录；先按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 定位。
+- 源码位置不要假设固定目录；先按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 定位。
 - 当前技能索引：`references/source-index.md`
 - OpenAPI wire profile：`references/openapi-wire-profile.yaml`
 - 重点源码入口通常包括 `CommandDTO`、`QueryDTO`、`PageQuery`、`PageRequestFactory`、`Result`、`SingleResult`、`MultiResult`、`PageResult`。

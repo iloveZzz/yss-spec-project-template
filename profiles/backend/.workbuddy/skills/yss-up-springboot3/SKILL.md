@@ -1,11 +1,11 @@
 ---
 name: yss-up-springboot3
-description: "审查或迁移 YSS Spring Boot 2 到 3 的依赖、Jakarta 与 Spring Cloud 兼容性。"
+description: "审查或执行 YSS Spring Boot 2 到 3 的升级，核对依赖、Jakarta 命名空间与 Spring Cloud 兼容性。"
 ---
 
 # yss-up-springboot3
 
-本 Skill 按用户要求评估或执行 Spring Boot 2 → 3 迁移。先读当前需求、父 POM/BOM、effective POM、依赖树和实际源码，确定源版本、精确目标版本及使用的组件。平台目录 `.template-spec/engineering/backend-platforms.json` 与组件索引供定位已有记录，兼容结论需核对当前工程和对应运行证据。
+先区分只读兼容性盘点与已授权的 Spring Boot 2 → 3 迁移。只做盘点时按模块给出当前版本、受影响用法和替换依据，不改构建文件。先读当前需求、父 POM/BOM、effective POM、依赖树和实际源码，确定源版本、精确目标版本及使用的组件。平台目录 `.template-spec/engineering/backend-platforms.json` 与组件索引供定位已有记录，兼容结论需核对当前工程和对应运行证据。
 
 ## 何时使用
 

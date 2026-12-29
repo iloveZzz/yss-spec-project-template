@@ -1,18 +1,16 @@
 ---
 name: yss-write-docs
-description: 在研发文档起草、修订、审查报告、PR/MR 描述、复盘和交接表达时，按 YSS 中文规范组织具体、完整的输出，按需图解业务状态、规则与交互；仅作用于当前文档工作。
+description: 起草或修订中文研发文档、报告与交接说明，按需图解状态、规则和交互。PR/MR 草稿和会话复盘沿用各自入口。
 license: MIT
 ---
 
 # 编写与修改研发文档
 
-先为当前产物读取 [中文文档共用规范](references/document-writing.md)，这是共用中文写法的唯一正文来源，随技能分发。PR/MR 描述、复盘或实际返工回看直接读取 [PR 与复盘方法](references/pr-and-retro.md)，不要求治理目录、阶段批准或专门证据包。需要文档类型对照时按需读 `.template-spec/process/document-writing.md`，具体样例按需读 `.template-spec/templates/examples/lifecycle-writing-examples.md`；普通文档可仅用技能内参考。本技能约束表达，不持有业务决定或动作授权。
+当前任务需要起草或实质修订中文研发文档时，读[中文文档共用规范](references/document-writing.md)。适用于规格、分析报告、方案、契约说明、工单、审查报告和交接正文。只影响这次文稿的表达，不替代业务判断、技术审查或动作授权。普通问答、进度消息、执行命令和纯代码调整不自动启用。
 
-## 触发与作用域
+PR/MR 正文草稿由 `pr` 承接，明确要求复盘 Agent 会话时由 `retro` 承接。处理这两类正文或回看实际返工时读[PR 与复盘方法](references/pr-and-retro.md)。只需要写法时可直接读对应资料，不能据此创建或发送 PR/MR。
 
-调用者在当前工作包含研究结论、Plan、Spec、设计说明、契约解释正文、Ticket、审查、PR / MR 描述、交接、发布或复盘时，按当前文档任务加载本技能（注册表的条件名为 `lifecycle-document-output`，不要求实际存在生命周期）。进度与批准表达也属于文档输出；纯代码修改、命令执行和后续无关会话不激活此条件。
-
-每次调用只覆盖输入指定的文档或报告。工作结束即结束本次作用域；用户后续要求正常表达或不使用本技能时遵从当前要求，不继承先前启用状态。不假设读者具有任何诊断。
+工程提供文档类型对照或示例、且本次确需对照时，才查工程根 `.template-spec/process/document-writing.md` 或 `.template-spec/templates/examples/lifecycle-writing-examples.md`。精简安装可仅用技能内资料，无需补建目录。用户指定其他写法或只要求局部改字时按本次范围处理。
 
 用户要求图解，或角色、状态、条件、交互与变更关系需要关联阅读时，读取 [图解表达](references/visual-explanation.md) 选择必要形式。已有文字或表格足够就复用，纯文字要求和局部改字不增加图稿；临时解释不自动保存文件。图解不改变业务决定，也不替代原型验证。
 

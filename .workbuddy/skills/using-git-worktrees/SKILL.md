@@ -1,13 +1,13 @@
 ---
 name: using-git-worktrees
-description: "Set up Git worktree isolation for concurrent work."
+description: "Create or reuse an isolated Git worktree for concurrent changes without disturbing ongoing work."
 ---
 
 # Using Git Worktrees
 
 ## Overview
 
-Ensure work happens in an isolated workspace. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
+Use isolation when concurrent work needs a separate checkout. For a status question, inspect the existing worktrees without creating another one. Reuse a checkout only after matching its repository, branch, and outstanding changes to this task. Prefer your platform's native worktree tools. Fall back to manual git worktrees only when no native tool is available.
 
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
 

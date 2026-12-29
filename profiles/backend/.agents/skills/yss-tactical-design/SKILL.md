@@ -1,11 +1,11 @@
 ---
 name: yss-tactical-design
-description: 按业务规则设计 DDD 工程的聚合边界、实体行为、不变量、领域事件与领域网关。
+description: 后端 DDD 任务需要划分聚合和实体职责时，按业务规则设计不变量、领域事件与网关。
 ---
 
 # DDD 战术设计
 
-根据当前业务规则和已选 DDD 架构设计聚合、实体、值对象、领域行为、不变量、状态转换、领域事件和 Gateway。MVC 工程使用 yss-technical-design 的分层方法。
+先用一次成功操作和一次必须拒绝的操作，判断哪些状态需要在同一事务内保持一致。根据当前业务规则和已选 DDD 架构设计聚合、实体、值对象、领域行为、不变量、状态转换、领域事件和 Gateway。MVC 工程使用 yss-technical-design 的分层方法。
 
 区分必须共同生效的领域行为、纯读投影与任务触发，已有结果提供者按 `.template-spec/agents/backend-architecture-profiles.md` 复用。涉及对象范围、回执查询或重放时按 `.template-spec/agents/operation-contract.md` 区分当前授权与历史事实。
 

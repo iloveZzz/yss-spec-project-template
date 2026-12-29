@@ -1,6 +1,6 @@
 ---
 name: create-adaptable-composable
-description: Create a library-grade Vue composable that accepts maybe-reactive inputs (MaybeRef / MaybeRefOrGetter) so callers can pass a plain value, ref, or getter. Normalize inputs with toValue()/toRef() inside reactive effects (watch/watchEffect) to keep behavior predictable and reactive. Use this skill when user asks for creating adaptable or reusable composables.
+description: Build a reusable Vue composable whose inputs can be plain values, refs, or getters without losing reactivity.
 license: MIT
 metadata:
   author: github.com/vuejs-ai
@@ -9,6 +9,8 @@ compatibility: Requires Vue 3.3+ for toValue and the toRef normalization signatu
 ---
 
 # Create Adaptable Composable
+
+Choose an observable contract first. A ref or getter may change after setup, a literal stays constant, and disposing the owning scope should release any watchers and listeners.
 
 Use this skill when the requested composable actually needs reactive or non-reactive inputs. Keep simple component-local logic local; pure copy or styling does not trigger it. The current repository's instructions, conventions, scope and user authorization take precedence over upstream rules. A review request remains read-only; this skill does not authorize dependency changes, commits or publication.
 

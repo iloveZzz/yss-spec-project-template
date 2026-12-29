@@ -25,7 +25,7 @@
 ## 键盘、焦点及主题配方
 
 - Field：Vue `for`与唯一控件 ID 对应；说明和错误 ID 写入 `aria-describedby`；验证错误设置 `aria-invalid`，焦点转到第一处错误。服务端模拟失败用持续 Alert，保留全部步骤输入。
-- Input/Select/Textarea：按[共享表单规范](../../yss-frontend-application/references/component-engineering.md#表单与绑定)保留单边框焦点和高对比回退。InputGroup 附加操作按钮有独立名称和键盘焦点，不把点击说明等同于提交。
+- Input/Select/Textarea：按工程根 `.agents/skills/yss-frontend-application/references/component-engineering.md#表单与绑定` 保留单边框焦点和高对比回退。InputGroup 附加操作按钮有独立名称和键盘焦点，不把点击说明等同于提交。
 - Sheet/Dialog：标题与说明完整；Escape、关闭和取消路径可用；关闭后回到原触发器。取消按钮可用 `DialogClose as-child` 包裹 `Button`；只为右上角图标关闭按钮设置方形尺寸，文字按钮保留水平内边距。窄屏内容滚动时操作可访问，必要时全宽；不要把复杂多步骤强塞进小弹窗。
 - DropdownMenu：次要操作才收纳；Arrow/Enter/Escape 可操作，禁用项不可执行，关闭焦点返回；关键主操作始终可见。Tooltip 仅补充说明，不能承载唯一错误或权限原因。
 - 有固定工作区的查询列表：让结果区域负责滚动，表头吸顶于同一容器；避免组件内部再截断滚动。验收短/窄视口能到达筛选、结果和分页；空间不足时可回到页面自然滚动，不为保持吸顶牺牲可达性。

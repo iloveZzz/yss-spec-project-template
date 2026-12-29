@@ -1,12 +1,12 @@
 ---
 name: llm-wiki
-description: "Maintain a local, source-backed Markdown wiki for explicit creation, ingest, refresh, rebuild, queries, lint, source updates or withdrawal, and saving research synthesis."
+description: "On explicit request, create, query, lint, or rebuild a local Markdown wiki, ingest research, and update or withdraw sources."
 disable-model-invocation: true
 ---
 
 # 本地知识库
 
-完整新产品沿用 Home 的 `wiki/index.md` 与 `wiki/scope.md`。索引连接范围、根词汇、规格与工程地图。只记有依据的目标、范围内外和待澄清项，空白标待定义。范围说明默认不计入正式规格。已有主规格沿原路径、元数据和登记只计一次，保留人工正文，不摄取教程或模板。
+只查询知识库时沿现有索引回到原始来源，报告证据与时效，不重建目录或改写条目。完整新产品沿用 Home 的 `wiki/index.md` 与 `wiki/scope.md`。索引连接范围、根词汇、规格与工程地图。只记有依据的目标、范围内外和待澄清项，空白标待定义。范围说明默认不计入正式规格。已有主规格沿原路径、元数据和登记只计一次，保留人工正文，不摄取教程或模板。
 
 按用户明确请求创建、维护、巡检或查询本地 Markdown wiki。真实代码和文档是事实来源，Wiki 是可追溯的整理结果。
 

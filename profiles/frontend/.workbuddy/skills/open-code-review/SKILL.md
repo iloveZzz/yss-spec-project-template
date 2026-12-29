@@ -1,6 +1,6 @@
 ---
 name: open-code-review
-description: 仅在用户显式要求使用 OCR 原生模式、异构模型独立交叉二审、无 diff 全文件扫描（ocr scan）、SARIF 输出或会话回放（ocr viewer）时调用；使用本机 OCR 独立配置的 LLM 端点运行，缺凭证时暂停询问而不静默切回委托模式。
+description: 仅显式要求 OCR 原生独立二审、全文件扫描、SARIF 或会话回放时使用。独立审查不可静默改为宿主自审。
 license: Apache-2.0
 disable-model-invocation: true
 metadata:
@@ -16,6 +16,8 @@ metadata:
 > 上游来源：`alibaba/open-code-review`（`v1.14.11`，Apache-2.0，许可正文见同目录 `LICENSE`）。日常复用宿主/Bot 模型的零密钥审查请使用 `open-code-review-delegate`。
 
 ## 一、运行通道与缺凭证红线
+
+先区分本地回放、读取已有结果与发起新审查。向独立模型发送代码、规格或日志前，核实目标端点、可发送内容及对应授权。只获本地读取权限时保留在本机，说明独立审查尚未执行。不要把仓库配置或已保存的密钥视为外发授权。
 
 - **外部宿主**：直接调用 `ocr review --audience agent ...` 或 `ocr scan ...`，正常路径不先额外探测 `command -v ocr`。
 - **YSS 工作台只读 Bot**：通过工作台受控只读 OCR 工具（`ocr_health`、`ocr_review`）触发；默认禁用未经审批的外部第三方 MCP Server，且不放开工作树写权。

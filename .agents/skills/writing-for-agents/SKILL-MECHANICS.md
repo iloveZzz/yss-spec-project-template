@@ -12,6 +12,10 @@ Read this reference when designing a skill's invocation policy or shared depende
 
 ## Express policy for the target host
 
+In [Codex CLI](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli) 0.176.0 and later the initial list defaults to names and locations. Keep published IDs stable. When two tasks are easy to confuse, put a short choice in the relevant project instructions and keep the detailed workflow in the selected skill. Check picker text and the actual model input separately.
+
+For [Claude Code](https://code.claude.com/docs/en/memory#agentsmd), keep shared guidance in one file. A project that ships both entry points can import `@AGENTS.md` from `CLAUDE.md`. Check the active mode and existing local files before changing either. For invocation behavior, consult the [Claude skill controls](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill).
+
 `description`, `disable-model-invocation` and `agents/openai.yaml` are not interchangeable controls. The frontmatter field is interpreted by hosts that support it; Codex has its own `policy.allow_implicit_invocation` metadata. A generated projection proves that files were distributed, not that another host enforces the same policy.
 
 For YSS registry and metadata consistency, read `.agents/skills/maintaining-skills/references/authoring.md` from the project root. Preserve existing interface and dependency metadata. Verify the actual installed host's catalog and invocation behavior; record unsupported or unknown capabilities instead of treating an ignored field as enforcement.

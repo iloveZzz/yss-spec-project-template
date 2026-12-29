@@ -1,5 +1,5 @@
 interface:
   display_name: "将已确认材料整理成规格"
-  short_description: "显式综合已谈妥的规则与设计，复用已有结论，形成业务规格"
+  short_description: "把已确认的讨论与设计整理成业务规格正文"
 policy:
   allow_implicit_invocation: false

@@ -1,17 +1,17 @@
 ---
 name: yss-userinfo
-description: "接入或排查 YSS 已认证用户上下文，核对 CurrentUserProvider、受信网关请求头与后台任务身份。"
+description: "接入或排查 YSS 用户上下文，核对 CurrentUserProvider、受信网关头和后台任务身份来源。"
 ---
 
 # yss-userinfo
 
-处理已认证当前用户、受信网关适配、自定义 `CurrentUserProvider` 和后台空上下文；身份来源须符合当前平台契约。
+处理已认证用户、受信网关、自定义 `CurrentUserProvider` 或后台空上下文时，沿实际入口核对身份来源、传播与清理。区分身份缺失、用户无权和后台任务没有登录主体，避免借用前一次请求的身份。
 
 身份解析只确定谁在请求。对象范围、可写字段、撤权后的查询与重放按 `.template-spec/agents/operation-contract.md` 逐入口核对。任务身份另按 `.template-spec/agents/backend-architecture-profiles.md` 校验单位来源，缺失时不扩大范围。
 
 ## 源码定位
 
-按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-userinfo-starter` 仅是模块路径提示。
+按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 确认真实位置，再从 [平台索引](references/source-index.md) 定位当前任务需要的源码。`yss-microservice-components/yss-component-userinfo-starter` 仅是模块路径提示。
 
 ## 工作流
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "配置限流与熔断"
-  short_description: "接入或排查 Resilience4j 的限流、降级、断路器与网关配置"
-  default_prompt: "Use yss-resilience4j for this YSS backend component task."
+  short_description: "核对网关熔断、限流条件和降级行为"
+  default_prompt: "$yss-resilience4j 核对网关实际生效的熔断和限流配置，说明触发与恢复时的用户结果。"

@@ -139,7 +139,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "94dba195f72428b2bdb6118e1a7a64122a91db4d722b8dc78cdfb2f4866fd815"
+        "effectiveHash": "ed995dacae70459a034d4445c5fef8ad574c2e0a42400ec6aa2001bf595f2fe0"
       },
       "codebase-design": {
         "source": "mattpocock/skills",
@@ -408,7 +408,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "497b21a7987f55cdce1add5c0fbd7e8f006d5f2a030d1eba81bafed753b645df"
+        "effectiveHash": "03cdf15af74d09800cc2b5bce5d598991e3a23e0f61e2e8ebda90bd88346e22e"
       },
       "open-code-review": {
         "source": "project",
@@ -418,7 +418,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "b703e96ab4130b1fad2caaf353b8417cee3b569a401447b7626b1b00c685444c"
+        "effectiveHash": "b31aae869f82d9cefbf72775c5c562831424cd9cc5f0028d4c89f1fa6b2b637e"
       }
     },
     "platform": {}

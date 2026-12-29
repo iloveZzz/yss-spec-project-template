@@ -1,10 +1,12 @@
 ---
 name: yss-analyze-business
-description: 显式分析需求涉及的业务责任、协作、规则、反例边界和下游影响，比较真实方案并沿用已确认的决定。
+description: 显式要求分析后端业务影响时，核对责任边界、协作关系、规则反例和下游影响，沿用已确认的决定。
 disable-model-invocation: true
 ---
 
 # 业务边界与方案决策
+
+仅在明确要求业务分析时使用。沿一次真实业务操作核对发起方、处理方与结果接收方，说明规则变化会影响哪些现有承诺。一般后端实现沿用既定规则。
 
 从用户目标、现有需求、业务故事和 CONTEXT.md 整理事实、规则、假设、约束与待决定事项。按需使用 `yss-research`、`grilling` 和 `domain-modeling`。
 

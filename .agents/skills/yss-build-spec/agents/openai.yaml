@@ -1,4 +1,4 @@
 interface:
   display_name: "编制产品规格与原型"
-  short_description: "编制产品规格与原型，审查业务规则和验收，按需准备研发交接"
-  default_prompt: "$yss-build-spec 根据已确认的退款规则，编制业务规格、高保真交互原型和交互说明，标出仍待确定的例外。"
+  short_description: "编制或审查业务规格与验收，按需补原型和交接材料"
+  default_prompt: "$yss-build-spec 根据已有材料整理退款规则、例外和可观察的验收条件。涉及界面时按需补充操作原型与交互说明。"

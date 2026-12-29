@@ -1,11 +1,11 @@
 ---
 name: dev-yss-workbench
-description: 在开发模式下启动并实时调试 YSS 可视化工作台（yss-cli），覆盖 Vue 页面热更新、Node.js/Electron 工作台服务热重启及 AI Bot 实时追踪与一键验证；打包桌面候选请改用 package-yss-desktop。
+description: 启动隔离的 YSS 工作台开发环境，调试 Vue 热更新、Node.js 或 Electron 服务及 AI Bot 会话。
 ---
 
 # 调试 YSS 工作台开发模式
 
-进入用户指定的 `yss-cli` 检出（未指定时默认核对 `~/Projects/yss-cli`），先读该检出的 `AGENTS.md`、检查实际分支与工作树状态，保留无关未提交改动。
+只查已运行实例时先核实版本、端口与数据根，不另起服务。需要启动或调试时进入用户指定的 `yss-cli` 检出（未指定时默认核对 `~/Projects/yss-cli`），先读该检出的 `AGENTS.md`、检查实际分支与工作树状态，保留无关未提交改动。
 
 ## 硬性边界
 

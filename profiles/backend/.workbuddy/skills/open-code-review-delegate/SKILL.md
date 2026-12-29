@@ -1,6 +1,6 @@
 ---
 name: open-code-review-delegate
-description: 调用本机 ocr CLI 委托模式完成确定性文件筛选、多语言规则解析与覆盖率统计，复用当前宿主或工作台 Bot 模型执行 YSS 三轴代码审查（零额外 API Key）；缺失 ocr 或低版 Git 时优雅降级回纯 YSS code-review。
+description: 用本机 ocr 筛选改动、解析规则并统计覆盖，由当前宿主模型只读审查。要求独立模型时改用原生模式。
 license: Apache-2.0
 metadata:
   upstream: https://github.com/alibaba/open-code-review
@@ -15,6 +15,8 @@ metadata:
 > 上游来源：`alibaba/open-code-review`（`v1.14.11`，Apache-2.0，许可正文见同目录 `LICENSE`）。常规 YSS 审查优先经由 `code-review` 协调并复用本技能方法；在工程内已装本技能时无需重复安装上游宿主插件。
 
 ## 一、运行通道与前置核对
+
+仅使用当前宿主完成审查。明确要求独立模型、原生扫描、SARIF 或回放时，核对显式 `open-code-review` 入口，不能将本模式的结果称为独立二审。只读场景沿用已有配置，不生成或覆盖工程规则。
 
 - **外部 IDE / CLI 宿主**（Claude Code / Codex / Cursor / Antigravity / WorkBuddy / 终端 Pi）：直接通过终端执行 `ocr delegate ...` 与 `git --no-pager ...`（要求 `git >= 2.41`、`ocr >= 1.9.0` 支持 JSON 输出）。
 - **YSS 工作台只读 Bot**：优先调用工作台受控只读 OCR 工具（`ocr_health`、`ocr_delegate_preview`、`ocr_delegate_rule`、`ocr_git_diff`），在 `readOnly` 档位零写权完成，不要求放开通用 Shell 或文件写权。

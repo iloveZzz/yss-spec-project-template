@@ -1,9 +1,11 @@
 ---
 name: yss-config-crypto
-description: 接入或使用 YSS 配置加解密组件与 Maven 插件，通过外部国密 SM4/SM2 密钥完成敏感配置值加解密、密钥生成与 Spring Boot 启动自动解密排查。
+description: 使用 YSS 配置加解密组件与 Maven 插件处理敏感配置、外部 SM4 或 SM2 密钥和 Spring Boot 启动解密故障。
 ---
 
 # yss-config-crypto
+
+先区分既有工程的配置处理、本机插件调试与新生产接入。按目标平台确认适用范围，配置工具可用不代表组件获得生产准入。沿用 `yss-security-algorithm` 对当前组件新增生产用途的限制，示例和排查只使用临时或脱敏材料。
 
 用于后端工程接入和使用 `com.yss.cloud:yss-component-security-algorithm`（运行时自动解密）及 `com.yss.cloud:yss-component-security-algorithm-maven-plugin`（国密密钥生成与配置值加解密调试插件）。
 

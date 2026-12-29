@@ -1,4 +1,4 @@
 interface:
   display_name: "数据库分析与设计文档"
-  short_description: "分析与设计数据库，采集 MySQL、PostgreSQL 元信息，生成说明书及 DDL"
-  default_prompt: "使用 $database-analysis-docs，根据业务需求、数据库连接或已有说明文档，生成数据库分析、设计说明书或 MySQL/PostgreSQL DDL。"
+  short_description: "审查数据模型，按授权采集元信息并起草 DDL"
+  default_prompt: "$database-analysis-docs 根据已有资料核对数据模型与需求，给出字段和索引建议及 DDL 草案，不连接数据库或执行变更。"

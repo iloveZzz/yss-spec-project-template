@@ -1,6 +1,6 @@
 ---
 name: yss-tactical-design
-description: 依据业务规则设计 DDD 聚合、实体、领域行为、不变量、领域事件与领域网关。
+description: 显式要求 DDD 战术设计时，从业务规则推导聚合边界、实体行为、不变量、事件与领域网关。
 disable-model-invocation: true
 ---
 
@@ -12,4 +12,4 @@ disable-model-invocation: true
 
 聚合边界依据一致性和事务需要；跨聚合协作明确调用方、失败处理、幂等和补偿。区分领域模型、持久化对象与 API 模型，保留已有工程命名和依赖方向。
 
-按需参考本技能的建模资料，用适合当前项目的文档或代码表达设计及取舍。交接给 yss-domain、yss-repository 和 yss-application 时说明关键行为和接口，不要求合同编译、校验器、阶段批准或测试证据。
+用能区分两种边界的业务场景说明设计取舍。仅要求设计时交付模型与依据，写入生产代码须有对应研发授权。交接给 yss-domain、yss-repository 和 yss-application 时说明关键行为和接口，不要求合同编译、校验器、阶段批准或测试证据。

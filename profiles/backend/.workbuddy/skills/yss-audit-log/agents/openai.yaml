@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "接入审计日志"
-  short_description: "排查审计摘要、异步发布、订阅注册及审计日志投递"
-  default_prompt: "Use $yss-audit-log to implement or debug audit-log publishing, SpEL descriptions, and subscription handling."
+  short_description: "追踪 AuditLog 摘要生成、异步发布和订阅投递"
+  default_prompt: "$yss-audit-log 沿一次业务操作追踪 AuditLog 摘要、发布、订阅和投递，定位未生效的环节。"

@@ -14,7 +14,7 @@ OCR 按「`--rule` > `<repo>/.opencodereview/rule.json` > `~/.opencodereview/rul
     {
       "path": "**/*.java",
       "merge_system_rule": true,
-      "rule": "叠加检查 YSS 后端工程边界：新 6 模块 DDD 严守 domain/infrastructure 不依赖 client、client 零 web/jackson-databind 依赖、Web 生产源码零 *WebConvertor 与 MapStruct；核查资金 BigDecimal 精度与舍入、事务与幂等键防重入、显式鉴权与越权防护、以及 Boot 4 / Jackson 3 严格线协议与 BasePage 忽略字段配置。"
+      "rule": "叠加检查 YSS 后端工程边界：七模块或六模块 DDD 严守 domain/infrastructure 不依赖 client、client 零 web/jackson-databind 依赖、Web 生产源码零 *WebConvertor 与 MapStruct；核查资金 BigDecimal 精度与舍入、事务与幂等键防重入、显式鉴权与越权防护、以及 Boot 4 / Jackson 3 严格线协议与 BasePage 忽略字段配置。"
     },
     {
       "path": "**/*Mapper.xml",

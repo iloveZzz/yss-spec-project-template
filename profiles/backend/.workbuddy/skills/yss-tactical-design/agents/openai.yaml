@@ -1,5 +1,5 @@
 interface:
   display_name: "设计 DDD 战术模型"
-  short_description: "设计 DDD 聚合边界、不变量、领域事件与领域网关"
+  short_description: "按后端业务规则划分聚合、实体职责和网关"
 policy:
   allow_implicit_invocation: true

@@ -1,9 +1,11 @@
 ---
 name: pr
-description: 根据改动、验证记录或已有正文，起草或修订 GitHub PR 或 GitLab MR 的描述草稿。
+description: 起草或修订 GitHub PR、GitLab MR 正文，依据真实差异和验证记录生成草稿，不创建或发送请求。
 ---
 
 # 起草 PR/MR 正文
+
+本次交付是可粘贴的正文。只修订某一段时保持其他段落原样，不创建请求、不发表评论、不修改远端状态。
 
 从提供本技能的同一有效工程根读取 `.agents/skills/yss-write-docs/references/pr-and-retro.md` 的「PR / MR 描述」章节。参考不可读时，依据可用材料完成能支持的草稿，并说明参考缺失及受影响的判断。
 

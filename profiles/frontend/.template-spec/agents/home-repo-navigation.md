@@ -36,8 +36,8 @@ git -C "$target" status --short --branch
 
 切换 shell 目录、`cd` 或传入宿主附加目录（如 `--add-dir`）**不等于**宿主已重新加载目标仓的 `AGENTS.md` 或技能。跨仓进入目标工程承担专业任务前，必须完成三步核对：
 
-1. **先读目标工程规则**：显式读取目标工程根 `AGENTS.md` 及适用于本次路径的局部规则，工程命令以目标工程为 `cwd`。
-2. **核对目标仓有效技能来源**：检查目标工程 `.yss/project.json`（若受管）与 `.agents/skills/`（或目标仓实际自建技能目录）中的有效 `SKILL.md` 及相对资源。**同名技能按目标工程职责与真实路径选用**（例如绝不将 Home 的 Spec 版 `implement`、`to-tickets`、`to-spec`、`yss-analyze-business`、`triage` 或宿主全局旧副本冒充 Backend / Frontend 工程版）。
+1. **先读目标工程规则**：核实目标工程根到工作目录的有效规则和适用于本次路径的局部约定。读取 `AGENTS.md` 时注意同层的覆盖文件、宿主自有入口与导入，不能假定同层文件全部合并，工程命令以目标工程为 `cwd`。
+2. **核对目标仓有效技能来源**：检查目标工程 `.yss/project.json`（若受管）与 `.agents/skills/`（或目标仓实际自建技能目录）中的有效 `SKILL.md` 及相对资源。同时核对可用状态与显式调用限制。**同名技能按目标工程职责与真实路径选用**（例如绝不将 Home 的 Spec 版 `implement`、`to-tickets`、`to-spec`、`yss-analyze-business`、`triage` 或宿主全局旧副本冒充 Backend / Frontend 工程版）。
 3. **显式记录实际采用来源**：技能内相对引用以该 `SKILL.md` 所在目录为基准，明确的项目根引用按目标工程根解析。若本次存在跨仓切换、同名技能选用或宿主能力限制，在交付或交接摘要中注明实际采用的技能路径与目标工程工作树；宿主原生发现与多客户端差异直读 `.agents/skills/setup-yss-harness/references/host-compatibility.md`。
 
 ## 4. 跨仓输入版本与来源标注

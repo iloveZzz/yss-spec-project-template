@@ -1,9 +1,9 @@
 ---
 name: maintaining-skills
-description: Use when creating, modifying, validating, or retiring reusable Agent skills.
+description: Create, revise, validate, distribute, or retire reusable agent skills while preserving invocation rules and source provenance.
 ---
 
-Maintain skills that provide useful task knowledge with minimal process overhead.
+Start from the task users want the skill to handle. Compare the shared source, any profile override, and the effective installation. Preserve published names, default selection, and explicit-only controls unless the request changes them.
 
 Edit canonical content and the references used by its callers. Keep discovery metadata precise, use non-spoiler conditional pointers (state when to load, not how-to summaries beside the link), prune duplicated prose or stale caches by claim category without imposing arbitrary length quotas, and preserve domain constraints, user-file protection and external-action authorization.
 

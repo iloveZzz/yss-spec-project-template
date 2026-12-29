@@ -1,5 +1,5 @@
 version: 1
 interface:
   display_name: "接入与排查缓存"
-  short_description: "配置缓存查询、更新与清理，排查过期策略和数据一致性"
-  default_prompt: "Use $yss-cache to configure or diagnose YSS cache annotations, Redis topology, fallback, TTL, and serialization behavior."
+  short_description: "核对缓存注解、过期策略与读写一致性"
+  default_prompt: "$yss-cache 核对查询和更新使用的缓存键、过期与失效策略，说明如何验证读写一致性。"

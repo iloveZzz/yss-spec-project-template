@@ -46,6 +46,7 @@
       ".template-spec/agents/issue-tracker-operations.md",
       ".template-spec/agents/issue-tracker.md",
       ".template-spec/agents/profile-skills.md",
+      ".template-spec/agents/references/openapi-wire-profile.yaml",
       ".template-spec/agents/triage-labels.md",
       ".template-spec/agents/spec-reader.md",
       ".workbuddy/skills/alibaba-java-code-style",
@@ -138,15 +139,21 @@
         ],
         "alibaba-java-code-style": [],
         "yss-openapi-governance": [
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".template-spec/agents/references/openapi-wire-profile.yaml"
         ],
         "vue-best-practices": [],
         "modern-web-guidance": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
-        "prototype-review": [],
+        "prototype-review": [
+          ".agents/skills/yss-write-docs/references/visual-explanation.md",
+          ".agents/skills/yss-write-docs/references/show-me-LICENSE.txt"
+        ],
         "yss-write-docs": [],
-        "pr": [],
+        "pr": [
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+        ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
         "yss-service-maintenance": []
@@ -212,15 +219,21 @@
         ],
         "alibaba-java-code-style": [],
         "yss-openapi-governance": [
-          ".template-spec/agents/operation-contract.md"
+          ".template-spec/agents/operation-contract.md",
+          ".template-spec/agents/references/openapi-wire-profile.yaml"
         ],
         "vue-best-practices": [],
         "modern-web-guidance": [
           ".template-spec/agents/frontend-skills-adaptation.md"
         ],
-        "prototype-review": [],
+        "prototype-review": [
+          ".agents/skills/yss-write-docs/references/visual-explanation.md",
+          ".agents/skills/yss-write-docs/references/show-me-LICENSE.txt"
+        ],
         "yss-write-docs": [],
-        "pr": [],
+        "pr": [
+          ".agents/skills/yss-write-docs/references/pr-and-retro.md"
+        ],
         "yss-integration-testing": [],
         "yss-application-deploy": [],
         "yss-service-maintenance": []

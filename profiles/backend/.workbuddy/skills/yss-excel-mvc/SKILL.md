@@ -1,9 +1,11 @@
 ---
 name: yss-excel-mvc
-description: "实现或排查 YSS Spring MVC 的 Excel 导入、固定列和动态列导出。"
+description: "在 Spring MVC 中实现或排查 Excel 导入及固定列、动态列导出，核对表头和数据映射。"
 ---
 
-# yss-excel-mvc
+# Spring MVC 的 Excel 导入与导出
+
+先区分导入校验、固定列导出与动态列导出。用脱敏样例核对表头、列顺序和单元格类型。导入部分失败时，说明行号、有效数据是否写入及重试影响。
 
 ## 选择平台与接入方式
 
@@ -20,6 +22,6 @@ description: "实现或排查 YSS Spring MVC 的 Excel 导入、固定列和动�
 
 ## 按需查阅源码
 
-- 按 [源码定位](../yss-skill-source-index-refresh/references/source-location.md) 找到与解析制品对应的组件源码。
+- 按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 找到与解析制品对应的组件源码。
 - [内置源码参考](references/README.md) 随 Boot 4 快照同步。具体实现和其他平台签名按对应索引核对。
 - 技能索引维护按用户授权调用 `yss-skill-source-index-refresh`，同步内容源和受影响的分发副本。

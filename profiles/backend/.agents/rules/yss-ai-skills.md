@@ -2,6 +2,6 @@
 trigger: always_on
 ---
 
-# 后端技能入口
+# YSS Backend
 
-按 `.template-spec/process/harness-profile.yaml` 与 `.template-spec/agents/yss-skill-registry.yaml` 选择后端技能。前端页面、UI 和原型构建回交前端或战略设计项目，本仓只消费接口需求与交接证据。
+按目标工程根 AGENTS.md 选择实际安装的技能。跨仓先核实目标规则、技能来源和读写范围。

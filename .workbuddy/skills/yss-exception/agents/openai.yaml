@@ -1,4 +1,4 @@
 interface:
   display_name: "处理统一异常"
-  short_description: "接入统一异常处理器，排查自动配置、错误码与响应映射"
-  default_prompt: "Use yss-exception for this YSS backend component task."
+  short_description: "排查异常处理器注册、错误码与 HTTP 响应"
+  default_prompt: "$yss-exception 跟踪一个异常到 HTTP 响应的映射，检查处理器注册、错误码和对外字段。"

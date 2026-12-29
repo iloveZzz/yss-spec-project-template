@@ -32,6 +32,8 @@
       ".template-spec/agents/matt-skills-adaptation.md",
       ".template-spec/agents/operation-contract.md",
       ".template-spec/agents/profile-skills.md",
+      ".template-spec/agents/references/show-me-LICENSE.txt",
+      ".template-spec/agents/references/visual-explanation.md",
       ".template-spec/agents/triage-labels.md",
       ".template-spec/agents/spec-reader.md",
       ".workbuddy/skills/code-review",
@@ -102,7 +104,9 @@
           ".template-spec/agents/operation-contract.md"
         ],
         "prototype-review": [
-          ".template-spec/agents/spec-reader.md"
+          ".template-spec/agents/spec-reader.md",
+          ".template-spec/agents/references/visual-explanation.md",
+          ".template-spec/agents/references/show-me-LICENSE.txt"
         ],
         "diagnosing-bugs": [
           ".template-spec/agents/matt-skills-adaptation.md",
@@ -158,7 +162,9 @@
           ".template-spec/agents/operation-contract.md"
         ],
         "prototype-review": [
-          ".template-spec/agents/spec-reader.md"
+          ".template-spec/agents/spec-reader.md",
+          ".template-spec/agents/references/visual-explanation.md",
+          ".template-spec/agents/references/show-me-LICENSE.txt"
         ],
         "diagnosing-bugs": [
           ".template-spec/agents/matt-skills-adaptation.md",

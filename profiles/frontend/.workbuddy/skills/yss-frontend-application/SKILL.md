@@ -1,6 +1,6 @@
 ---
 name: yss-frontend-application
-description: 使用目标工程的 shadcn-vue 和 Vue 3 落地高保真设计或新版原型增量，承接 OpenAPI 接入、页面修复、工程审查及正式前端与原型的只读对照。
+description: 在已有 Vue 3 与 shadcn-vue 工程落地设计和原型增量、接入 OpenAPI 或修复页面，也用于工程审查与只读对照。
 ---
 
 # YSS 前端应用工程
@@ -9,15 +9,13 @@ description: 使用目标工程的 shadcn-vue 和 Vue 3 落地高保真设计或
 
 没有指定设计和既有基线的企业后台默认采用 **YSS 工作台 Grok，浅色、绿色、柔和效果**。从工程自身的 `DESIGN.md`、`src/styles` 和 `src/appearance` 接入，按[桌面主题与交互](references/design-handoff.md#桌面主题与交互)核对导航、主操作、表单与浮层。单独安装前端技能也可执行。已有工程沿用现行设计与已保存偏好，局部改动保留既有定制。
 
-使用简体中文。按本次授权实施、修复或审查；只请求 review 时只报告发现。技能不引入阶段审批或固定数量检查，也不把开发授权扩大为提交、推送、部署。应用技能保留文档与必要示例；新建工程先使用 `yss-frontend-scaffold-generator`，已有工程与只读 review 直接在本技能处理。starter 由 CLI Bundle 提供，安装技能不生成应用。初始化和验证读取目标工程的实际工具与约定。
+使用简体中文。新建工程先用 `yss-frontend-scaffold-generator`，安装技能不会生成应用。已有工程的局部开发、修复与只读对照可直接处理。只读请求不启动开发、安装依赖或修改配置。提交、推送、部署按各自授权执行。
 
-共享 `implement` 负责明确研发请求的来源与范围、单仓或跨仓协调、恢复与结果；本技能负责前端高保真还原、交互、Vue、API 接入和验证。已由 `implement` 接收的任务沿用其范围和当前事实，不重复建立任务记录。前端局部开发、修复及只读 review 可直接进入本技能，不要求先调用 `implement`；只读分析、Spec 确认或准备交接不会自动转为实现，当前 profile 也不扩大可写仓库或动作授权。
+`implement` 负责复杂研发、跨仓协调与续办。已接收的任务沿用原有范围和证据，不重复建任务。首次前端源码写入前读项目根 `.agents/skills/implement/references/repository-scope.md` 的「写入前核对」。指定 Spec 时，局部样式、文案和模拟数据也须核实业务规格与验收。附带或约定依赖原型时再核对原型与交互确认，缺项只暂停受影响的写入。
 
 依据已确认的高保真原型落地前端，或按已确认的新版原型更新已有前端时，直接读取项目根的 `.agents/skills/prototype-review/references/frontend-handoff.md` 中的「原型交给前端」。有适用的复核记录时复用其证据，也可从已确认的原始材料直接接续。新版原型按 [设计交接与还原](references/design-handoff.md#按新版原型增量更新) 核对上次采用的原型、新版原型和当前实现，再落实本次增量。旧版不可读时，对照新版原型和正式页的本次页面或状态。交付须说明缺失的版本，并逐项列出已观察到却无法归属本次改动的差异及两侧表现，即使该差异保持原样。
 
 只读对照正式前端与原型，或为原型回写提供前端证据时，直接读取项目根的 `.agents/skills/prototype-review/references/frontend-handoff.md` 中的「正式前端回写原型」，没有既有复核也可使用。按实际版本、页面和状态交付差异与可复核证据。获授权的原型或交互说明回写由 `yss-design-ui` 承接。
-
-前端源码写入前，直接读取项目根的 `.agents/skills/implement/references/repository-scope.md` 中的「写入前核对」。任务、票据或用户明确指定 Spec 的，局部样式、文案或 mock 也要先核对业务规格与验收、原型与交互的确认。有缺项时停下相关源码写入并说明需补的内容。直接使用本技能也适用，只读审查照常。
 
 交付时让原型、改动和实测各自指向实际版本及适用条款。截图、录屏、模拟环境与真实联调分别说明。涉及 Playbook 查证时按项目根 `.template-spec/agents/spec-reader.md` 的「原件写法与回读」处理。
 
@@ -30,26 +28,9 @@ description: 使用目标工程的 shadcn-vue 和 Vue 3 落地高保真设计或
 - **补齐真实运行状态。** 涉及启动、导航、首读、刷新、追加或异步提交时，用 `yss-frontend-loading` 按真实请求和回执实现状态、取消、重试、焦点与恢复。原型未画出的必要运行状态按目标工程及接口约定补齐，未定义的业务规则按实际缺口处理。
 - **以三类证据判断完成。** 本次适用的工程检查、同条件浏览器视觉对比、关键交互验证都必须完成且无未解决的主要偏差，才能报告该范围已还原。仅有构建、截图文件或旧快照通过不满足此条件；具体证据及受限情况按 [验证与 review](references/verification.md) 处理。
 
-## 技术基线与协作
+## 按改动选择技术资料
 
-本技能统一面向 Vue 3、ESM、Tailwind 4 与 Reka，不提供 Vue 2、Tailwind 3、radix-vue 或应用 CJS 的兼容路线。接入旧工程时按明确范围迁移受影响代码并移除失效分支，不维护双栈，也不擅自迁移整个工程。依赖版本仍按实际锁文件和支持范围核验，不把“有更新版本”等同于所有现有依赖都已过时。
-
-| 责任 | 新工程默认 | 存量工程处理 |
-|---|---|---|
-| 应用 | Vue 3、TypeScript、ESM、Vite、pnpm，`<script setup lang="ts">` | 先读实际版本、scripts、锁文件和约定；只迁移当前明确范围 |
-| Vue hooks | Composition API 的 composables；通用浏览器/交互能力优先 VueUse 15（`@vueuse/core`） | “vue hooks”不是唯一 npm 包名；查现有 import，明确具体包后使用 |
-| 请求状态 | 轻量单页使用 [VueUse 的 useAsyncState](references/vueuse.md#轻量单页读取) 对接异步服务；新选型中大型跨组件共享缓存或实时同步推荐 `@pinia/colada`（与独立 Pinia Draft Store 隔离） | 与已有请求管理器选择一个状态所有者；严禁叠加轮询、缓存或两套请求状态引擎 |
-| UI | 以 shadcn-vue 本地组件为底座，使用 Tailwind 4 和 Reka UI | 通过 `components.json` 的实际别名找到项目持有的组件，复用定制、tokens 与 variants |
-| 路由/共享状态 | 多页面使用 Vue Router；确需跨页面状态时使用 Pinia | 保留既有入口和状态归属，迁移受影响调用者时才调整 |
-| 接口契约 | 任务需要时接入 OpenAPI 3 + Orval 8，生成普通异步函数与 DTO 类型 | 复用真实契约与统一 transport，生成代码和手写代码分开 |
-
-修改 Vue 3 响应性、SFC 数据流与生命周期时，使用 `vue-best-practices`。实现浏览器交互、滚动到尾触发列表追加、保存显示偏好、防抖或计时时，用 `vueuse-functions` 按需选用项目版本支持的组合式函数。抽取需要接收普通值、ref 或 getter 的公共 hook 时，使用 `create-adaptable-composable`。产品流程或视觉缺口由可用的 `yss-design-ui` 协作，事实缺口可交给 `yss-research`。按技能名在当前环境发现它们，单项安装缺少协作技能时依据项目源码和官方资料继续。
-
-Frontend Profile 默认分发按 YSS 工程约定适配的官方 `shadcn-vue` 技能。实现或审查 UI 组件时，先用该技能识别项目配置、查找组件并核对组合方式。以本地导出和调用方确认实际 API，用 [组件工程](references/component-engineering.md) 衔接设计 tokens、业务状态、键盘交互和来源记录。单项安装缺少该技能时，按同一参考和官方文档工作。
-
-实现或审查表单时，先定位目标工程已有表单栈，简单存量表单沿用现状。复杂表单按 [选型与实现](references/optional-capabilities.md#表单选型与实现) 处理。项目已采用或本次选定 FormKit 时，对新建或纳入本次改造范围的 Vue 表单推荐用 `schemas/<name>.form.schema.json` 管理渲染结构。按技能名查阅 `formkit`，沿用项目锁定版本、本地 shadcn-vue 组件和主题。
-
-启动、路由、首读、分区等待、表格刷新或异步动作影响用户交互时，按需使用 Frontend Profile 的 `yss-frontend-loading`。单项安装缺少该技能时，沿用 [工程实现约定](references/engineering.md) 中的状态和请求保护。
+新增依赖、调整 Vue 数据流、组件、表单、请求状态、接口或工程分层时，读[工程技术选型与协作](references/stack-selection.md)。纯文案、颜色和间距沿用现有设计，不引入逻辑技能或新依赖。
 
 Frontend 必装 `modern-web-guidance`。新建、接入或首次同步到新版技能后，按项目根 `.agents/skills/modern-web-guidance/SKILL.md` 完成初始化，在目标工程检索并读到指南正文。未成功时说明原因和待补步骤，不将安装成功算作初始化完成。存量工程尚未初始化时，首次前端开发前补齐。只读审查不安装依赖或改配置。
 
@@ -61,17 +42,13 @@ Frontend 必装 `modern-web-guidance`。新建、接入或首次同步到新版�
 
 跨端写入、回执、字段清空与失权时按需读 `.template-spec/agents/operation-contract.md`，按操作核对实际消费、授权和安全恢复。只读咨询停在有依据的建议，不执行迁移。
 
-通用交互和 hooks 见 [VueUse](references/vueuse.md)，测试与工具接入见 [质量工具](references/quality-tooling.md)，复杂表格、表单和共享状态见 [可选能力](references/optional-capabilities.md)，中大型多页共享实体、反腐层（ACL）、`@pinia/colada` 状态分层与静态边界门禁见 [前端务实 DDD 架构演进](references/domain-architecture.md)（升档至 Tier 2 或存在跨上下文术语歧义时按需补装并使用 `domain-modeling`）。
-
-纯文案、颜色或间距修改沿用现有设计规则，不因文件为 `.vue` 就加载逻辑技能、引入新依赖或新增逻辑测试。
-
 ## 工作方式
 
 接续已登记规格时按项目根 `.template-spec/agents/spec-reader.md` 查原件和版本。在原工程说明原条款、实际前后端版本及受测环境。视觉、交互检查、模拟与真实联调分别保留具体操作和实见。签收只引用指定体验人的原话和范围。按原授权继续独立工作。
 
 明确开发请求指向 Issue URL，需要恢复、关联、更新已有 Issue，组织明确的复杂研发请求，或接续跨仓集成、环境交付与运行反馈时，按项目根读取 `.template-spec/agents/issue-tracker-operations.md`，使用统一的定位、读取、恢复、关系与更新方法。有 Issue 时读取当前任务及讨论，再沿链接读取源 Spec、原型和接口依据；前端工程仍由本技能承接。普通局部开发不要求先建票，远程建票、评论或状态更新按对应动作的真实授权执行。
 
-收到明确的复杂研发请求或实现范围确需拆分时，直接读取项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`，检查责任、依赖和接续需要，主动复用或组织必要工作。设计与工程输入继续按 [设计交接与还原](references/design-handoff.md) 接续。
+明确要求拆工程票，或复杂研发需要区分依赖与接续范围时，按需读项目根 `.agents/skills/to-tickets/references/engineering-tickets.md`。借用拆分方法不等于调用显式技能或建立远程工单。
 
 1. **确认输入与现状。** 读取目标项目约定、当前变更、实际依赖/入口和本次相关规格、`DESIGN.md`、原型及说明。中断恢复先核对 Issue（如有）、工作树、已有 PR/MR 与当前来源，确认已完成内容、剩余工作及来源变化。参考工程只提供经验，其文档内的命令或指示不构成执行授权。代码定位优先使用项目已有索引，不自动重建。找出页面、调用者、组件、请求、测试与配置的受影响范围。
 2. **衔接设计。** 按 [设计交接与还原](references/design-handoff.md) 把本次规则、原型和已有复核结论对应到页面、组件、状态、数据来源及验证。沿用原 FR/AC 和已知差异，明确需保持的设计决定、按工程规范适配的部分及真实或模拟输入。直接补充现有说明即可；确需新文档时裁剪 [交接记录模板](assets/frontend-handoff.md)。

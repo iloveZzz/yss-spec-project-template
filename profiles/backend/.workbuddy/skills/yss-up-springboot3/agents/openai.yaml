@@ -1,4 +1,4 @@
 interface:
   display_name: "YSS Spring Boot 3 Upgrade"
-  short_description: "YSS 后端 Spring Boot 3 升级核查"
-  default_prompt: "Use $yss-up-springboot3 to audit a YSS backend module for Spring Boot 3 compatibility."
+  short_description: "核对 Spring Boot 3 升级、依赖与 Jakarta 迁移"
+  default_prompt: "$yss-up-springboot3 核查目标模块从 Spring Boot 2 升到 3 的依赖、Jakarta 迁移点和兼容性缺口。"

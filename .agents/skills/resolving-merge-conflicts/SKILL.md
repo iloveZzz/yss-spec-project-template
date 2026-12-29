@@ -1,7 +1,9 @@
 ---
 name: resolving-merge-conflicts
-description: "Use when you need to resolve an in-progress git merge/rebase conflict."
+description: "Resolve an in-progress Git merge or rebase conflict while preserving the intended behavior of both sides."
 ---
+
+Use the active operation and its base to interpret each side. During a rebase, confirm which commit is being replayed before choosing a side. A request to explain a conflict is read-only.
 
 1. **See the current state** of the merge/rebase. Check git history, and the conflicting files.
 

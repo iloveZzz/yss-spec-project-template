@@ -1,11 +1,11 @@
 ---
 name: build-dsh-plugin
-description: 从指定源码构建 DeepSeek Harness（DSH）插件，生成插件管理器可安装的 .tgz，并核验包内入口、宿主兼容性和本机组件。
+description: 为指定的 DSH 宿主构建插件 .tgz，检查包内入口、依赖与兼容性。
 ---
 
 # DSH 插件构建与打包
 
-固定插件仓库、包目录、提交和工作树状态，确认目标 DSH 的版本、源码或安装来源及架构。使用该宿主向插件开放的接口。用户提供本地源码宿主时，以它作为兼容性基线。涉及 YSS 工作台时，读 [YSS 插件打包](references/yss-workbench.md)。
+只构建插件时不重建宿主。固定插件仓库、包目录、提交和工作树状态，确认目标 DSH 的版本、源码或安装来源及架构。使用该宿主向插件开放的接口。用户提供本地源码宿主时，以它作为兼容性基线。涉及 YSS 工作台时，读 [YSS 插件打包](references/yss-workbench.md)。
 
 ## 生成插件包
 

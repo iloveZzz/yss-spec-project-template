@@ -1,11 +1,11 @@
 ---
 name: release-yss-cli
-description: 独立构建、校验和发布 YSS CLI，默认仅 macOS ARM64。
+description: 构建和校验独立 YSS CLI 发行包，按授权发布指定版本，默认目标为 macOS ARM64。
 ---
 
 # YSS CLI 构建与发布
 
-默认只构建并发布 macOS ARM64（`aarch64-apple-darwin`）。Windows x64 仅按明确要求追加，单平台发行不等 Windows，不沿用旧版归档。说明本次平台范围及 Windows 在线升级限制。
+先区分构建、校验和发行，只有明确授权发行时才改动远端。默认目标仅为 macOS ARM64（`aarch64-apple-darwin`）。Windows x64 仅按明确要求追加，单平台发行不等 Windows，不沿用旧版归档。说明本次平台范围及 Windows 在线升级限制。
 
 依据用户指定的 CLI 仓库、模板源、版本、target 和发布范围执行。先读实际 `Cargo.toml`、`rust-toolchain.toml`、构建文档与内部 `yss-bundle --help`；未发布的接口称开发构建，不宣称旧程序支持。不要补建发布脚本、测试套件或资格流程。
 

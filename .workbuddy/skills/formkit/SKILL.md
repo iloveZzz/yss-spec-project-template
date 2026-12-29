@@ -1,9 +1,11 @@
 ---
 name: formkit
-description: Build or debug FormKit forms, validation, schema, or custom inputs in Vue, Nuxt, or React, or evaluate an explicit FormKit adoption request.
+description: Build or debug FormKit forms, schemas, validation, or custom inputs in Vue, Nuxt, or React. Evaluate adoption when requested.
 ---
 
 # FormKit
+
+Start from the form stack actually used by the target screen. For a schema-driven form, check the rendered value, submitted payload, and validation path together. A design question alone does not authorize replacing an existing form library.
 
 Use this skill when you are building, debugging, or refactoring FormKit forms, inputs, schema, validation, plugins, or node-tree behavior.
 

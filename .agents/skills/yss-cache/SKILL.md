@@ -1,15 +1,15 @@
 ---
 name: yss-cache
-description: "接入 YSS 缓存查询、更新与清理注解，排查过期策略、存储后端与一致性问题。"
+description: "配置 YSS 缓存查询、更新或清理注解，排查过期、存储后端及读写一致性问题。"
 ---
 
 # yss-cache
 
-处理 `yss-component-cache-parent` 及其消费项目的缓存任务。
+处理 `yss-component-cache-parent` 或消费方时，先用同一业务对象对照首次读取、命中、更新和失效后的值。只读排查不直接清缓存，也不用清空后暂时恢复证明原因。
 
 ## 工作流
 
-1. 按 [源码定位策略](../yss-skill-source-index-refresh/references/source-location.md) 定位真实源码。当前工作区有 `.codegraph/` 时先用 CodeGraph；否则读取 [source-index.md](references/source-index.md) 后用符号或 Maven 模块搜索。
+1. 按工程根 `.agents/skills/yss-skill-source-index-refresh/references/source-location.md` 定位真实源码。当前工作区有 `.codegraph/` 时先用 CodeGraph；否则读取 [source-index.md](references/source-index.md) 后用符号或 Maven 模块搜索。
 2. 识别使用模型：Spring Cache 单后端路由、Redis 故障处理，或独立的 JetCache local + remote。`fail-fast`/`bypass`/`fallback` 是当前 Boot 3/4 Redis 契约；Boot 2 以其独立源码索引为准，分别核验各平台线及三种模型的行为。
 3. 明确缓存名、key、区域 TTL/容量/空值策略、更新/删除路径、跨节点一致性和序列化兼容要求。
 4. 先检查现有依赖、启动注解、配置和注解用法，再决定修改业务代码、配置还是组件。
