@@ -16,6 +16,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.33.0 pairs with [CLI 4.6.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.6.0). All seven profiles now explain how to select skills, scope changes and verify results in AGENTS.md. Skills use shorter descriptions and load installation, help and frontend references on demand. This release fixes optional dependencies and preserves default selections, available skills and invocation settings.
+
 Template 5.32.0 pairs with [CLI 4.5.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.5.0). Each requirement now lists its acceptance criteria. Shared scenarios can refer to several requirements and distinguish test results from feedback by designated reviewers. The release also updates guidance for business analysis, handoff, prototype review, code review and testing.
 
 Template 5.31.0 pairs with CLI 4.4.0. Frontend and test projects now include prototype review by default. Test projects also include bug diagnosis. This release updates guidance on specification approvals, press feedback and scaffolding into empty directories.
