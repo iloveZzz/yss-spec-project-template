@@ -16,6 +16,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+[CLI 4.7.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.7.0) bundles Template 5.34.0. Integration testing guidance now covers prior results, failures and changed dependencies. An optional tool indexes build inputs and runtime evidence. Specifications can map old acceptance IDs to split criteria while keeping each decision with its original version.
+
 [CLI 4.6.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.6.0) bundles Template 5.33.1. This update distinguishes independently testable criteria from multiple observations of one outcome. Specifications can record the verification scope and environment when needed and retain existing identifiers.
 
 Template 5.33.0 updates project instructions and skills. All seven profiles now explain how to select skills, scope changes and verify results in AGENTS.md. Skills use shorter descriptions and load installation, help and frontend references on demand. This release fixes optional dependencies and preserves default selections, available skills and invocation settings.
