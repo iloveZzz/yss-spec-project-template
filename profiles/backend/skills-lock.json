@@ -676,7 +676,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "b5d57568b3e95cf78b17ef047f0a397a36a5565d3ce7755434537934535dae57"
+        "effectiveHash": "3f13be39cc3d3c6b356d628fc6d5c87bb5b9333df40d455b4dd32860951c6216"
       },
       "yss-application-deploy": {
         "source": "project",

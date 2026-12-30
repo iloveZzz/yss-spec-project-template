@@ -76,6 +76,15 @@ function read(path, prefix = '') {
   } finally { closeSync(fd) }
 }
 
+// Reject duplicate keys (including Unicode escapes) before combining evidence.
+function parse(bytes) {
+  const raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  const doc = JSON.parse(raw)
+  const fields = s => s.replace(/"(?:[^"\\]|\\.)*"/g, '').split(':').length
+  requireThat(fields(raw) === fields(JSON.stringify(doc)), '原件或清单中存在重复字段。')
+  return doc
+}
+
 // The optional report is the runner's JSON with project-relative suite names.
 // Check named cases, not the file-level success flag alone.
 function readArtifact(path, bytes) {
@@ -83,7 +92,7 @@ function readArtifact(path, bytes) {
   const reason = '运行报告不完整或未通过，请核对原件和失败记录。'
   requireThat(body && (body.length > 1024 || body.includes('\n') || !executionGap(body)), reason)
   if (!/\.json$/i.test(path)) return {}
-  const doc = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  const doc = parse(bytes)
   if (doc && typeof doc === 'object' && Object.keys(doc).length === 1 &&
       Object.entries(doc).some(([k,v]) => /^(?:status|result|outcome)$/.test(k) &&
         typeof v === 'string' && executionGap(v))) throw new Error(reason)
@@ -140,7 +149,7 @@ function projectProof(filename, input) {
   requireThat(typeof filename === 'string' && id.test(filename) && filename.endsWith('.json'), '请指定原始记录文件名。')
   const raw = read(filename, directory)
   requireThat(raw.length <= 512 * 1024, '原始记录文件过大。')
-  const records = [JSON.parse(raw)].flat()
+  const records = [parse(raw)].flat()
   const names = new Set()
   let specId, version
   const stamps = new Map()
@@ -215,6 +224,7 @@ function projectProof(filename, input) {
         docs.set(path, doc)
       }
       const readings = compareReadings(ref.readings, docs)
+      preflight(op, environment, docs, readings, sources, path => stamps.get(directory + path))
       return { clause, recordId, sha256: digest(JSON.stringify(row)), points, files: inputs, artifacts: outputs, readings }
     })
     return { id: op.id, scope: op.scope, environment, target: op.target, peers, artifacts, files: operationFiles, checks }
@@ -224,17 +234,29 @@ function projectProof(filename, input) {
 
 // Optional conversion of originals from one joint run. Use only their recorded
 // values, never today's Git checkout or a newly computed replacement version.
-function pair(paths) {
+function pair(paths, stored) {
   const reason = '请核对各端原构建、加载记录与同次业务读回。'
   const builds = new Map(), runs = new Map(), observations = []
-  let bytes = 0
+  let bytes = 0, deployment, deploymentDigest
   const evidence = unique(paths, 5, 15, path => path.normalize('NFC').toLowerCase()).map(path => {
     requireThat(path.startsWith('proofs/') && path.endsWith('.json'), reason)
-    const data = read(path, directory)
-    bytes += data.length
-    requireThat(bytes <= 32 * 1024 * 1024, reason)
-    const sha256 = digest(data)
-    const { doc } = readArtifact(path, data)
+    let sha256, doc
+    if (stored) ({ sha256, doc } = stored(path))
+    else {
+      const data = read(path, directory)
+      bytes += data.length
+      requireThat(bytes <= 32 * 1024 * 1024, reason)
+      sha256 = digest(data)
+      doc = readArtifact(path, data).doc
+    }
+    const kind = path.match(/\.yss-(build|runtime|deployment|contract)\.json$/i)?.[1]
+    requireThat(!kind || doc?.format === 'yss-' + kind.toLowerCase() + '/1', reason)
+    if (doc?.format === 'yss-deployment/1') {
+      requireThat(!deployment, reason)
+      deployment = doc
+      deploymentDigest = sha256
+      return { path, sha256 }
+    }
     if (doc?.format === 'yss-build/1') {
       requireThat(!builds.has(doc.entry) && typeof doc.entry === 'string' && id.test(doc.entry) &&
         typeof doc.head === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(doc.head) && text(doc.branch) &&
@@ -262,6 +284,11 @@ function pair(paths) {
       const typed = name => typeof name === 'string' && name.length <= 256 && /^[\w$]+(?:\.[\w$]+)+$/.test(name)
       for (const binding of unique(run.bindings, 0, 32, b => b.type)) {
         requireThat(typed(binding.type) && unique(binding.implementations, 1, 64).every(typed), reason)
+        for (const type of [binding.type, ...binding.implementations]) {
+          const suffix = type.replaceAll('.', '/') + '.java'
+          requireThat(doc.files.some(f => (f.path === suffix || f.path.endsWith('/' + suffix)) && hash.test(f.output)),
+            '缺少实际装配类型的源码和加载产物，请核对服务实现。')
+        }
       }
     }
     const outputs = doc.files.filter(f => f.output !== undefined)
@@ -275,7 +302,68 @@ function pair(paths) {
       outputs.every(f => hash.test(f.output) && run.loaded.some(v => v.path === f.path && v.sha256 === f.output)), reason)
     return { entry, head: doc.head, branch: doc.branch, path: doc.contract.path, sha256: doc.contract.sha256 }
   })
+  const declared = [...builds.values()].some(b => b.doc.artifact !== undefined) ||
+    [...runs.values()].some(r => r.deployment !== undefined || r.instance !== undefined || r.artifact !== undefined || r.observedAt !== undefined)
+  if (declared || deployment) {
+    requireThat(deployment && [...runs.values()].every(r => r.deployment === deploymentDigest),
+      '运行记录缺少对应的原部署清单。')
+    checkDeployment(deployment, runs, builds, first.request)
+  }
   return { format: 'yss-contract/1', revisions, evidence }
+}
+
+// Check the captured release. The workbench reopens the current inventory,
+// verifies actual checkouts, and follows Java calls and SQL references.
+function checkDeployment(doc, runs, builds, request) {
+  const reason = '部署记录与产物、实例或调用范围不符，请核对实测时的部署原件。'
+  requireThat(text(doc?.target) && id.test(doc.target) && Date.parse(doc.observedAt) < Date.parse(doc.validUntil) &&
+    Date.parse(doc.observedAt) <= Date.now(), reason)
+  const route = request.method + ' ' + request.path
+  for (const r of unique(doc.releases, runs.size, runs.size, s => s.entry)) {
+    const run = runs.get(r.entry)
+    requireThat(run && Number.isSafeInteger(r.revision) && r.revision > 0 && hash.test(r.config) &&
+      hash.test(r.artifact) && r.artifact === builds.get(r.entry)?.doc.artifact && run.artifact === r.artifact &&
+      run.head === r.head && run.contract === r.contract && Date.parse(run.observedAt) <= Date.parse(doc.observedAt), reason)
+    const instances = unique(r.instances, 1, 256, i => i.id)
+    requireThat(r.replicas === instances.length && instances.some(i => i.id === run.instance) &&
+      instances.every(i => text(i.id) && id.test(i.id) && ['revision', 'artifact', 'contract', 'config'].every(k => i[k] === r[k])), reason)
+    const matches = r.routes.filter(f => f.route === route)
+    const scope = digest(JSON.stringify([route, run.handler?.path, run.handler?.method, run.databaseId,
+      run.loaded.map(f => [f.path, f.sha256]).sort(),
+      (run.bindings ?? []).map(b => [b.type, [...b.implementations].sort()]).sort()]))
+    requireThat(matches.length === 1 && matches[0].sha256 === scope, reason)
+  }
+}
+
+function preflight(op, environment, docs, readings, sources, stamp) {
+  const keys = [...docs.keys()]
+  const has = (path, kinds) => new RegExp('\\.yss-(' + kinds + ')\\.json$', 'i').test(path) ||
+    new RegExp('^yss-(' + kinds + ')/', 'i').test(docs.get(path)?.format)
+  const contracts = keys.filter(p => has(p, 'contract'))
+  const runtime = keys.filter(p => has(p, 'build|runtime|deployment'))
+  if (!runtime.length && !contracts.length) return
+  const reason = '本条缺少同次联调的契约、参加工程或业务读回。'
+  const original = docs.get(contracts[0])
+  requireThat(op.scope === '跨端联调' && op.peers?.length && contracts.length === 1 &&
+    original?.format === 'yss-contract/1' && readings?.length && readings.every(r => !contracts.includes(r.path) &&
+      !runtime.includes(r.path)), reason)
+  const evidence = keys.filter(p => p !== contracts[0])
+  requireThat(unique(original.evidence, evidence.length, evidence.length, f => f.path)
+    .every(f => evidence.includes(f.path) && f.sha256 === stamp(f.path)), reason)
+  const revisions = unique(original.revisions, op.peers.length + 1, op.peers.length + 1, r => r.entry)
+  requireThat(op.peers.every(entry => revisions.some(r => r.entry === entry)), reason)
+  if (!runtime.length) return
+  const checked = pair(evidence, path => ({ doc: docs.get(path), sha256: stamp(path) }))
+  const own = revisions.find(r => !op.peers.includes(r.entry))
+  const inputs = runtime.map(p => docs.get(p)).find(b => b.format === 'yss-build/1' && b.entry === own.entry)?.files
+  requireThat(checked.revisions.length === revisions.length && checked.revisions.every(r =>
+    revisions.some(v => Object.keys(r).every(k => r[k] === v[k]))) && inputs?.length === sources.length &&
+    inputs.every(f => sources.some(g => g.path === f.path && g.sha256 === f.sha256)), reason)
+  const deployment = runtime.find(p => has(p, 'deployment'))
+  requireThat(!deployment || docs.get(deployment).target === (op.target ?? environment), reason)
+  const meta = /^(?:\/(?:response|http|transport|meta|result|\d+))*\/(?:status|statusCode|success|ok|passed|elapsed|httpStatus|duration|at|timestamp|receivedAt|port|payloads?|headers?|request|run|instance|artifact|method|path|traceId|requestId|observedAt)(?:\/|$)/i
+  requireThat(!readings.some(r => /^\/(?:run|request)(?:\/|$)/.test(r.pointer)) &&
+    readings.some(r => !meta.test(r.pointer)), '仅有请求或 HTTP 状态不能证明本条业务结果。')
 }
 
 // Use a dependency graph already produced for the tested entry. Never run
@@ -327,7 +415,7 @@ try {
   const stdin = readFileSync(0)
   const graph = process.argv[2] === '--inputs'
   requireThat(stdin.length <= (graph ? 8 * 1024 * 1024 : 512 * 1024), '输入清单过大。')
-  const input = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(stdin))
+  const input = parse(stdin)
   const result = graph ? measuredInputs(input, process.argv.slice(3))
     : process.argv[2] === '--pair' ? pair(input) : projectProof(process.argv[2], input)
   const output = JSON.stringify(result, null, 2)
