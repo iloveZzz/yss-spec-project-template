@@ -16,6 +16,8 @@ Preserve business validation, security, error handling and user files. Commits, 
 
 Installed yss CLI binaries are separate products. Check compatibility against the installed version and its embedded template.
 
+Template 5.35.0 pairs with [CLI 4.8.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.8.0). The specification templates cover shared acceptance criteria and changes to requirement links. Workbench guidance covers targeted checks, retries, hands-on reviews, and recording observations. The integration tool validates deployment snapshots, instances, routes, and timestamps before assembling evidence. Preview project changes and review assistant skill bindings when upgrading.
+
 [CLI 4.7.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.7.0) bundles Template 5.34.0. Integration testing guidance now covers prior results, failures and changed dependencies. An optional tool indexes build inputs and runtime evidence. Specifications can map old acceptance IDs to split criteria while keeping each decision with its original version.
 
 [CLI 4.6.0](https://github.com/iloveZzz/yss-cli/releases/tag/v4.6.0) bundles Template 5.33.1. This update distinguishes independently testable criteria from multiple observations of one outcome. Specifications can record the verification scope and environment when needed and retain existing identifiers.
