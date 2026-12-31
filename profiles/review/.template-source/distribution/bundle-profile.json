@@ -154,7 +154,9 @@
         "pr": [
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": []
       },
@@ -234,7 +236,9 @@
         "pr": [
           ".agents/skills/yss-write-docs/references/pr-and-retro.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": []
       },

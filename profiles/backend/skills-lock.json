@@ -251,7 +251,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/setup-yss-harness/SKILL.md",
-        "effectiveHash": "53039f91627e518ad1897a78caf4f709dab90d7eefe4713857238b09e672c996",
+        "effectiveHash": "0331b9f85e7a1a14f2f8f1fa9c91a0bd37af7d38eb1aae45549c3f1e9c18c854",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -502,7 +502,7 @@
         "source": "project",
         "sourceType": "local",
         "skillPath": ".agents/skills/yss-help/SKILL.md",
-        "effectiveHash": "d6bb21320b6216ad85ac8bcdf57c109b26608594874187e3eef1c6bee6c5973d",
+        "effectiveHash": "a1d8b485f6d1ccb651bc7f077abbcf3bb4be146fdfc65bfff2498d1efd7f30b7",
         "targets": [
           ".agents/skills",
           ".workbuddy/skills"
@@ -676,7 +676,7 @@
           ".agents/skills",
           ".workbuddy/skills"
         ],
-        "effectiveHash": "3f13be39cc3d3c6b356d628fc6d5c87bb5b9333df40d455b4dd32860951c6216"
+        "effectiveHash": "57fac836ce31bb1cf414f6c0c6fb732959e5eb61a084b0e07a2a425bd6c54c5f"
       },
       "yss-application-deploy": {
         "source": "project",

@@ -577,7 +577,9 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
@@ -931,7 +933,9 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],

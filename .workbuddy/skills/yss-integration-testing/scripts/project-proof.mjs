@@ -48,9 +48,9 @@ const observed = value => typeof value === 'string' && /^通过[ ·，。]/.test
   measured(value.replace(/^通过[ ·，。]+/, ''))
 const scopes = ['本地交互', '真实服务', '跨端联调']
 function requireThat(ok, reason) { if (!ok) throw new Error(reason) }
-function unique(list, min, max, key = v => v) {
+function unique(list, min, max, key = v => v, reason = '请核对缺项、重复项或超限项。') {
   requireThat(Array.isArray(list) && list.length >= min && list.length <= max &&
-    new Set(list.map(key)).size === list.length, '请核对缺项、重复项或超限项。')
+    new Set(list.map(key)).size === list.length, reason)
   return list
 }
 
@@ -195,10 +195,11 @@ function projectProof(filename, input) {
           (text(op.target) && environment.includes(op.target))),
       '仅归集同一规格版本、同次操作和相同环境的实测。')
       const clause = row.clauses?.[0]
-      requireThat(Array.isArray(row.clauses) && row.clauses.length === 1 && /^(AC-|AV-AC)/.test(clause) &&
+      requireThat(validTime(row.at) && Date.parse(row.at) <= Date.now(),
+        '请核对实测记录 at，使用含秒和时区的实际 ISO 日期时间，不能晚于当前时间。')
+      requireThat(Array.isArray(row.clauses) && row.clauses.length === 1 && identifier(clause) && /^(AC-|AV-AC)/.test(clause) &&
         Array.isArray(row.stages) && row.stages.includes('verification') && observed(row.observation) &&
-        [row.actor, row.scenario, row.action, row.limits].every(v => typeof v === 'string' && v.trim()) &&
-        /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(row.at) && Number.isFinite(Date.parse(row.at)),
+        [row.actor, row.scenario, row.action, row.limits].every(v => typeof v === 'string' && v.trim()),
       '每条条件需要一份完整实测，原失败和未实测项留在原记录。')
       requireThat(op.scope === '本地交互' || ![environment, row.action, row.observation, row.limits].some(substitute),
         '请核对服务实测的来源及范围，保留替代响应记录作为线索。')
@@ -232,6 +233,50 @@ function projectProof(filename, input) {
   return { format: 'yss-evidence/1', version, specId, files: measuredFiles, operations }
 }
 
+// Mirror the workbench's strict version-1 records without loading project code.
+// Business readbacks can have application-specific fields, request metadata cannot.
+const shape = (value, keys) => !!value && typeof value === 'object' && !Array.isArray(value) &&
+  Object.keys(value).every(key => keys.includes(key))
+const identifier = value => typeof value === 'string' && id.test(value)
+const fingerprint = value => typeof value === 'string' && hash.test(value)
+const filePath = value => text(value) && value.length <= 256
+const typed = name => filePath(name) && /^[\w$]+(?:\.[\w$]+)+$/.test(name)
+function validTime(value) {
+  if (typeof value !== 'string' ||
+      !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(value)) return false
+  // Date.parse alone also accepts RFC dates and silently normalizes February 30.
+  const day = value.slice(0, 10)
+  return Number.isFinite(Date.parse(value)) && new Date(day).toISOString().slice(0, 10) === day
+}
+function stampShape(item, output = false) {
+  return shape(item, output ? ['path', 'sha256', 'output'] : ['path', 'sha256']) &&
+    filePath(item.path) && fingerprint(item.sha256) && (item.output === undefined || fingerprint(item.output))
+}
+function checkBuild(doc) {
+  const reason = '请核对 yss-build/1 的字段、文件和产物摘要。'
+  requireThat(shape(doc, ['format', 'entry', 'head', 'branch', 'contract', 'files', 'libraries', 'artifact']) &&
+    identifier(doc.entry) && typeof doc.head === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(doc.head) &&
+    filePath(doc.branch) && stampShape(doc.contract) && (doc.artifact === undefined || fingerprint(doc.artifact)) &&
+    Array.isArray(doc.files) && doc.files.length > 0 && doc.files.length <= 256 && doc.files.every(f => stampShape(f, true)), reason)
+  if (doc.libraries !== undefined) {
+    for (const lib of unique(doc.libraries, 0, 32, l => l?.type)) {
+      requireThat(shape(lib, ['pom', 'group', 'artifact', 'type', 'sha256']) && identifier(lib.group) && identifier(lib.artifact) &&
+        typed(lib.type) && lib.type.startsWith(lib.group + '.') && fingerprint(lib.sha256) &&
+        filePath(lib.pom) && /(?:^|\/)pom\.xml$/.test(lib.pom) && doc.files.some(f => f.path === lib.pom), reason)
+    }
+  }
+}
+function checkRun(doc) {
+  const reason = '请核对 yss-runtime/1 的字段、加载产物和处理入口。'
+  requireThat(shape(doc, ['format', 'entry', 'artifact', 'head', 'run', 'request', 'build', 'contract', 'loaded',
+    'deployment', 'instance', 'observedAt', 'databaseId', 'handler', 'bindings']) &&
+    identifier(doc.entry) && Array.isArray(doc.loaded) && doc.loaded.length > 0 && doc.loaded.length <= 256 &&
+    doc.loaded.every(f => stampShape(f)) && (doc.databaseId === undefined ||
+      typeof doc.databaseId === 'string' && /^[\w-]{1,64}$/.test(doc.databaseId)) &&
+    (doc.handler === undefined || shape(doc.handler, ['path', 'method']) && filePath(doc.handler.path) && identifier(doc.handler.method)), reason)
+  if (doc.observedAt !== undefined) requireThat(validTime(doc.observedAt), '运行记录 observedAt 需要含秒和时区的 ISO 日期时间。')
+}
+
 // Optional conversion of originals from one joint run. Use only their recorded
 // values, never today's Git checkout or a newly computed replacement version.
 function pair(paths, stored) {
@@ -258,12 +303,12 @@ function pair(paths, stored) {
       return { path, sha256 }
     }
     if (doc?.format === 'yss-build/1') {
-      requireThat(!builds.has(doc.entry) && typeof doc.entry === 'string' && id.test(doc.entry) &&
-        typeof doc.head === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(doc.head) && text(doc.branch) &&
-        text(doc.contract?.path) && hash.test(doc.contract?.sha256) && Array.isArray(doc.files) && doc.files.length, reason)
+      checkBuild(doc)
+      requireThat(!builds.has(doc.entry), reason)
       builds.set(doc.entry, { doc, sha256 })
     } else if (doc?.format === 'yss-runtime/1') {
-      requireThat(!runs.has(doc.entry) && Array.isArray(doc.loaded) && doc.loaded.length, reason)
+      checkRun(doc)
+      requireThat(!runs.has(doc.entry), reason)
       runs.set(doc.entry, doc)
     } else {
       requireThat(!doc?.format?.startsWith('yss-') && !/\.yss-(?:build|runtime|contract)\.json$/i.test(path), reason)
@@ -272,18 +317,20 @@ function pair(paths, stored) {
     return { path, sha256 }
   })
   const first = observations[0]
-  requireThat(builds.size >= 2 && builds.size === runs.size && text(first?.run) && id.test(first.run) &&
-    text(first.request?.method) && text(first.request?.path) &&
-    [...runs.values(), ...observations].every(d => d?.run === first.run && d.request?.method === first.request.method &&
+  requireThat(builds.size >= 2 && builds.size === runs.size && identifier(first?.run) &&
+    ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'].includes(first.request?.method) &&
+    filePath(first.request.path) && /^\/[\w{}./-]*$/.test(first.request.path) &&
+    [...runs.values(), ...observations].every(d => d?.run === first.run && shape(d.request, ['method', 'path']) && d.request.method === first.request.method &&
       d.request.path === first.request.path), reason)
   const revisions = [...builds].map(([entry, { doc, sha256 }]) => {
     const run = runs.get(entry)
+    requireThat(run, reason)
     unique(doc.files, 1, 256, f => f.path.normalize('NFC').toLowerCase())
     unique(run?.loaded, 1, 256, f => f.path.normalize('NFC').toLowerCase())
     if (run.bindings !== undefined) {
-      const typed = name => typeof name === 'string' && name.length <= 256 && /^[\w$]+(?:\.[\w$]+)+$/.test(name)
       for (const binding of unique(run.bindings, 0, 32, b => b.type)) {
-        requireThat(typed(binding.type) && unique(binding.implementations, 1, 64).every(typed), reason)
+        requireThat(shape(binding, ['type', 'implementations']) && typed(binding.type) &&
+          unique(binding.implementations, 1, 64).every(typed), reason)
         for (const type of [binding.type, ...binding.implementations]) {
           const suffix = type.replaceAll('.', '/') + '.java'
           requireThat(doc.files.some(f => (f.path === suffix || f.path.endsWith('/' + suffix)) && hash.test(f.output)),
@@ -315,23 +362,41 @@ function pair(paths, stored) {
 // Check the captured release. The workbench reopens the current inventory,
 // verifies actual checkouts, and follows Java calls and SQL references.
 function checkDeployment(doc, runs, builds, request) {
-  const reason = '部署记录与产物、实例或调用范围不符，请核对实测时的部署原件。'
-  requireThat(text(doc?.target) && id.test(doc.target) && Date.parse(doc.observedAt) < Date.parse(doc.validUntil) &&
-    Date.parse(doc.observedAt) <= Date.now(), reason)
+  requireThat(shape(doc, ['format', 'target', 'observedAt', 'validUntil', 'releases']) && identifier(doc.target) &&
+    runs.size <= 13, '请核对 yss-deployment/1 的字段、环境标识和参与端数量。')
+  requireThat(validTime(doc.observedAt) && validTime(doc.validUntil) &&
+    Date.parse(doc.observedAt) < Date.parse(doc.validUntil) && Date.parse(doc.observedAt) <= Date.now(),
+  '请核对部署清单 observedAt、validUntil 的先后关系和含秒、时区的 ISO 日期时间。')
   const route = request.method + ' ' + request.path
-  for (const r of unique(doc.releases, runs.size, runs.size, s => s.entry)) {
+  const identity = ['revision', 'artifact', 'contract', 'config']
+  const releases = unique(doc.releases, runs.size, runs.size, s => s?.entry, '请核对 releases 数量和重复的参与端。')
+  for (const [index, r] of releases.entries()) {
+    const field = 'releases[' + index + ']'
+    requireThat(shape(r, [...identity, 'entry', 'head', 'replicas', 'instances', 'routes']) && identifier(r.entry),
+      '请核对部署清单 ' + field + ' 的字段和参与端标识。')
+    requireThat(Array.isArray(r.routes) && r.routes.length > 0 && r.routes.length <= 512,
+      '请核对 ' + field + '.routes 的数量。')
+    for (const [i, f] of r.routes.entries()) {
+      requireThat(shape(f, ['route', 'sha256']) && text(f.route) && f.route.length <= 266 && fingerprint(f.sha256),
+        '请核对 ' + field + '.routes[' + i + '] 的字段和范围摘要。')
+    }
     const run = runs.get(r.entry)
-    requireThat(run && Number.isSafeInteger(r.revision) && r.revision > 0 && hash.test(r.config) &&
-      hash.test(r.artifact) && r.artifact === builds.get(r.entry)?.doc.artifact && run.artifact === r.artifact &&
-      run.head === r.head && run.contract === r.contract && Date.parse(run.observedAt) <= Date.parse(doc.observedAt), reason)
-    const instances = unique(r.instances, 1, 256, i => i.id)
-    requireThat(r.replicas === instances.length && instances.some(i => i.id === run.instance) &&
-      instances.every(i => text(i.id) && id.test(i.id) && ['revision', 'artifact', 'contract', 'config'].every(k => i[k] === r[k])), reason)
+    requireThat(run && Number.isSafeInteger(r.revision) && r.revision > 0 && fingerprint(r.config) &&
+      fingerprint(r.artifact) && r.artifact === builds.get(r.entry)?.doc.artifact && run.artifact === r.artifact &&
+      run.head === r.head && run.contract === r.contract && Date.parse(run.observedAt) <= Date.parse(doc.observedAt),
+    '请核对 ' + field + ' 与原构建、运行记录的版本、产物和观测时间。')
+    const instances = unique(r.instances, 1, 256, i => i?.id, '请核对 ' + field + '.instances 的数量和重复标识。')
+    for (const [i, instance] of instances.entries()) {
+      requireThat(shape(instance, [...identity, 'id']) && identifier(instance.id) && identity.every(k => instance[k] === r[k]),
+        '请核对 ' + field + '.instances[' + i + '] 的字段、发布版本、配置和产物。')
+    }
+    requireThat(r.replicas === instances.length && instances.some(i => i.id === run.instance),
+      '请核对 ' + field + ' 的副本数与实测命中实例。')
     const matches = r.routes.filter(f => f.route === route)
     const scope = digest(JSON.stringify([route, run.handler?.path, run.handler?.method, run.databaseId,
       run.loaded.map(f => [f.path, f.sha256]).sort(),
       (run.bindings ?? []).map(b => [b.type, [...b.implementations].sort()]).sort()]))
-    requireThat(matches.length === 1 && matches[0].sha256 === scope, reason)
+    requireThat(matches.length === 1 && matches[0].sha256 === scope, '请核对 ' + field + '.routes 的请求和实际调用范围。')
   }
 }
 

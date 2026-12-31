@@ -20,6 +20,6 @@ description: 对指定版本组合执行跨仓联调或业务验收，按原条�
 
 相近结果难以区分时可查阅[场景示例](references/example.md)。
 
-向原规格提供联调结果时列明目标规格、验收编号、组合版本、环境、实际操作和观察。每次失败和复验各自留存。涉及 Playbook 查证时按项目根 `.template-spec/agents/spec-reader.md` 的「原件写法与回读」处理。
+向原规格提供联调结果时列明目标规格、验收编号、组合版本、环境、实际操作和观察。每次失败和复验各自留存。涉及 Playbook 查证时按工程的[原件写法与回读](../../../.template-spec/agents/spec-reader.md#原件写法与回读)处理。
 
-本机原任务需要复核已有工程实测时，查阅[工程实测复核](references/project-proof.md)。
+本机原任务要选测、自动复验、体验、补录实测或核对联调原件时，查阅[工程实测复核](references/project-proof.md)，先核对当前实例提供的入口、授权和保存位置。生成清单或配对原件时，核对目标工程的[转换工具](scripts/project-proof.mjs)版本及执行权限。

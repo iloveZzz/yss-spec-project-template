@@ -561,6 +561,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".template-spec/templates/spec-template.md",
+          ".template-spec/templates/spec-delta-template.md",
           ".agents/skills/yss-build-spec/references/spec-workflow.md",
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
           ".agents/skills/yss-build-spec/references/spec-handoff.md",
@@ -648,6 +649,7 @@
         "yss-build-spec": [
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/templates/spec-template.md",
+          ".template-spec/templates/spec-delta-template.md",
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-analyze-business/references/business-analysis.md",
           ".template-spec/agents/issue-tracker-operations.md",
@@ -762,7 +764,9 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
@@ -977,6 +981,7 @@
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/agents/issue-tracker-operations.md",
           ".template-spec/templates/spec-template.md",
+          ".template-spec/templates/spec-delta-template.md",
           ".agents/skills/yss-build-spec/references/spec-workflow.md",
           ".agents/skills/yss-build-spec/references/spec-workbench.md",
           ".agents/skills/yss-build-spec/references/spec-handoff.md",
@@ -1064,6 +1069,7 @@
         "yss-build-spec": [
           ".template-spec/agents/issue-tracker.md",
           ".template-spec/templates/spec-template.md",
+          ".template-spec/templates/spec-delta-template.md",
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/yss-analyze-business/references/business-analysis.md",
           ".template-spec/agents/issue-tracker-operations.md",
@@ -1178,7 +1184,9 @@
           ".agents/skills/implement/references/delivery-results.md",
           ".agents/skills/implement/references/pr-mr-followup.md"
         ],
-        "yss-integration-testing": [],
+        "yss-integration-testing": [
+          ".template-spec/agents/spec-reader.md"
+        ],
         "yss-application-deploy": [],
         "yss-service-maintenance": [],
         "open-code-review-delegate": [],
